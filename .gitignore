@@ -1,6 +1,11 @@
-# What the build makes, and the ready player with FFmpeg's libraries: they belong in a release, not in the source.
+# What the build makes. The ready player at the top ("Oxide Video Player.exe" with lib\) is kept on purpose, so that
+# whoever downloads the project finds something to double-click; build.ps1 -Share renews it.
 /target/
 /dist/
 *.exe
 *.dll
 *.pdb
+!/Oxide Video Player.exe
+!/lib/
+!/lib/*.exe
+!/lib/*.dll

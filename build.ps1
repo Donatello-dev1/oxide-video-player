@@ -53,6 +53,11 @@ try {
         Remove-Item $zip -ErrorAction SilentlyContinue
         Compress-Archive "$Out\*" $zip
         "Built: $zip"
+        # The same ready player at the top of the project, for whoever downloads the project itself.
+        if ((Resolve-Path $Out).Path -ne $PSScriptRoot) {
+            Copy-Item "$Out\Oxide Video Player.exe" $PSScriptRoot -Force
+            Copy-Item "$Out\lib" $PSScriptRoot -Recurse -Force
+        }
     }
     "Built: $lib\oxide.exe"
     if ($Run) { & "$lib\oxide.exe" }

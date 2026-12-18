@@ -6,7 +6,8 @@ A video player for Windows, written in Rust, with GPU upscaling and frame genera
 right-click it > *Extract All*, open the new folder and double-click `Oxide Video Player.exe`, then drop a video on the window. Windows 10 or 11, 64-bit. Nothing is installed; the folder
 can be moved or deleted. Windows may warn the first time because the file is not signed: *More info > Run anyway*.
 
-To build it yourself, see [Building](#building).
+The same player is also at the top of this project: whoever downloads it with *Code > Download ZIP* can unpack it and
+double-click `Oxide Video Player.exe` there. To build it yourself, see [Building](#building).
 
 Closing the window hides the player and it stays loaded, so it opens instantly next time. An icon next to the clock
 shows that it is running: click to open, right-click to quit. Turn this off with *Preferences > Interface > Stay ready after closing*, or end the
