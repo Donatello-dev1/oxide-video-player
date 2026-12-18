@@ -21,18 +21,6 @@ It is switched on only when the picture is being enlarged. What the driver does 
 - Sound and picture drifting apart by between -40 ms and +60 ms is left alone; further out the clock is corrected gradually,
   and it jumps only when playback is more than 180 ms late or 120 ms early (`src/timing.rs`).
 
-## 3. "DLSS" and video
-
-DLSS Super Resolution and DLSS Frame Generation need data that only a game engine has: per-pixel motion vectors, a depth
-buffer and sub-pixel camera jitter. A decoded video has none of them, so neither can be applied properly to a film.
-NVIDIA's equivalents for video are used instead:
-
-| Game technology | Used here for video |
-|---|---|
-| DLSS Super Resolution | RTX Video Super Resolution (section 1) |
-| DLSS Frame Generation | the RTX optical-flow engine (`nvofapi64.dll`) plus the player's own frame synthesis |
-| FSR 2+, XeSS | same limitation; FSR 1 and NIS are image-only and do work |
-
 ## Licences
 
 FFmpeg is used as an LGPL shared build. FSR 1, NIS and Anime4K are MIT.
