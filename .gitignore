@@ -1,0 +1,6 @@
+# What the build makes, and the ready player with FFmpeg's libraries: they belong in a release, not in the source.
+/target/
+/dist/
+*.exe
+*.dll
+*.pdb

@@ -1,0 +1,944 @@
+# The interface in Arabic: English | Arabic. {} stands for what changes; {0} {1} where the order differs.
+# Numbers of things are in lang.rs
+# ---------------------------------------------------------------- menus
+Media | الوسائط
+Playback | التشغيل
+Audio | الصوت
+Video | الفيديو
+Subtitles | الترجمة
+Tools | الأدوات
+View | العرض
+Help | المساعدة
+Open files... | فتح ملفات...
+Open folder... | فتح مجلد...
+Open network address... | فتح رابط من الشبكة...
+Open recent | شوهد مؤخرًا
+Save playlist... | حفظ قائمة التشغيل...
+Back to the start page | العودة للصفحة الرئيسية
+Quit | إنهاء
+Play | تشغيل
+Pause | إيقاف مؤقت
+Stop | إيقاف
+Previous | السابق
+Next | التالي
+Jump forward | قفزة للأمام
+Jump back | قفزة للخلف
+From the beginning | من البداية
+Next frame | الإطار التالي
+Speed | السرعة
+Faster | أسرع
+Slower | أبطأ
+Chapters | الفصول
+Repeat | التكرار
+Nothing | بلا تكرار
+This file | هذا الملف
+The whole list | القائمة كلها
+A part of the film begins here | مقطع يبدأ من هنا
+The part ends here | المقطع ينتهي هنا
+No part | إلغاء المقطع
+Repeat from {} | التكرار من {}
+Repeating this part | تكرار هذا المقطع
+Series | المسلسلات
+Suggest the next episode | اقتراح الحلقة التالية
+Start it by itself | تشغيلها تلقائيًا
+Offer to skip the intro | عرض تخطي المقدمة
+Skip it without asking | تخطيها دون سؤال
+Sound track | مسار الصوت
+Play on | التشغيل على
+What Windows uses | حسب اختيار ويندوز
+{} is not connected; it is used again when it is back | {} غير متصل، وسيُستخدم من جديد عند عودته
+Louder | رفع الصوت
+Quieter | خفض الصوت
+Mute | كتم الصوت
+Volume levelling | موازنة مستوى الصوت
+Equaliser | المعادل الصوتي
+Equaliser bands and delay... | ترددات المعادل والتأخير...
+Full screen | ملء الشاشة
+Leave full screen | الخروج من ملء الشاشة
+Small window on top | نافذة صغيرة فوق الجميع
+Small window | النافذة الصغيرة
+Size and shape | الحجم والأبعاد
+Upscaling | تحسين الدقة
+Frame generation | توليد الإطارات
+Compare with the original | المقارنة بالأصل
+Automatic deinterlacing | إزالة التشابك تلقائيًا
+Take a snapshot | التقاط صورة
+Use this moment as the library picture | اجعل هذه اللحظة صورة المكتبة
+Add subtitle file... | إضافة ملف ترجمة...
+Second subtitles | ترجمة ثانية
+Off | إيقاف
+On | تشغيل
+Automatic subtitles | الترجمة التلقائية
+Automatic subtitles on | الترجمة التلقائية مفعّلة
+Automatic subtitles off | الترجمة التلقائية متوقفة
+Size | الحجم
+Larger | أكبر
+Smaller | أصغر
+Normal | عادي
+Match to speech | مطابقة الكلام
+Adjust timing | ضبط التوقيت
+Files, look and lines | الملفات والمظهر والجمل
+Media information | معلومات الملف
+Technology panel | لوحة التقنيات
+Statistics over the picture | الإحصاءات فوق الصورة
+Xbox controller | يد Xbox
+Use a controller | استخدام يد التحكم
+Vibration | الاهتزاز
+Show what the buttons do | إظهار وظائف الأزرار
+Open videos with a double click... | فتح الفيديو بنقرتين...
+Surround sound | الصوت المحيطي
+Headphones | سماعات الرأس
+Films with 5.1 or 7.1. Automatic uses your speakers, or places the sound around your head in headphones. | للأفلام التي فيها 5.1 أو 7.1. «تلقائي» يستخدم مكبراتك، أو يوزّع الصوت حول رأسك في السماعات.
+Active. The sound of this film is placed around your head. | يعمل الآن: صوت هذا الفيلم موزّع حول رأسك.
+Active on {} speakers | يعمل الآن على {} مكبرات
+This film has surround sound. It is mixed for two speakers. | في هذا الفيلم صوت محيطي، وهو مدموج في قناتين.
+This film has stereo sound. It is played as it is. | صوت هذا الفيلم ستيريو، ويُشغّل كما هو.
+Ready for headphones | جاهز لسماعات الرأس
+Ready for {} speakers | جاهز لـ {} مكبرات
+Your device has two speakers. Surround sound is mixed for them. | جهازك ستيريو، والصوت المحيطي يُدمج له.
+HDR | HDR
+HDR on HDR screens | عرض HDR على شاشات HDR
+HDR films keep their full brightness and colours when the screen shows HDR. | تحتفظ أفلام HDR بسطوعها وألوانها كاملة عندما تعرض الشاشة HDR.
+Off. HDR films are converted to standard colours. | متوقف. تُحوَّل أفلام HDR إلى الألوان العادية.
+Active. The screen goes up to {} nits. | يعمل الآن. سطوع الشاشة يصل إلى {} شمعة.
+Ready. HDR is on in Windows. | جاهز. خيار HDR مفعّل في ويندوز.
+Your screen can show HDR, but it is off in Windows. | شاشتك تدعم HDR، لكنه مطفأ في ويندوز.
+Display settings... | إعدادات الشاشة...
+This screen does not show HDR. HDR films are converted to standard colours. | هذه الشاشة لا تعرض HDR، فتُحوَّل أفلامه إلى الألوان العادية.
+This film is HDR. Switch HDR on in Windows to see it in full. | هذا الفيلم HDR. شغّل HDR في ويندوز لتراه كاملًا.
+Cut out a clip | قصّ مقطع
+Cut out clips | قصّ المقاطع
+Saves a part of the film as a video to send to others | يحفظ جزءًا من الفيلم كفيديو لترسله لغيرك
+Begins here | يبدأ هنا
+Ends here | ينتهي هنا
+The clip begins at the picture you see | يبدأ المقطع من اللقطة الظاهرة الآن
+The clip ends at the picture you see | ينتهي المقطع عند اللقطة الظاهرة الآن
+Play this part | تشغيل المقطع
+Save clip | حفظ المقطع
+Show in folder | إظهار في المجلد
+Copy | نسخ
+Then paste it into a chat or a folder | ثم الصقه في محادثة أو مجلد
+The clip is copied. Paste it with Ctrl+V. | نُسخ المقطع. الصقه بـ Ctrl+V.
+With subtitles | مع الترجمة
+Clips can only be cut from files on this computer | يمكن قصّ المقاطع من الملفات الموجودة على الجهاز فقط
+Clip saved: {} | حُفظ المقطع: {}
+The clip could not be made: {} | تعذّر عمل المقطع: {}
+Clips | المقاطع
+Subtitles in clips | الترجمة داخل المقاطع
+As you see them while watching | كما تراها أثناء المشاهدة
+Folder of the clips | مجلد المقاطع
+Sleep timer | مؤقت النوم
+The film pauses by itself after a while, or ends with the episode | يتوقف الفيلم وحده بعد مدة، أو مع نهاية الحلقة
+Then let the computer sleep | ثم إدخال الجهاز في وضع السكون
+After half a minute in which you can say no | بعد نصف دقيقة يمكنك الإلغاء خلالها
+Sleep timer off | أُلغي مؤقت النوم
+Sleep timer: {} min | مؤقت النوم: {} دقيقة
+Sleep timer: until the end of this film | مؤقت النوم: حتى نهاية هذا الفيلم
+Sleep timer: good night. Your place is remembered. | مؤقت النوم: تصبح على خير. مكانك محفوظ.
+{} min | {} دقيقة
+Until the end | حتى النهاية
+Until the end of this film | حتى نهاية هذا الفيلم
+Pauses in {} | يتوقف بعد {}
+The film pauses in {} s | سيتوقف الفيلم بعد {} ثانية
+The computer goes to sleep in {} s | سيدخل الجهاز وضع السكون بعد {} ثانية
+15 more minutes | 15 دقيقة إضافية
+Stay awake | إلغاء المؤقت
+Features | المميزات
+Features... | المميزات...
+Every switch on one page | كل الخيارات في صفحة واحدة
+Every switch on one page. Changes take effect at once. | كل الخيارات في صفحة واحدة، والتغيير يعمل فورًا.
+Button for this box | زر هذا الصندوق
+Beside the settings. Without it the box is in the Tools menu. | بجانب الإعدادات. وبدونه تجد الصندوق في قائمة الأدوات.
+Button for the box of features | زر صندوق المميزات
+Also in the bar below the film. Without it the box is in the Tools menu. | ويظهر أيضًا في الشريط أسفل الفيلم. وبدونه تجد الصندوق في قائمة الأدوات.
+Preferences... | الإعدادات...
+Playlist | قائمة التشغيل
+Episodes | الحلقات
+Library on the start page | المكتبة في الصفحة الرئيسية
+Moving previews on the start page | معاينات متحركة في الصفحة الرئيسية
+Pictures above the time bar | صور فوق شريط الوقت
+Chapter marks on the time bar | علامات الفصول على شريط الوقت
+Title when paused | العنوان عند الإيقاف المؤقت
+Keys of the keyboard | اختصارات لوحة المفاتيح
+Buttons of the controller | أزرار يد التحكم
+About | حول المشغّل
+# ---------------------------------------------------------------- bar
+Play / pause | تشغيل أو إيقاف مؤقت
+Volume. Above 100% makes quiet films louder. | مستوى الصوت. فوق 100% يقوّي الأفلام الخافتة.
+Preferences | الإعدادات
+Technology | التقنيات
+Upscaling and frame generation | تحسين الدقة وتوليد الإطارات
+Files, look, lines and timing of subtitles | ملفات الترجمة ومظهرها وجملها وتوقيتها
+All episodes of this series | كل حلقات هذا المسلسل
+Home | الرئيسية
+Back to the start page. Your place is remembered. | العودة للصفحة الرئيسية. مكانك محفوظ.
+Close | إغلاق
+Close ({}) | إغلاق ({})
+Close the film | إغلاق الفيلم
+Back to the large window | العودة للنافذة الكبيرة
+Original | الأصل
+Enhanced | المحسّن
+Opening {} | جارٍ فتح {}
+Skip intro | تخطي المقدمة
+Enter | Enter
+Up next | التالي
+Starts in {} s | تبدأ بعد {} ثانية
+Play now | شغّلها الآن
+Stay here | ابقَ هنا
+Open or drop files to fill the list. | افتح ملفات أو أسقطها هنا لملء القائمة.
+watched | تمت المشاهدة
+{} of {}, {} min left | {} من {}، باقي {} دقيقة
+Season {n}, episode {n}: {} | الموسم {}، الحلقة {}: {}
+Episode {n}: {} | الحلقة {}: {}
+{}: {} | {}: {}
+# ---------------------------------------------------------------- size and shape
+Fill the screen | ملء الشاشة بالصورة
+No black bars: what does not fit is cut off at the edges. | بلا حواف سوداء: ما يزيد عن الشاشة يُقص من الأطراف.
+Stretch to the screen | التمديد على الشاشة
+Nothing is cut off, but people get wider. | لا يُقص شيء، لكن الأشخاص يظهرون أعرض.
+Shape | الأبعاد
+Back to the whole picture | العودة للصورة كاملة
+Remembered for {} | محفوظ لـ {}
+As the film is | كما في الفيلم
+whole picture | الصورة كاملة
+fills the screen | تملأ الشاشة
+stretched | ممدودة
+Picture: {} | الصورة: {}
+# ---------------------------------------------------------------- technology
+Restoration | الترميم
+Colour | الألوان
+Status | الحالة
+GPU load | حمل الكرت
+Enhances the picture when it is enlarged. | يحسّن الصورة عند تكبيرها.
+Off. The picture is only fitted to the window. | متوقف. تُعرض الصورة بحجم النافذة فقط.
+AI-enhanced | بالذكاء الاصطناعي
+Standard scaling | تكبير تقليدي
+AI model that reconstructs detail, sharpens edges and reduces compression artefacts. | نموذج ذكاء اصطناعي يعيد بناء التفاصيل ويوضّح الحواف ويقلل عيوب الضغط.
+AI upscaling provided by the graphics driver. | تحسين بالذكاء الاصطناعي يقدمه تعريف كرت الشاشة.
+Films and series | الأفلام والمسلسلات
+NVIDIA's counterpart to DLSS for video. DLSS itself relies on motion and depth data that only games provide. | نظير DLSS للفيديو من NVIDIA. أما DLSS نفسه فيعتمد على بيانات حركة وعمق لا توجد إلا في الألعاب.
+Convolutional neural network trained on anime. Restores crisp, clean line art. | شبكة عصبية مدرّبة على الأنمي، تعيد للخطوط وضوحها ونقاءها.
+Anime and cartoons | الأنمي والكرتون
+Edge-adaptive spatial upscaling with contrast-adaptive sharpening. | تكبير مكاني يتكيف مع الحواف، مع زيادة حدة تتبع التباين.
+All content | كل المحتوى
+Directional scaling with adaptive sharpening for a more pronounced, crisper image. | تكبير يتبع اتجاه الحواف مع حدة متكيفة لصورة أوضح وأبرز.
+Soft sources | المصادر الناعمة
+High-precision resampling that stays faithful to the source, with no added sharpening. | تكبير عالي الدقة وفيّ للمصدر، دون أي حدة مضافة.
+Accurate to the source | مطابق للمصدر
+Basic linear interpolation with minimal processing and a softer image. | تكبير خطي بسيط بأقل معالجة وصورة أنعم.
+Maximum efficiency | أعلى توفير
+Sharpness | الحدة
+The GPU cannot sustain this mode at the current size. AMD FSR 1 is in use. | لا يتحمل كرت الشاشة هذا الوضع بالحجم الحالي، فاستُخدم AMD FSR 1.
+The GPU cannot sustain this mode together with frame generation. AMD FSR 1 is in use. Lower the output rate or turn frame generation off. | لا يتحمل كرت الشاشة هذا الوضع مع توليد الإطارات، فاستُخدم AMD FSR 1. خفّض معدل الإطارات أو أوقف توليدها.
+Try again | المحاولة من جديد
+Original on the left, enhanced on the right. Drag the divider on the picture. | الأصل يسارًا والمحسّن يمينًا. اسحب الخط الفاصل على الصورة.
+Position | موضع الخط
+Plays the original frames at their original rate. | يعرض الإطارات الأصلية بمعدلها الأصلي.
+Tracks motion on dedicated hardware in the GPU and generates new frames along it. | يتتبع الحركة بعتاد مخصص في كرت الشاشة ويولّد إطارات جديدة على مسارها.
+DLSS 3 Frame Generation uses the same optical-flow hardware in games. | يستخدم DLSS 3 العتاد نفسه لتوليد الإطارات في الألعاب.
+Motion Interpolation | استيفاء الحركة
+Estimates motion with compute shaders and generates new frames along it. | يقدّر الحركة بالمظللات الحسابية ويولّد إطارات جديدة على مسارها.
+All GPUs | كل كروت الشاشة
+Frame Blending | مزج الإطارات
+Cross-fades between consecutive frames. Fast motion may show ghosting. | يمزج الإطارات المتتالية. قد يظهر أثر شبحي في الحركة السريعة.
+Output frame rate | معدل الإطارات الناتج
+Match display | مطابقة الشاشة
+{} fps source  →  {} fps on a {} Hz display | المصدر {} إطارًا  ←  {} إطارًا على شاشة {} هرتز
+The source already matches the display. No frames are generated. | المصدر مطابق للشاشة أصلًا، فلا تُولَّد إطارات.
+Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | متوقف: لا يتحمل كرت الشاشة هذه الإعدادات. اختر تحسينًا أخف أو معدلًا أقل أو نافذة أصغر.
+Noise reduction | تقليل التشويش
+Reduces film grain and compression noise. | يقلل حبيبات الفيلم وتشويش الضغط.
+Debanding | إزالة التدرج المتقطع
+Smooths visible steps in skies and dark gradients. | ينعّم الخطوط الظاهرة في السماء والتدرجات الداكنة.
+Sharpening | زيادة الحدة
+Enhances fine detail and edges. | يبرز التفاصيل الدقيقة والحواف.
+Removes comb lines from interlaced TV and DVD recordings. | يزيل خطوط التشابك من تسجيلات التلفاز وأقراص DVD.
+Light preset | ضبط خفيف
+Reset | استعادة الأصلي
+Brightness | السطوع
+Contrast | التباين
+Saturation | التشبع
+Gamma | غاما
+Hue | درجة اللون
+HDR tone mapping | تحويل HDR
+Maps HDR video to the range of a standard display. | يحوّل فيديو HDR إلى مدى الشاشة العادية.
+Peak brightness | أقصى سطوع
+Balances quiet dialogue and loud scenes. | يوازن بين الحوار الخافت والمشاهد الصاخبة.
+Audio delay | تأخير الصوت
+Ten bands with presets. | عشرة ترددات مع أوضاع جاهزة.
+Flat | مستوٍ
+Bass | جهير
+Voice | حوار
+Rock | روك
+Night | ليلي
+Preamp | التضخيم الأولي
+{n} kHz | {} كيلوهرتز
+{n} Hz | {} هرتز
+Show over the video | إظهارها فوق الفيديو
+Keeps these figures on the picture. | تبقى هذه الأرقام ظاهرة على الصورة.
+Active | مفعّل
+Active  ·  motion field {} | مفعّل  ·  حقل الحركة {}
+Active  ·  {}  →  {} | مفعّل  ·  {}  ←  {}
+{}  ·  {}  →  {} | {}  ·  {}  ←  {}
+Not needed at this size  ·  {} shown at {} | لا حاجة له بهذا الحجم  ·  {} تظهر بحجم {}
+Used instead of the AI upscaler: {} | استُخدم بدل محسّن الذكاء الاصطناعي: {}
+the graphics driver stopped responding | توقف تعريف كرت الشاشة عن الاستجابة
+this GPU does not support it | كرت الشاشة لا يدعمه
+HDR video is not supported | فيديو HDR غير مدعوم
+rotated video is not supported | الفيديو المدوّر غير مدعوم
+interlaced video is not supported | الفيديو المتشابك غير مدعوم
+{} is not being applied by the driver. Turn on "RTX video enhancement > Super resolution" in the NVIDIA app. | تعريف الكرت لا يطبّق {}. فعّل "RTX video enhancement > Super resolution" في تطبيق NVIDIA.
+{}: checking... | {}: جارٍ الفحص...
+Motion Interpolation in use: NVIDIA Optical Flow is unavailable ({}) | يُستخدم استيفاء الحركة لأن NVIDIA Optical Flow غير متاح ({})
+Driver super resolution (not available on this GPU) | تحسين الدقة من التعريف (غير متاح لهذا الكرت)
+# ---------------------------------------------------------------- windows
+Open network address | فتح رابط من الشبكة
+The address of a video or a live stream | رابط فيديو أو بث مباشر
+Nothing is playing. | لا يوجد شيء قيد التشغيل.
+Title | العنوان
+Container | الحاوية
+Length | المدة
+Encoder | برنامج الترميز
+Audio {n} | الصوت {}
+Subtitle {n} | الترجمة {}
+Chapter {n} | الفصل {}
+Oxide Video Player 0.1, written in Rust. | Oxide Video Player 0.1، مكتوب بلغة Rust.
+Decoding by FFmpeg (LGPL). | فك الترميز بمكتبة FFmpeg (LGPL).
+Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | يتضمن AMD FSR 1 وNVIDIA Image Scaling وAnime4K (MIT).
+# ---------------------------------------------------------------- preferences
+Interface | الواجهة
+How the player looks and what it shows | شكل المشغّل وما يعرضه
+Going on, skipping and jumping | المتابعة والتخطي والقفز
+Where the sound goes and how it is balanced | أين يخرج الصوت وكيف يوازَن
+Upscaling, frame generation, restoration and colour | تحسين الدقة وتوليد الإطارات والترميم والألوان
+Finding, timing and the usual look | البحث عنها وتوقيتها ومظهرها المعتاد
+Hotkeys | الاختصارات
+What every key does | وظيفة كل مفتاح
+Controller | يد التحكم
+Files | الملفات
+Library, double click and what is kept | المكتبة والنقر المزدوج وما يُحفظ
+Save | حفظ
+Cancel | إلغاء
+Undoes everything changed since this window was opened | يتراجع عن كل ما تغيّر منذ فتح هذه النافذة
+Reset interface | استعادة الواجهة
+Reset playback | استعادة التشغيل
+Reset audio | استعادة الصوت
+Reset video | استعادة الفيديو
+Reset subtitles | استعادة الترجمة
+Reset hotkeys | استعادة الاختصارات
+Reset controller | استعادة يد التحكم
+Reset files | استعادة الملفات
+Really reset everything? | استعادة كل شيء فعلًا؟
+Reset all | استعادة الكل
+Your library, names, pictures and watch history stay. | تبقى مكتبتك والأسماء والصور وسجل المشاهدة.
+Search settings | ابحث في الإعدادات
+Search | بحث
+Settings with "{}" | الإعدادات التي فيها "{}"
+Nothing is called that. Try another word. | لا يوجد شيء بهذا الاسم. جرّب كلمة أخرى.
+{}  ›  {} | {}  ›  {}
+Look | المظهر
+Language | اللغة
+Menus, texts and the direction they are read in | القوائم والنصوص واتجاه القراءة
+Automatic | تلقائي
+Size of menus and text | حجم القوائم والنصوص
+Larger is easier to read from the couch | الأكبر أسهل للقراءة من بعيد
+Shows a moment before you go there | يعرض اللحظة قبل الانتقال إليها
+Small lines where chapters begin | فواصل صغيرة عند بداية الفصول
+Show the title when paused | إظهار العنوان عند الإيقاف المؤقت
+Series, episode and time left after a few seconds | المسلسل والحلقة والوقت الباقي بعد ثوانٍ
+Frame rate, decoding and skipped frames | معدل الإطارات وفك الترميز والإطارات المتروكة
+Start page | الصفحة الرئيسية
+Large scene of the last film | مشهد كبير من آخر ما شاهدته
+Where you stopped, with the button to go on | حيث توقفت، مع زر المتابعة
+Library | المكتبة
+All series and films of your folders | كل المسلسلات والأفلام في مجلداتك
+Moving previews | معاينات متحركة
+Cards grow and play scenes you have already seen | تكبر البطاقات وتعرض مشاهد سبق أن رأيتها
+Window | النافذة
+Start films in full screen | بدء الأفلام بملء الشاشة
+Pause when minimised | إيقاف مؤقت عند التصغير
+Goes on when the window is back | يُكمل عند عودة النافذة
+Open everything in this window | فتح كل شيء في هذه النافذة
+Files opened from a folder go to the player that is already open | الملفات المفتوحة من المجلدات تذهب للمشغّل المفتوح
+Stay ready after closing | البقاء جاهزًا بعد الإغلاق
+The closed window opens again at once. Quit always ends the player. | تُفتح النافذة من جديد فورًا. أما «إنهاء» فيغلق المشغّل دائمًا.
+Near the end of an episode | قرب نهاية الحلقة
+When this one ends, unless you say no | عند انتهاء الحالية، إلا إذا رفضت
+Suggest it before the end | الاقتراح قبل النهاية بـ
+Where the closing credits are not marked | إذا لم تكن بداية الشارة الختامية معروفة
+Found by comparing the sound of two episodes | تُعرف بمقارنة صوت حلقتين
+Jumps | القفزات
+Jump | القفزة
+Left and Right, and the cross of the controller | السهمان يمينًا ويسارًا، وأسهم يد التحكم
+Short jump | قفزة قصيرة
+With Shift | مع Shift
+Long jump | قفزة طويلة
+With Ctrl | مع Ctrl
+When a film ends | عند انتهاء الفيلم
+No | لا
+Memory | الذاكرة
+Remember what I watch | تذكّر ما أشاهده
+To go on where you stopped. Kept only on this computer. | للمتابعة من حيث توقفت. يُحفظ على هذا الجهاز فقط.
+Output | الإخراج
+Device | الجهاز
+When it is unplugged, Windows' choice stands in | عند فصله يُستخدم اختيار ويندوز مؤقتًا
+Volume | مستوى الصوت
+Above 100% makes quiet films louder | فوق 100% يقوّي الأفلام الخافتة
+Balance | التوازن
+Balances quiet dialogue and loud scenes | يوازن بين الحوار الخافت والمشاهد الصاخبة
+Delay | التأخير
+When sound and picture do not fit | إذا لم يتطابق الصوت مع الصورة
+Ten bands, with presets | عشرة ترددات مع أوضاع جاهزة
+Bands | الترددات
+Picture quality | جودة الصورة
+Decoding | فك الترميز
+Decode on the graphics card | فك الترميز على كرت الشاشة
+Off only when a file shows faults | أوقفه فقط إذا ظهرت عيوب في ملف
+Width | العرض
+Of the window above all others | عرض النافذة التي تبقى فوق الجميع
+Snapshots | الصور الملتقطة
+Folder | المجلد
+Choose... | اختيار...
+Usual | المعتاد
+Finding them | البحث عنها
+From next to the film, inside it, the desktop and the downloads | من جوار الفيلم وداخله وسطح المكتب والتنزيلات
+First choice | الاختيار الأول
+Others follow when there are none in it | تُستخدم لغة أخرى إذا لم توجد
+Look inside zip files | البحث داخل الملفات المضغوطة
+Also rar and 7z | وتشمل rar و7z
+Films and special episodes | الأفلام والحلقات الخاصة
+Not only numbered episodes | لا الحلقات المرقمة فقط
+Time them by the speech | ضبط توقيتها على الكلام
+Every episode on its own | كل حلقة على حدة
+Usual look | المظهر المعتاد
+{} has a look of its own | لـ {} مظهر خاص به
+What you set here does not show there | ما تضبطه هنا لا يظهر هناك
+Use the usual look | استخدام المظهر المعتاد
+Font | الخط
+For everything without a look of its own | لكل ما ليس له مظهر خاص
+Height | الارتفاع
+0 at the bottom, 1 at the top | 0 في الأسفل و1 في الأعلى
+Outline | الحواف
+Shadow | الظل
+Background | الخلفية
+A dark box behind the text | صندوق داكن خلف النص
+Colours | الألوان
+Text and outline | النص والحواف
+Text | النص
+Bold | عريض
+Anime and films for the deaf | الأنمي وترجمة الصم
+Use the file's own styling | استخدام تنسيق الملف نفسه
+Fonts and colours set by the subtitle itself | الخطوط والألوان التي يحددها ملف الترجمة
+Signs and effects | اللافتات والمؤثرات
+Text that moves, turns, fades or is drawn | نص يتحرك أو يدور أو يتلاشى أو يُرسم
+Hide [sounds] and speaker names | إخفاء [الأصوات] وأسماء المتحدثين
+The key it had from the start | المفتاح الأصلي
+Press a key... | اضغط مفتاحًا...
+none | بلا مفتاح
+Click, then press the new key. Esc: leave it. Delete: no key. | انقر ثم اضغط المفتاح الجديد. Esc للتراجع، وDelete لإزالة المفتاح.
+Ctrl with C, X or V is for copying. Choose another key. | ‏Ctrl مع C أو X أو V مخصص للنسخ. اختر مفتاحًا آخر.
+"{}" has no key now | لم يعد لـ "{}" مفتاح
+{} is now "{}". It no longer does "{}". | المفتاح {} أصبح لـ "{}"، ولم يعد لـ "{}".
+{} is now "{}" | المفتاح {} أصبح لـ "{}"
+{} is connected | {} متصلة
+None is connected. It is found by itself, by cable or wireless. | لا توجد يد متصلة. يُتعرّف عليها تلقائيًا، بسلك أو بدونه.
+Switched off | متوقف
+Small ticks while moving and at chapters | نقرات خفيفة عند التنقل وعند الفصول
+In the bar at the bottom | في الشريط السفلي
+All buttons | كل الأزرار
+A picture of the controller that lights up with every button | صورة لليد تضيء مع كل زر
+Show | عرض
+Library folders | مجلدات المكتبة
+Not connected | غير متصل
+Remove | إزالة
+The files stay where they are | تبقى الملفات في مكانها
+Add folders | إضافة مجلدات
+Everything in them appears in the library | كل ما فيها يظهر في المكتبة
+Windows | ويندوز
+Open videos with a double click | فتح الفيديو بنقرتين
+Known to Windows. Pick Oxide Video Player there for every kind of file. | ويندوز يعرفه. اختر Oxide Video Player هناك لكل نوع من الملفات.
+Windows asks you to pick the player yourself, once | يطلب ويندوز أن تختار المشغّل بنفسك، مرة واحدة
+Choose again... | الاختيار من جديد...
+Set up... | إعداد...
+Take it back | تراجع
+Kept on this computer | المحفوظ على هذا الجهاز
+Watch history | سجل المشاهدة
+Really clear it? | مسحه فعلًا؟
+Clear | مسح
+Forgets where you stopped in every film. Cancel does not bring it back. | ينسى أين توقفت في كل فيلم. ولا يعيده زر الإلغاء.
+Folder of the player | مجلد المشغّل
+Open | فتح
+# ---------------------------------------------------------------- keys
+Sound | الصوت
+Picture | الصورة
+Player | المشغّل
+Play and pause | تشغيل وإيقاف مؤقت
+Previous episode or file | الحلقة أو الملف السابق
+Next episode or file | الحلقة أو الملف التالي
+Short jump back | قفزة قصيرة للخلف
+Short jump forward | قفزة قصيرة للأمام
+Long jump back | قفزة طويلة للخلف
+Long jump forward | قفزة طويلة للأمام
+Normal speed | السرعة العادية
+Repeat: off, file, list | التكرار: بلا، ملف، قائمة
+Show the time | إظهار الوقت
+Next sound track | مسار الصوت التالي
+Sound earlier | تقديم الصوت
+Sound later | تأخير الصوت
+Shape of the picture | أبعاد الصورة
+Enlarge the picture | تكبير الصورة
+Next subtitles | الترجمة التالية
+Subtitles earlier | تقديم الترجمة
+Subtitles later | تأخير الترجمة
+Larger subtitles | تكبير الترجمة
+Smaller subtitles | تصغير الترجمة
+Normal size of subtitles | حجم الترجمة العادي
+Line before | الجملة السابقة
+Line after | الجملة التالية
+Subtitle panel | لوحة الترجمة
+Timing of subtitles | توقيت الترجمة
+Open files | فتح ملفات
+Open a folder | فتح مجلد
+Open a network address | فتح رابط من الشبكة
+# ---------------------------------------------------------------- subtitle panel
+Appearance | المظهر
+Lines | الجمل
+Larger subtitles (Ctrl and +, or Ctrl and the wheel over the picture) | تكبير الترجمة (Ctrl مع +، أو Ctrl مع عجلة الماوس فوق الصورة)
+Back to the normal size (Ctrl+0) | العودة للحجم العادي (Ctrl+0)
+Smaller subtitles (Ctrl and -) | تصغير الترجمة (Ctrl مع -)
+{} (in the film) | {} (داخل الفيلم)
+On: every film and next episode gets its subtitles by itself, from next to the film, inside it, the desktop or the downloads. | مفعّلة: تأتي ترجمة كل فيلم وحلقة تلقائيًا، من جوار الفيلم أو داخله أو سطح المكتب أو التنزيلات.
+Off: films start without subtitles and you choose them yourself. | متوقفة: تبدأ الأفلام بلا ترجمة وتختارها بنفسك.
+Finds subtitles in zip, rar and 7z files on the desktop and in the downloads, without unpacking them yourself. | يجد الترجمة داخل ملفات zip وrar و7z على سطح المكتب وفي التنزيلات، دون أن تفك ضغطها.
+Also looks for subtitles of films, OVAs and specials among the downloads. | يبحث أيضًا في التنزيلات عن ترجمة الأفلام وحلقات OVA والحلقات الخاصة.
+Check the timing of each episode | فحص توقيت كل حلقة
+Times the subtitles of every episode by the sound you hear, also those inside the film. What you set by hand is left alone. | يضبط ترجمة كل حلقة على الصوت الذي تسمعه، حتى المضمّنة في الفيلم. ولا يمس ما ضبطته بيدك.
+Play something to choose its subtitles. | شغّل شيئًا لتختار ترجمته.
+Second subtitles, at the top | ترجمة ثانية، في الأعلى
+None were found inside the film, next to it, on the desktop or in the downloads. | لم توجد ترجمة داخل الفيلم أو بجواره أو على سطح المكتب أو في التنزيلات.
+Add a subtitle file... | إضافة ملف ترجمة...
+Or drop it on the window. The same folder is searched for the other episodes too. | أو أسقطه على النافذة. ويُبحث في المجلد نفسه عن ترجمة الحلقات الأخرى.
+Show the timing strip (Ctrl+D) | إظهار شريط التوقيت (Ctrl+D)
+Text encoding | ترميز النص
+Arabic (1256) | العربية (1256)
+Western (1252) | الغربية (1252)
+Cyrillic (1251) | السيريلية (1251)
+Turkish (1254) | التركية (1254)
+Save corrected file... | حفظ الملف المصحّح...
+Writes an .srt with the timing you set, for use elsewhere. | يكتب ملف srt. بالتوقيت الذي ضبطته، لاستخدامه في مكان آخر.
+Remembered for every episode of {} | محفوظ لكل حلقات {}
+Your font and colours now replace those of the file | خطك وألوانك الآن بدل تنسيق الملف
+Fonts and colours set by the subtitle itself, as in anime. Signs keep their place either way. | الخطوط والألوان التي يحددها ملف الترجمة كما في الأنمي. تبقى اللافتات في مكانها في الحالتين.
+Signs and effects of anime subtitles | لافتات ترجمات الأنمي ومؤثراتها
+Text that moves, turns, fades or is drawn, exactly as its makers meant it. It keeps its own size and font. | نص يتحرك أو يدور أو يتلاشى أو يُرسم كما أراده صانعوه، بحجمه وخطه.
+Use for everything | استخدامه لكل شيء
+Makes this the look of all films and series. | يجعله مظهر كل الأفلام والمسلسلات.
+Reading... | جارٍ القراءة...
+Switch subtitles on to list their lines. | شغّل الترجمة لعرض جملها.
+Search the dialogue | ابحث في الحوار
+Subtitle timing | توقيت الترجمة
+Earlier | تقديم
+Later | تأخير
+Minus: earlier. Plus: later. Drag, or click to type. | السالب تقديم والموجب تأخير. اسحب، أو انقر للكتابة.
+Line starts now | الجملة تبدأ الآن
+Press at the moment you hear the picked line, or the nearest one. | اضغط لحظة سماع الجملة المختارة، أو أقرب جملة.
+Finds the timing from the sound that is playing. After that every episode is timed by itself again. | يحدد التوقيت من الصوت المسموع. وبعدها تُضبط كل حلقة تلقائيًا من جديد.
+Undo | تراجع
+Zero | تصفير
+Back 3 s | رجوع 3 ثوانٍ
+Hear the last seconds again | سماع الثواني الأخيرة مرة أخرى
+Listening to the film... | جارٍ الاستماع للفيلم...
+Reading the subtitles... | جارٍ قراءة الترجمة...
+Switch subtitles on first (Subtitles menu). | شغّل الترجمة أولًا (من قائمة الترجمة).
+fits here | مطابقة هنا
+Timing: | التوقيت:
+The player listens and times every episode by itself. | يستمع المشغّل ويضبط كل حلقة تلقائيًا.
+Mine, all episodes | توقيتي لكل الحلقات
+Mine | توقيتي
+Mine, this episode | توقيتي لهذه الحلقة
+The timing you set. Every episode opens with it and nothing changes it. | التوقيت الذي ضبطته. تبدأ به كل حلقة ولا يغيّره شيء.
+For an episode that differs. What you change now leaves the other episodes alone. | لحلقة مختلفة عن البقية. ما تغيّره الآن لا يمس الحلقات الأخرى.
+saved | محفوظ
+matched to the speech | مطابقة للكلام
+the speech is unclear here, please check | الكلام غير واضح هنا، تحقق بنفسك
+listening... | جارٍ الاستماع...
+For subtitles that fit at the start but are seconds off by the end. Two steps correct everything in between. | لترجمة مضبوطة في البداية ومتأخرة ثواني في النهاية. خطوتان تصلحان كل ما بينهما.
+Gets worse over time? Fix it... | يزداد الفرق مع الوقت؟ أصلحه...
+speed {n} | السرعة {}
+The subtitles run at another speed than their file, to correct drift. Zero removes it. | تسير الترجمة بسرعة غير سرعة ملفها لتصحيح الانزياح. زر التصفير يزيلها.
+drag the lines, scroll to zoom | اسحب الجمل، وحرّك العجلة للتكبير
+Step 1 of 2 | الخطوة 1 من 2
+Step 2 of 2 | الخطوة 2 من 2
+Near the start, drag the line until it fits the voice. | قرب البداية، اسحب الجملة حتى تطابق الصوت.
+Go to the start | الذهاب للبداية
+It fits here | مطابقة هنا
+The start is fixed. Now go to a scene near the end. | ضُبطت البداية. انتقل الآن إلى مشهد قرب النهاية.
+Go near the end | الذهاب قرب النهاية
+Drag the line until it fits the voice here too. | اسحب الجملة حتى تطابق الصوت هنا أيضًا.
+Done | تم
+Corrected from start to end, and saved | صُححت من البداية للنهاية وحُفظت
+Nothing was changed | لم يتغير شيء
+Returns to the timing from before | يعود للتوقيت السابق
+# ---------------------------------------------------------------- start page
+Add your series and films | أضف مسلسلاتك وأفلامك
+Pick their folders. Everything in them appears here, with pictures, seasons and episodes. | اختر مجلداتها، وسيظهر كل ما فيها هنا بالصور والمواسم والحلقات.
+Drop a video here | أسقط فيديو هنا
+Or open one from a folder. | أو افتح واحدًا من مجلد.
+Open one file | فتح ملف واحد
+You can also drop a video anywhere in this window. | يمكنك أيضًا إسقاط فيديو في أي مكان من هذه النافذة.
+Open file | فتح ملف
+{} was removed | أُزيل {}
+Bring it back | إعادته
+Continue watching | متابعة المشاهدة
+Show fewer | عرض أقل
+Show all {} | عرض الكل ({})
+Or drop it anywhere on the window | أو أسقطه في أي مكان من النافذة
+Next episode | الحلقة التالية
+Continue | متابعة
+Remove from this page | إزالة من هذه الصفحة
+Remove from this list | إزالة من هذه القائمة
+Play an episode to see the rest of its series here. | شغّل حلقة لترى بقية مسلسلها هنا.
+No numbered episodes were found next to this file. | لم توجد حلقات مرقمة بجوار هذا الملف.
+Next: {} | التالي: {}
+Season {n} | الموسم {}
+season {n} | الموسم {}
+Episode {n} | الحلقة {}
+episode {n} | الحلقة {}
+Finished | انتهى
+# ---------------------------------------------------------------- library
+This film is not in the library. Add its folder on the start page first. | هذا الفيلم ليس في المكتبة. أضف مجلده من الصفحة الرئيسية أولًا.
+This is now the picture of {} | أصبحت هذه صورة {}
+Films and extras | الأفلام والإضافات
+Other episodes | حلقات أخرى
+Film | فيلم
+Film, watched | فيلم، تمت مشاهدته
+Film {n} | الفيلم {}
+Special | حلقة خاصة
+Special {n} | الحلقة الخاصة {}
+Recap | ملخص
+Recap {n} | الملخص {}
+film {n} | الفيلم {}
+special {n} | الحلقة الخاصة {}
+Take this folder out of the library. The files stay where they are. | إخراج هذا المجلد من المكتبة. تبقى الملفات في مكانها.
+(not connected) | (غير متصل)
+Add folders... | إضافة مجلدات...
+Look for new files now | البحث عن ملفات جديدة الآن
+Switch the library off | إيقاف المكتبة
+Back on again in the View menu. | تعود من قائمة العرض.
+Folders | المجلدات
+Pick the folders that hold your series and films, once. All of them then appear here with pictures, seasons and episodes. | اختر مجلدات مسلسلاتك وأفلامك مرة واحدة، وستظهر كلها هنا بالصور والمواسم والحلقات.
+No series or films were found in these folders. | لم توجد مسلسلات أو أفلام في هذه المجلدات.
+Nothing with that name. | لا شيء بهذا الاسم.
+Rename... | إعادة التسمية...
+Choose picture... | اختيار صورة...
+Mark everything as watched | تحديد الكل كمشاهَد
+Mark everything as not watched | تحديد الكل كغير مشاهَد
+Mark season as watched | تحديد الموسم كمشاهَد
+Mark season as not watched | تحديد الموسم كغير مشاهَد
+Mark extras as watched | تحديد الإضافات كمشاهَدة
+Mark extras as not watched | تحديد الإضافات كغير مشاهَدة
+Mark as watched | تحديد كمشاهَد
+Mark as not watched | تحديد كغير مشاهَد
+Mark everything up to here as watched | تحديد كل ما قبلها كمشاهَد
+Marked as watched | حُدّد كمشاهَد
+Marked as not watched | حُدّد كغير مشاهَد
+{} marked as watched | حُدّدت {} كمشاهَدة
+{} marked as not watched | حُدّدت {} كغير مشاهَدة
+Name of the film | اسم الفيلم
+Name of the series | اسم المسلسل
+Empty: the name from the files | فارغ: الاسم من الملفات
+Only the name shown in the player changes. The files keep theirs. | يتغير الاسم الظاهر في المشغّل فقط. تبقى أسماء الملفات كما هي.
+Name from the files | الاسم من الملفات
+Picture for {} | صورة {}
+Episode before | الحلقة السابقة
+Other moments | لحظات أخرى
+From a file... | من ملف...
+Back to the picture the player picks by itself. | العودة للصورة التي يختارها المشغّل.
+Back to the library | العودة للمكتبة
+Choose picture | اختيار صورة
+Pick a moment of any episode, or a picture file. | اختر لحظة من أي حلقة، أو ملف صورة.
+Rename | إعادة التسمية
+Give the series the name you like, also in Arabic. | سمِّ المسلسل كما تحب.
+Play {} | تشغيل {}
+Continue {} | متابعة {}
+Play next: {} | التالي: {}
+Watch again: {} | مشاهدة من جديد: {}
+{n} watched | شاهدت {}
+For what you have seen elsewhere. Single episodes have a tick of their own under the mouse. | لما شاهدته في مكان آخر. ولكل حلقة علامة خاصة بها تظهر تحت الماوس.
+# ---------------------------------------------------------------- controller
+Muted | كُتم الصوت
+Sound on | الصوت مفعّل
+Original on the left, enhanced on the right. The right stick moves the line. | الأصل يسارًا والمحسّن يمينًا. العصا اليمنى تحرّك الخط.
+Comparison off | أُوقفت المقارنة
+Subtitles off | الترجمة متوقفة
+Subtitles: {} | الترجمة: {}
+No subtitles found | لم توجد ترجمة
+{} of {}, ends at {} | {} من {}، ينتهي الساعة {}
+Subtitle size | حجم الترجمة
+Subtitle timing | توقيت الترجمة
+Automatic ({}) | تلقائي ({})
+Picture size | حجم الصورة
+Skip intros by itself | تخطي المقدمات تلقائيًا
+Go on to the next episode | الانتقال للحلقة التالية
+More about subtitles | المزيد عن الترجمة
+More about the picture | المزيد عن الصورة
+All episodes | كل الحلقات
+Button hints | تلميحات الأزرار
+What the buttons do | وظائف الأزرار
+All preferences | كل الإعدادات
+Leave the film | الخروج من الفيلم
+Quit the player | إنهاء المشغّل
+What is this | ما هذا
+Go there | انتقل
+Never mind | تراجع
+Leave | خروج
+Menu | القائمة
+Choose | اختيار
+Back | رجوع
+Watched | تمت المشاهدة
+Options | خيارات
+Season | الموسم
+Page | الصفحة
+Quick menu | القائمة السريعة
+Change | تغيير
+Try the buttons: they light up here. | جرّب الأزرار: ستضيء هنا.
+Back to the series | العودة للمسلسل
+Subtitles on and off | تشغيل الترجمة وإيقافها
+Skip the intro, play the next episode | تخطي المقدمة وتشغيل الحلقة التالية
+Wind: the harder, the faster | تقديم وترجيع: كلما زاد الضغط زادت السرعة
+Left stick | العصا اليسرى
+Right stick | العصا اليمنى
+Wind gently | تقديم وترجيع بهدوء
+Jump; up and down: volume | قفز، وللأعلى والأسفل: الصوت
+Next episode; LB: the one before | الحلقة التالية، وLB للسابقة
+Compare with the original picture | المقارنة بالصورة الأصلية
+Move; the left stick too | تنقّل، والعصا اليسرى أيضًا
+Options, or mark as watched | الخيارات، أو التحديد كمشاهَد
+Continue where you stopped | المتابعة من حيث توقفت
+Next season; LB: the one before | الموسم التالي، وLB للسابق
+Leaf through long lists | تصفّح القوائم الطويلة
+Pointer, like a mouse; press to click | مؤشر كالماوس، واضغطها للنقر
+Quick menu, everywhere | القائمة السريعة، في كل مكان
+Full screen, everywhere | ملء الشاشة، في كل مكان
+While watching | أثناء المشاهدة
+In the library | في المكتبة
+Got it | فهمت
+Got it, or click anywhere | فهمت، أو انقر في أي مكان
+Connected | متصلة
+Connected, the battery is nearly empty | متصلة، والبطارية شبه فارغة
+Connected, battery low | متصلة، البطارية منخفضة
+Connected, battery good | متصلة، البطارية جيدة
+Connected, battery full | متصلة، البطارية ممتلئة
+Controller disconnected | انقطع اتصال اليد
+It is found again as soon as it is back. | سيُتعرّف عليها فور عودتها.
+Controller battery | بطارية اليد
+Nearly empty. Time for a cable or new batteries. | شبه فارغة. حان وقت السلك أو بطاريات جديدة.
+Xbox Series controller | يد Xbox Series
+Xbox Elite controller | يد Xbox Elite
+Xbox One controller | يد Xbox One
+# ---------------------------------------------------------------- messages
+Could not start: {} | تعذّر التشغيل: {}
+Drawing error: {} | خطأ في الرسم: {}
+AI upscaling and frame generation together are too much, using FSR | التحسين بالذكاء الاصطناعي مع توليد الإطارات فوق طاقة الكرت، فاستُخدم FSR
+AI upscaling is too slow for this video on this GPU, using FSR | التحسين بالذكاء الاصطناعي بطيء لهذا الفيديو على هذا الكرت، فاستُخدم FSR
+Frame generation paused: the GPU cannot keep up | توقف توليد الإطارات: كرت الشاشة لا يلحق
+AI upscaling made the graphics driver stop, using FSR | أوقف التحسين بالذكاء الاصطناعي تعريفَ الكرت، فاستُخدم FSR
+The graphics driver restarted | أُعيد تشغيل تعريف كرت الشاشة
+Folders with your series and films | مجلدات مسلسلاتك وأفلامك
+Where snapshots go | مكان حفظ الصور الملتقطة
+This picture cannot be read: {} | تتعذر قراءة هذه الصورة: {}
+Could not save: {} | تعذّر الحفظ: {}
+Saved {} | حُفظ في {}
+Now pick Oxide Video Player in the window of Windows that opens | اختر الآن Oxide Video Player من نافذة ويندوز التي تُفتح
+Windows did not accept it | لم يقبله ويندوز
+Windows no longer offers Oxide Video Player for videos | لم يعد ويندوز يعرض Oxide Video Player للفيديو
+Snapshot failed: {} | فشل التقاط الصورة: {}
+nothing is playing | لا يوجد شيء قيد التشغيل
+Loop off | التكرار متوقف
+Loop one | تكرار الملف
+Loop all | تكرار القائمة
+Audio delay {} ms | تأخير الصوت {} مللي ثانية
+Subtitle timing {} s | توقيت الترجمة {} ثانية
+Volume {}% | مستوى الصوت {}%
+Continuing from {} (Home key: start over) | المتابعة من {} (مفتاح Home: من البداية)
+Speed {}x | السرعة {}x
+This is the last episode | هذه آخر حلقة
+This is the first episode | هذه أول حلقة
+Audio: {} | الصوت: {}
+Intro skipped | تم تخطي المقدمة
+The sound of this film could not be read | تعذّرت قراءة صوت هذا الفيلم
+No clear match with the speech was found. Nothing was changed. | لم يوجد تطابق واضح مع الكلام، فلم يتغير شيء.
+Matched to the speech: {} s | طابقت الكلام: {} ثانية
+Subtitles of this episode moved by {} s to fit the speech | حُرّكت ترجمة هذه الحلقة {} ثانية لتطابق الكلام
+Open a film first, then add its subtitles | افتح فيلمًا أولًا ثم أضف ترجمته
+No subtitles for this film were found in it | لم توجد فيه ترجمة لهذا الفيلم
+That file is for {}, so the one for {} is used | ذلك الملف لـ {}، فاستُخدم ملف {}
+Careful: this file seems to be for {} | انتبه: يبدو أن هذا الملف لـ {}
+Subtitles on: {} ({} lines, next line at {}) | الترجمة: {} ({} جملة، التالية عند {})
+Subtitles on: {} ({} lines, none after this point) | الترجمة: {} ({} جملة، ولا شيء بعد هذه النقطة)
+Subtitles on: {} ({} lines) | الترجمة: {} ({} جملة)
+Subtitle size {}% | حجم الترجمة {}%
+{} (subtitles are off) | {} (الترجمة متوقفة)
+Opening the file failed unexpectedly | فشل فتح الملف لسبب غير متوقع
+Cannot open {}: {} | تعذّر فتح {}: {}
+Cannot read streams: {} | تعذّرت قراءة المسارات: {}
+No playable video or audio was found in this file | لا يوجد في هذا الملف فيديو أو صوت قابل للتشغيل
+Seek failed: {} | تعذّر الانتقال: {}
+Read error: {} | خطأ في القراءة: {}
+This audio format is not supported | صيغة الصوت هذه غير مدعومة
+No decoder for {} | لا يوجد مفكك ترميز لـ {}
+Track {n} [{}] | المسار {} [{}]
+Track {n}: {} | المسار {}: {}
+Track {n} | المسار {}
+{} h {} min left | باقي {} ساعة و{} دقيقة
+# ---------------------------------------------------------------- languages of subtitles
+Arabic | العربية
+English | الإنجليزية
+French | الفرنسية
+Spanish | الإسبانية
+German | الألمانية
+Turkish | التركية
+Japanese | اليابانية
+Italian | الإيطالية
+Portuguese | البرتغالية
+Russian | الروسية
+Korean | الكورية
+Chinese | الصينية
+# ---------------------------------------------------------------- outside of the window
+Open Oxide Video Player | فتح Oxide Video Player
+All files | كل الملفات
+Pictures | الصور
+# ---------------------------------------------------------------- units behind numbers
+{n} s | {} ث
+{n} nits | {} شمعة/م²
+{n} ms | {} م.ث
+{}, season {n} | {}، الموسم {}
+{} ({}) | {} ({})
+# Picture settings for each series, subtitles from the internet
+Picture settings for each series | إعدادات الصورة لكل مسلسل
+Every series, and all films together, keep the settings made while they play. | كل مسلسل يحتفظ بالإعدادات التي تختارها أثناء تشغيله، والأفلام كلها معًا.
+Remembered for all films | محفوظ لكل الأفلام
+What you change here is kept for {} | ما تغيّره هنا يُحفظ لـ {}
+What you change here is kept for all films | ما تغيّره هنا يُحفظ لكل الأفلام
+Back to the usual | العودة للمعتاد
+The settings of everything that has none of its own | إعدادات كل ما ليس له إعدادات خاصة
+Make it the usual | اجعلها المعتادة
+For everything that has no settings of its own | لكل ما ليس له إعدادات خاصة
+Find subtitles online | البحث عن ترجمة في الإنترنت
+Find subtitles online... | البحث عن ترجمة في الإنترنت...
+A button that searches OpenSubtitles.com. It needs your own free account. | زر يبحث في OpenSubtitles.com. يحتاج حسابك المجاني.
+Searches OpenSubtitles.com for this episode or film. | يبحث في OpenSubtitles.com عن هذه الحلقة أو الفيلم.
+Subtitles come from OpenSubtitles.com, with your own free account. This is needed once. | تأتي الترجمة من OpenSubtitles.com بحسابك المجاني. تحتاج هذا مرة واحدة.
+Make a free account, or use the one you have. | أنشئ حسابًا مجانيًا، أو استعمل حسابك.
+Signed in there, open API consumers in your profile and make a new one. It gives you a key. | بعد الدخول هناك، افتح API consumers في ملفك وأنشئ واحدًا جديدًا، فيعطيك مفتاحًا.
+Put the key, your name and your password here. | ضع المفتاح واسم المستخدم وكلمة المرور هنا.
+Open the site | فتح الموقع
+Open the page | فتح الصفحة
+Key | المفتاح
+User name | اسم المستخدم
+Password | كلمة المرور
+They are kept on this computer, locked by Windows, and sent only to OpenSubtitles.com. | تُحفظ على جهازك مقفلة بحماية ويندوز، ولا تُرسل إلا إلى OpenSubtitles.com.
+Check and save | تحقق واحفظ
+Forget the account | حذف الحساب من المشغّل
+Name in English | الاسم بالإنجليزية
+Searching... | جارٍ البحث...
+Nothing was found in this language. Try another language, or the English name of the series. | لم يُعثر على ترجمة بهذه اللغة. جرّب لغة أخرى أو اسم المسلسل بالإنجليزية.
+A search sends the name, the episode and a checksum of the file. | يرسل البحث الاسم ورقم الحلقة وبصمة الملف.
+Account... | الحساب...
+Made for this file | مخصصة لهذا الملف
+{n} downloads | {} تنزيل
+With [sounds] | مع [الأصوات]
+Download | تنزيل
+It is on now, and kept for this film. | الترجمة تعمل الآن، ومحفوظة لهذا الفيلم.
+It is on now. Downloads left today: {n} | الترجمة تعمل الآن. باقي تنزيلات اليوم: {}
+The account works, but it could not be saved. | الحساب يعمل، لكن تعذر حفظه.
+Something went wrong. Please try again. | حدث خطأ. حاول مرة أخرى.
+The key has letters that do not belong in it. Please copy it again. | في المفتاح حروف غير صحيحة. انسخه من جديد.
+The file is too large for subtitles. | الملف أكبر من أن يكون ترجمة.
+OpenSubtitles sent the player to another site, so it stopped. | حوّل OpenSubtitles المشغّل إلى موقع آخر، فتوقف.
+OpenSubtitles cannot be reached. Is the computer online? | تعذر الوصول إلى OpenSubtitles. هل الجهاز متصل بالإنترنت؟
+OpenSubtitles is not answering properly right now. Try again later. | لا يستجيب OpenSubtitles كما يجب الآن. حاول لاحقًا.
+OpenSubtitles does not know this name and password. | لا يعرف OpenSubtitles هذا الاسم وكلمة المرور.
+OpenSubtitles does not accept the account. Please check it. | لم يقبل OpenSubtitles الحساب. تحقق منه.
+OpenSubtitles does not accept the key. Please check it. | لم يقبل OpenSubtitles المفتاح. تحقق منه.
+Your downloads for today are used up. More are possible tomorrow. | انتهت تنزيلات اليوم. يمكنك التنزيل مجددًا غدًا.
+The download has expired. Please try again. | انتهت صلاحية التنزيل. حاول مرة أخرى.
+Too many requests in a short time. Try again in a minute. | طلبات كثيرة في وقت قصير. حاول بعد دقيقة.
+OpenSubtitles refused ({n}) {} | رفض OpenSubtitles الطلب ({}) {}
+That file holds no subtitles. Please take another one. | لا توجد ترجمة في هذا الملف. اختر غيره.
+# Extras: discs, recording, television
+Extras | إضافات
+DVD and Blu-ray | أقراص DVD وBlu-ray
+Discs, their folders and ISO files. In the menu Tools > Extras. | الأقراص ومجلداتها وملفات ISO. من قائمة أدوات ثم إضافات.
+Record streams | تسجيل البث
+Keeps a stream from the network as a file. In the menu Tools > Extras. | يحفظ بث الشبكة كملف. من قائمة أدوات ثم إضافات.
+Play on the TV | العرض على التلفاز
+For Chromecast and Google TV. In the menu Tools > Extras. | لأجهزة Chromecast وGoogle TV. من قائمة أدوات ثم إضافات.
+Image of a disc | صورة قرص
+Play the disc in {} | تشغيل القرص في {}
+Open a disc image (ISO)... | فتح صورة قرص (ISO)...
+Open the folder of a disc... | فتح مجلد قرص...
+Titles on this disc | عناوين هذا القرص
+Title {n} {} | العنوان {} {}
+Record this stream | تسجيل هذا البث
+End the recording ({n} MB) | إنهاء التسجيل ({} ميجابايت)
+Recording. Choose the same again to end it. | جارٍ التسجيل. اختر الأمر نفسه لإنهائه.
+Recording saved: {} | حُفظ التسجيل: {}
+The stream could not be recorded: {} | تعذر تسجيل البث: {}
+Nothing came from the stream | لم يصل شيء من البث
+There is nothing in this stream that can be kept | لا يوجد في هذا البث ما يمكن حفظه
+Play on the TV (Chromecast)... | العرض على التلفاز (Chromecast)...
+For televisions with Chromecast or Google TV in the same network. The film is sent as you see it, with its subtitles. | لأجهزة التلفاز التي فيها Chromecast أو Google TV على الشبكة نفسها. يُرسل الفيلم كما تراه مع ترجمته.
+Play a film first. | شغّل فيلمًا أولًا.
+Looking for televisions... | جارٍ البحث عن أجهزة التلفاز...
+No television was found. | لم يُعثر على تلفاز.
+Look again | البحث من جديد
+Or its address, such as 192.168.1.20 | أو عنوانه، مثل 192.168.1.20
+Connect | اتصال
+Windows may ask once whether Oxide Video Player may use the network. The TV needs that to fetch the film. | قد يسألك ويندوز مرة واحدة عن السماح لـ Oxide Video Player باستخدام الشبكة. يحتاج التلفاز ذلك ليجلب الفيلم.
+Only films on this computer can be shown on the TV | يمكن عرض أفلام هذا الجهاز فقط على التلفاز
+Connecting... | جارٍ الاتصال...
+Starting the player on the TV... | جارٍ تشغيل المشغّل على التلفاز...
+Preparing the film... | جارٍ تجهيز الفيلم...
+Waiting for the TV... | بانتظار التلفاز...
+Ending... | جارٍ الإنهاء...
+End | إنهاء
+Back 10 seconds | رجوع 10 ثوانٍ
+Forward 10 seconds | تقديم 10 ثوانٍ
+Closing this window leaves the film on the TV. Tools > Extras brings it back. | إغلاق هذه النافذة لا يوقف الفيلم على التلفاز. تجدها من جديد في أدوات ثم إضافات.
+The TV does not answer | التلفاز لا يستجيب
+The TV does not answer as expected ({}) | استجابة التلفاز غير متوقعة ({})
+The connection to the TV was lost | انقطع الاتصال بالتلفاز
+The TV did not start its player | لم يشغّل التلفاز مشغّله
+The TV did not take the film | لم يقبل التلفاز الفيلم
+The TV cannot play the film. Windows may be blocking it: allow Oxide Video Player in the firewall. | لا يستطيع التلفاز تشغيل الفيلم. ربما يمنعه ويندوز: اسمح لـ Oxide Video Player في جدار الحماية.
+The film could not be converted: {} | تعذر تحويل الفيلم: {}
+This disc is copy protected, so it cannot be played here | هذا القرص محمي من النسخ، لذلك لا يمكن تشغيله هنا
+The film is missing on this disc | الفيلم مفقود من هذا القرص
+The disc ends too early | القرص ناقص
+No DVD or Blu-ray film that can be played was found here. Copy protected discs do not work. | لم يُعثر هنا على فيلم DVD أو Blu-ray يمكن تشغيله. الأقراص المحمية من النسخ لا تعمل.
+Interface colour | لون الواجهة
+Of buttons, progress and what is chosen. Orange is the player's own. | للأزرار وشريط التقدم وما تختاره. البرتقالي هو لون المشغّل الأصلي.
+Your own colour | لون من اختيارك
+Orange | برتقالي
+Gold | ذهبي
+Red | أحمر
+Pink | وردي
+Violet | بنفسجي
+Blue | أزرق
+Teal | فيروزي
+Green | أخضر
+One button for episodes and the playlist | زر واحد للحلقات وقائمة التشغيل
+During a series it shows its episodes; otherwise the files you opened. | أثناء المسلسل يعرض حلقاته، وفي غير ذلك الملفات التي فتحتها.
+The files you opened | الملفات التي فتحتها
+Could not reach {}. Check the address and the connection. | تعذّر الوصول إلى {}. تأكد من العنوان ومن الاتصال.
+{} is no longer there. It may have been moved or deleted. | الملف {} لم يعد موجودًا. ربما نُقل أو حُذف.
+{} is empty. | الملف {} فارغ.
+{} is damaged or is not a video. | الملف {} تالف أو ليس فيديو.
+Going on with the next file | الانتقال إلى الملف التالي
+Remove from library | إزالة من المكتبة
+{} was taken out of the library. Its files stay. | أُزيل {} من المكتبة. ملفاته باقية.
+Taken out of the library | ما أُزيل من المكتبة
+Series and films you removed with a right click. Their files were never touched. | مسلسلات وأفلام أزلتها بالزر الأيمن. لم يُمسّ أي ملف منها.
+Bring back all ({}) | إرجاع الكل ({})
+Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | كل ما هنا أُزيل من المكتبة. أرجعه من الإعدادات ← الملفات ← إرجاع الكل، أو اختر المجلد مرة أخرى من المجلدات ← إضافة مجلدات.
