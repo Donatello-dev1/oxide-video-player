@@ -3,7 +3,7 @@
 A video player for Windows, written in Rust, with GPU upscaling and frame generation.
 
 **To use it:** download `Oxide-Video-Player.zip` from [Releases](https://github.com/Donatello-dev1/oxide-video-player/releases/latest),
-unpack it anywhere and run `oxide.exe`, then drop a video on the window. Windows 10 or 11, 64-bit. Nothing is installed; the folder
+right-click it > *Extract All*, open the new folder and double-click `Oxide Video Player.exe`, then drop a video on the window. Windows 10 or 11, 64-bit. Nothing is installed; the folder
 can be moved or deleted. Windows may warn the first time because the file is not signed: *More info > Run anyway*.
 
 To build it yourself, see [Building](#building).
@@ -282,7 +282,7 @@ and most visual effects. Also: sound passed on undecoded to a receiver, and Dolb
 
 ## Building
 
-`.\build.ps1` builds into `dist`; `-Check` type-checks; `-Test` runs unit tests; `-Share` makes a zip to give away, with no folder of the building computer inside. It expects these in `%USERPROFILE%\Tools`:
+`.\build.ps1` builds into `dist`; `-Check` type-checks; `-Test` runs unit tests; `-Share` makes a zip to give away, with no folder of the building computer inside: `Oxide Video Player.exe` (`src/bin/launch.rs`) in front, and the player with FFmpeg in `lib`. It expects these in `%USERPROFILE%\Tools`:
 llvm-mingw 20261202 (ucrt-x86_64), FFmpeg 9.1 LGPL shared, libclang 18.1.1; and Rust (`x86_64-pc-windows-gnullvm`) from rustup.
 
 Quality can be re-measured with `oxide --selftest FULL.mp4 SMALL.mp4 OUTDIR`.

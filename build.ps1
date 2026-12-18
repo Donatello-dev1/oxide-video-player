@@ -35,20 +35,25 @@ try {
     } else { Remove-Item "$bin.new" }
     New-Item -ItemType Directory -Force $Out | Out-Null
     # A closed player may still be waiting in the background and would keep its file locked.
-    if (Test-Path "$Out\oxide.exe") { Start-Process "$Out\oxide.exe" '--quit' -Wait; Start-Sleep -Milliseconds 400 }
-    try { Copy-Item $built $Out -Force -ErrorAction Stop }
-    catch { "Close the player first: $Out\oxide.exe is in use"; exit 1 }
+    foreach ($old in "$Out\oxide.exe", "$Out\lib\oxide.exe") { if (Test-Path $old) { Start-Process $old '--quit' -Wait; Start-Sleep -Milliseconds 400 } }
+    # A copy to give away shows one file, "Oxide Video Player.exe", which starts lib\oxide.exe: the player has to sit beside
+    # the FFmpeg libraries, which Windows loads before the player runs.
+    $lib = if ($Share) { "$Out\lib" } else { $Out }
+    New-Item -ItemType Directory -Force $lib | Out-Null
+    try { Copy-Item $built $lib -Force -ErrorAction Stop }
+    catch { "Close the player first: $lib\oxide.exe is in use"; exit 1 }
+    if ($Share) { Copy-Item ($built -replace 'oxide\.exe$', 'launch.exe') "$Out\Oxide Video Player.exe" -Force }
     foreach ($n in 'avcodec', 'avformat', 'avfilter', 'avutil', 'swscale', 'swresample') {
-        Get-ChildItem "$ff\bin\$n-*.dll" | Where-Object { -not (Test-Path "$Out\$($_.Name)") } | Copy-Item -Destination $Out
+        Get-ChildItem "$ff\bin\$n-*.dll" | Where-Object { -not (Test-Path "$lib\$($_.Name)") } | Copy-Item -Destination $lib
     }
     if ($Share) {
-        Copy-Item LICENSE, THIRD_PARTY.md $Out
-        Copy-Item "$ff\LICENSE.txt" "$Out\FFMPEG-LICENSE.txt"
+        Copy-Item LICENSE, THIRD_PARTY.md $lib
+        Copy-Item "$ff\LICENSE.txt" "$lib\FFMPEG-LICENSE.txt"
         $zip = "$Out.zip"
         Remove-Item $zip -ErrorAction SilentlyContinue
         Compress-Archive "$Out\*" $zip
         "Built: $zip"
     }
-    "Built: $Out\oxide.exe"
-    if ($Run) { & "$Out\oxide.exe" }
+    "Built: $lib\oxide.exe"
+    if ($Run) { & "$lib\oxide.exe" }
 } finally { Pop-Location }
