@@ -323,9 +323,8 @@ pub fn languages() -> Vec<(&'static str, String)> {
 
 fn interface(ui: &mut Ui, r: &mut Rows, s: &mut Settings) {
     r.head("Look");
-    // Can also be found by those who do not understand the rest.
-    let other = if crate::lang::active() { crate::lang::literal("Language") } else { shown("\u{627}\u{644}\u{644}\u{63a}\u{629}").into_owned() };
-    r.row(ui, "Language", &other, |ui| {
+    // Each language in the list is written in itself, so it is found without understanding the rest.
+    r.row(ui, "Language", "Menus, texts and the direction they are read in", |ui| {
         let all = languages();
         let all: Vec<(String, &str)> = all.iter().map(|x| (x.0.to_string(), x.1.as_str())).collect();
         pick(ui, "language of the menus", &mut s.language, &all);
