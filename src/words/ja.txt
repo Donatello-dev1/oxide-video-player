@@ -1,0 +1,934 @@
+# The interface in Japanese: English | Japanese. {} stands for what changes; {0} {1} where the order differs.
+# Counted things: =what | one | other (Russian: one | few | many), {n} is the number.
+
+=episodes | {n} 話
+=seasons | {n} シーズン
+=extras | {n} 件の特典
+=min left | 残り {n} 分
+=films and episodes | {n} 本の映画とエピソード
+
+Media | メディア
+Playback | 再生
+Audio | オーディオ
+Video | ビデオ
+Subtitles | 字幕
+Tools | ツール
+View | 表示
+Help | ヘルプ
+Open files... | ファイルを開く...
+Open folder... | フォルダーを開く...
+Open network address... | ネットワークアドレスを開く...
+Open recent | 最近使ったファイル
+Save playlist... | プレイリストを保存...
+Back to the start page | スタートページに戻る
+Quit | 終了
+Play | 再生
+Pause | 一時停止
+Stop | 停止
+Previous | 前へ
+Next | 次へ
+Jump forward | 早送り
+Jump back | 巻き戻し
+From the beginning | 最初から
+Next frame | 次のフレーム
+Speed | 速度
+Faster | 速く
+Slower | 遅く
+Chapters | チャプター
+Repeat | リピート
+Nothing | なし
+This file | このファイル
+The whole list | リスト全体
+A part of the film begins here | 映画の区間はここから始まる
+The part ends here | 区間はここで終わる
+No part | 区間なし
+Repeat from {} | {} からリピート
+Repeating this part | この区間をリピート中
+Series | シリーズ
+Suggest the next episode | 次のエピソードを提案
+Start it by itself | 自動で開始
+Offer to skip the intro | オープニングのスキップを提案
+Skip it without asking | 確認せずにスキップ
+Sound track | 音声トラック
+Play on | 再生先
+What Windows uses | Windows が使用しているもの
+{} is not connected; it is used again when it is back | {} は接続されていません。戻ったら再び使用します
+Louder | 音量を上げる
+Quieter | 音量を下げる
+Mute | ミュート
+Volume levelling | 音量の平準化
+Equaliser | イコライザー
+Equaliser bands and delay... | イコライザーのバンドと遅延...
+Full screen | 全画面
+Leave full screen | 全画面を終了
+Small window on top | 最前面の小さなウィンドウ
+Small window | 小さなウィンドウ
+Size and shape | サイズと形
+Upscaling | アップスケーリング
+Frame generation | フレーム生成
+Compare with the original | オリジナルと比較
+Automatic deinterlacing | 自動インターレース解除
+Take a snapshot | スナップショットを撮る
+Use this moment as the library picture | この瞬間をライブラリの画像にする
+Add subtitle file... | 字幕ファイルを追加...
+Second subtitles | 第 2 字幕
+Off | オフ
+On | オン
+Automatic subtitles | 自動字幕
+Automatic subtitles on | 自動字幕オン
+Automatic subtitles off | 自動字幕オフ
+Size | サイズ
+Larger | 大きく
+Smaller | 小さく
+Normal | 標準
+Match to speech | 音声に合わせる
+Adjust timing | タイミングを調整
+Files, look and lines | ファイル、見た目、セリフ
+Media information | メディア情報
+Technology panel | テクノロジーパネル
+Statistics over the picture | 映像上の統計情報
+Xbox controller | Xbox コントローラー
+Use a controller | コントローラーを使う
+Vibration | 振動
+Show what the buttons do | ボタンの役割を表示
+Open videos with a double click... | ダブルクリックで動画を開く...
+Surround sound | サラウンド
+Headphones | ヘッドホン
+Films with 5.1 or 7.1. Automatic uses your speakers, or places the sound around your head in headphones. | 5.1 や 7.1 の映画用。自動ではスピーカーを使い、ヘッドホンでは音を頭の周りに配置します。
+Active. The sound of this film is placed around your head. | 有効。この映画の音は頭の周りに配置されています。
+Active on {} speakers | {} 台のスピーカーで有効
+This film has surround sound. It is mixed for two speakers. | この映画はサラウンドです。2 台のスピーカー用にミックスされます。
+This film has stereo sound. It is played as it is. | この映画はステレオです。そのまま再生されます。
+Ready for headphones | ヘッドホンの準備完了
+Ready for {} speakers | {} 台のスピーカーの準備完了
+Your device has two speakers. Surround sound is mixed for them. | このデバイスのスピーカーは 2 台です。サラウンドはそれに合わせてミックスされます。
+HDR | HDR
+HDR on HDR screens | HDR 画面で HDR
+HDR films keep their full brightness and colours when the screen shows HDR. | 画面が HDR を表示しているとき、HDR 映画は明るさと色をすべて保ちます。
+Off. HDR films are converted to standard colours. | オフ。HDR 映画は標準の色に変換されます。
+Active. The screen goes up to {} nits. | 有効。画面は最大 {} nit まで明るくなります。
+Ready. HDR is on in Windows. | 準備完了。Windows で HDR がオンです。
+Your screen can show HDR, but it is off in Windows. | 画面は HDR を表示できますが、Windows でオフになっています。
+Display settings... | ディスプレイの設定...
+This screen does not show HDR. HDR films are converted to standard colours. | この画面は HDR を表示しません。HDR 映画は標準の色に変換されます。
+This film is HDR. Switch HDR on in Windows to see it in full. | この映画は HDR です。Windows で HDR をオンにすると完全に見られます。
+Cut out a clip | クリップを切り出す
+Cut out clips | クリップを切り出す
+Saves a part of the film as a video to send to others | 映画の一部を動画として保存し、ほかの人に送れます
+Begins here | ここから
+Ends here | ここまで
+The clip begins at the picture you see | クリップは今見ているフレームから始まります
+The clip ends at the picture you see | クリップは今見ているフレームで終わります
+Play this part | この部分を再生
+Save clip | クリップを保存
+Show in folder | フォルダーに表示
+Copy | コピー
+Then paste it into a chat or a folder | チャットやフォルダーに貼り付けてください
+The clip is copied. Paste it with Ctrl+V. | クリップをコピーしました。Ctrl+V で貼り付けられます。
+With subtitles | 字幕付き
+Clips can only be cut from files on this computer | クリップはこのパソコン上のファイルからのみ切り出せます
+Clip saved: {} | クリップを保存しました: {}
+The clip could not be made: {} | クリップを作成できませんでした: {}
+Clips | クリップ
+Subtitles in clips | クリップの字幕
+As you see them while watching | 視聴中に見えるとおり
+Folder of the clips | クリップのフォルダー
+Sleep timer | スリープタイマー
+The film pauses by itself after a while, or ends with the episode | しばらくすると映画が自動で一時停止、またはエピソードの終わりで止まります
+Then let the computer sleep | その後パソコンをスリープ
+After half a minute in which you can say no | 30 秒間は取り消せます
+Sleep timer off | スリープタイマーオフ
+Sleep timer: {} min | スリープタイマー: {} 分
+Sleep timer: until the end of this film | スリープタイマー: この映画の終わりまで
+Sleep timer: good night. Your place is remembered. | スリープタイマー: おやすみなさい。再生位置は記憶されています。
+{} min | {} 分
+Until the end | 最後まで
+Until the end of this film | この映画の終わりまで
+Pauses in {} | {} 後に一時停止
+The film pauses in {} s | 映画は {} 秒後に一時停止します
+The computer goes to sleep in {} s | パソコンは {} 秒後にスリープします
+15 more minutes | あと 15 分
+Stay awake | 起きている
+Features | 機能
+Features... | 機能...
+Every switch on one page | すべてのスイッチを 1 ページに
+Every switch on one page. Changes take effect at once. | すべてのスイッチを 1 ページに。変更はすぐに反映されます。
+Button for this box | この画面のボタン
+Beside the settings. Without it the box is in the Tools menu. | 設定の横にあります。ない場合、この画面は「ツール」メニューにあります。
+Button for the box of features | 機能画面のボタン
+Also in the bar below the film. Without it the box is in the Tools menu. | 映画の下のバーにも表示。ない場合、この画面は「ツール」メニューにあります。
+Preferences... | 設定...
+Playlist | プレイリスト
+Episodes | エピソード
+Library on the start page | スタートページにライブラリ
+Moving previews on the start page | スタートページに動くプレビュー
+Pictures above the time bar | タイムバーの上に画像
+Chapter marks on the time bar | タイムバーにチャプターの印
+Title when paused | 一時停止中にタイトル
+Keys of the keyboard | キーボードのキー
+Buttons of the controller | コントローラーのボタン
+About | バージョン情報
+Play / pause | 再生 / 一時停止
+Volume. Above 100% makes quiet films louder. | 音量。100% を超えると小さい音の映画が大きくなります。
+Preferences | 設定
+Technology | テクノロジー
+Upscaling and frame generation | アップスケーリングとフレーム生成
+Files, look, lines and timing of subtitles | 字幕のファイル、見た目、セリフ、タイミング
+All episodes of this series | このシリーズの全エピソード
+Home | ホーム
+Back to the start page. Your place is remembered. | スタートページに戻ります。再生位置は記憶されています。
+Close | 閉じる
+Close ({}) | 閉じる ({})
+Close the film | 映画を閉じる
+Back to the large window | 大きなウィンドウに戻る
+Original | オリジナル
+Enhanced | 強化
+Opening {} | {} を開いています
+Skip intro | オープニングをスキップ
+Enter | Enter
+Up next | 次はこちら
+Starts in {} s | {} 秒後に開始
+Play now | 今すぐ再生
+Stay here | ここにとどまる
+Open or drop files to fill the list. | ファイルを開くかドロップしてリストを埋めましょう。
+watched | 視聴済み
+{} of {}, {} min left | {} / {}、残り {} 分
+Season {n}, episode {n}: {} | シーズン {}、第 {} 話: {}
+Episode {n}: {} | 第 {} 話: {}
+{}: {} | {}: {}
+Fill the screen | 画面いっぱいに
+No black bars: what does not fit is cut off at the edges. | 黒帯なし: はみ出した部分は端で切り取られます。
+Stretch to the screen | 画面に引き伸ばす
+Nothing is cut off, but people get wider. | 何も切り取られませんが、人物が横に広がります。
+Shape | 形
+Back to the whole picture | 映像全体に戻す
+Remembered for {} | {} 用に記憶
+As the film is | 映画のまま
+whole picture | 映像全体
+fills the screen | 画面いっぱい
+stretched | 引き伸ばし
+Picture: {} | 映像: {}
+Restoration | 修復
+Colour | 色
+Status | 状態
+GPU load | GPU 負荷
+Enhances the picture when it is enlarged. | 拡大時に映像を強化します。
+Off. The picture is only fitted to the window. | オフ。映像はウィンドウに合わせるだけです。
+AI-enhanced | AI 強化
+Standard scaling | 標準スケーリング
+AI model that reconstructs detail, sharpens edges and reduces compression artefacts. | ディテールを再構成し、輪郭を鮮明にし、圧縮ノイズを減らす AI モデル。
+AI upscaling provided by the graphics driver. | グラフィックドライバーによる AI アップスケーリング。
+Films and series | 映画とシリーズ
+NVIDIA's counterpart to DLSS for video. DLSS itself relies on motion and depth data that only games provide. | NVIDIA による動画版 DLSS に相当する技術。DLSS 自体はゲームにしかない動きと深度のデータに頼っています。
+Convolutional neural network trained on anime. Restores crisp, clean line art. | アニメで学習した畳み込みニューラルネットワーク。くっきりした線画を取り戻します。
+Anime and cartoons | アニメ
+Edge-adaptive spatial upscaling with contrast-adaptive sharpening. | 輪郭に適応する空間アップスケーリングとコントラスト適応シャープ化。
+All content | すべてのコンテンツ
+Directional scaling with adaptive sharpening for a more pronounced, crisper image. | 方向性スケーリングと適応シャープ化で、よりメリハリのある鮮明な映像に。
+Soft sources | ソフトな映像
+High-precision resampling that stays faithful to the source, with no added sharpening. | ソースに忠実な高精度リサンプリング。シャープ化は加えません。
+Accurate to the source | ソースに忠実
+Basic linear interpolation with minimal processing and a softer image. | 処理を最小限にした基本的な線形補間。映像はやわらかめ。
+Maximum efficiency | 最高効率
+Sharpness | シャープネス
+The GPU cannot sustain this mode at the current size. AMD FSR 1 is in use. | 現在のサイズでは GPU がこのモードを維持できません。AMD FSR 1 を使用中です。
+The GPU cannot sustain this mode together with frame generation. AMD FSR 1 is in use. Lower the output rate or turn frame generation off. | フレーム生成と同時には GPU がこのモードを維持できません。AMD FSR 1 を使用中です。出力レートを下げるか、フレーム生成をオフにしてください。
+Try again | 再試行
+Original on the left, enhanced on the right. Drag the divider on the picture. | 左がオリジナル、右が強化。映像の上の仕切りをドラッグしてください。
+Position | 位置
+Plays the original frames at their original rate. | 元のフレームを元のレートで再生します。
+Tracks motion on dedicated hardware in the GPU and generates new frames along it. | GPU の専用ハードウェアで動きを追い、それに沿って新しいフレームを生成します。
+DLSS 3 Frame Generation uses the same optical-flow hardware in games. | DLSS 3 フレーム生成はゲームで同じオプティカルフロー用ハードウェアを使っています。
+Motion Interpolation | 動き補間
+Estimates motion with compute shaders and generates new frames along it. | コンピュートシェーダーで動きを推定し、それに沿って新しいフレームを生成します。
+All GPUs | すべての GPU
+Frame Blending | フレームブレンド
+Cross-fades between consecutive frames. Fast motion may show ghosting. | 連続するフレームをクロスフェードします。速い動きでは残像が出ることがあります。
+Output frame rate | 出力フレームレート
+Match display | 画面に合わせる
+{} fps source  →  {} fps on a {} Hz display | {} fps のソース  →  {} Hz の画面で {} fps
+The source already matches the display. No frames are generated. | ソースはすでに画面と一致しています。フレームは生成されません。
+Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | 一時停止中: GPU がこの設定を維持できません。より軽いアップスケーリング、低い出力レート、または小さいウィンドウを選んでください。
+Noise reduction | ノイズ除去
+Reduces film grain and compression noise. | フィルムの粒状感と圧縮ノイズを減らします。
+Debanding | バンディング除去
+Smooths visible steps in skies and dark gradients. | 空や暗いグラデーションに見える段差をなめらかにします。
+Sharpening | シャープ化
+Enhances fine detail and edges. | 細部と輪郭を際立たせます。
+Removes comb lines from interlaced TV and DVD recordings. | TV や DVD のインターレース録画の櫛状のギザギザを取り除きます。
+Light preset | 明るさのプリセット
+Reset | リセット
+Brightness | 明るさ
+Contrast | コントラスト
+Saturation | 彩度
+Gamma | ガンマ
+Hue | 色相
+HDR tone mapping | HDR トーンマッピング
+Maps HDR video to the range of a standard display. | HDR 動画を標準の画面の範囲に合わせます。
+Peak brightness | 最大輝度
+Balances quiet dialogue and loud scenes. | 小さなセリフと大きな音の場面のバランスを取ります。
+Audio delay | 音声の遅延
+Ten bands with presets. | プリセット付きの 10 バンド。
+Flat | フラット
+Bass | 低音
+Voice | ボーカル
+Rock | ロック
+Night | ナイト
+Preamp | プリアンプ
+{n} kHz | {} kHz
+{n} Hz | {} Hz
+Show over the video | 映像の上に表示
+Keeps these figures on the picture. | これらの数値を映像の上に表示し続けます。
+Active | 有効
+Active  ·  motion field {} | 有効  ·  動きのフィールド {}
+Active  ·  {}  →  {} | 有効  ·  {}  →  {}
+{}  ·  {}  →  {} | {}  ·  {}  →  {}
+Not needed at this size  ·  {} shown at {} | このサイズでは不要  ·  {} を {} で表示
+Used instead of the AI upscaler: {} | AI アップスケーリングの代わりに使用: {}
+the graphics driver stopped responding | グラフィックドライバーが応答しなくなりました
+this GPU does not support it | この GPU は対応していません
+HDR video is not supported | HDR 動画には対応していません
+rotated video is not supported | 回転した動画には対応していません
+interlaced video is not supported | インターレース動画には対応していません
+{} is not being applied by the driver. Turn on "RTX video enhancement > Super resolution" in the NVIDIA app. | ドライバーが {} を適用していません。NVIDIA アプリで「RTX ビデオ強化 > 超解像」をオンにしてください。
+{}: checking... | {}: 確認中...
+Motion Interpolation in use: NVIDIA Optical Flow is unavailable ({}) | 動き補間を使用中: NVIDIA Optical Flow は利用できません ({})
+Driver super resolution (not available on this GPU) | ドライバーの超解像 (この GPU では利用不可)
+Open network address | ネットワークアドレスを開く
+The address of a video or a live stream | 動画またはライブ配信のアドレス
+Nothing is playing. | 何も再生していません。
+Title | タイトル
+Container | コンテナー
+Length | 長さ
+Encoder | エンコーダー
+Audio {n} | 音声 {}
+Subtitle {n} | 字幕 {}
+Chapter {n} | チャプター {}
+Oxide Video Player 0.1, written in Rust. | Oxide Video Player 0.1、Rust で作成。
+Decoding by FFmpeg (LGPL). | デコードは FFmpeg (LGPL)。
+Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | AMD FSR 1、NVIDIA Image Scaling、Anime4K (MIT) を含みます。
+Interface | インターフェース
+How the player looks and what it shows | プレーヤーの見た目と表示内容
+Going on, skipping and jumping | 続きの再生、スキップ、ジャンプ
+Where the sound goes and how it is balanced | 音の出力先とバランス
+Upscaling, frame generation, restoration and colour | アップスケーリング、フレーム生成、修復、色
+Finding, timing and the usual look | 検索、タイミング、いつもの見た目
+Hotkeys | ショートカット
+What every key does | 各キーの役割
+Controller | コントローラー
+Files | ファイル
+Library, double click and what is kept | ライブラリ、ダブルクリック、保存されるもの
+Save | 保存
+Cancel | キャンセル
+Undoes everything changed since this window was opened | このウィンドウを開いてからの変更をすべて元に戻します
+Reset interface | インターフェースをリセット
+Reset playback | 再生をリセット
+Reset audio | オーディオをリセット
+Reset video | ビデオをリセット
+Reset subtitles | 字幕をリセット
+Reset hotkeys | ショートカットキーをリセット
+Reset controller | コントローラーをリセット
+Reset files | ファイルをリセット
+Really reset everything? | 本当にすべてリセットしますか?
+Reset all | すべてリセット
+Your library, names, pictures and watch history stay. | ライブラリ、名前、画像、視聴履歴は残ります。
+Search settings | 設定を検索
+Search | 検索
+Settings with "{}" | 「{}」を含む設定
+Nothing is called that. Try another word. | その名前のものはありません。ほかの言葉で試してください。
+{}  ›  {} | {}  ›  {}
+Look | 外観
+Language | 言語
+Menus, texts and the direction they are read in | メニュー、テキスト、読む方向
+Automatic | 自動
+Size of menus and text | メニューと文字のサイズ
+Larger is easier to read from the couch | 大きいほどソファから読みやすくなります
+Shows a moment before you go there | 移動する前にその場面を表示します
+Small lines where chapters begin | チャプターの始まりに小さな線
+Show the title when paused | 一時停止中にタイトルを表示
+Series, episode and time left after a few seconds | 数秒後にシリーズ、エピソード、残り時間
+Frame rate, decoding and skipped frames | フレームレート、デコード、スキップしたフレーム
+Start page | スタートページ
+Large scene of the last film | 最後に見た映画の大きな場面
+Where you stopped, with the button to go on | 止めた場所と、続きを見るボタン
+Library | ライブラリ
+All series and films of your folders | フォルダー内のすべてのシリーズと映画
+Moving previews | 動くプレビュー
+Cards grow and play scenes you have already seen | カードが大きくなり、見たことのある場面を再生します
+Window | ウィンドウ
+Start films in full screen | 映画を全画面で開始
+Pause when minimised | 最小化したら一時停止
+Goes on when the window is back | ウィンドウが戻ると再開します
+Open everything in this window | すべてこのウィンドウで開く
+Files opened from a folder go to the player that is already open | フォルダーから開いたファイルは、すでに開いているプレーヤーで再生します
+Stay ready after closing | 閉じた後も待機
+The closed window opens again at once. Quit always ends the player. | 閉じたウィンドウはすぐにまた開けます。終了すると必ずプレーヤーが終了します。
+Near the end of an episode | エピソードの終わり近く
+When this one ends, unless you say no | これが終わったら、断らない限り
+Suggest it before the end | 終わる前に提案
+Where the closing credits are not marked | エンディングが記録されていない場合
+Found by comparing the sound of two episodes | 2 つのエピソードの音を比べて見つけます
+Jumps | ジャンプ
+Jump | ジャンプ
+Left and Right, and the cross of the controller | 左右キー、およびコントローラーの十字キー
+Short jump | 短いジャンプ
+With Shift | Shift と一緒に
+Long jump | 長いジャンプ
+With Ctrl | Ctrl と一緒に
+When a film ends | 映画が終わったら
+No | いいえ
+Memory | 記憶
+Remember what I watch | 見たものを記憶
+To go on where you stopped. Kept only on this computer. | 止めた場所から再開するため。このパソコンにのみ保存されます。
+Output | 出力
+Device | デバイス
+When it is unplugged, Windows' choice stands in | 取り外すと Windows の選択に切り替わります
+Volume | 音量
+Above 100% makes quiet films louder | 100% を超えると小さい音の映画が大きくなります
+Balance | バランス
+Balances quiet dialogue and loud scenes | 小さなセリフと大きな音の場面のバランスを取ります
+Delay | 遅延
+When sound and picture do not fit | 音と映像が合わないとき
+Ten bands, with presets | 10 バンド、プリセット付き
+Bands | バンド
+Picture quality | 画質
+Decoding | デコード
+Decode on the graphics card | グラフィックカードでデコード
+Off only when a file shows faults | ファイルに不具合があるときだけオフに
+Width | 幅
+Of the window above all others | 最前面ウィンドウの幅
+Snapshots | スナップショット
+Folder | フォルダー
+Choose... | 選択...
+Usual | いつもの
+Finding them | 探し方
+From next to the film, inside it, the desktop and the downloads | 映画の隣、映画の中、デスクトップ、ダウンロード
+First choice | 第一候補
+Others follow when there are none in it | ない場合はほかの言語を順に探します
+Look inside zip files | zip ファイルの中も探す
+Also rar and 7z | rar と 7z も
+Films and special episodes | 映画と特別編
+Not only numbered episodes | 番号付きのエピソード以外も
+Time them by the speech | 音声でタイミングを合わせる
+Every episode on its own | エピソードごとに個別に
+Usual look | いつもの見た目
+{} has a look of its own | {} には独自の見た目があります
+What you set here does not show there | ここでの設定はそちらには反映されません
+Use the usual look | いつもの見た目を使う
+Font | フォント
+For everything without a look of its own | 独自の見た目がないものすべてに
+Height | 高さ
+0 at the bottom, 1 at the top | 0 が下、1 が上
+Outline | 縁取り
+Shadow | 影
+Background | 背景
+A dark box behind the text | 文字の後ろの暗いボックス
+Colours | 色
+Text and outline | 文字と縁取り
+Text | 文字
+Bold | 太字
+Anime and films for the deaf | アニメと聴覚障害者向けの映画
+Use the file's own styling | ファイル独自のスタイルを使う
+Fonts and colours set by the subtitle itself | 字幕自体が指定するフォントと色
+Signs and effects | 看板とエフェクト
+Text that moves, turns, fades or is drawn | 動いたり、回転したり、消えたり、描かれたりする文字
+Hide [sounds] and speaker names | [効果音] と話者名を隠す
+The key it had from the start | 最初に割り当てられていたキー
+Press a key... | キーを押してください...
+none | なし
+Click, then press the new key. Esc: leave it. Delete: no key. | クリックしてから新しいキーを押してください。Esc: そのまま。Delete: キーなし。
+Ctrl with C, X or V is for copying. Choose another key. | Ctrl と C、X、V はコピー用です。ほかのキーを選んでください。
+"{}" has no key now | 「{}」にはキーがありません
+{} is now "{}". It no longer does "{}". | {} は「{}」になりました。「{}」には使われなくなりました。
+{} is now "{}" | {} は「{}」になりました
+{} is connected | {} が接続されました
+None is connected. It is found by itself, by cable or wireless. | 接続されていません。有線でも無線でも自動で見つかります。
+Switched off | オフ
+Small ticks while moving and at chapters | 移動時とチャプターで小さく振動
+In the bar at the bottom | 下のバーに
+All buttons | すべてのボタン
+A picture of the controller that lights up with every button | ボタンを押すたびに光るコントローラーの図
+Show | 表示
+Library folders | ライブラリのフォルダー
+Not connected | 未接続
+Remove | 削除
+The files stay where they are | ファイルはそのまま残ります
+Add folders | フォルダーを追加
+Everything in them appears in the library | 中身はすべてライブラリに表示されます
+Windows | Windows
+Open videos with a double click | ダブルクリックで動画を開く
+Known to Windows. Pick Oxide Video Player there for every kind of file. | Windows に登録済み。ファイルの種類ごとに Oxide Video Player を選んでください。
+Windows asks you to pick the player yourself, once | Windows でプレーヤーを一度だけご自身で選ぶ必要があります
+Choose again... | 選び直す...
+Set up... | 設定する...
+Take it back | 取り消す
+Kept on this computer | このパソコンに保存
+Watch history | 視聴履歴
+Really clear it? | 本当に消去しますか?
+Clear | 消去
+Forgets where you stopped in every film. Cancel does not bring it back. | すべての映画で止めた場所を忘れます。キャンセルしても戻りません。
+Folder of the player | プレーヤーのフォルダー
+Open | 開く
+Sound | 音
+Picture | 映像
+Player | プレーヤー
+Play and pause | 再生と一時停止
+Previous episode or file | 前のエピソードまたはファイル
+Next episode or file | 次のエピソードまたはファイル
+Short jump back | 短く戻る
+Short jump forward | 短く進む
+Long jump back | 長く戻る
+Long jump forward | 長く進む
+Normal speed | 標準速度
+Repeat: off, file, list | リピート: オフ、ファイル、リスト
+Show the time | 時刻を表示
+Next sound track | 次の音声トラック
+Sound earlier | 音を早く
+Sound later | 音を遅く
+Shape of the picture | 映像の形
+Enlarge the picture | 映像を拡大
+Next subtitles | 次の字幕
+Subtitles earlier | 字幕を早く
+Subtitles later | 字幕を遅く
+Larger subtitles | 字幕を大きく
+Smaller subtitles | 字幕を小さく
+Normal size of subtitles | 字幕を標準サイズに
+Line before | 前のセリフ
+Line after | 次のセリフ
+Subtitle panel | 字幕パネル
+Timing of subtitles | 字幕のタイミング
+Open files | ファイルを開く
+Open a folder | フォルダーを開く
+Open a network address | ネットワークアドレスを開く
+Appearance | 外観
+Lines | セリフ
+Larger subtitles (Ctrl and +, or Ctrl and the wheel over the picture) | 字幕を大きく (Ctrl と +、または映像の上で Ctrl とホイール)
+Back to the normal size (Ctrl+0) | 標準サイズに戻す (Ctrl+0)
+Smaller subtitles (Ctrl and -) | 字幕を小さく (Ctrl と -)
+{} (in the film) | {} (映画内)
+On: every film and next episode gets its subtitles by itself, from next to the film, inside it, the desktop or the downloads. | オン: 映画も次のエピソードも、映画の隣、映画の中、デスクトップ、ダウンロードから字幕を自動で取得します。
+Off: films start without subtitles and you choose them yourself. | オフ: 映画は字幕なしで始まり、ご自身で選びます。
+Finds subtitles in zip, rar and 7z files on the desktop and in the downloads, without unpacking them yourself. | デスクトップとダウンロードの zip、rar、7z ファイル内の字幕を、展開しなくても見つけます。
+Also looks for subtitles of films, OVAs and specials among the downloads. | 映画、OVA、特別編の字幕もダウンロードから探します。
+Check the timing of each episode | エピソードごとにタイミングを確認
+Times the subtitles of every episode by the sound you hear, also those inside the film. What you set by hand is left alone. | 各エピソードの字幕を聞こえる音に合わせます。映画内の字幕も対象です。手動で設定したものは変更しません。
+Play something to choose its subtitles. | 何かを再生すると字幕を選べます。
+Second subtitles, at the top | 第 2 字幕 (上部)
+None were found inside the film, next to it, on the desktop or in the downloads. | 映画の中、隣、デスクトップ、ダウンロードのどこにも見つかりませんでした。
+Add a subtitle file... | 字幕ファイルを追加...
+Or drop it on the window. The same folder is searched for the other episodes too. | またはウィンドウにドロップ。同じフォルダーでほかのエピソード用も探します。
+Show the timing strip (Ctrl+D) | タイミングバーを表示 (Ctrl+D)
+Text encoding | 文字コード
+Arabic (1256) | アラビア語 (1256)
+Western (1252) | 西ヨーロッパ (1252)
+Cyrillic (1251) | キリル文字 (1251)
+Turkish (1254) | トルコ語 (1254)
+Save corrected file... | 修正したファイルを保存...
+Writes an .srt with the timing you set, for use elsewhere. | 設定したタイミングで .srt を書き出し、ほかの場所で使えます。
+Remembered for every episode of {} | {} の全エピソード用に記憶
+Your font and colours now replace those of the file | ファイルの代わりにあなたのフォントと色が使われます
+Fonts and colours set by the subtitle itself, as in anime. Signs keep their place either way. | アニメのように字幕自体が指定するフォントと色。看板はどちらでも位置を保ちます。
+Signs and effects of anime subtitles | アニメ字幕の看板とエフェクト
+Text that moves, turns, fades or is drawn, exactly as its makers meant it. It keeps its own size and font. | 動いたり、回転したり、消えたり、描かれたりする文字を、作り手の意図どおりに。独自のサイズとフォントを保ちます。
+Use for everything | すべてに使う
+Makes this the look of all films and series. | すべての映画とシリーズの見た目にします。
+Reading... | 読み込み中...
+Switch subtitles on to list their lines. | 字幕をオンにするとセリフが一覧表示されます。
+Search the dialogue | セリフを検索
+Subtitle timing | 字幕のタイミング
+Earlier | 早く
+Later | 遅く
+Minus: earlier. Plus: later. Drag, or click to type. | マイナス: 早く。プラス: 遅く。ドラッグ、またはクリックして入力。
+Line starts now | セリフは今始まる
+Press at the moment you hear the picked line, or the nearest one. | 選んだセリフ、または最も近いセリフが聞こえた瞬間に押してください。
+Finds the timing from the sound that is playing. After that every episode is timed by itself again. | 再生中の音からタイミングを見つけます。その後は各エピソードが再び自動で合わせられます。
+Undo | 元に戻す
+Zero | ゼロ
+Back 3 s | 3 秒戻る
+Hear the last seconds again | 最後の数秒をもう一度聞く
+Listening to the film... | 映画を聞いています...
+Reading the subtitles... | 字幕を読み込んでいます...
+Switch subtitles on first (Subtitles menu). | まず字幕をオンにしてください (「字幕」メニュー)。
+fits here | ここで合う
+Timing: | タイミング:
+The player listens and times every episode by itself. | プレーヤーが聞き取り、各エピソードのタイミングを自動で合わせます。
+Mine, all episodes | 自分の設定、全エピソード
+Mine | 自分の設定
+Mine, this episode | 自分の設定、このエピソード
+The timing you set. Every episode opens with it and nothing changes it. | あなたが設定したタイミング。各エピソードはこれで開き、何も変更しません。
+For an episode that differs. What you change now leaves the other episodes alone. | ほかと異なるエピソード用。今の変更はほかのエピソードに影響しません。
+saved | 保存済み
+matched to the speech | 音声に合わせました
+the speech is unclear here, please check | ここは音声が不明瞭です。確認してください
+listening... | 聞き取り中...
+For subtitles that fit at the start but are seconds off by the end. Two steps correct everything in between. | 最初は合っているのに、終わりで数秒ずれる字幕向け。2 ステップで途中をすべて修正します。
+Gets worse over time? Fix it... | だんだんずれる? 修正する...
+speed {n} | 速度 {}
+The subtitles run at another speed than their file, to correct drift. Zero removes it. | ずれを直すため、字幕はファイルとは別の速度で進みます。ゼロで解除します。
+drag the lines, scroll to zoom | 線をドラッグ、スクロールで拡大
+Step 1 of 2 | ステップ 1/2
+Step 2 of 2 | ステップ 2/2
+Near the start, drag the line until it fits the voice. | 最初の近くで、声に合うまで線をドラッグしてください。
+Go to the start | 最初へ移動
+It fits here | ここで合う
+The start is fixed. Now go to a scene near the end. | 最初が固定されました。次は終わり近くの場面へ移動してください。
+Go near the end | 終わり近くへ移動
+Drag the line until it fits the voice here too. | ここでも声に合うまで線をドラッグしてください。
+Done | 完了
+Corrected from start to end, and saved | 最初から最後まで修正し、保存しました
+Nothing was changed | 何も変更されていません
+Returns to the timing from before | 以前のタイミングに戻します
+Add your series and films | シリーズと映画を追加
+Pick their folders. Everything in them appears here, with pictures, seasons and episodes. | フォルダーを選んでください。中身はすべて画像、シーズン、エピソード付きでここに表示されます。
+Drop a video here | ここに動画をドロップ
+Or open one from a folder. | またはフォルダーから開きます。
+Open one file | ファイルを 1 つ開く
+You can also drop a video anywhere in this window. | このウィンドウのどこにでも動画をドロップできます。
+Open file | ファイルを開く
+{} was removed | {} を削除しました
+Bring it back | 元に戻す
+Continue watching | 続きを見る
+Show fewer | 表示を減らす
+Show all {} | {} 件すべて表示
+Or drop it anywhere on the window | またはウィンドウのどこかにドロップ
+Next episode | 次のエピソード
+Continue | 続きから
+Remove from this page | このページから削除
+Remove from this list | このリストから削除
+Play an episode to see the rest of its series here. | エピソードを再生すると、ここにシリーズの残りが表示されます。
+No numbered episodes were found next to this file. | このファイルの隣に番号付きのエピソードは見つかりませんでした。
+Next: {} | 次: {}
+Season {n} | シーズン {}
+season {n} | シーズン {}
+Episode {n} | 第 {} 話
+episode {n} | 第 {} 話
+Finished | 視聴完了
+This film is not in the library. Add its folder on the start page first. | この映画はライブラリにありません。先にスタートページでフォルダーを追加してください。
+This is now the picture of {} | これが {} の画像になりました
+Films and extras | 映画と特典
+Other episodes | ほかのエピソード
+Film | 映画
+Film, watched | 映画、視聴済み
+Film {n} | 映画 {}
+Special | 特別編
+Special {n} | 特別編 {}
+Recap | 総集編
+Recap {n} | 総集編 {}
+film {n} | 映画 {}
+special {n} | 特別編 {}
+Take this folder out of the library. The files stay where they are. | このフォルダーをライブラリから外します。ファイルはそのまま残ります。
+(not connected) | (未接続)
+Add folders... | フォルダーを追加...
+Look for new files now | 新しいファイルを今すぐ探す
+Switch the library off | ライブラリをオフにする
+Back on again in the View menu. | 「表示」メニューで再びオンにできます。
+Folders | フォルダー
+Pick the folders that hold your series and films, once. All of them then appear here with pictures, seasons and episodes. | シリーズと映画のフォルダーを一度選んでください。すべて画像、シーズン、エピソード付きでここに表示されます。
+No series or films were found in these folders. | これらのフォルダーにシリーズや映画は見つかりませんでした。
+Nothing with that name. | その名前のものはありません。
+Rename... | 名前を変更...
+Choose picture... | 画像を選択...
+Mark everything as watched | すべて視聴済みにする
+Mark everything as not watched | すべて未視聴にする
+Mark season as watched | シーズンを視聴済みにする
+Mark season as not watched | シーズンを未視聴にする
+Mark extras as watched | 特典を視聴済みにする
+Mark extras as not watched | 特典を未視聴にする
+Mark as watched | 視聴済みにする
+Mark as not watched | 未視聴にする
+Mark everything up to here as watched | ここまでをすべて視聴済みにする
+Marked as watched | 視聴済みにしました
+Marked as not watched | 未視聴にしました
+{} marked as watched | {} を視聴済みにしました
+{} marked as not watched | {} を未視聴にしました
+Name of the film | 映画の名前
+Name of the series | シリーズの名前
+Empty: the name from the files | 空欄: ファイルの名前
+Only the name shown in the player changes. The files keep theirs. | 変わるのはプレーヤーに表示される名前だけです。ファイル名はそのままです。
+Name from the files | ファイルの名前
+Picture for {} | {} の画像
+Episode before | 前のエピソード
+Other moments | ほかの場面
+From a file... | ファイルから...
+Back to the picture the player picks by itself. | プレーヤーが自動で選ぶ画像に戻します。
+Back to the library | ライブラリに戻る
+Choose picture | 画像を選択
+Pick a moment of any episode, or a picture file. | どのエピソードの場面でも、画像ファイルでも選べます。
+Rename | 名前を変更
+Give the series the name you like, also in Arabic. | シリーズに好きな名前を付けられます。どの言語でも構いません。
+Play {} | {} を再生
+Continue {} | {} の続きを再生
+Play next: {} | 次: {}
+Watch again: {} | もう一度見る: {}
+{n} watched | {} 話視聴済み
+For what you have seen elsewhere. Single episodes have a tick of their own under the mouse. | ほかで見たもの用。個別のエピソードはマウスを重ねるとチェックがあります。
+Muted | ミュート中
+Sound on | 音声オン
+Original on the left, enhanced on the right. The right stick moves the line. | 左がオリジナル、右が強化。右スティックで線を動かします。
+Comparison off | 比較オフ
+Subtitles off | 字幕オフ
+Subtitles: {} | 字幕: {}
+No subtitles found | 字幕が見つかりません
+{} of {}, ends at {} | {} / {}、{} に終了
+Subtitle size | 字幕のサイズ
+Subtitle timing | 字幕のタイミング
+Automatic ({}) | 自動 ({})
+Picture size | 映像のサイズ
+Skip intros by itself | オープニングを自動でスキップ
+Go on to the next episode | 次のエピソードへ進む
+More about subtitles | 字幕の詳細
+More about the picture | 映像の詳細
+All episodes | 全エピソード
+Button hints | ボタンのヒント
+What the buttons do | ボタンの役割
+All preferences | すべての設定
+Leave the film | 映画を出る
+Quit the player | プレーヤーを終了
+What is this | これは何?
+Go there | そこへ移動
+Never mind | やめる
+Leave | 出る
+Menu | メニュー
+Choose | 選択
+Back | 戻る
+Watched | 視聴済み
+Options | オプション
+Season | シーズン
+Page | ページ
+Quick menu | クイックメニュー
+Change | 変更
+Try the buttons: they light up here. | ボタンを押してみてください。ここで光ります。
+Back to the series | シリーズに戻る
+Subtitles on and off | 字幕のオン/オフ
+Skip the intro, play the next episode | オープニングをスキップ、次のエピソードを再生
+Wind: the harder, the faster | 早送り: 強く押すほど速く
+Left stick | 左スティック
+Right stick | 右スティック
+Wind gently | ゆっくり早送り
+Jump; up and down: volume | ジャンプ。上下: 音量
+Next episode; LB: the one before | 次のエピソード。LB: 前のエピソード
+Compare with the original picture | 元の映像と比較
+Move; the left stick too | 移動。左スティックでも可
+Options, or mark as watched | オプション、または視聴済みにする
+Continue where you stopped | 止めた場所から再開
+Next season; LB: the one before | 次のシーズン。LB: 前のシーズン
+Leaf through long lists | 長いリストをめくる
+Pointer, like a mouse; press to click | マウスのようなポインター。押すとクリック
+Quick menu, everywhere | クイックメニュー、どこでも
+Full screen, everywhere | 全画面、どこでも
+While watching | 視聴中
+In the library | ライブラリで
+Got it | わかりました
+Got it, or click anywhere | わかりました。またはどこかをクリック
+Connected | 接続済み
+Connected, the battery is nearly empty | 接続済み、バッテリー残量がほとんどありません
+Connected, battery low | 接続済み、バッテリー残量少
+Connected, battery good | 接続済み、バッテリー残量十分
+Connected, battery full | 接続済み、バッテリー満タン
+Controller disconnected | コントローラーが切断されました
+It is found again as soon as it is back. | 戻ればすぐにまた見つかります。
+Controller battery | コントローラーのバッテリー
+Nearly empty. Time for a cable or new batteries. | 残量がほとんどありません。ケーブルを挿すか、電池を交換してください。
+Xbox Series controller | Xbox Series コントローラー
+Xbox Elite controller | Xbox Elite コントローラー
+Xbox One controller | Xbox One コントローラー
+Could not start: {} | 開始できませんでした: {}
+Drawing error: {} | 描画エラー: {}
+AI upscaling and frame generation together are too much, using FSR | AI アップスケーリングとフレーム生成の同時使用は負荷が大きすぎるため、FSR を使用します
+AI upscaling is too slow for this video on this GPU, using FSR | この GPU ではこの動画の AI アップスケーリングが遅すぎるため、FSR を使用します
+Frame generation paused: the GPU cannot keep up | フレーム生成を一時停止: GPU が追いつきません
+AI upscaling made the graphics driver stop, using FSR | AI アップスケーリングでグラフィックドライバーが停止したため、FSR を使用します
+The graphics driver restarted | グラフィックドライバーが再起動しました
+Folders with your series and films | シリーズと映画のフォルダー
+Where snapshots go | スナップショットの保存先
+This picture cannot be read: {} | この画像は読み込めません: {}
+Could not save: {} | 保存できませんでした: {}
+Saved {} | 保存しました {}
+Now pick Oxide Video Player in the window of Windows that opens | 開いた Windows の画面で Oxide Video Player を選んでください
+Windows did not accept it | Windows が受け付けませんでした
+Windows no longer offers Oxide Video Player for videos | Windows は動画用に Oxide Video Player を表示しなくなりました
+Snapshot failed: {} | スナップショットに失敗しました: {}
+nothing is playing | 何も再生していません
+Loop off | リピートオフ
+Loop one | 1 つをリピート
+Loop all | 全体リピート
+Audio delay {} ms | 音声の遅延 {} ms
+Subtitle timing {} s | 字幕のタイミング {} 秒
+Volume {}% | 音量 {}%
+Continuing from {} (Home key: start over) | {} から再開 (Home キー: 最初から)
+Speed {}x | 速度 {}x
+This is the last episode | これが最後のエピソードです
+This is the first episode | これが最初のエピソードです
+Audio: {} | 音声: {}
+Intro skipped | オープニングをスキップしました
+The sound of this film could not be read | この映画の音を読み込めませんでした
+No clear match with the speech was found. Nothing was changed. | 音声とのはっきりした一致が見つかりませんでした。何も変更していません。
+Matched to the speech: {} s | 音声に合わせました: {} 秒
+Subtitles of this episode moved by {} s to fit the speech | このエピソードの字幕を音声に合わせて {} 秒ずらしました
+Open a film first, then add its subtitles | 先に映画を開いてから字幕を追加してください
+No subtitles for this film were found in it | この映画の中に字幕は見つかりませんでした
+That file is for {}, so the one for {} is used | そのファイルは {} 用なので、{} 用のファイルを使います
+Careful: this file seems to be for {} | 注意: このファイルは {} 用のようです
+Subtitles on: {} ({} lines, next line at {}) | 字幕オン: {} ({} 行、次の行は {})
+Subtitles on: {} ({} lines, none after this point) | 字幕オン: {} ({} 行、この位置以降はなし)
+Subtitles on: {} ({} lines) | 字幕オン: {} ({} 行)
+Subtitle size {}% | 字幕のサイズ {}%
+{} (subtitles are off) | {} (字幕はオフです)
+Opening the file failed unexpectedly | ファイルを開く際に予期しないエラーが発生しました
+Cannot open {}: {} | {} を開けません: {}
+Cannot read streams: {} | ストリームを読み込めません: {}
+No playable video or audio was found in this file | このファイルに再生できる映像や音声は見つかりませんでした
+Seek failed: {} | 移動に失敗しました: {}
+Read error: {} | 読み込みエラー: {}
+This audio format is not supported | この音声形式には対応していません
+No decoder for {} | {} のデコーダーがありません
+Track {n} [{}] | トラック {} [{}]
+Track {n}: {} | トラック {}: {}
+Track {n} | トラック {}
+{} h {} min left | 残り {} 時間 {} 分
+Arabic | アラビア語
+English | 英語
+French | フランス語
+Spanish | スペイン語
+German | ドイツ語
+Turkish | トルコ語
+Japanese | 日本語
+Italian | イタリア語
+Portuguese | ポルトガル語
+Russian | ロシア語
+Korean | 韓国語
+Chinese | 中国語
+Open Oxide Video Player | Oxide Video Player を開く
+All files | すべてのファイル
+Pictures | 画像
+{n} s | {} 秒
+{n} nits | {} nit
+{n} ms | {} ms
+{}, season {n} | {}、シーズン {}
+{} ({}) | {} ({})
+Picture settings for each series | シリーズごとの映像設定
+Every series, and all films together, keep the settings made while they play. | 各シリーズ、そしてすべての映画まとめて、再生中に行った設定を保持します。
+Remembered for all films | すべての映画用に記憶
+What you change here is kept for {} | ここでの変更は {} 用に保存されます
+What you change here is kept for all films | ここでの変更はすべての映画用に保存されます
+Back to the usual | いつもの設定に戻す
+The settings of everything that has none of its own | 独自の設定がないものすべての設定
+Make it the usual | いつもの設定にする
+For everything that has no settings of its own | 独自の設定がないものすべてに
+Find subtitles online | オンラインで字幕を探す
+Find subtitles online... | オンラインで字幕を探す...
+A button that searches OpenSubtitles.com. It needs your own free account. | OpenSubtitles.com を検索するボタン。ご自身の無料アカウントが必要です。
+Searches OpenSubtitles.com for this episode or film. | このエピソードまたは映画を OpenSubtitles.com で検索します。
+Subtitles come from OpenSubtitles.com, with your own free account. This is needed once. | 字幕はご自身の無料アカウントで OpenSubtitles.com から取得します。設定は一度だけです。
+Make a free account, or use the one you have. | 無料アカウントを作るか、お持ちのものを使ってください。
+Signed in there, open API consumers in your profile and make a new one. It gives you a key. | そこでログインしたら、プロフィールの API consumers を開いて新しく作成してください。キーがもらえます。
+Put the key, your name and your password here. | キー、ユーザー名、パスワードをここに入力してください。
+Open the site | サイトを開く
+Open the page | ページを開く
+Key | キー
+User name | ユーザー名
+Password | パスワード
+They are kept on this computer, locked by Windows, and sent only to OpenSubtitles.com. | これらはこのパソコンに Windows で保護して保存され、OpenSubtitles.com にのみ送信されます。
+Check and save | 確認して保存
+Forget the account | アカウントを削除
+Name in English | 英語名
+Searching... | 検索中...
+Nothing was found in this language. Try another language, or the English name of the series. | この言語では見つかりませんでした。ほかの言語か、シリーズの英語名を試してください。
+A search sends the name, the episode and a checksum of the file. | 検索では名前、エピソード、ファイルのチェックサムを送信します。
+Account... | アカウント...
+Made for this file | このファイル用
+{n} downloads | {} ダウンロード
+With [sounds] | [効果音] 付き
+Download | ダウンロード
+It is on now, and kept for this film. | オンになり、この映画用に保存されました。
+It is on now. Downloads left today: {n} | オンになりました。今日の残りダウンロード数: {}
+The account works, but it could not be saved. | アカウントは使えますが、保存できませんでした。
+Something went wrong. Please try again. | 問題が発生しました。もう一度お試しください。
+The key has letters that do not belong in it. Please copy it again. | キーに不要な文字が含まれています。もう一度コピーしてください。
+The file is too large for subtitles. | 字幕にしてはファイルが大きすぎます。
+OpenSubtitles sent the player to another site, so it stopped. | OpenSubtitles がプレーヤーを別のサイトに転送したため、停止しました。
+OpenSubtitles cannot be reached. Is the computer online? | OpenSubtitles に接続できません。パソコンはオンラインですか?
+OpenSubtitles is not answering properly right now. Try again later. | OpenSubtitles が今は正常に応答していません。後でもう一度お試しください。
+OpenSubtitles does not know this name and password. | OpenSubtitles はこの名前とパスワードを認識していません。
+OpenSubtitles does not accept the account. Please check it. | OpenSubtitles がアカウントを受け付けません。確認してください。
+OpenSubtitles does not accept the key. Please check it. | OpenSubtitles がキーを受け付けません。確認してください。
+Your downloads for today are used up. More are possible tomorrow. | 今日のダウンロード数を使い切りました。明日またダウンロードできます。
+The download has expired. Please try again. | ダウンロードの有効期限が切れました。もう一度お試しください。
+Too many requests in a short time. Try again in a minute. | 短時間にリクエストが多すぎます。1 分後にもう一度お試しください。
+OpenSubtitles refused ({n}) {} | OpenSubtitles が拒否しました ({}) {}
+That file holds no subtitles. Please take another one. | そのファイルには字幕がありません。別のものを選んでください。
+Extras | その他
+DVD and Blu-ray | DVD と Blu-ray
+Discs, their folders and ISO files. In the menu Tools > Extras. | ディスク、そのフォルダー、ISO ファイル。「ツール > その他」メニューにあります。
+Record streams | ストリームを録画
+Keeps a stream from the network as a file. In the menu Tools > Extras. | ネットワークのストリームをファイルとして保存します。「ツール > その他」メニューにあります。
+Play on the TV | テレビで再生
+For Chromecast and Google TV. In the menu Tools > Extras. | Chromecast と Google TV 用。「ツール > その他」メニューにあります。
+Image of a disc | ディスクイメージ
+Play the disc in {} | {} のディスクを再生
+Open a disc image (ISO)... | ディスクイメージ (ISO) を開く...
+Open the folder of a disc... | ディスクのフォルダーを開く...
+Titles on this disc | このディスクのタイトル
+Title {n} {} | タイトル {} {}
+Record this stream | このストリームを録画
+End the recording ({n} MB) | 録画を終了 ({} MB)
+Recording. Choose the same again to end it. | 録画中。もう一度同じ項目を選ぶと終了します。
+Recording saved: {} | 録画を保存しました: {}
+The stream could not be recorded: {} | ストリームを録画できませんでした: {}
+Nothing came from the stream | ストリームから何も届きませんでした
+There is nothing in this stream that can be kept | このストリームには保存できるものがありません
+Play on the TV (Chromecast)... | テレビで再生 (Chromecast)...
+For televisions with Chromecast or Google TV in the same network. The film is sent as you see it, with its subtitles. | 同じネットワーク上の Chromecast または Google TV 搭載テレビ用。映画は字幕付きで、見ているとおりに送られます。
+Play a film first. | 先に映画を再生してください。
+Looking for televisions... | テレビを探しています...
+No television was found. | テレビが見つかりませんでした。
+Look again | もう一度探す
+Or its address, such as 192.168.1.20 | またはアドレス (例: 192.168.1.20)
+Connect | 接続
+Windows may ask once whether Oxide Video Player may use the network. The TV needs that to fetch the film. | Oxide Video Player がネットワークを使ってよいか、Windows が一度確認することがあります。テレビが映画を取得するために必要です。
+Only films on this computer can be shown on the TV | テレビに表示できるのはこのパソコン上の映画だけです
+Connecting... | 接続中...
+Starting the player on the TV... | テレビでプレーヤーを起動中...
+Preparing the film... | 映画を準備中...
+Waiting for the TV... | テレビを待っています...
+Ending... | 終了中...
+End | 終了
+Back 10 seconds | 10 秒戻る
+Forward 10 seconds | 10 秒進む
+Closing this window leaves the film on the TV. Tools > Extras brings it back. | このウィンドウを閉じても、映画はテレビで再生され続けます。「ツール > その他」で再び開けます。
+The TV does not answer | テレビが応答しません
+The TV does not answer as expected ({}) | テレビの応答が想定と異なります ({})
+The connection to the TV was lost | テレビとの接続が切れました
+The TV did not start its player | テレビがプレーヤーを起動しませんでした
+The TV did not take the film | テレビが映画を受け取りませんでした
+The TV cannot play the film. Windows may be blocking it: allow Oxide Video Player in the firewall. | テレビで映画を再生できません。Windows がブロックしている可能性があります: ファイアウォールで Oxide Video Player を許可してください。
+The film could not be converted: {} | 映画を変換できませんでした: {}
+This disc is copy protected, so it cannot be played here | このディスクはコピーガードされているため、ここでは再生できません
+The film is missing on this disc | このディスクに映画がありません
+The disc ends too early | ディスクが途中で終わっています
+No DVD or Blu-ray film that can be played was found here. Copy protected discs do not work. | 再生できる DVD や Blu-ray の映画は見つかりませんでした。コピーガードされたディスクは使えません。
+Interface colour | インターフェースの色
+Of buttons, progress and what is chosen. Orange is the player's own. | ボタン、進行状況、選択中のものの色。オレンジはプレーヤー本来の色です。
+Your own colour | 自分の色
+Orange | オレンジ
+Gold | ゴールド
+Red | レッド
+Pink | ピンク
+Violet | バイオレット
+Blue | ブルー
+Teal | ティール
+Green | グリーン
+One button for episodes and the playlist | エピソードとプレイリストを 1 つのボタンで
+During a series it shows its episodes; otherwise the files you opened. | シリーズ中はそのエピソードを、それ以外は開いたファイルを表示します。
+The files you opened | 開いたファイル
+Could not reach {}. Check the address and the connection. | {} に接続できません。アドレスと接続を確認してください。
+{} is no longer there. It may have been moved or deleted. | {} はもうありません。移動または削除された可能性があります。
+{} is empty. | {} は空です。
+{} is damaged or is not a video. | {} は壊れているか、動画ではありません。
+Going on with the next file | 次のファイルに進みます
+Remove from library | ライブラリから外す
+{} was taken out of the library. Its files stay. | {} をライブラリから外しました。ファイルは残っています。
+Taken out of the library | ライブラリから外したもの
+Series and films you removed with a right click. Their files were never touched. | 右クリックで外したシリーズと映画。ファイルには一切手を加えていません。
+Bring back all ({}) | すべて戻す ({})
+Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | ここのものはすべてライブラリから外しました。設定 > ファイル > すべて戻す、またはフォルダー > フォルダーを追加 でフォルダーを選び直してください。

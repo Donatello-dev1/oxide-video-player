@@ -1,15 +1,34 @@
-//! The interface in Arabic. All text passes through one place in the drawing library (see vendor/epaint), where it is
-//! translated with the words of arabic.txt, its letters are joined, and every line is put in the order it is read in.
-//! So nothing else in the player has to know about it, apart from what is marked as [`literal`].
+//! The interface in other languages. All text passes through one place in the drawing library (see vendor/epaint),
+//! where it is translated with the words of arabic.txt or words/*.txt. In Arabic its letters are also joined and every
+//! line is put in the order it is read in. So nothing else in the player has to know about it, apart from what is
+//! marked as [`literal`].
 use egui::text::LayoutJob;
 use egui::Galley;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
-use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::sync::{Arc, OnceLock};
 use unicode_bidi::{BidiInfo, Level};
 
-static ARABIC: AtomicBool = AtomicBool::new(false);
+/// Code, its own name, the name `subtrack::languages` gives its keyboard, and its words.
+pub const LANGUAGES: [(&str, &str, &str, &str); 14] = [
+    ("en", "English", "English", ""),
+    ("ar", "\u{627}\u{644}\u{639}\u{631}\u{628}\u{64a}\u{629}", "Arabic", include_str!("arabic.txt")),
+    ("es", "Español", "Spanish", include_str!("words/es.txt")),
+    ("fr", "Français", "French", include_str!("words/fr.txt")),
+    ("de", "Deutsch", "German", include_str!("words/de.txt")),
+    ("pt", "Português", "Portuguese", include_str!("words/pt.txt")),
+    ("it", "Italiano", "Italian", include_str!("words/it.txt")),
+    ("ru", "Русский", "Russian", include_str!("words/ru.txt")),
+    ("tr", "Türkçe", "Turkish", include_str!("words/tr.txt")),
+    ("id", "Bahasa Indonesia", "Indonesian", include_str!("words/id.txt")),
+    ("vi", "Tiếng Việt", "Vietnamese", include_str!("words/vi.txt")),
+    ("zh", "中文", "Chinese", include_str!("words/zh.txt")),
+    ("ja", "日本語", "Japanese", include_str!("words/ja.txt")),
+    ("ko", "한국어", "Korean", include_str!("words/ko.txt")),
+];
+const AR: usize = 1;
+static NOW: AtomicUsize = AtomicUsize::new(0);
 /// In front of names and spoken words, which are shown as they are.
 const LITERAL: char = '\u{2060}';
 /// Around what is read from the left within Arabic.
@@ -24,30 +43,51 @@ thread_local! {
     static MISSING: RefCell<std::collections::BTreeSet<String>> = RefCell::default();
 }
 
-/// "ar", "en", or nothing: Arabic for those who have an Arabic keyboard. Returns whether it changed.
+/// A code from [`LANGUAGES`], or nothing: the language of the first keyboard, if there are words for it. Returns
+/// whether it changed.
 pub fn set(choice: &str) -> bool {
-    static OWN: OnceLock<bool> = OnceLock::new();
-    let on = match choice {
-        "ar" => true,
-        "en" => false,
-        _ => *OWN.get_or_init(|| crate::subtrack::languages().first().is_some_and(|l| l == "Arabic")),
-    };
+    static OWN: OnceLock<usize> = OnceLock::new();
+    let i = LANGUAGES.iter().position(|l| l.0 == choice && !choice.is_empty()).unwrap_or_else(|| {
+        *OWN.get_or_init(|| crate::subtrack::languages().first().and_then(|k| LANGUAGES.iter().position(|l| l.2 == k)).unwrap_or(0))
+    });
     epaint::text::TEXT_HOOK.get_or_init(|| epaint::text::TextHook { before, after });
-    ARABIC.swap(on, Relaxed) != on
+    let changed = NOW.swap(i, Relaxed) != i;
+    if changed {
+        READY.with_borrow_mut(|m| m.clear());
+        MISSING.with_borrow_mut(|m| m.clear());
+    }
+    changed
 }
 
+/// The interface is in Arabic, and so reads from the right.
 pub fn on() -> bool {
-    ARABIC.load(Relaxed)
+    NOW.load(Relaxed) == AR
+}
+
+/// The interface is in any language but English.
+pub fn active() -> bool {
+    NOW.load(Relaxed) != 0
+}
+
+/// The code of the language of the interface.
+pub fn code() -> &'static str {
+    LANGUAGES[NOW.load(Relaxed)].0
 }
 
 /// A name, a file or a spoken line: never translated.
 pub fn literal(t: &str) -> String {
-    if on() { format!("{LITERAL}{t}") } else { crate::arabic::shown(t).into_owned() }
+    if on() {
+        format!("{LITERAL}{t}")
+    } else if active() {
+        format!("{LITERAL}{}", crate::arabic::shown(t))
+    } else {
+        crate::arabic::shown(t).into_owned()
+    }
 }
 
 /// For Windows, which joins and orders letters itself.
 pub fn raw(t: &str) -> String {
-    if on() { find(t, 0).unwrap_or_else(|| t.into()).replace([LITERAL, LEFT, END], "") } else { t.into() }
+    if active() { find(t, 0).unwrap_or_else(|| t.into()).replace([LITERAL, LEFT, END], "") } else { t.into() }
 }
 
 /// Runs something that lays out typed text.
@@ -66,19 +106,29 @@ struct Form {
     /// What stands between the parts that change, and whether each part must be a number.
     fixed: Vec<&'static str>,
     number: Vec<bool>,
-    arabic: &'static str,
+    to: &'static str,
 }
 
 struct Words {
     exact: HashMap<String, String>,
     forms: Vec<Form>,
+    /// Things that are counted: "=episodes | one | other", or "| one | few | many" in Russian.
+    counted: HashMap<&'static str, Vec<&'static str>>,
 }
 
 fn words() -> &'static Words {
-    static W: OnceLock<Words> = OnceLock::new();
-    W.get_or_init(|| {
-        let mut w = Words { exact: HashMap::new(), forms: vec![] };
-        for l in include_str!("arabic.txt").lines().filter(|l| !l.starts_with('#')) {
+    static W: [OnceLock<Words>; LANGUAGES.len()] = [const { OnceLock::new() }; LANGUAGES.len()];
+    let i = NOW.load(Relaxed);
+    W[i].get_or_init(|| {
+        let mut w = Words { exact: HashMap::new(), forms: vec![], counted: HashMap::new() };
+        for l in LANGUAGES[i].3.lines().filter(|l| !l.starts_with('#')) {
+            if let Some(c) = l.strip_prefix('=') {
+                let mut parts = c.split(" | ").map(str::trim);
+                if let Some(what) = parts.next() {
+                    w.counted.insert(what, parts.collect());
+                }
+                continue;
+            }
             let Some((e, a)) = l.split_once(" | ").map(|(e, a)| (e.trim(), a.trim())).filter(|x| !x.0.is_empty() && !x.1.is_empty()) else { continue };
             if !e.contains('{') {
                 w.exact.insert(e.into(), a.into());
@@ -92,7 +142,7 @@ fn words() -> &'static Words {
                 rest = &rest[end + 1..];
             }
             fixed.push(rest);
-            w.forms.push(Form { fixed, number, arabic: a });
+            w.forms.push(Form { fixed, number, to: a });
         }
         // The more a form says, the sooner it is tried.
         w.forms.sort_by_key(|f| std::cmp::Reverse(f.fixed.iter().map(|x| x.len()).sum::<usize>()));
@@ -108,10 +158,32 @@ fn arabic(t: &str) -> bool {
     t.chars().any(|c| matches!(c as u32, 0x600..=0x6ff | 0xfb50..=0xfdff | 0xfe70..=0xfefc))
 }
 
-/// Things that are counted, as Arabic does it: one, two, three to ten, more.
+/// Things that are counted, as each language does it; Arabic: one, two, three to ten, more.
 fn count(t: &str) -> Option<String> {
     let (n, what) = t.split_once(' ')?;
     let n: u64 = n.parse().ok()?;
+    if !on() {
+        let key = match what {
+            "episode" | "episodes" => "episodes",
+            "season" | "seasons" => "seasons",
+            "extra" | "extras" => "extras",
+            "min left" | "films and episodes" => what,
+            _ => return None,
+        };
+        let forms = words().counted.get(key)?;
+        let which = match (code(), forms.len()) {
+            (_, 1) => 0,
+            ("ru", _) => match (n % 10, n % 100) {
+                (1, x) if x != 11 => 0,
+                (2..=4, x) if !(12..=14).contains(&x) => 1,
+                _ => 2,
+            },
+            ("fr", _) if n <= 1 => 0,
+            (_, _) if n == 1 => 0,
+            _ => 1,
+        };
+        return forms.get(which).map(|f| f.replace("{n}", &n.to_string()));
+    }
     let [one, two, few, many] = match what {
         "episode" | "episodes" => ["حلقة واحدة", "حلقتان", "حلقات", "حلقة"],
         "season" | "seasons" => ["موسم واحد", "موسمان", "مواسم", "موسمًا"],
@@ -144,18 +216,18 @@ fn fill(f: &Form, t: &str, depth: u8) -> Option<String> {
     }
     let done: Vec<Option<String>> = parts.iter().map(|p| find(p, depth + 1)).collect();
     // A form of mere signs says nothing unless one of its parts does.
-    if !arabic(f.arabic) && done.iter().all(|d| d.is_none()) {
+    if !f.to.chars().any(char::is_alphabetic) && done.iter().all(|d| d.is_none()) {
         return None;
     }
     let mut out = String::new();
-    let (mut rest, mut n) = (f.arabic, 0);
+    let (mut rest, mut n) = (f.to, 0);
     while let Some(i) = rest.find('{') {
         let end = i + rest[i..].find('}')?;
         let which = rest[i + 1..end].parse().unwrap_or(n);
         n += 1;
         out += &rest[..i];
         let part = done.get(which)?.clone().unwrap_or_else(|| parts[which].replace(LITERAL, ""));
-        if arabic(&part) { out += &part } else { out.extend([LEFT].into_iter().chain(part.chars()).chain([END])) }
+        if !on() || arabic(&part) { out += &part } else { out.extend([LEFT].into_iter().chain(part.chars()).chain([END])) }
         rest = &rest[end + 1..];
     }
     Some(out + rest)
@@ -187,7 +259,7 @@ fn find(t: &str, depth: u8) -> Option<String> {
     if let Some(a) = w.forms.iter().find_map(|f| fill(f, inner, depth)) {
         return around(a);
     }
-    pieces(", ", "\u{60c} ").and_then(around)
+    pieces(", ", if on() { "\u{60c} " } else { ", " }).and_then(around)
 }
 
 fn mirrored(c: char) -> char {
@@ -205,6 +277,16 @@ fn ready(t: &str) -> Arc<str> {
         MISSING.with_borrow_mut(|m| if m.len() < 2000 { _ = m.insert(t.into()) });
     }
     let t2 = known.unwrap_or_else(|| t.into()).replace(LITERAL, "");
+    if !on() {
+        let out: Arc<str> = t2.into();
+        READY.with_borrow_mut(|m| {
+            if m.len() > 4000 {
+                m.clear();
+            }
+            m.insert(t.into(), out.clone());
+        });
+        return out;
+    }
     // Towards the start, which is at the right now.
     let t2 = t2.replace('\u{e72b}', "\u{e72a}").replace('\u{23f5}', "\u{23f4}");
     let out: Arc<str> = if arabic(&t2) {
@@ -233,7 +315,7 @@ fn ready(t: &str) -> Arc<str> {
 
 /// Before a text is laid out.
 fn before(job: &mut LayoutJob) {
-    if !on() || TYPING.get() || job.text.is_empty() {
+    if !active() || TYPING.get() || job.text.is_empty() {
         return;
     }
     let mut text = String::with_capacity(job.text.len());
@@ -304,6 +386,10 @@ fn after(g: &mut Galley) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::Mutex;
+
+    /// The language is one for the whole player, and tests run side by side.
+    static ONE: Mutex<()> = Mutex::new(());
 
     fn tr(t: &str) -> String {
         find(t, 0).unwrap_or_default().replace([LEFT, END], "")
@@ -311,6 +397,8 @@ mod tests {
 
     #[test]
     fn sentences_numbers_and_parts() {
+        let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
+        NOW.store(AR, Relaxed);
         assert_eq!(tr("Continue"), "متابعة");
         assert_eq!(tr("Season 1, episode 3, 23 min left"), "الموسم 1، الحلقة 3، باقي 23 دقيقة");
         assert_eq!(tr("Moonfield, season 1"), "Moonfield، الموسم 1");
@@ -332,10 +420,42 @@ mod tests {
 
     #[test]
     fn every_form_can_be_filled() {
-        for l in include_str!("arabic.txt").lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
-            let (e, a) = l.split_once(" | ").unwrap_or_else(|| panic!("no translation: {l}"));
-            assert_eq!(e.matches('{').count(), a.matches('{').count(), "{l}");
-            assert!(!a.trim().is_empty(), "{l}");
+        let english = |text: &str| -> Vec<String> { text.lines().filter(|l| !l.starts_with(['#', '=']) && !l.trim().is_empty()).map(|l| l.split(" | ").next().unwrap_or("").trim().to_string()).collect() };
+        let all = english(LANGUAGES[AR].3);
+        for (code, _, _, text) in &LANGUAGES[1..] {
+            for l in text.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
+                if let Some(c) = l.strip_prefix('=') {
+                    assert!(c.split(" | ").skip(1).all(|f| f.contains("{n}")), "{code}: {l}");
+                    continue;
+                }
+                let (e, a) = l.split_once(" | ").unwrap_or_else(|| panic!("{code}: no translation: {l}"));
+                assert_eq!(e.matches('{').count(), a.matches('{').count(), "{code}: {l}");
+                assert!(!a.trim().is_empty(), "{code}: {l}");
+            }
+            let own = english(text);
+            let gone: Vec<&String> = all.iter().filter(|e| !own.contains(e)).collect();
+            assert!(gone.is_empty(), "{code} lacks {} lines, first {:?}", gone.len(), gone.first());
+            if *code != "ar" {
+                for what in ["episodes", "seasons", "extras", "min left", "films and episodes"] {
+                    assert!(text.lines().any(|l| l.starts_with(&format!("={what} |"))), "{code} lacks ={what}");
+                }
+            }
         }
+    }
+
+    #[test]
+    fn other_languages() {
+        let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
+        let at = |c: &str| NOW.store(LANGUAGES.iter().position(|l| l.0 == c).unwrap(), Relaxed);
+        at("ru");
+        assert!(count("1 episode").unwrap().starts_with("1 "));
+        assert_ne!(count("3 episodes"), count("5 episodes"), "few and many");
+        assert_eq!(count("21 episodes"), count("1 episode").map(|s| s.replacen('1', "21", 1)));
+        at("de");
+        assert!(!tr("Continue").is_empty());
+        assert!(tr("Season 1, episode 3, 23 min left").contains("23"));
+        at("ja");
+        assert!(!tr("Episodes").is_empty());
+        NOW.store(0, Relaxed);
     }
 }

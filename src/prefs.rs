@@ -312,14 +312,19 @@ fn content(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState, pipe:
 }
 
 /// Of the interface, each in itself.
-pub fn languages() -> [(&'static str, String); 3] {
-    [("", "Automatic".into()), ("en", crate::lang::literal("English")), ("ar", shown("\u{627}\u{644}\u{639}\u{631}\u{628}\u{64a}\u{629}").into_owned())]
+pub fn languages() -> Vec<(&'static str, String)> {
+    // Chinese, Japanese and Korean letters are drawn only while that language is chosen (see look.rs).
+    let own = crate::lang::LANGUAGES.iter().map(|l| {
+        let far = ["zh", "ja", "ko"].contains(&l.0) && crate::lang::code() != l.0;
+        (l.0, if l.0 == "ar" { shown(l.1).into_owned() } else { crate::lang::literal(if far { l.2 } else { l.1 }) })
+    });
+    std::iter::once(("", "Automatic".to_string())).chain(own).collect()
 }
 
 fn interface(ui: &mut Ui, r: &mut Rows, s: &mut Settings) {
     r.head("Look");
     // Can also be found by those who do not understand the rest.
-    let other = if crate::lang::on() { crate::lang::literal("Language") } else { shown("\u{627}\u{644}\u{644}\u{63a}\u{629}").into_owned() };
+    let other = if crate::lang::active() { crate::lang::literal("Language") } else { shown("\u{627}\u{644}\u{644}\u{63a}\u{629}").into_owned() };
     r.row(ui, "Language", &other, |ui| {
         let all = languages();
         let all: Vec<(String, &str)> = all.iter().map(|x| (x.0.to_string(), x.1.as_str())).collect();

@@ -1,0 +1,934 @@
+# The interface in Turkish: English | Turkish. {} stands for what changes; {0} {1} where the order differs.
+# Counted things: =what | one | other (Russian: one | few | many), {n} is the number.
+
+=episodes | {n} bölüm
+=seasons | {n} sezon
+=extras | {n} ekstra
+=min left | {n} dk kaldı
+=films and episodes | {n} film ve bölüm
+
+Media | Medya
+Playback | Oynatma
+Audio | Ses
+Video | Video
+Subtitles | Altyazılar
+Tools | Araçlar
+View | Görünüm
+Help | Yardım
+Open files... | Dosya aç...
+Open folder... | Klasör aç...
+Open network address... | Ağ adresi aç...
+Open recent | Son açılanlar
+Save playlist... | Oynatma listesini kaydet...
+Back to the start page | Başlangıç sayfasına dön
+Quit | Çık
+Play | Oynat
+Pause | Duraklat
+Stop | Durdur
+Previous | Önceki
+Next | Sonraki
+Jump forward | İleri atla
+Jump back | Geri atla
+From the beginning | Baştan
+Next frame | Sonraki kare
+Speed | Hız
+Faster | Daha hızlı
+Slower | Daha yavaş
+Chapters | Kısımlar
+Repeat | Tekrarla
+Nothing | Hiçbiri
+This file | Bu dosya
+The whole list | Tüm liste
+A part of the film begins here | Filmde bir aralık burada başlıyor
+The part ends here | Aralık burada bitiyor
+No part | Aralık yok
+Repeat from {} | {} noktasından tekrarla
+Repeating this part | Bu aralık tekrarlanıyor
+Series | Diziler
+Suggest the next episode | Sonraki bölümü öner
+Start it by itself | Kendiliğinden başlat
+Offer to skip the intro | Girişi atlamayı öner
+Skip it without asking | Sormadan atla
+Sound track | Ses parçası
+Play on | Şurada çal
+What Windows uses | Windows'un kullandığı
+{} is not connected; it is used again when it is back | {} bağlı değil; geri geldiğinde yeniden kullanılır
+Louder | Daha yüksek
+Quieter | Daha alçak
+Mute | Sessiz
+Volume levelling | Ses seviyesi dengeleme
+Equaliser | Ekolayzer
+Equaliser bands and delay... | Ekolayzer bantları ve gecikme...
+Full screen | Tam ekran
+Leave full screen | Tam ekrandan çık
+Small window on top | Üstte küçük pencere
+Small window | Küçük pencere
+Size and shape | Boyut ve şekil
+Upscaling | Ölçekleme
+Frame generation | Kare üretme
+Compare with the original | Orijinalle karşılaştır
+Automatic deinterlacing | Otomatik taramasızlaştırma
+Take a snapshot | Ekran görüntüsü al
+Use this moment as the library picture | Bu anı kütüphane resmi yap
+Add subtitle file... | Altyazı dosyası ekle...
+Second subtitles | İkinci altyazı
+Off | Kapalı
+On | Açık
+Automatic subtitles | Otomatik altyazı
+Automatic subtitles on | Otomatik altyazı açık
+Automatic subtitles off | Otomatik altyazı kapalı
+Size | Boyut
+Larger | Daha büyük
+Smaller | Daha küçük
+Normal | Normal
+Match to speech | Konuşmaya eşle
+Adjust timing | Zamanlamayı ayarla
+Files, look and lines | Dosyalar, görünüm ve satırlar
+Media information | Medya bilgisi
+Technology panel | Teknoloji paneli
+Statistics over the picture | Görüntü üzerinde istatistikler
+Xbox controller | Xbox kumandası
+Use a controller | Kumanda kullan
+Vibration | Titreşim
+Show what the buttons do | Düğmelerin ne yaptığını göster
+Open videos with a double click... | Videoları çift tıklamayla aç...
+Surround sound | Çevresel ses
+Headphones | Kulaklık
+Films with 5.1 or 7.1. Automatic uses your speakers, or places the sound around your head in headphones. | 5.1 veya 7.1 filmler. Otomatik, hoparlörlerinizi kullanır ya da kulaklıkta sesi başınızın çevresine yerleştirir.
+Active. The sound of this film is placed around your head. | Etkin. Bu filmin sesi başınızın çevresine yerleştiriliyor.
+Active on {} speakers | {} hoparlörde etkin
+This film has surround sound. It is mixed for two speakers. | Bu filmde çevresel ses var. İki hoparlör için miksleniyor.
+This film has stereo sound. It is played as it is. | Bu filmde stereo ses var. Olduğu gibi çalınıyor.
+Ready for headphones | Kulaklığa hazır
+Ready for {} speakers | {} hoparlöre hazır
+Your device has two speakers. Surround sound is mixed for them. | Cihazınızda iki hoparlör var. Çevresel ses onlar için miksleniyor.
+HDR | HDR
+HDR on HDR screens | HDR ekranlarda HDR
+HDR films keep their full brightness and colours when the screen shows HDR. | HDR filmler, ekran HDR gösterdiğinde tüm parlaklık ve renklerini korur.
+Off. HDR films are converted to standard colours. | Kapalı. HDR filmler standart renklere dönüştürülür.
+Active. The screen goes up to {} nits. | Etkin. Ekran {} nit'e kadar çıkıyor.
+Ready. HDR is on in Windows. | Hazır. Windows'ta HDR açık.
+Your screen can show HDR, but it is off in Windows. | Ekranınız HDR gösterebilir ama Windows'ta kapalı.
+Display settings... | Ekran ayarları...
+This screen does not show HDR. HDR films are converted to standard colours. | Bu ekran HDR göstermiyor. HDR filmler standart renklere dönüştürülür.
+This film is HDR. Switch HDR on in Windows to see it in full. | Bu film HDR. Tam görmek için Windows'ta HDR'yi açın.
+Cut out a clip | Klip kes
+Cut out clips | Klip kes
+Saves a part of the film as a video to send to others | Filmin bir kısmını başkalarına göndermek için video olarak kaydeder
+Begins here | Burada başlar
+Ends here | Burada biter
+The clip begins at the picture you see | Klip gördüğünüz karede başlar
+The clip ends at the picture you see | Klip gördüğünüz karede biter
+Play this part | Bu aralığı oynat
+Save clip | Klibi kaydet
+Show in folder | Klasörde göster
+Copy | Kopyala
+Then paste it into a chat or a folder | Sonra bir sohbete veya klasöre yapıştırın
+The clip is copied. Paste it with Ctrl+V. | Klip kopyalandı. Ctrl+V ile yapıştırın.
+With subtitles | Altyazılı
+Clips can only be cut from files on this computer | Klip yalnızca bu bilgisayardaki dosyalardan kesilebilir
+Clip saved: {} | Klip kaydedildi: {}
+The clip could not be made: {} | Klip oluşturulamadı: {}
+Clips | Klipler
+Subtitles in clips | Kliplerde altyazı
+As you see them while watching | İzlerken gördüğünüz gibi
+Folder of the clips | Kliplerin klasörü
+Sleep timer | Uyku zamanlayıcısı
+The film pauses by itself after a while, or ends with the episode | Film bir süre sonra ya da bölüm bitince kendiliğinden durur
+Then let the computer sleep | Sonra bilgisayarı uyut
+After half a minute in which you can say no | Hayır diyebileceğiniz yarım dakikadan sonra
+Sleep timer off | Uyku zamanlayıcısı kapalı
+Sleep timer: {} min | Uyku zamanlayıcısı: {} dk
+Sleep timer: until the end of this film | Uyku zamanlayıcısı: bu film bitene kadar
+Sleep timer: good night. Your place is remembered. | Uyku zamanlayıcısı: iyi geceler. Kaldığınız yer hatırlanıyor.
+{} min | {} dk
+Until the end | Sonuna kadar
+Until the end of this film | Bu film bitene kadar
+Pauses in {} | {} sonra duraklar
+The film pauses in {} s | Film {} sn sonra duraklar
+The computer goes to sleep in {} s | Bilgisayar {} sn sonra uyur
+15 more minutes | 15 dakika daha
+Stay awake | Uyanık kal
+Features | Özellikler
+Features... | Özellikler...
+Every switch on one page | Tüm anahtarlar tek sayfada
+Every switch on one page. Changes take effect at once. | Tüm anahtarlar tek sayfada. Değişiklikler hemen geçerli olur.
+Button for this box | Bu pencere için düğme
+Beside the settings. Without it the box is in the Tools menu. | Ayarların yanında. Olmadan pencere Araçlar menüsündedir.
+Button for the box of features | Özellikler penceresi için düğme
+Also in the bar below the film. Without it the box is in the Tools menu. | Filmin altındaki çubukta da. Olmadan pencere Araçlar menüsündedir.
+Preferences... | Tercihler...
+Playlist | Oynatma listesi
+Episodes | Bölümler
+Library on the start page | Başlangıç sayfasında kütüphane
+Moving previews on the start page | Başlangıç sayfasında hareketli önizlemeler
+Pictures above the time bar | Zaman çubuğunun üstünde resimler
+Chapter marks on the time bar | Zaman çubuğunda kısım işaretleri
+Title when paused | Duraklatınca başlık
+Keys of the keyboard | Klavye tuşları
+Buttons of the controller | Kumanda düğmeleri
+About | Hakkında
+Play / pause | Oynat / duraklat
+Volume. Above 100% makes quiet films louder. | Ses düzeyi. %100'ün üstü sessiz filmleri yükseltir.
+Preferences | Tercihler
+Technology | Teknoloji
+Upscaling and frame generation | Ölçekleme ve kare üretme
+Files, look, lines and timing of subtitles | Altyazıların dosyaları, görünümü, satırları ve zamanlaması
+All episodes of this series | Bu dizinin tüm bölümleri
+Home | Ana sayfa
+Back to the start page. Your place is remembered. | Başlangıç sayfasına dön. Kaldığınız yer hatırlanıyor.
+Close | Kapat
+Close ({}) | Kapat ({})
+Close the film | Filmi kapat
+Back to the large window | Büyük pencereye dön
+Original | Orijinal
+Enhanced | İyileştirilmiş
+Opening {} | {} açılıyor
+Skip intro | Girişi atla
+Enter | Enter
+Up next | Sıradaki
+Starts in {} s | {} sn sonra başlar
+Play now | Şimdi oynat
+Stay here | Burada kal
+Open or drop files to fill the list. | Listeyi doldurmak için dosya açın veya bırakın.
+watched | izlendi
+{} of {}, {} min left | {} / {}, {} dk kaldı
+Season {n}, episode {n}: {} | Sezon {}, bölüm {}: {}
+Episode {n}: {} | Bölüm {}: {}
+{}: {} | {}: {}
+Fill the screen | Ekranı doldur
+No black bars: what does not fit is cut off at the edges. | Siyah bant yok: sığmayan kısım kenarlardan kesilir.
+Stretch to the screen | Ekrana uzat
+Nothing is cut off, but people get wider. | Hiçbir şey kesilmez ama insanlar genişler.
+Shape | Şekil
+Back to the whole picture | Tüm görüntüye dön
+Remembered for {} | {} için hatırlandı
+As the film is | Filmdeki gibi
+whole picture | tüm görüntü
+fills the screen | ekranı dolduruyor
+stretched | uzatılmış
+Picture: {} | Görüntü: {}
+Restoration | Onarım
+Colour | Renk
+Status | Durum
+GPU load | GPU yükü
+Enhances the picture when it is enlarged. | Görüntü büyütüldüğünde onu iyileştirir.
+Off. The picture is only fitted to the window. | Kapalı. Görüntü yalnızca pencereye sığdırılır.
+AI-enhanced | Yapay zekâyla iyileştirilmiş
+Standard scaling | Standart ölçekleme
+AI model that reconstructs detail, sharpens edges and reduces compression artefacts. | Ayrıntıları yeniden oluşturan, kenarları keskinleştiren ve sıkıştırma kusurlarını azaltan yapay zekâ modeli.
+AI upscaling provided by the graphics driver. | Grafik sürücüsünün sağladığı yapay zekâ ölçekleme.
+Films and series | Filmler ve diziler
+NVIDIA's counterpart to DLSS for video. DLSS itself relies on motion and depth data that only games provide. | NVIDIA'nın video için DLSS karşılığı. DLSS'nin kendisi yalnızca oyunların sağladığı hareket ve derinlik verilerine dayanır.
+Convolutional neural network trained on anime. Restores crisp, clean line art. | Anime üzerinde eğitilmiş evrişimli sinir ağı. Keskin, temiz çizgileri geri getirir.
+Anime and cartoons | Anime ve çizgi film
+Edge-adaptive spatial upscaling with contrast-adaptive sharpening. | Kenara uyumlu uzamsal ölçekleme ve kontrasta uyumlu keskinleştirme.
+All content | Tüm içerik
+Directional scaling with adaptive sharpening for a more pronounced, crisper image. | Daha belirgin ve keskin bir görüntü için uyarlanabilir keskinleştirmeli yönlü ölçekleme.
+Soft sources | Yumuşak kaynaklar
+High-precision resampling that stays faithful to the source, with no added sharpening. | Kaynağa sadık, ek keskinleştirme olmadan yüksek hassasiyetli yeniden örnekleme.
+Accurate to the source | Kaynağa sadık
+Basic linear interpolation with minimal processing and a softer image. | En az işlemle, daha yumuşak görüntü veren temel doğrusal enterpolasyon.
+Maximum efficiency | En yüksek verim
+Sharpness | Keskinlik
+The GPU cannot sustain this mode at the current size. AMD FSR 1 is in use. | GPU bu modu mevcut boyutta sürdüremiyor. AMD FSR 1 kullanılıyor.
+The GPU cannot sustain this mode together with frame generation. AMD FSR 1 is in use. Lower the output rate or turn frame generation off. | GPU bu modu kare üretmeyle birlikte sürdüremiyor. AMD FSR 1 kullanılıyor. Çıkış hızını düşürün veya kare üretmeyi kapatın.
+Try again | Tekrar dene
+Original on the left, enhanced on the right. Drag the divider on the picture. | Solda orijinal, sağda iyileştirilmiş. Görüntü üzerindeki ayırıcıyı sürükleyin.
+Position | Konum
+Plays the original frames at their original rate. | Orijinal kareleri orijinal hızlarında oynatır.
+Tracks motion on dedicated hardware in the GPU and generates new frames along it. | Hareketi GPU'daki özel donanımla izler ve onun boyunca yeni kareler üretir.
+DLSS 3 Frame Generation uses the same optical-flow hardware in games. | DLSS 3 Frame Generation oyunlarda aynı optik akış donanımını kullanır.
+Motion Interpolation | Hareket enterpolasyonu
+Estimates motion with compute shaders and generates new frames along it. | Hareketi hesaplama gölgelendiricileriyle tahmin eder ve onun boyunca yeni kareler üretir.
+All GPUs | Tüm GPU'lar
+Frame Blending | Kare harmanlama
+Cross-fades between consecutive frames. Fast motion may show ghosting. | Ardışık kareler arasında geçiş yapar. Hızlı harekette hayalet görüntü olabilir.
+Output frame rate | Çıkış kare hızı
+Match display | Ekrana uy
+{} fps source  →  {} fps on a {} Hz display | {} fps kaynak  →  {} Hz ekranda {} fps
+The source already matches the display. No frames are generated. | Kaynak zaten ekranla uyumlu. Kare üretilmiyor.
+Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | Duraklatıldı: GPU bu ayarları sürdüremiyor. Daha hafif bir ölçekleme, daha düşük çıkış hızı veya daha küçük bir pencere seçin.
+Noise reduction | Gürültü azaltma
+Reduces film grain and compression noise. | Film grenini ve sıkıştırma gürültüsünü azaltır.
+Debanding | Bant giderme
+Smooths visible steps in skies and dark gradients. | Gökyüzünde ve koyu geçişlerde görünen basamakları yumuşatır.
+Sharpening | Keskinleştirme
+Enhances fine detail and edges. | İnce ayrıntıları ve kenarları belirginleştirir.
+Removes comb lines from interlaced TV and DVD recordings. | Taramalı TV ve DVD kayıtlarındaki tarak çizgilerini giderir.
+Light preset | Işık ön ayarı
+Reset | Sıfırla
+Brightness | Parlaklık
+Contrast | Kontrast
+Saturation | Doygunluk
+Gamma | Gama
+Hue | Ton
+HDR tone mapping | HDR ton eşleme
+Maps HDR video to the range of a standard display. | HDR videoyu standart bir ekranın aralığına uyarlar.
+Peak brightness | En yüksek parlaklık
+Balances quiet dialogue and loud scenes. | Sessiz diyaloglarla gürültülü sahneleri dengeler.
+Audio delay | Ses gecikmesi
+Ten bands with presets. | Ön ayarlı on bant.
+Flat | Düz
+Bass | Bas
+Voice | Vokal
+Rock | Rock
+Night | Gece
+Preamp | Ön yükseltici
+{n} kHz | {} kHz
+{n} Hz | {} Hz
+Show over the video | Videonun üzerinde göster
+Keeps these figures on the picture. | Bu değerleri görüntüde tutar.
+Active | Etkin
+Active  ·  motion field {} | Etkin  ·  hareket alanı {}
+Active  ·  {}  →  {} | Etkin  ·  {}  →  {}
+{}  ·  {}  →  {} | {}  ·  {}  →  {}
+Not needed at this size  ·  {} shown at {} | Bu boyutta gerekmiyor  ·  {}, {} olarak gösteriliyor
+Used instead of the AI upscaler: {} | Yapay zekâ ölçekleme yerine kullanılan: {}
+the graphics driver stopped responding | grafik sürücüsü yanıt vermeyi bıraktı
+this GPU does not support it | bu GPU desteklemiyor
+HDR video is not supported | HDR video desteklenmiyor
+rotated video is not supported | döndürülmüş video desteklenmiyor
+interlaced video is not supported | taramalı video desteklenmiyor
+{} is not being applied by the driver. Turn on "RTX video enhancement > Super resolution" in the NVIDIA app. | {} sürücü tarafından uygulanmıyor. NVIDIA uygulamasında "RTX video iyileştirme > Süper çözünürlük" seçeneğini açın.
+{}: checking... | {}: denetleniyor...
+Motion Interpolation in use: NVIDIA Optical Flow is unavailable ({}) | Hareket enterpolasyonu kullanılıyor: NVIDIA Optical Flow kullanılamıyor ({})
+Driver super resolution (not available on this GPU) | Sürücü süper çözünürlüğü (bu GPU'da yok)
+Open network address | Ağ adresi aç
+The address of a video or a live stream | Bir videonun veya canlı yayının adresi
+Nothing is playing. | Hiçbir şey oynatılmıyor.
+Title | Başlık
+Container | Kapsayıcı
+Length | Süre
+Encoder | Kodlayıcı
+Audio {n} | Ses {}
+Subtitle {n} | Altyazı {}
+Chapter {n} | Kısım {}
+Oxide Video Player 0.1, written in Rust. | Oxide Video Player 0.1, Rust ile yazıldı.
+Decoding by FFmpeg (LGPL). | Kod çözme FFmpeg ile (LGPL).
+Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | AMD FSR 1, NVIDIA Image Scaling ve Anime4K (MIT) içerir.
+Interface | Arayüz
+How the player looks and what it shows | Oynatıcının görünümü ve gösterdikleri
+Going on, skipping and jumping | Devam etme, atlama ve sıçrama
+Where the sound goes and how it is balanced | Sesin nereye gittiği ve nasıl dengelendiği
+Upscaling, frame generation, restoration and colour | Ölçekleme, kare üretme, onarım ve renk
+Finding, timing and the usual look | Bulma, zamanlama ve olağan görünüm
+Hotkeys | Kısayol tuşları
+What every key does | Her tuşun yaptığı
+Controller | Kumanda
+Files | Dosyalar
+Library, double click and what is kept | Kütüphane, çift tıklama ve saklananlar
+Save | Kaydet
+Cancel | İptal
+Undoes everything changed since this window was opened | Bu pencere açıldığından beri değişen her şeyi geri alır
+Reset interface | Arayüzü sıfırla
+Reset playback | Oynatmayı sıfırla
+Reset audio | Sesi sıfırla
+Reset video | Videoyu sıfırla
+Reset subtitles | Altyazıları sıfırla
+Reset hotkeys | Kısayolları sıfırla
+Reset controller | Kumandayı sıfırla
+Reset files | Dosyaları sıfırla
+Really reset everything? | Gerçekten her şey sıfırlansın mı?
+Reset all | Tümünü sıfırla
+Your library, names, pictures and watch history stay. | Kütüphaneniz, adlar, resimler ve izleme geçmişi kalır.
+Search settings | Ayarlarda ara
+Search | Ara
+Settings with "{}" | "{}" içeren ayarlar
+Nothing is called that. Try another word. | Bu adda bir şey yok. Başka bir kelime deneyin.
+{}  ›  {} | {}  ›  {}
+Look | Görünüş
+Language | Dil
+Menus, texts and the direction they are read in | Menüler, metinler ve okunma yönü
+Automatic | Otomatik
+Size of menus and text | Menü ve metin boyutu
+Larger is easier to read from the couch | Büyük olan koltuktan daha kolay okunur
+Shows a moment before you go there | Oraya gitmeden önce bir anı gösterir
+Small lines where chapters begin | Kısımların başladığı yerde küçük çizgiler
+Show the title when paused | Duraklatınca başlığı göster
+Series, episode and time left after a few seconds | Birkaç saniye sonra dizi, bölüm ve kalan süre
+Frame rate, decoding and skipped frames | Kare hızı, kod çözme ve atlanan kareler
+Start page | Başlangıç sayfası
+Large scene of the last film | Son filmden büyük sahne
+Where you stopped, with the button to go on | Kaldığınız yer, devam düğmesiyle
+Library | Kütüphane
+All series and films of your folders | Klasörlerinizdeki tüm diziler ve filmler
+Moving previews | Hareketli önizlemeler
+Cards grow and play scenes you have already seen | Kartlar büyür ve daha önce izlediğiniz sahneleri oynatır
+Window | Pencere
+Start films in full screen | Filmleri tam ekran başlat
+Pause when minimised | Küçültülünce duraklat
+Goes on when the window is back | Pencere geri gelince devam eder
+Open everything in this window | Her şeyi bu pencerede aç
+Files opened from a folder go to the player that is already open | Bir klasörden açılan dosyalar zaten açık olan oynatıcıya gider
+Stay ready after closing | Kapattıktan sonra hazır kal
+The closed window opens again at once. Quit always ends the player. | Kapatılan pencere hemen yeniden açılır. Çık her zaman oynatıcıyı kapatır.
+Near the end of an episode | Bölüm sonuna doğru
+When this one ends, unless you say no | Bu bitince, siz hayır demezseniz
+Suggest it before the end | Bitmeden önce öner
+Where the closing credits are not marked | Kapanış jeneriğinin işaretli olmadığı yerde
+Found by comparing the sound of two episodes | İki bölümün sesi karşılaştırılarak bulunur
+Jumps | Atlamalar
+Jump | Atlama
+Left and Right, and the cross of the controller | Sol ve Sağ, ayrıca kumandanın yön tuşları
+Short jump | Kısa atlama
+With Shift | Shift ile
+Long jump | Uzun atlama
+With Ctrl | Ctrl ile
+When a film ends | Film bitince
+No | Hayır
+Memory | Hafıza
+Remember what I watch | İzlediklerimi hatırla
+To go on where you stopped. Kept only on this computer. | Kaldığınız yerden devam etmek için. Yalnızca bu bilgisayarda saklanır.
+Output | Çıkış
+Device | Cihaz
+When it is unplugged, Windows' choice stands in | Çıkarıldığında Windows'un seçimi devreye girer
+Volume | Ses düzeyi
+Above 100% makes quiet films louder | %100'ün üstü sessiz filmleri yükseltir
+Balance | Denge
+Balances quiet dialogue and loud scenes | Sessiz diyaloglarla gürültülü sahneleri dengeler
+Delay | Gecikme
+When sound and picture do not fit | Ses ve görüntü uyuşmadığında
+Ten bands, with presets | On bant, ön ayarlarla
+Bands | Bantlar
+Picture quality | Görüntü kalitesi
+Decoding | Kod çözme
+Decode on the graphics card | Ekran kartında kod çöz
+Off only when a file shows faults | Yalnızca bir dosya hata gösterirse kapatın
+Width | Genişlik
+Of the window above all others | Diğer her şeyin üstündeki pencerenin
+Snapshots | Ekran görüntüleri
+Folder | Klasör
+Choose... | Seç...
+Usual | Olağan
+Finding them | Bulma
+From next to the film, inside it, the desktop and the downloads | Filmin yanında, içinde, masaüstünde ve indirilenlerde
+First choice | İlk tercih
+Others follow when there are none in it | İçinde yoksa diğerleri gelir
+Look inside zip files | Zip dosyalarının içine bak
+Also rar and 7z | rar ve 7z de
+Films and special episodes | Filmler ve özel bölümler
+Not only numbered episodes | Yalnızca numaralı bölümler değil
+Time them by the speech | Konuşmaya göre zamanla
+Every episode on its own | Her bölüm ayrı ayrı
+Usual look | Olağan görünüm
+{} has a look of its own | {} kendine ait bir görünüme sahip
+What you set here does not show there | Burada ayarladığınız orada görünmez
+Use the usual look | Olağan görünümü kullan
+Font | Yazı tipi
+For everything without a look of its own | Kendi görünümü olmayan her şey için
+Height | Yükseklik
+0 at the bottom, 1 at the top | 0 altta, 1 üstte
+Outline | Kontur
+Shadow | Gölge
+Background | Arka plan
+A dark box behind the text | Metnin arkasında koyu bir kutu
+Colours | Renkler
+Text and outline | Metin ve kontur
+Text | Metin
+Bold | Kalın
+Anime and films for the deaf | Anime ve işitme engelliler için filmler
+Use the file's own styling | Dosyanın kendi stilini kullan
+Fonts and colours set by the subtitle itself | Altyazının kendisinin belirlediği yazı tipleri ve renkler
+Signs and effects | Tabelalar ve efektler
+Text that moves, turns, fades or is drawn | Hareket eden, dönen, solan veya çizilen metin
+Hide [sounds] and speaker names | [Sesleri] ve konuşan adlarını gizle
+The key it had from the start | Başından beri olan tuş
+Press a key... | Bir tuşa basın...
+none | yok
+Click, then press the new key. Esc: leave it. Delete: no key. | Tıklayın, sonra yeni tuşa basın. Esc: bırak. Delete: tuş yok.
+Ctrl with C, X or V is for copying. Choose another key. | C, X veya V ile Ctrl kopyalamak içindir. Başka bir tuş seçin.
+"{}" has no key now | "{}" artık tuşsuz
+{} is now "{}". It no longer does "{}". | {} artık "{}". Artık "{}" yapmıyor.
+{} is now "{}" | {} artık "{}"
+{} is connected | {} bağlandı
+None is connected. It is found by itself, by cable or wireless. | Hiçbiri bağlı değil. Kablolu ya da kablosuz, kendiliğinden bulunur.
+Switched off | Kapalı
+Small ticks while moving and at chapters | Hareket ederken ve kısımlarda küçük titreşimler
+In the bar at the bottom | Alttaki çubukta
+All buttons | Tüm düğmeler
+A picture of the controller that lights up with every button | Her düğmeyle yanan bir kumanda resmi
+Show | Göster
+Library folders | Kütüphane klasörleri
+Not connected | Bağlı değil
+Remove | Kaldır
+The files stay where they are | Dosyalar oldukları yerde kalır
+Add folders | Klasör ekle
+Everything in them appears in the library | İçlerindeki her şey kütüphanede görünür
+Windows | Windows
+Open videos with a double click | Videoları çift tıklamayla aç
+Known to Windows. Pick Oxide Video Player there for every kind of file. | Windows tarafından biliniyor. Orada her dosya türü için Oxide Video Player'ı seçin.
+Windows asks you to pick the player yourself, once | Windows oynatıcıyı bir kez kendiniz seçmenizi ister
+Choose again... | Yeniden seç...
+Set up... | Kur...
+Take it back | Geri al
+Kept on this computer | Bu bilgisayarda saklanır
+Watch history | İzleme geçmişi
+Really clear it? | Gerçekten temizlensin mi?
+Clear | Temizle
+Forgets where you stopped in every film. Cancel does not bring it back. | Her filmde kaldığınız yeri unutur. İptal geri getirmez.
+Folder of the player | Oynatıcının klasörü
+Open | Aç
+Sound | Ses
+Picture | Görüntü
+Player | Oynatıcı
+Play and pause | Oynat ve duraklat
+Previous episode or file | Önceki bölüm veya dosya
+Next episode or file | Sonraki bölüm veya dosya
+Short jump back | Kısa geri atlama
+Short jump forward | Kısa ileri atlama
+Long jump back | Uzun geri atlama
+Long jump forward | Uzun ileri atlama
+Normal speed | Normal hız
+Repeat: off, file, list | Tekrar: kapalı, dosya, liste
+Show the time | Saati göster
+Next sound track | Sonraki ses parçası
+Sound earlier | Ses daha erken
+Sound later | Ses daha geç
+Shape of the picture | Görüntünün şekli
+Enlarge the picture | Görüntüyü büyüt
+Next subtitles | Sonraki altyazı
+Subtitles earlier | Altyazı daha erken
+Subtitles later | Altyazı daha geç
+Larger subtitles | Daha büyük altyazı
+Smaller subtitles | Daha küçük altyazı
+Normal size of subtitles | Normal altyazı boyutu
+Line before | Önceki satır
+Line after | Sonraki satır
+Subtitle panel | Altyazı paneli
+Timing of subtitles | Altyazı zamanlaması
+Open files | Dosya aç
+Open a folder | Klasör aç
+Open a network address | Ağ adresi aç
+Appearance | Görünüm
+Lines | Satırlar
+Larger subtitles (Ctrl and +, or Ctrl and the wheel over the picture) | Daha büyük altyazı (Ctrl ve +, ya da görüntü üzerinde Ctrl ve tekerlek)
+Back to the normal size (Ctrl+0) | Normal boyuta dön (Ctrl+0)
+Smaller subtitles (Ctrl and -) | Daha küçük altyazı (Ctrl ve -)
+{} (in the film) | {} (filmin içinde)
+On: every film and next episode gets its subtitles by itself, from next to the film, inside it, the desktop or the downloads. | Açık: her film ve sonraki bölüm altyazısını kendiliğinden alır; filmin yanından, içinden, masaüstünden veya indirilenlerden.
+Off: films start without subtitles and you choose them yourself. | Kapalı: filmler altyazısız başlar ve onları siz seçersiniz.
+Finds subtitles in zip, rar and 7z files on the desktop and in the downloads, without unpacking them yourself. | Masaüstündeki ve indirilenlerdeki zip, rar ve 7z dosyalarında altyazı bulur, siz açmanız gerekmeden.
+Also looks for subtitles of films, OVAs and specials among the downloads. | İndirilenlerde filmler, OVA'lar ve özel bölümler için de altyazı arar.
+Check the timing of each episode | Her bölümün zamanlamasını denetle
+Times the subtitles of every episode by the sound you hear, also those inside the film. What you set by hand is left alone. | Her bölümün altyazısını duyduğunuz sese göre zamanlar, filmin içindekiler dahil. Elle ayarladıklarınıza dokunulmaz.
+Play something to choose its subtitles. | Altyazısını seçmek için bir şey oynatın.
+Second subtitles, at the top | İkinci altyazı, üstte
+None were found inside the film, next to it, on the desktop or in the downloads. | Filmin içinde, yanında, masaüstünde veya indirilenlerde hiç bulunamadı.
+Add a subtitle file... | Altyazı dosyası ekle...
+Or drop it on the window. The same folder is searched for the other episodes too. | Ya da pencereye bırakın. Aynı klasörde diğer bölümler için de aranır.
+Show the timing strip (Ctrl+D) | Zamanlama şeridini göster (Ctrl+D)
+Text encoding | Metin kodlaması
+Arabic (1256) | Arapça (1256)
+Western (1252) | Batı (1252)
+Cyrillic (1251) | Kiril (1251)
+Turkish (1254) | Türkçe (1254)
+Save corrected file... | Düzeltilmiş dosyayı kaydet...
+Writes an .srt with the timing you set, for use elsewhere. | Başka yerde kullanmak için ayarladığınız zamanlamayla bir .srt yazar.
+Remembered for every episode of {} | {} dizisinin her bölümü için hatırlandı
+Your font and colours now replace those of the file | Yazı tipiniz ve renkleriniz artık dosyanınkilerin yerine geçiyor
+Fonts and colours set by the subtitle itself, as in anime. Signs keep their place either way. | Animedeki gibi altyazının kendisinin belirlediği yazı tipleri ve renkler. Tabelalar her iki durumda da yerini korur.
+Signs and effects of anime subtitles | Anime altyazılarının tabelaları ve efektleri
+Text that moves, turns, fades or is drawn, exactly as its makers meant it. It keeps its own size and font. | Hareket eden, dönen, solan veya çizilen metin, tam yapımcılarının istediği gibi. Kendi boyutunu ve yazı tipini korur.
+Use for everything | Her şey için kullan
+Makes this the look of all films and series. | Bunu tüm film ve dizilerin görünümü yapar.
+Reading... | Okunuyor...
+Switch subtitles on to list their lines. | Satırlarını listelemek için altyazıları açın.
+Search the dialogue | Diyaloglarda ara
+Subtitle timing | Altyazı zamanlaması
+Earlier | Daha erken
+Later | Daha geç
+Minus: earlier. Plus: later. Drag, or click to type. | Eksi: daha erken. Artı: daha geç. Sürükleyin veya yazmak için tıklayın.
+Line starts now | Satır şimdi başlıyor
+Press at the moment you hear the picked line, or the nearest one. | Seçili satırı veya en yakınını duyduğunuz anda basın.
+Finds the timing from the sound that is playing. After that every episode is timed by itself again. | Zamanlamayı çalan sesten bulur. Ardından her bölüm yeniden kendiliğinden zamanlanır.
+Undo | Geri al
+Zero | Sıfır
+Back 3 s | 3 sn geri
+Hear the last seconds again | Son saniyeleri yeniden dinle
+Listening to the film... | Film dinleniyor...
+Reading the subtitles... | Altyazılar okunuyor...
+Switch subtitles on first (Subtitles menu). | Önce altyazıları açın (Altyazılar menüsü).
+fits here | burada uyuyor
+Timing: | Zamanlama:
+The player listens and times every episode by itself. | Oynatıcı dinler ve her bölümü kendiliğinden zamanlar.
+Mine, all episodes | Benimki, tüm bölümler
+Mine | Benimki
+Mine, this episode | Benimki, bu bölüm
+The timing you set. Every episode opens with it and nothing changes it. | Ayarladığınız zamanlama. Her bölüm onunla açılır ve hiçbir şey onu değiştirmez.
+For an episode that differs. What you change now leaves the other episodes alone. | Farklı bir bölüm için. Şimdi değiştirdikleriniz diğer bölümlere dokunmaz.
+saved | kaydedildi
+matched to the speech | konuşmaya eşlendi
+the speech is unclear here, please check | konuşma burada net değil, lütfen kontrol edin
+listening... | dinleniyor...
+For subtitles that fit at the start but are seconds off by the end. Two steps correct everything in between. | Başta uyan ama sonda saniyelerce kayan altyazılar için. İki adım aradaki her şeyi düzeltir.
+Gets worse over time? Fix it... | Zamanla kötüleşiyor mu? Düzelt...
+speed {n} | hız {}
+The subtitles run at another speed than their file, to correct drift. Zero removes it. | Altyazılar kaymayı düzeltmek için dosyalarından farklı bir hızda akar. Sıfır bunu kaldırır.
+drag the lines, scroll to zoom | satırları sürükleyin, yakınlaştırmak için kaydırın
+Step 1 of 2 | Adım 1 / 2
+Step 2 of 2 | Adım 2 / 2
+Near the start, drag the line until it fits the voice. | Başa yakın, çizgiyi sese uyana kadar sürükleyin.
+Go to the start | Başa git
+It fits here | Burada uyuyor
+The start is fixed. Now go to a scene near the end. | Başlangıç sabitlendi. Şimdi sona yakın bir sahneye gidin.
+Go near the end | Sona yakın git
+Drag the line until it fits the voice here too. | Çizgiyi burada da sese uyana kadar sürükleyin.
+Done | Bitti
+Corrected from start to end, and saved | Baştan sona düzeltildi ve kaydedildi
+Nothing was changed | Hiçbir şey değişmedi
+Returns to the timing from before | Önceki zamanlamaya döner
+Add your series and films | Dizilerinizi ve filmlerinizi ekleyin
+Pick their folders. Everything in them appears here, with pictures, seasons and episodes. | Klasörlerini seçin. İçlerindeki her şey resimler, sezonlar ve bölümlerle burada görünür.
+Drop a video here | Bir videoyu buraya bırakın
+Or open one from a folder. | Ya da bir klasörden açın.
+Open one file | Bir dosya aç
+You can also drop a video anywhere in this window. | Bu pencerenin herhangi bir yerine de video bırakabilirsiniz.
+Open file | Dosya aç
+{} was removed | {} kaldırıldı
+Bring it back | Geri getir
+Continue watching | İzlemeye devam et
+Show fewer | Daha az göster
+Show all {} | {} öğenin tümünü göster
+Or drop it anywhere on the window | Ya da pencerenin herhangi bir yerine bırakın
+Next episode | Sonraki bölüm
+Continue | Devam et
+Remove from this page | Bu sayfadan kaldır
+Remove from this list | Bu listeden kaldır
+Play an episode to see the rest of its series here. | Dizinin geri kalanını burada görmek için bir bölüm oynatın.
+No numbered episodes were found next to this file. | Bu dosyanın yanında numaralı bölüm bulunamadı.
+Next: {} | Sıradaki: {}
+Season {n} | Sezon {}
+season {n} | sezon {}
+Episode {n} | Bölüm {}
+episode {n} | bölüm {}
+Finished | Bitti
+This film is not in the library. Add its folder on the start page first. | Bu film kütüphanede değil. Önce klasörünü başlangıç sayfasında ekleyin.
+This is now the picture of {} | Bu artık {} resmi
+Films and extras | Filmler ve ekstralar
+Other episodes | Diğer bölümler
+Film | Film
+Film, watched | Film, izlendi
+Film {n} | Film {}
+Special | Özel
+Special {n} | Özel {}
+Recap | Özet
+Recap {n} | Özet {}
+film {n} | film {}
+special {n} | özel {}
+Take this folder out of the library. The files stay where they are. | Bu klasörü kütüphaneden çıkar. Dosyalar oldukları yerde kalır.
+(not connected) | (bağlı değil)
+Add folders... | Klasör ekle...
+Look for new files now | Şimdi yeni dosya ara
+Switch the library off | Kütüphaneyi kapat
+Back on again in the View menu. | Görünüm menüsünden yeniden açılır.
+Folders | Klasörler
+Pick the folders that hold your series and films, once. All of them then appear here with pictures, seasons and episodes. | Dizilerinizin ve filmlerinizin bulunduğu klasörleri bir kez seçin. Hepsi burada resimler, sezonlar ve bölümlerle görünür.
+No series or films were found in these folders. | Bu klasörlerde dizi veya film bulunamadı.
+Nothing with that name. | Bu adda bir şey yok.
+Rename... | Yeniden adlandır...
+Choose picture... | Resim seç...
+Mark everything as watched | Her şeyi izlendi olarak işaretle
+Mark everything as not watched | Her şeyi izlenmedi olarak işaretle
+Mark season as watched | Sezonu izlendi olarak işaretle
+Mark season as not watched | Sezonu izlenmedi olarak işaretle
+Mark extras as watched | Ekstraları izlendi olarak işaretle
+Mark extras as not watched | Ekstraları izlenmedi olarak işaretle
+Mark as watched | İzlendi olarak işaretle
+Mark as not watched | İzlenmedi olarak işaretle
+Mark everything up to here as watched | Buraya kadar her şeyi izlendi olarak işaretle
+Marked as watched | İzlendi olarak işaretlendi
+Marked as not watched | İzlenmedi olarak işaretlendi
+{} marked as watched | {} izlendi olarak işaretlendi
+{} marked as not watched | {} izlenmedi olarak işaretlendi
+Name of the film | Filmin adı
+Name of the series | Dizinin adı
+Empty: the name from the files | Boş: dosyalardaki ad
+Only the name shown in the player changes. The files keep theirs. | Yalnızca oynatıcıda gösterilen ad değişir. Dosyalar kendi adlarını korur.
+Name from the files | Dosyalardaki ad
+Picture for {} | {} için resim
+Episode before | Önceki bölüm
+Other moments | Diğer anlar
+From a file... | Bir dosyadan...
+Back to the picture the player picks by itself. | Oynatıcının kendi seçtiği resme döner.
+Back to the library | Kütüphaneye dön
+Choose picture | Resim seç
+Pick a moment of any episode, or a picture file. | Herhangi bir bölümden bir an veya bir resim dosyası seçin.
+Rename | Yeniden adlandır
+Give the series the name you like, also in Arabic. | Diziye istediğiniz adı verin, herhangi bir dilde.
+Play {} | {} oynat
+Continue {} | {} devam et
+Play next: {} | Sıradaki: {}
+Watch again: {} | Yeniden izle: {}
+{n} watched | {} izlendi
+For what you have seen elsewhere. Single episodes have a tick of their own under the mouse. | Başka yerde izledikleriniz için. Tek tek bölümlerin fare altında kendi işareti var.
+Muted | Sessiz
+Sound on | Ses açık
+Original on the left, enhanced on the right. The right stick moves the line. | Solda orijinal, sağda iyileştirilmiş. Sağ çubuk çizgiyi hareket ettirir.
+Comparison off | Karşılaştırma kapalı
+Subtitles off | Altyazı kapalı
+Subtitles: {} | Altyazı: {}
+No subtitles found | Altyazı bulunamadı
+{} of {}, ends at {} | {} / {}, bitiş {}
+Subtitle size | Altyazı boyutu
+Subtitle timing | Altyazı zamanlaması
+Automatic ({}) | Otomatik ({})
+Picture size | Görüntü boyutu
+Skip intros by itself | Girişleri kendiliğinden atla
+Go on to the next episode | Sonraki bölüme geç
+More about subtitles | Altyazılar hakkında daha fazla
+More about the picture | Görüntü hakkında daha fazla
+All episodes | Tüm bölümler
+Button hints | Düğme ipuçları
+What the buttons do | Düğmelerin yaptıkları
+All preferences | Tüm tercihler
+Leave the film | Filmden çık
+Quit the player | Oynatıcıdan çık
+What is this | Bu nedir
+Go there | Oraya git
+Never mind | Boş ver
+Leave | Çık
+Menu | Menü
+Choose | Seç
+Back | Geri
+Watched | İzlendi
+Options | Seçenekler
+Season | Sezon
+Page | Sayfa
+Quick menu | Hızlı menü
+Change | Değiştir
+Try the buttons: they light up here. | Düğmeleri deneyin: burada yanarlar.
+Back to the series | Diziye dön
+Subtitles on and off | Altyazıyı aç ve kapat
+Skip the intro, play the next episode | Girişi atla, sonraki bölümü oynat
+Wind: the harder, the faster | Sar: ne kadar sert, o kadar hızlı
+Left stick | Sol çubuk
+Right stick | Sağ çubuk
+Wind gently | Yavaşça sar
+Jump; up and down: volume | Atla; yukarı ve aşağı: ses düzeyi
+Next episode; LB: the one before | Sonraki bölüm; LB: öncekisi
+Compare with the original picture | Orijinal görüntüyle karşılaştır
+Move; the left stick too | Hareket et; sol çubuk da
+Options, or mark as watched | Seçenekler veya izlendi olarak işaretle
+Continue where you stopped | Kaldığın yerden devam et
+Next season; LB: the one before | Sonraki sezon; LB: öncekisi
+Leaf through long lists | Uzun listelerde sayfa çevir
+Pointer, like a mouse; press to click | Fare gibi işaretçi; tıklamak için basın
+Quick menu, everywhere | Hızlı menü, her yerde
+Full screen, everywhere | Tam ekran, her yerde
+While watching | İzlerken
+In the library | Kütüphanede
+Got it | Anladım
+Got it, or click anywhere | Anladım, ya da herhangi bir yere tıklayın
+Connected | Bağlı
+Connected, the battery is nearly empty | Bağlı, pil neredeyse bitti
+Connected, battery low | Bağlı, pil zayıf
+Connected, battery good | Bağlı, pil iyi
+Connected, battery full | Bağlı, pil dolu
+Controller disconnected | Kumandanın bağlantısı kesildi
+It is found again as soon as it is back. | Geri gelir gelmez yeniden bulunur.
+Controller battery | Kumanda pili
+Nearly empty. Time for a cable or new batteries. | Neredeyse bitti. Kablo veya yeni pil zamanı.
+Xbox Series controller | Xbox Series kumandası
+Xbox Elite controller | Xbox Elite kumandası
+Xbox One controller | Xbox One kumandası
+Could not start: {} | Başlatılamadı: {}
+Drawing error: {} | Çizim hatası: {}
+AI upscaling and frame generation together are too much, using FSR | Yapay zekâ ölçekleme ve kare üretme birlikte fazla geliyor, FSR kullanılıyor
+AI upscaling is too slow for this video on this GPU, using FSR | Yapay zekâ ölçekleme bu GPU'da bu video için çok yavaş, FSR kullanılıyor
+Frame generation paused: the GPU cannot keep up | Kare üretme duraklatıldı: GPU yetişemiyor
+AI upscaling made the graphics driver stop, using FSR | Yapay zekâ ölçekleme grafik sürücüsünü durdurdu, FSR kullanılıyor
+The graphics driver restarted | Grafik sürücüsü yeniden başlatıldı
+Folders with your series and films | Dizilerinizin ve filmlerinizin klasörleri
+Where snapshots go | Ekran görüntülerinin kaydedileceği yer
+This picture cannot be read: {} | Bu resim okunamıyor: {}
+Could not save: {} | Kaydedilemedi: {}
+Saved {} | Kaydedildi {}
+Now pick Oxide Video Player in the window of Windows that opens | Şimdi açılan Windows penceresinde Oxide Video Player'ı seçin
+Windows did not accept it | Windows kabul etmedi
+Windows no longer offers Oxide Video Player for videos | Windows artık videolar için Oxide Video Player'ı sunmuyor
+Snapshot failed: {} | Ekran görüntüsü alınamadı: {}
+nothing is playing | hiçbir şey oynatılmıyor
+Loop off | Tekrar kapalı
+Loop one | Birini tekrarla
+Loop all | Tümünü tekrarla
+Audio delay {} ms | Ses gecikmesi {} ms
+Subtitle timing {} s | Altyazı zamanlaması {} sn
+Volume {}% | Ses düzeyi %{}
+Continuing from {} (Home key: start over) | {} noktasından devam ediliyor (Home tuşu: baştan başla)
+Speed {}x | Hız {}x
+This is the last episode | Bu son bölüm
+This is the first episode | Bu ilk bölüm
+Audio: {} | Ses: {}
+Intro skipped | Giriş atlandı
+The sound of this film could not be read | Bu filmin sesi okunamadı
+No clear match with the speech was found. Nothing was changed. | Konuşmayla net bir eşleşme bulunamadı. Hiçbir şey değişmedi.
+Matched to the speech: {} s | Konuşmaya eşlendi: {} sn
+Subtitles of this episode moved by {} s to fit the speech | Bu bölümün altyazıları konuşmaya uyması için {} sn kaydırıldı
+Open a film first, then add its subtitles | Önce bir film açın, sonra altyazısını ekleyin
+No subtitles for this film were found in it | Bu filmin içinde altyazı bulunamadı
+That file is for {}, so the one for {} is used | O dosya {} için, bu yüzden {} için olan kullanılıyor
+Careful: this file seems to be for {} | Dikkat: bu dosya {} için gibi görünüyor
+Subtitles on: {} ({} lines, next line at {}) | Altyazı açık: {} ({} satır, sonraki satır {})
+Subtitles on: {} ({} lines, none after this point) | Altyazı açık: {} ({} satır, bu noktadan sonra yok)
+Subtitles on: {} ({} lines) | Altyazı açık: {} ({} satır)
+Subtitle size {}% | Altyazı boyutu %{}
+{} (subtitles are off) | {} (altyazı kapalı)
+Opening the file failed unexpectedly | Dosya açılırken beklenmedik bir hata oldu
+Cannot open {}: {} | {} açılamıyor: {}
+Cannot read streams: {} | Akışlar okunamıyor: {}
+No playable video or audio was found in this file | Bu dosyada oynatılabilir video veya ses bulunamadı
+Seek failed: {} | Konuma gidilemedi: {}
+Read error: {} | Okuma hatası: {}
+This audio format is not supported | Bu ses biçimi desteklenmiyor
+No decoder for {} | {} için kod çözücü yok
+Track {n} [{}] | Parça {} [{}]
+Track {n}: {} | Parça {}: {}
+Track {n} | Parça {}
+{} h {} min left | {} sa {} dk kaldı
+Arabic | Arapça
+English | İngilizce
+French | Fransızca
+Spanish | İspanyolca
+German | Almanca
+Turkish | Türkçe
+Japanese | Japonca
+Italian | İtalyanca
+Portuguese | Portekizce
+Russian | Rusça
+Korean | Korece
+Chinese | Çince
+Open Oxide Video Player | Oxide Video Player'ı aç
+All files | Tüm dosyalar
+Pictures | Resimler
+{n} s | {} sn
+{n} nits | {} nit
+{n} ms | {} ms
+{}, season {n} | {}, sezon {}
+{} ({}) | {} ({})
+Picture settings for each series | Her dizi için görüntü ayarları
+Every series, and all films together, keep the settings made while they play. | Her dizi ve tüm filmler birlikte, oynarken yapılan ayarları korur.
+Remembered for all films | Tüm filmler için hatırlandı
+What you change here is kept for {} | Burada değiştirdikleriniz {} için saklanır
+What you change here is kept for all films | Burada değiştirdikleriniz tüm filmler için saklanır
+Back to the usual | Olağana dön
+The settings of everything that has none of its own | Kendi ayarı olmayan her şeyin ayarları
+Make it the usual | Olağan yap
+For everything that has no settings of its own | Kendi ayarı olmayan her şey için
+Find subtitles online | Çevrimiçi altyazı bul
+Find subtitles online... | Çevrimiçi altyazı bul...
+A button that searches OpenSubtitles.com. It needs your own free account. | OpenSubtitles.com'da arama yapan bir düğme. Kendi ücretsiz hesabınız gerekir.
+Searches OpenSubtitles.com for this episode or film. | Bu bölümü veya filmi OpenSubtitles.com'da arar.
+Subtitles come from OpenSubtitles.com, with your own free account. This is needed once. | Altyazılar kendi ücretsiz hesabınızla OpenSubtitles.com'dan gelir. Bu bir kez gereklidir.
+Make a free account, or use the one you have. | Ücretsiz bir hesap açın veya mevcut olanı kullanın.
+Signed in there, open API consumers in your profile and make a new one. It gives you a key. | Orada oturum açtıktan sonra profilinizde API consumers'ı açın ve yeni bir tane oluşturun. Size bir anahtar verir.
+Put the key, your name and your password here. | Anahtarı, kullanıcı adınızı ve parolanızı buraya girin.
+Open the site | Siteyi aç
+Open the page | Sayfayı aç
+Key | Anahtar
+User name | Kullanıcı adı
+Password | Parola
+They are kept on this computer, locked by Windows, and sent only to OpenSubtitles.com. | Bu bilgisayarda Windows korumasıyla saklanır ve yalnızca OpenSubtitles.com'a gönderilir.
+Check and save | Denetle ve kaydet
+Forget the account | Hesabı unut
+Name in English | İngilizce adı
+Searching... | Aranıyor...
+Nothing was found in this language. Try another language, or the English name of the series. | Bu dilde hiçbir şey bulunamadı. Başka bir dil veya dizinin İngilizce adını deneyin.
+A search sends the name, the episode and a checksum of the file. | Arama; adı, bölümü ve dosyanın bir sağlama toplamını gönderir.
+Account... | Hesap...
+Made for this file | Bu dosya için yapılmış
+{n} downloads | {} indirme
+With [sounds] | [Seslerle]
+Download | İndir
+It is on now, and kept for this film. | Şimdi açık ve bu film için saklandı.
+It is on now. Downloads left today: {n} | Şimdi açık. Bugün kalan indirme: {}
+The account works, but it could not be saved. | Hesap çalışıyor ama kaydedilemedi.
+Something went wrong. Please try again. | Bir şeyler ters gitti. Lütfen tekrar deneyin.
+The key has letters that do not belong in it. Please copy it again. | Anahtarda ona ait olmayan karakterler var. Lütfen yeniden kopyalayın.
+The file is too large for subtitles. | Dosya altyazı için çok büyük.
+OpenSubtitles sent the player to another site, so it stopped. | OpenSubtitles oynatıcıyı başka bir siteye yönlendirdi, bu yüzden durdu.
+OpenSubtitles cannot be reached. Is the computer online? | OpenSubtitles'a ulaşılamıyor. Bilgisayar çevrimiçi mi?
+OpenSubtitles is not answering properly right now. Try again later. | OpenSubtitles şu anda düzgün yanıt vermiyor. Daha sonra tekrar deneyin.
+OpenSubtitles does not know this name and password. | OpenSubtitles bu adı ve parolayı tanımıyor.
+OpenSubtitles does not accept the account. Please check it. | OpenSubtitles hesabı kabul etmiyor. Lütfen kontrol edin.
+OpenSubtitles does not accept the key. Please check it. | OpenSubtitles anahtarı kabul etmiyor. Lütfen kontrol edin.
+Your downloads for today are used up. More are possible tomorrow. | Bugünkü indirme hakkınız doldu. Yarın daha fazlası mümkün.
+The download has expired. Please try again. | İndirmenin süresi doldu. Lütfen tekrar deneyin.
+Too many requests in a short time. Try again in a minute. | Kısa sürede çok fazla istek. Bir dakika sonra tekrar deneyin.
+OpenSubtitles refused ({n}) {} | OpenSubtitles reddetti ({}) {}
+That file holds no subtitles. Please take another one. | Bu dosyada altyazı yok. Lütfen başka birini seçin.
+Extras | Ekstralar
+DVD and Blu-ray | DVD ve Blu-ray
+Discs, their folders and ISO files. In the menu Tools > Extras. | Diskler, klasörleri ve ISO dosyaları. Araçlar > Ekstralar menüsünde.
+Record streams | Yayın kaydet
+Keeps a stream from the network as a file. In the menu Tools > Extras. | Ağdaki bir yayını dosya olarak saklar. Araçlar > Ekstralar menüsünde.
+Play on the TV | TV'de oynat
+For Chromecast and Google TV. In the menu Tools > Extras. | Chromecast ve Google TV için. Araçlar > Ekstralar menüsünde.
+Image of a disc | Disk görüntüsü
+Play the disc in {} | Diski {} içinde oynat
+Open a disc image (ISO)... | Disk görüntüsü (ISO) aç...
+Open the folder of a disc... | Bir diskin klasörünü aç...
+Titles on this disc | Bu diskteki başlıklar
+Title {n} {} | Başlık {} {}
+Record this stream | Bu yayını kaydet
+End the recording ({n} MB) | Kaydı bitir ({} MB)
+Recording. Choose the same again to end it. | Kaydediliyor. Bitirmek için aynısını yeniden seçin.
+Recording saved: {} | Kayıt kaydedildi: {}
+The stream could not be recorded: {} | Yayın kaydedilemedi: {}
+Nothing came from the stream | Yayından hiçbir şey gelmedi
+There is nothing in this stream that can be kept | Bu yayında saklanabilecek bir şey yok
+Play on the TV (Chromecast)... | TV'de oynat (Chromecast)...
+For televisions with Chromecast or Google TV in the same network. The film is sent as you see it, with its subtitles. | Aynı ağda Chromecast veya Google TV olan televizyonlar için. Film, altyazılarıyla birlikte gördüğünüz gibi gönderilir.
+Play a film first. | Önce bir film oynatın.
+Looking for televisions... | Televizyonlar aranıyor...
+No television was found. | Televizyon bulunamadı.
+Look again | Yeniden ara
+Or its address, such as 192.168.1.20 | Ya da adresi, örneğin 192.168.1.20
+Connect | Bağlan
+Windows may ask once whether Oxide Video Player may use the network. The TV needs that to fetch the film. | Windows bir kez Oxide Video Player'ın ağı kullanıp kullanamayacağını sorabilir. TV'nin filmi alması için bu gerekir.
+Only films on this computer can be shown on the TV | TV'de yalnızca bu bilgisayardaki filmler gösterilebilir
+Connecting... | Bağlanılıyor...
+Starting the player on the TV... | TV'deki oynatıcı başlatılıyor...
+Preparing the film... | Film hazırlanıyor...
+Waiting for the TV... | TV bekleniyor...
+Ending... | Bitiriliyor...
+End | Bitir
+Back 10 seconds | 10 saniye geri
+Forward 10 seconds | 10 saniye ileri
+Closing this window leaves the film on the TV. Tools > Extras brings it back. | Bu pencereyi kapatmak filmi TV'de bırakır. Araçlar > Ekstralar onu geri getirir.
+The TV does not answer | TV yanıt vermiyor
+The TV does not answer as expected ({}) | TV beklendiği gibi yanıt vermiyor ({})
+The connection to the TV was lost | TV ile bağlantı koptu
+The TV did not start its player | TV oynatıcısını başlatmadı
+The TV did not take the film | TV filmi almadı
+The TV cannot play the film. Windows may be blocking it: allow Oxide Video Player in the firewall. | TV filmi oynatamıyor. Windows engelliyor olabilir: güvenlik duvarında Oxide Video Player'a izin verin.
+The film could not be converted: {} | Film dönüştürülemedi: {}
+This disc is copy protected, so it cannot be played here | Bu disk kopya korumalı, bu yüzden burada oynatılamaz
+The film is missing on this disc | Bu diskte film eksik
+The disc ends too early | Disk çok erken bitiyor
+No DVD or Blu-ray film that can be played was found here. Copy protected discs do not work. | Burada oynatılabilir bir DVD veya Blu-ray filmi bulunamadı. Kopya korumalı diskler çalışmaz.
+Interface colour | Arayüz rengi
+Of buttons, progress and what is chosen. Orange is the player's own. | Düğmelerin, ilerlemenin ve seçilenin. Turuncu oynatıcının kendi rengidir.
+Your own colour | Kendi renginiz
+Orange | Turuncu
+Gold | Altın
+Red | Kırmızı
+Pink | Pembe
+Violet | Mor
+Blue | Mavi
+Teal | Camgöbeği
+Green | Yeşil
+One button for episodes and the playlist | Bölümler ve oynatma listesi için tek düğme
+During a series it shows its episodes; otherwise the files you opened. | Bir dizi sırasında bölümlerini gösterir; aksi halde açtığınız dosyaları.
+The files you opened | Açtığınız dosyalar
+Could not reach {}. Check the address and the connection. | {} adresine ulaşılamadı. Adresi ve bağlantıyı kontrol edin.
+{} is no longer there. It may have been moved or deleted. | {} artık orada değil. Taşınmış veya silinmiş olabilir.
+{} is empty. | {} boş.
+{} is damaged or is not a video. | {} bozuk veya bir video değil.
+Going on with the next file | Sonraki dosyaya geçiliyor
+Remove from library | Kütüphaneden kaldır
+{} was taken out of the library. Its files stay. | {} kütüphaneden çıkarıldı. Dosyaları duruyor.
+Taken out of the library | Kütüphaneden çıkarılanlar
+Series and films you removed with a right click. Their files were never touched. | Sağ tıklamayla kaldırdığınız diziler ve filmler. Dosyalarına hiç dokunulmadı.
+Bring back all ({}) | Tümünü geri getir ({})
+Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | Buradaki her şey kütüphaneden çıkarıldı. Tercihler > Dosyalar > Tümünü geri getir, ya da Klasörler > Klasör ekle ile klasörü yeniden seçin.

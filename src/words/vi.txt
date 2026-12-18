@@ -1,0 +1,934 @@
+# The interface in Vietnamese: English | Vietnamese. {} stands for what changes; {0} {1} where the order differs.
+# Counted things: =what | one | other (Russian: one | few | many), {n} is the number.
+
+=episodes | {n} tập
+=seasons | {n} mùa
+=extras | {n} phần thêm
+=min left | còn {n} phút
+=films and episodes | {n} phim và tập
+
+Media | Phương tiện
+Playback | Phát
+Audio | Âm thanh
+Video | Video
+Subtitles | Phụ đề
+Tools | Công cụ
+View | Xem
+Help | Trợ giúp
+Open files... | Mở tệp...
+Open folder... | Mở thư mục...
+Open network address... | Mở địa chỉ mạng...
+Open recent | Mở gần đây
+Save playlist... | Lưu danh sách phát...
+Back to the start page | Về trang đầu
+Quit | Thoát
+Play | Phát
+Pause | Tạm dừng
+Stop | Dừng
+Previous | Trước
+Next | Tiếp
+Jump forward | Tua tới
+Jump back | Tua lui
+From the beginning | Từ đầu
+Next frame | Khung hình kế
+Speed | Tốc độ
+Faster | Nhanh hơn
+Slower | Chậm hơn
+Chapters | Chương
+Repeat | Lặp lại
+Nothing | Không
+This file | Tệp này
+The whole list | Cả danh sách
+A part of the film begins here | Một đoạn phim bắt đầu ở đây
+The part ends here | Đoạn kết thúc ở đây
+No part | Không có đoạn
+Repeat from {} | Lặp lại từ {}
+Repeating this part | Đang lặp lại đoạn này
+Series | Phim bộ
+Suggest the next episode | Gợi ý tập tiếp theo
+Start it by itself | Tự bắt đầu
+Offer to skip the intro | Đề nghị bỏ qua đoạn mở đầu
+Skip it without asking | Bỏ qua không cần hỏi
+Sound track | Rãnh âm thanh
+Play on | Phát trên
+What Windows uses | Thiết bị Windows đang dùng
+{} is not connected; it is used again when it is back | {} chưa kết nối; sẽ được dùng lại khi quay lại
+Louder | To hơn
+Quieter | Nhỏ hơn
+Mute | Tắt tiếng
+Volume levelling | Cân bằng âm lượng
+Equaliser | Bộ chỉnh âm
+Equaliser bands and delay... | Dải chỉnh âm và độ trễ...
+Full screen | Toàn màn hình
+Leave full screen | Thoát toàn màn hình
+Small window on top | Cửa sổ nhỏ luôn trên cùng
+Small window | Cửa sổ nhỏ
+Size and shape | Kích thước và hình dạng
+Upscaling | Nâng độ phân giải
+Frame generation | Tạo khung hình
+Compare with the original | So sánh với bản gốc
+Automatic deinterlacing | Khử xen kẽ tự động
+Take a snapshot | Chụp ảnh màn hình
+Use this moment as the library picture | Dùng khoảnh khắc này làm ảnh thư viện
+Add subtitle file... | Thêm tệp phụ đề...
+Second subtitles | Phụ đề thứ hai
+Off | Tắt
+On | Bật
+Automatic subtitles | Phụ đề tự động
+Automatic subtitles on | Đã bật phụ đề tự động
+Automatic subtitles off | Đã tắt phụ đề tự động
+Size | Kích thước
+Larger | Lớn hơn
+Smaller | Nhỏ hơn
+Normal | Bình thường
+Match to speech | Khớp với lời nói
+Adjust timing | Chỉnh thời gian
+Files, look and lines | Tệp, giao diện và câu thoại
+Media information | Thông tin tệp
+Technology panel | Bảng công nghệ
+Statistics over the picture | Thống kê trên hình
+Xbox controller | Tay cầm Xbox
+Use a controller | Dùng tay cầm
+Vibration | Rung
+Show what the buttons do | Hiện chức năng các nút
+Open videos with a double click... | Mở video bằng nhấp đúp...
+Surround sound | Âm thanh vòm
+Headphones | Tai nghe
+Films with 5.1 or 7.1. Automatic uses your speakers, or places the sound around your head in headphones. | Phim 5.1 hoặc 7.1. Tự động dùng loa của bạn, hoặc đặt âm thanh quanh đầu bạn khi đeo tai nghe.
+Active. The sound of this film is placed around your head. | Đang bật. Âm thanh phim này được đặt quanh đầu bạn.
+Active on {} speakers | Đang bật trên {} loa
+This film has surround sound. It is mixed for two speakers. | Phim này có âm thanh vòm. Nó được trộn cho hai loa.
+This film has stereo sound. It is played as it is. | Phim này có âm thanh stereo. Nó được phát nguyên trạng.
+Ready for headphones | Sẵn sàng cho tai nghe
+Ready for {} speakers | Sẵn sàng cho {} loa
+Your device has two speakers. Surround sound is mixed for them. | Thiết bị của bạn có hai loa. Âm thanh vòm được trộn cho chúng.
+HDR | HDR
+HDR on HDR screens | HDR trên màn hình HDR
+HDR films keep their full brightness and colours when the screen shows HDR. | Phim HDR giữ trọn độ sáng và màu sắc khi màn hình hiển thị HDR.
+Off. HDR films are converted to standard colours. | Tắt. Phim HDR được chuyển sang màu chuẩn.
+Active. The screen goes up to {} nits. | Đang bật. Màn hình đạt tới {} nit.
+Ready. HDR is on in Windows. | Sẵn sàng. HDR đang bật trong Windows.
+Your screen can show HDR, but it is off in Windows. | Màn hình của bạn hiển thị được HDR, nhưng đang tắt trong Windows.
+Display settings... | Cài đặt màn hình...
+This screen does not show HDR. HDR films are converted to standard colours. | Màn hình này không hiển thị HDR. Phim HDR được chuyển sang màu chuẩn.
+This film is HDR. Switch HDR on in Windows to see it in full. | Phim này là HDR. Bật HDR trong Windows để xem trọn vẹn.
+Cut out a clip | Cắt một đoạn clip
+Cut out clips | Cắt clip
+Saves a part of the film as a video to send to others | Lưu một phần phim thành video để gửi cho người khác
+Begins here | Bắt đầu ở đây
+Ends here | Kết thúc ở đây
+The clip begins at the picture you see | Clip bắt đầu ở hình bạn đang thấy
+The clip ends at the picture you see | Clip kết thúc ở hình bạn đang thấy
+Play this part | Phát phần này
+Save clip | Lưu clip
+Show in folder | Hiện trong thư mục
+Copy | Sao chép
+Then paste it into a chat or a folder | Rồi dán vào cuộc trò chuyện hoặc thư mục
+The clip is copied. Paste it with Ctrl+V. | Đã sao chép clip. Dán bằng Ctrl+V.
+With subtitles | Kèm phụ đề
+Clips can only be cut from files on this computer | Chỉ có thể cắt clip từ tệp trên máy này
+Clip saved: {} | Đã lưu clip: {}
+The clip could not be made: {} | Không tạo được clip: {}
+Clips | Clip
+Subtitles in clips | Phụ đề trong clip
+As you see them while watching | Như bạn thấy khi xem
+Folder of the clips | Thư mục clip
+Sleep timer | Hẹn giờ ngủ
+The film pauses by itself after a while, or ends with the episode | Phim tự tạm dừng sau một lúc, hoặc dừng khi hết tập
+Then let the computer sleep | Rồi cho máy tính ngủ
+After half a minute in which you can say no | Sau nửa phút để bạn có thể từ chối
+Sleep timer off | Đã tắt hẹn giờ ngủ
+Sleep timer: {} min | Hẹn giờ ngủ: {} phút
+Sleep timer: until the end of this film | Hẹn giờ ngủ: đến hết phim này
+Sleep timer: good night. Your place is remembered. | Hẹn giờ ngủ: chúc ngủ ngon. Vị trí của bạn đã được nhớ.
+{} min | {} phút
+Until the end | Đến hết
+Until the end of this film | Đến hết phim này
+Pauses in {} | Tạm dừng sau {}
+The film pauses in {} s | Phim tạm dừng sau {} giây
+The computer goes to sleep in {} s | Máy tính ngủ sau {} giây
+15 more minutes | Thêm 15 phút
+Stay awake | Giữ thức
+Features | Tính năng
+Features... | Tính năng...
+Every switch on one page | Mọi công tắc trên một trang
+Every switch on one page. Changes take effect at once. | Mọi công tắc trên một trang. Thay đổi có hiệu lực ngay.
+Button for this box | Nút cho hộp này
+Beside the settings. Without it the box is in the Tools menu. | Cạnh phần cài đặt. Không có nút, hộp nằm trong menu Công cụ.
+Button for the box of features | Nút cho hộp tính năng
+Also in the bar below the film. Without it the box is in the Tools menu. | Cũng trên thanh dưới phim. Không có nút, hộp nằm trong menu Công cụ.
+Preferences... | Tùy chọn...
+Playlist | Danh sách phát
+Episodes | Các tập
+Library on the start page | Thư viện trên trang đầu
+Moving previews on the start page | Xem trước chuyển động trên trang đầu
+Pictures above the time bar | Hình trên thanh thời gian
+Chapter marks on the time bar | Dấu chương trên thanh thời gian
+Title when paused | Tiêu đề khi tạm dừng
+Keys of the keyboard | Phím bàn phím
+Buttons of the controller | Nút tay cầm
+About | Giới thiệu
+Play / pause | Phát / tạm dừng
+Volume. Above 100% makes quiet films louder. | Âm lượng. Trên 100% làm phim nhỏ tiếng to hơn.
+Preferences | Tùy chọn
+Technology | Công nghệ
+Upscaling and frame generation | Nâng độ phân giải và tạo khung hình
+Files, look, lines and timing of subtitles | Tệp, giao diện, câu thoại và thời gian phụ đề
+All episodes of this series | Tất cả các tập của phim bộ này
+Home | Trang chủ
+Back to the start page. Your place is remembered. | Về trang đầu. Vị trí của bạn đã được nhớ.
+Close | Đóng
+Close ({}) | Đóng ({})
+Close the film | Đóng phim
+Back to the large window | Về cửa sổ lớn
+Original | Gốc
+Enhanced | Đã cải thiện
+Opening {} | Đang mở {}
+Skip intro | Bỏ qua mở đầu
+Enter | Enter
+Up next | Tiếp theo
+Starts in {} s | Bắt đầu sau {} giây
+Play now | Phát ngay
+Stay here | Ở lại đây
+Open or drop files to fill the list. | Mở hoặc thả tệp vào để lấp đầy danh sách.
+watched | đã xem
+{} of {}, {} min left | {} / {}, còn {} phút
+Season {n}, episode {n}: {} | Mùa {}, tập {}: {}
+Episode {n}: {} | Tập {}: {}
+{}: {} | {}: {}
+Fill the screen | Lấp đầy màn hình
+No black bars: what does not fit is cut off at the edges. | Không viền đen: phần không vừa sẽ bị cắt ở mép.
+Stretch to the screen | Kéo giãn theo màn hình
+Nothing is cut off, but people get wider. | Không cắt gì, nhưng người trông rộng hơn.
+Shape | Hình dạng
+Back to the whole picture | Về toàn bộ hình
+Remembered for {} | Đã nhớ cho {}
+As the film is | Như phim gốc
+whole picture | toàn bộ hình
+fills the screen | lấp đầy màn hình
+stretched | kéo giãn
+Picture: {} | Hình: {}
+Restoration | Phục hồi
+Colour | Màu
+Status | Trạng thái
+GPU load | Tải GPU
+Enhances the picture when it is enlarged. | Cải thiện hình khi được phóng to.
+Off. The picture is only fitted to the window. | Tắt. Hình chỉ được khớp với cửa sổ.
+AI-enhanced | Cải thiện bằng AI
+Standard scaling | Phóng chuẩn
+AI model that reconstructs detail, sharpens edges and reduces compression artefacts. | Mô hình AI tái tạo chi tiết, làm sắc cạnh và giảm nhiễu nén.
+AI upscaling provided by the graphics driver. | Nâng độ phân giải bằng AI do trình điều khiển đồ họa cung cấp.
+Films and series | Phim lẻ và phim bộ
+NVIDIA's counterpart to DLSS for video. DLSS itself relies on motion and depth data that only games provide. | Phiên bản tương đương DLSS của NVIDIA cho video. Bản thân DLSS cần dữ liệu chuyển động và chiều sâu mà chỉ trò chơi mới có.
+Convolutional neural network trained on anime. Restores crisp, clean line art. | Mạng nơ-ron tích chập được huấn luyện trên anime. Khôi phục nét vẽ sắc và sạch.
+Anime and cartoons | Anime và hoạt hình
+Edge-adaptive spatial upscaling with contrast-adaptive sharpening. | Nâng độ phân giải không gian theo cạnh với làm sắc theo độ tương phản.
+All content | Mọi nội dung
+Directional scaling with adaptive sharpening for a more pronounced, crisper image. | Phóng theo hướng với làm sắc thích ứng cho hình rõ nét và sắc hơn.
+Soft sources | Nguồn mềm
+High-precision resampling that stays faithful to the source, with no added sharpening. | Lấy mẫu lại độ chính xác cao, trung thành với nguồn, không thêm làm sắc.
+Accurate to the source | Trung thành với nguồn
+Basic linear interpolation with minimal processing and a softer image. | Nội suy tuyến tính cơ bản, xử lý tối thiểu và hình mềm hơn.
+Maximum efficiency | Hiệu suất tối đa
+Sharpness | Độ sắc nét
+The GPU cannot sustain this mode at the current size. AMD FSR 1 is in use. | GPU không gánh nổi chế độ này ở kích thước hiện tại. Đang dùng AMD FSR 1.
+The GPU cannot sustain this mode together with frame generation. AMD FSR 1 is in use. Lower the output rate or turn frame generation off. | GPU không gánh nổi chế độ này cùng với tạo khung hình. Đang dùng AMD FSR 1. Hãy giảm tốc độ đầu ra hoặc tắt tạo khung hình.
+Try again | Thử lại
+Original on the left, enhanced on the right. Drag the divider on the picture. | Bản gốc bên trái, bản cải thiện bên phải. Kéo đường chia trên hình.
+Position | Vị trí
+Plays the original frames at their original rate. | Phát khung hình gốc ở tốc độ gốc.
+Tracks motion on dedicated hardware in the GPU and generates new frames along it. | Theo dõi chuyển động bằng phần cứng riêng trong GPU và tạo khung hình mới dọc theo đó.
+DLSS 3 Frame Generation uses the same optical-flow hardware in games. | DLSS 3 Frame Generation dùng cùng phần cứng optical flow trong trò chơi.
+Motion Interpolation | Nội suy chuyển động
+Estimates motion with compute shaders and generates new frames along it. | Ước lượng chuyển động bằng compute shader và tạo khung hình mới dọc theo đó.
+All GPUs | Mọi GPU
+Frame Blending | Hòa trộn khung hình
+Cross-fades between consecutive frames. Fast motion may show ghosting. | Chuyển mờ giữa các khung hình liên tiếp. Chuyển động nhanh có thể bị bóng ma.
+Output frame rate | Tốc độ khung hình đầu ra
+Match display | Theo màn hình
+{} fps source  →  {} fps on a {} Hz display | Nguồn {} fps  →  {} fps trên màn hình {} Hz
+The source already matches the display. No frames are generated. | Nguồn đã khớp với màn hình. Không tạo khung hình nào.
+Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | Tạm dừng: GPU không gánh nổi các cài đặt này. Hãy chọn cách nâng nhẹ hơn, tốc độ đầu ra thấp hơn hoặc cửa sổ nhỏ hơn.
+Noise reduction | Giảm nhiễu
+Reduces film grain and compression noise. | Giảm hạt phim và nhiễu nén.
+Debanding | Khử dải màu
+Smooths visible steps in skies and dark gradients. | Làm mượt các bậc thấy rõ trên bầu trời và vùng chuyển màu tối.
+Sharpening | Làm sắc
+Enhances fine detail and edges. | Làm nổi chi tiết nhỏ và đường viền.
+Removes comb lines from interlaced TV and DVD recordings. | Xóa vết răng lược trong bản ghi TV và DVD xen kẽ.
+Light preset | Thiết lập ánh sáng
+Reset | Đặt lại
+Brightness | Độ sáng
+Contrast | Độ tương phản
+Saturation | Độ bão hòa
+Gamma | Gamma
+Hue | Sắc độ
+HDR tone mapping | Ánh xạ tông màu HDR
+Maps HDR video to the range of a standard display. | Đưa video HDR về dải của màn hình chuẩn.
+Peak brightness | Độ sáng tối đa
+Balances quiet dialogue and loud scenes. | Cân bằng lời thoại nhỏ và cảnh lớn tiếng.
+Audio delay | Độ trễ âm thanh
+Ten bands with presets. | Mười dải với các thiết lập sẵn.
+Flat | Phẳng
+Bass | Trầm
+Voice | Giọng nói
+Rock | Rock
+Night | Đêm
+Preamp | Tiền khuếch đại
+{n} kHz | {} kHz
+{n} Hz | {} Hz
+Show over the video | Hiện trên video
+Keeps these figures on the picture. | Giữ các số liệu này trên hình.
+Active | Đang bật
+Active  ·  motion field {} | Đang bật  ·  trường chuyển động {}
+Active  ·  {}  →  {} | Đang bật  ·  {}  →  {}
+{}  ·  {}  →  {} | {}  ·  {}  →  {}
+Not needed at this size  ·  {} shown at {} | Không cần ở kích thước này  ·  {} hiển thị ở {}
+Used instead of the AI upscaler: {} | Dùng thay cho nâng độ phân giải bằng AI: {}
+the graphics driver stopped responding | trình điều khiển đồ họa đã ngừng phản hồi
+this GPU does not support it | GPU này không hỗ trợ
+HDR video is not supported | không hỗ trợ video HDR
+rotated video is not supported | không hỗ trợ video xoay
+interlaced video is not supported | không hỗ trợ video xen kẽ
+{} is not being applied by the driver. Turn on "RTX video enhancement > Super resolution" in the NVIDIA app. | Trình điều khiển không áp dụng {}. Hãy bật "Cải thiện video RTX > Siêu phân giải" trong ứng dụng NVIDIA.
+{}: checking... | {}: đang kiểm tra...
+Motion Interpolation in use: NVIDIA Optical Flow is unavailable ({}) | Đang dùng nội suy chuyển động: NVIDIA Optical Flow không khả dụng ({})
+Driver super resolution (not available on this GPU) | Siêu phân giải của trình điều khiển (không có trên GPU này)
+Open network address | Mở địa chỉ mạng
+The address of a video or a live stream | Địa chỉ của một video hoặc buổi phát trực tiếp
+Nothing is playing. | Không có gì đang phát.
+Title | Tiêu đề
+Container | Định dạng chứa
+Length | Thời lượng
+Encoder | Bộ mã hóa
+Audio {n} | Âm thanh {}
+Subtitle {n} | Phụ đề {}
+Chapter {n} | Chương {}
+Oxide Video Player 0.1, written in Rust. | Oxide Video Player 0.1, viết bằng Rust.
+Decoding by FFmpeg (LGPL). | Giải mã bằng FFmpeg (LGPL).
+Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | Bao gồm AMD FSR 1, NVIDIA Image Scaling và Anime4K (MIT).
+Interface | Giao diện
+How the player looks and what it shows | Trình phát trông thế nào và hiển thị gì
+Going on, skipping and jumping | Xem tiếp, bỏ qua và tua
+Where the sound goes and how it is balanced | Âm thanh đi đâu và được cân bằng ra sao
+Upscaling, frame generation, restoration and colour | Nâng độ phân giải, tạo khung hình, phục hồi và màu
+Finding, timing and the usual look | Tìm, chỉnh thời gian và giao diện thường dùng
+Hotkeys | Phím tắt
+What every key does | Chức năng của từng phím
+Controller | Tay cầm
+Files | Tệp
+Library, double click and what is kept | Thư viện, nhấp đúp và những gì được lưu
+Save | Lưu
+Cancel | Hủy
+Undoes everything changed since this window was opened | Hoàn tác mọi thứ đã đổi từ khi mở cửa sổ này
+Reset interface | Đặt lại giao diện
+Reset playback | Đặt lại phát
+Reset audio | Đặt lại âm thanh
+Reset video | Đặt lại video
+Reset subtitles | Đặt lại phụ đề
+Reset hotkeys | Đặt lại phím tắt
+Reset controller | Đặt lại tay cầm
+Reset files | Đặt lại tệp
+Really reset everything? | Thật sự đặt lại tất cả?
+Reset all | Đặt lại tất cả
+Your library, names, pictures and watch history stay. | Thư viện, tên, hình và lịch sử xem của bạn vẫn giữ nguyên.
+Search settings | Tìm cài đặt
+Search | Tìm
+Settings with "{}" | Cài đặt có "{}"
+Nothing is called that. Try another word. | Không có gì tên như vậy. Hãy thử từ khác.
+{}  ›  {} | {}  ›  {}
+Look | Giao diện
+Language | Ngôn ngữ
+Menus, texts and the direction they are read in | Menu, văn bản và hướng đọc
+Automatic | Tự động
+Size of menus and text | Cỡ menu và chữ
+Larger is easier to read from the couch | Lớn hơn thì dễ đọc từ ghế sofa
+Shows a moment before you go there | Hiện một khoảnh khắc trước khi bạn tới đó
+Small lines where chapters begin | Vạch nhỏ ở chỗ chương bắt đầu
+Show the title when paused | Hiện tiêu đề khi tạm dừng
+Series, episode and time left after a few seconds | Phim bộ, tập và thời gian còn lại sau vài giây
+Frame rate, decoding and skipped frames | Tốc độ khung hình, giải mã và khung hình bị bỏ
+Start page | Trang đầu
+Large scene of the last film | Cảnh lớn của phim gần nhất
+Where you stopped, with the button to go on | Chỗ bạn dừng, kèm nút để xem tiếp
+Library | Thư viện
+All series and films of your folders | Tất cả phim bộ và phim lẻ trong thư mục của bạn
+Moving previews | Xem trước chuyển động
+Cards grow and play scenes you have already seen | Thẻ phóng to và phát những cảnh bạn đã xem
+Window | Cửa sổ
+Start films in full screen | Bắt đầu phim ở toàn màn hình
+Pause when minimised | Tạm dừng khi thu nhỏ
+Goes on when the window is back | Tiếp tục khi cửa sổ trở lại
+Open everything in this window | Mở mọi thứ trong cửa sổ này
+Files opened from a folder go to the player that is already open | Tệp mở từ thư mục sẽ vào trình phát đang mở
+Stay ready after closing | Giữ sẵn sàng sau khi đóng
+The closed window opens again at once. Quit always ends the player. | Cửa sổ đã đóng sẽ mở lại ngay. Thoát luôn tắt hẳn trình phát.
+Near the end of an episode | Gần cuối một tập
+When this one ends, unless you say no | Khi tập này kết thúc, trừ khi bạn từ chối
+Suggest it before the end | Gợi ý trước khi hết
+Where the closing credits are not marked | Ở chỗ phần danh đề cuối không được đánh dấu
+Found by comparing the sound of two episodes | Tìm ra bằng cách so sánh âm thanh của hai tập
+Jumps | Bước nhảy
+Jump | Nhảy
+Left and Right, and the cross of the controller | Trái và Phải, và phím hướng của tay cầm
+Short jump | Nhảy ngắn
+With Shift | Với Shift
+Long jump | Nhảy dài
+With Ctrl | Với Ctrl
+When a film ends | Khi phim kết thúc
+No | Không
+Memory | Bộ nhớ
+Remember what I watch | Nhớ những gì tôi xem
+To go on where you stopped. Kept only on this computer. | Để xem tiếp từ chỗ bạn dừng. Chỉ lưu trên máy này.
+Output | Đầu ra
+Device | Thiết bị
+When it is unplugged, Windows' choice stands in | Khi bị rút ra, lựa chọn của Windows sẽ thay thế
+Volume | Âm lượng
+Above 100% makes quiet films louder | Trên 100% làm phim nhỏ tiếng to hơn
+Balance | Cân bằng
+Balances quiet dialogue and loud scenes | Cân bằng lời thoại nhỏ và cảnh lớn tiếng
+Delay | Độ trễ
+When sound and picture do not fit | Khi âm thanh và hình không khớp
+Ten bands, with presets | Mười dải, kèm thiết lập sẵn
+Bands | Dải
+Picture quality | Chất lượng hình
+Decoding | Giải mã
+Decode on the graphics card | Giải mã bằng card đồ họa
+Off only when a file shows faults | Chỉ tắt khi một tệp bị lỗi hình
+Width | Chiều rộng
+Of the window above all others | Của cửa sổ nằm trên mọi cửa sổ khác
+Snapshots | Ảnh chụp
+Folder | Thư mục
+Choose... | Chọn...
+Usual | Thường dùng
+Finding them | Tìm phụ đề
+From next to the film, inside it, the desktop and the downloads | Cạnh phim, bên trong phim, trên màn hình nền và trong thư mục tải về
+First choice | Lựa chọn đầu tiên
+Others follow when there are none in it | Các ngôn ngữ khác theo sau khi không có
+Look inside zip files | Tìm trong tệp zip
+Also rar and 7z | Cả rar và 7z
+Films and special episodes | Phim và tập đặc biệt
+Not only numbered episodes | Không chỉ các tập có số
+Time them by the speech | Chỉnh thời gian theo lời nói
+Every episode on its own | Từng tập riêng
+Usual look | Giao diện thường dùng
+{} has a look of its own | {} có giao diện riêng
+What you set here does not show there | Những gì bạn chỉnh ở đây không hiện ở đó
+Use the usual look | Dùng giao diện thường dùng
+Font | Phông chữ
+For everything without a look of its own | Cho mọi thứ không có giao diện riêng
+Height | Độ cao
+0 at the bottom, 1 at the top | 0 ở dưới, 1 ở trên
+Outline | Viền chữ
+Shadow | Bóng
+Background | Nền
+A dark box behind the text | Một hộp tối phía sau chữ
+Colours | Màu sắc
+Text and outline | Chữ và viền
+Text | Chữ
+Bold | Đậm
+Anime and films for the deaf | Anime và phim cho người khiếm thính
+Use the file's own styling | Dùng kiểu riêng của tệp
+Fonts and colours set by the subtitle itself | Phông và màu do chính phụ đề đặt
+Signs and effects | Biển hiệu và hiệu ứng
+Text that moves, turns, fades or is drawn | Chữ chuyển động, xoay, mờ dần hoặc được vẽ ra
+Hide [sounds] and speaker names | Ẩn [âm thanh] và tên người nói
+The key it had from the start | Phím ban đầu của nó
+Press a key... | Nhấn một phím...
+none | không có
+Click, then press the new key. Esc: leave it. Delete: no key. | Nhấp, rồi nhấn phím mới. Esc: giữ nguyên. Delete: không có phím.
+Ctrl with C, X or V is for copying. Choose another key. | Ctrl với C, X hoặc V dùng để sao chép. Hãy chọn phím khác.
+"{}" has no key now | "{}" giờ không có phím
+{} is now "{}". It no longer does "{}". | {} giờ là "{}". Nó không còn làm "{}".
+{} is now "{}" | {} giờ là "{}"
+{} is connected | Đã kết nối {}
+None is connected. It is found by itself, by cable or wireless. | Chưa có tay cầm nào. Nó tự được tìm thấy, qua cáp hoặc không dây.
+Switched off | Đã tắt
+Small ticks while moving and at chapters | Rung nhẹ khi di chuyển và ở các chương
+In the bar at the bottom | Trên thanh dưới cùng
+All buttons | Tất cả các nút
+A picture of the controller that lights up with every button | Hình tay cầm sáng lên theo từng nút
+Show | Hiện
+Library folders | Thư mục thư viện
+Not connected | Chưa kết nối
+Remove | Gỡ bỏ
+The files stay where they are | Tệp vẫn ở nguyên chỗ
+Add folders | Thêm thư mục
+Everything in them appears in the library | Mọi thứ trong đó xuất hiện trong thư viện
+Windows | Windows
+Open videos with a double click | Mở video bằng nhấp đúp
+Known to Windows. Pick Oxide Video Player there for every kind of file. | Windows đã biết. Hãy chọn Oxide Video Player ở đó cho từng loại tệp.
+Windows asks you to pick the player yourself, once | Windows yêu cầu bạn tự chọn trình phát, một lần
+Choose again... | Chọn lại...
+Set up... | Thiết lập...
+Take it back | Hoàn tác
+Kept on this computer | Lưu trên máy này
+Watch history | Lịch sử xem
+Really clear it? | Thật sự xóa?
+Clear | Xóa
+Forgets where you stopped in every film. Cancel does not bring it back. | Quên chỗ bạn dừng trong mọi phim. Hủy không khôi phục được.
+Folder of the player | Thư mục trình phát
+Open | Mở
+Sound | Âm thanh
+Picture | Hình
+Player | Trình phát
+Play and pause | Phát và tạm dừng
+Previous episode or file | Tập hoặc tệp trước
+Next episode or file | Tập hoặc tệp tiếp
+Short jump back | Nhảy ngắn lùi
+Short jump forward | Nhảy ngắn tới
+Long jump back | Nhảy dài lùi
+Long jump forward | Nhảy dài tới
+Normal speed | Tốc độ bình thường
+Repeat: off, file, list | Lặp lại: tắt, tệp, danh sách
+Show the time | Hiện giờ
+Next sound track | Rãnh âm thanh tiếp
+Sound earlier | Âm thanh sớm hơn
+Sound later | Âm thanh muộn hơn
+Shape of the picture | Hình dạng khung hình
+Enlarge the picture | Phóng to hình
+Next subtitles | Phụ đề tiếp
+Subtitles earlier | Phụ đề sớm hơn
+Subtitles later | Phụ đề muộn hơn
+Larger subtitles | Phụ đề lớn hơn
+Smaller subtitles | Phụ đề nhỏ hơn
+Normal size of subtitles | Cỡ phụ đề bình thường
+Line before | Câu trước
+Line after | Câu sau
+Subtitle panel | Bảng phụ đề
+Timing of subtitles | Thời gian phụ đề
+Open files | Mở tệp
+Open a folder | Mở thư mục
+Open a network address | Mở địa chỉ mạng
+Appearance | Diện mạo
+Lines | Câu thoại
+Larger subtitles (Ctrl and +, or Ctrl and the wheel over the picture) | Phụ đề lớn hơn (Ctrl và +, hoặc Ctrl và con lăn trên hình)
+Back to the normal size (Ctrl+0) | Về cỡ bình thường (Ctrl+0)
+Smaller subtitles (Ctrl and -) | Phụ đề nhỏ hơn (Ctrl và -)
+{} (in the film) | {} (trong phim)
+On: every film and next episode gets its subtitles by itself, from next to the film, inside it, the desktop or the downloads. | Bật: mỗi phim và tập tiếp theo tự có phụ đề, từ cạnh phim, bên trong phim, màn hình nền hoặc thư mục tải về.
+Off: films start without subtitles and you choose them yourself. | Tắt: phim bắt đầu không có phụ đề và bạn tự chọn.
+Finds subtitles in zip, rar and 7z files on the desktop and in the downloads, without unpacking them yourself. | Tìm phụ đề trong tệp zip, rar và 7z trên màn hình nền và trong thư mục tải về, không cần bạn giải nén.
+Also looks for subtitles of films, OVAs and specials among the downloads. | Cũng tìm phụ đề của phim, OVA và tập đặc biệt trong thư mục tải về.
+Check the timing of each episode | Kiểm tra thời gian từng tập
+Times the subtitles of every episode by the sound you hear, also those inside the film. What you set by hand is left alone. | Chỉnh thời gian phụ đề mỗi tập theo âm thanh bạn nghe, cả phụ đề có sẵn trong phim. Những gì bạn chỉnh tay được giữ nguyên.
+Play something to choose its subtitles. | Hãy phát một thứ để chọn phụ đề của nó.
+Second subtitles, at the top | Phụ đề thứ hai, ở trên
+None were found inside the film, next to it, on the desktop or in the downloads. | Không tìm thấy trong phim, cạnh phim, trên màn hình nền hay trong thư mục tải về.
+Add a subtitle file... | Thêm tệp phụ đề...
+Or drop it on the window. The same folder is searched for the other episodes too. | Hoặc thả vào cửa sổ. Cùng thư mục đó cũng được tìm cho các tập khác.
+Show the timing strip (Ctrl+D) | Hiện dải thời gian (Ctrl+D)
+Text encoding | Mã hóa văn bản
+Arabic (1256) | Ả Rập (1256)
+Western (1252) | Phương Tây (1252)
+Cyrillic (1251) | Kirin (1251)
+Turkish (1254) | Thổ Nhĩ Kỳ (1254)
+Save corrected file... | Lưu tệp đã sửa...
+Writes an .srt with the timing you set, for use elsewhere. | Ghi một tệp .srt với thời gian bạn đã chỉnh, để dùng ở nơi khác.
+Remembered for every episode of {} | Đã nhớ cho mọi tập của {}
+Your font and colours now replace those of the file | Phông và màu của bạn giờ thay cho của tệp
+Fonts and colours set by the subtitle itself, as in anime. Signs keep their place either way. | Phông và màu do chính phụ đề đặt, như trong anime. Biển hiệu vẫn giữ chỗ dù thế nào.
+Signs and effects of anime subtitles | Biển hiệu và hiệu ứng của phụ đề anime
+Text that moves, turns, fades or is drawn, exactly as its makers meant it. It keeps its own size and font. | Chữ chuyển động, xoay, mờ dần hoặc được vẽ ra, đúng như người làm mong muốn. Giữ cỡ và phông riêng.
+Use for everything | Dùng cho mọi thứ
+Makes this the look of all films and series. | Đặt đây làm giao diện của mọi phim lẻ và phim bộ.
+Reading... | Đang đọc...
+Switch subtitles on to list their lines. | Bật phụ đề để liệt kê các câu thoại.
+Search the dialogue | Tìm trong lời thoại
+Subtitle timing | Thời gian phụ đề
+Earlier | Sớm hơn
+Later | Muộn hơn
+Minus: earlier. Plus: later. Drag, or click to type. | Trừ: sớm hơn. Cộng: muộn hơn. Kéo, hoặc nhấp để gõ.
+Line starts now | Câu bắt đầu ngay bây giờ
+Press at the moment you hear the picked line, or the nearest one. | Nhấn đúng lúc bạn nghe câu đã chọn, hoặc câu gần nhất.
+Finds the timing from the sound that is playing. After that every episode is timed by itself again. | Tìm thời gian từ âm thanh đang phát. Sau đó mỗi tập lại được tự chỉnh.
+Undo | Hoàn tác
+Zero | Về 0
+Back 3 s | Lùi 3 giây
+Hear the last seconds again | Nghe lại vài giây cuối
+Listening to the film... | Đang nghe phim...
+Reading the subtitles... | Đang đọc phụ đề...
+Switch subtitles on first (Subtitles menu). | Hãy bật phụ đề trước (menu Phụ đề).
+fits here | khớp ở đây
+Timing: | Thời gian:
+The player listens and times every episode by itself. | Trình phát lắng nghe và tự chỉnh thời gian từng tập.
+Mine, all episodes | Của tôi, mọi tập
+Mine | Của tôi
+Mine, this episode | Của tôi, tập này
+The timing you set. Every episode opens with it and nothing changes it. | Thời gian bạn đã chỉnh. Mỗi tập mở ra với nó và không gì thay đổi nó.
+For an episode that differs. What you change now leaves the other episodes alone. | Cho một tập khác biệt. Những gì bạn đổi bây giờ không ảnh hưởng các tập khác.
+saved | đã lưu
+matched to the speech | đã khớp với lời nói
+the speech is unclear here, please check | lời nói ở đây không rõ, hãy kiểm tra
+listening... | đang nghe...
+For subtitles that fit at the start but are seconds off by the end. Two steps correct everything in between. | Cho phụ đề khớp ở đầu nhưng lệch vài giây ở cuối. Hai bước sửa mọi thứ ở giữa.
+Gets worse over time? Fix it... | Càng lâu càng lệch? Sửa...
+speed {n} | tốc độ {}
+The subtitles run at another speed than their file, to correct drift. Zero removes it. | Phụ đề chạy ở tốc độ khác với tệp của nó để sửa độ lệch. Số không sẽ bỏ nó.
+drag the lines, scroll to zoom | kéo các vạch, cuộn để phóng to
+Step 1 of 2 | Bước 1 / 2
+Step 2 of 2 | Bước 2 / 2
+Near the start, drag the line until it fits the voice. | Gần đầu phim, kéo vạch cho tới khi khớp với giọng nói.
+Go to the start | Tới đầu phim
+It fits here | Khớp ở đây
+The start is fixed. Now go to a scene near the end. | Đầu phim đã cố định. Giờ hãy tới một cảnh gần cuối.
+Go near the end | Tới gần cuối
+Drag the line until it fits the voice here too. | Kéo vạch cho tới khi khớp với giọng nói ở đây nữa.
+Done | Xong
+Corrected from start to end, and saved | Đã sửa từ đầu đến cuối, và đã lưu
+Nothing was changed | Không thay đổi gì
+Returns to the timing from before | Quay lại thời gian trước đó
+Add your series and films | Thêm phim bộ và phim lẻ của bạn
+Pick their folders. Everything in them appears here, with pictures, seasons and episodes. | Chọn thư mục của chúng. Mọi thứ trong đó xuất hiện ở đây, kèm hình, mùa và tập.
+Drop a video here | Thả video vào đây
+Or open one from a folder. | Hoặc mở một video từ thư mục.
+Open one file | Mở một tệp
+You can also drop a video anywhere in this window. | Bạn cũng có thể thả video vào bất kỳ đâu trong cửa sổ này.
+Open file | Mở tệp
+{} was removed | Đã gỡ {}
+Bring it back | Đưa trở lại
+Continue watching | Xem tiếp
+Show fewer | Hiện ít hơn
+Show all {} | Hiện tất cả {}
+Or drop it anywhere on the window | Hoặc thả vào bất kỳ đâu trên cửa sổ
+Next episode | Tập tiếp theo
+Continue | Xem tiếp
+Remove from this page | Gỡ khỏi trang này
+Remove from this list | Gỡ khỏi danh sách này
+Play an episode to see the rest of its series here. | Phát một tập để xem phần còn lại của phim bộ ở đây.
+No numbered episodes were found next to this file. | Không tìm thấy tập có số nào cạnh tệp này.
+Next: {} | Tiếp theo: {}
+Season {n} | Mùa {}
+season {n} | mùa {}
+Episode {n} | Tập {}
+episode {n} | tập {}
+Finished | Đã xem xong
+This film is not in the library. Add its folder on the start page first. | Phim này không có trong thư viện. Hãy thêm thư mục của nó ở trang đầu trước.
+This is now the picture of {} | Đây giờ là hình của {}
+Films and extras | Phim và phần thêm
+Other episodes | Các tập khác
+Film | Phim
+Film, watched | Phim, đã xem
+Film {n} | Phim {}
+Special | Đặc biệt
+Special {n} | Đặc biệt {}
+Recap | Tóm tắt
+Recap {n} | Tóm tắt {}
+film {n} | phim {}
+special {n} | đặc biệt {}
+Take this folder out of the library. The files stay where they are. | Đưa thư mục này ra khỏi thư viện. Tệp vẫn ở nguyên chỗ.
+(not connected) | (chưa kết nối)
+Add folders... | Thêm thư mục...
+Look for new files now | Tìm tệp mới ngay
+Switch the library off | Tắt thư viện
+Back on again in the View menu. | Bật lại trong menu Xem.
+Folders | Thư mục
+Pick the folders that hold your series and films, once. All of them then appear here with pictures, seasons and episodes. | Chọn một lần các thư mục chứa phim bộ và phim lẻ của bạn. Tất cả sẽ xuất hiện ở đây kèm hình, mùa và tập.
+No series or films were found in these folders. | Không tìm thấy phim bộ hay phim lẻ nào trong các thư mục này.
+Nothing with that name. | Không có gì với tên đó.
+Rename... | Đổi tên...
+Choose picture... | Chọn hình...
+Mark everything as watched | Đánh dấu tất cả đã xem
+Mark everything as not watched | Đánh dấu tất cả chưa xem
+Mark season as watched | Đánh dấu mùa đã xem
+Mark season as not watched | Đánh dấu mùa chưa xem
+Mark extras as watched | Đánh dấu phần thêm đã xem
+Mark extras as not watched | Đánh dấu phần thêm chưa xem
+Mark as watched | Đánh dấu đã xem
+Mark as not watched | Đánh dấu chưa xem
+Mark everything up to here as watched | Đánh dấu mọi thứ đến đây là đã xem
+Marked as watched | Đã đánh dấu đã xem
+Marked as not watched | Đã đánh dấu chưa xem
+{} marked as watched | Đã đánh dấu {} là đã xem
+{} marked as not watched | Đã đánh dấu {} là chưa xem
+Name of the film | Tên phim
+Name of the series | Tên phim bộ
+Empty: the name from the files | Để trống: tên từ tệp
+Only the name shown in the player changes. The files keep theirs. | Chỉ đổi tên hiển thị trong trình phát. Tệp vẫn giữ tên của chúng.
+Name from the files | Tên từ tệp
+Picture for {} | Hình cho {}
+Episode before | Tập trước
+Other moments | Khoảnh khắc khác
+From a file... | Từ một tệp...
+Back to the picture the player picks by itself. | Quay lại hình do trình phát tự chọn.
+Back to the library | Về thư viện
+Choose picture | Chọn hình
+Pick a moment of any episode, or a picture file. | Chọn một khoảnh khắc của tập bất kỳ, hoặc một tệp hình.
+Rename | Đổi tên
+Give the series the name you like, also in Arabic. | Đặt cho phim bộ cái tên bạn thích, bằng bất kỳ ngôn ngữ nào.
+Play {} | Phát {}
+Continue {} | Xem tiếp {}
+Play next: {} | Tiếp theo: {}
+Watch again: {} | Xem lại: {}
+{n} watched | Đã xem {}
+For what you have seen elsewhere. Single episodes have a tick of their own under the mouse. | Cho những gì bạn đã xem ở nơi khác. Từng tập có dấu riêng khi rê chuột.
+Muted | Đã tắt tiếng
+Sound on | Đã bật tiếng
+Original on the left, enhanced on the right. The right stick moves the line. | Bản gốc bên trái, bản cải thiện bên phải. Cần phải di chuyển vạch.
+Comparison off | Đã tắt so sánh
+Subtitles off | Đã tắt phụ đề
+Subtitles: {} | Phụ đề: {}
+No subtitles found | Không tìm thấy phụ đề
+{} of {}, ends at {} | {} / {}, kết thúc lúc {}
+Subtitle size | Cỡ phụ đề
+Subtitle timing | Thời gian phụ đề
+Automatic ({}) | Tự động ({})
+Picture size | Cỡ hình
+Skip intros by itself | Tự bỏ qua đoạn mở đầu
+Go on to the next episode | Sang tập tiếp theo
+More about subtitles | Thêm về phụ đề
+More about the picture | Thêm về hình
+All episodes | Tất cả các tập
+Button hints | Gợi ý nút
+What the buttons do | Chức năng các nút
+All preferences | Tất cả tùy chọn
+Leave the film | Rời phim
+Quit the player | Thoát trình phát
+What is this | Đây là gì
+Go there | Tới đó
+Never mind | Thôi
+Leave | Rời
+Menu | Menu
+Choose | Chọn
+Back | Quay lại
+Watched | Đã xem
+Options | Tùy chọn
+Season | Mùa
+Page | Trang
+Quick menu | Menu nhanh
+Change | Đổi
+Try the buttons: they light up here. | Thử các nút: chúng sáng lên ở đây.
+Back to the series | Về phim bộ
+Subtitles on and off | Bật và tắt phụ đề
+Skip the intro, play the next episode | Bỏ qua mở đầu, phát tập tiếp theo
+Wind: the harder, the faster | Tua: càng mạnh càng nhanh
+Left stick | Cần trái
+Right stick | Cần phải
+Wind gently | Tua nhẹ
+Jump; up and down: volume | Nhảy; lên và xuống: âm lượng
+Next episode; LB: the one before | Tập tiếp; LB: tập trước
+Compare with the original picture | So sánh với hình gốc
+Move; the left stick too | Di chuyển; cần trái cũng được
+Options, or mark as watched | Tùy chọn, hoặc đánh dấu đã xem
+Continue where you stopped | Xem tiếp từ chỗ bạn dừng
+Next season; LB: the one before | Mùa tiếp; LB: mùa trước
+Leaf through long lists | Lật trang danh sách dài
+Pointer, like a mouse; press to click | Con trỏ như chuột; nhấn để nhấp
+Quick menu, everywhere | Menu nhanh, ở mọi nơi
+Full screen, everywhere | Toàn màn hình, ở mọi nơi
+While watching | Khi đang xem
+In the library | Trong thư viện
+Got it | Đã hiểu
+Got it, or click anywhere | Đã hiểu, hoặc nhấp bất kỳ đâu
+Connected | Đã kết nối
+Connected, the battery is nearly empty | Đã kết nối, pin gần hết
+Connected, battery low | Đã kết nối, pin yếu
+Connected, battery good | Đã kết nối, pin tốt
+Connected, battery full | Đã kết nối, pin đầy
+Controller disconnected | Tay cầm đã ngắt kết nối
+It is found again as soon as it is back. | Nó sẽ được tìm lại ngay khi quay lại.
+Controller battery | Pin tay cầm
+Nearly empty. Time for a cable or new batteries. | Gần hết. Đã đến lúc cắm cáp hoặc thay pin mới.
+Xbox Series controller | Tay cầm Xbox Series
+Xbox Elite controller | Tay cầm Xbox Elite
+Xbox One controller | Tay cầm Xbox One
+Could not start: {} | Không khởi động được: {}
+Drawing error: {} | Lỗi vẽ: {}
+AI upscaling and frame generation together are too much, using FSR | Nâng độ phân giải bằng AI cùng tạo khung hình là quá tải, đang dùng FSR
+AI upscaling is too slow for this video on this GPU, using FSR | Nâng độ phân giải bằng AI quá chậm cho video này trên GPU này, đang dùng FSR
+Frame generation paused: the GPU cannot keep up | Tạm dừng tạo khung hình: GPU không theo kịp
+AI upscaling made the graphics driver stop, using FSR | Nâng độ phân giải bằng AI làm trình điều khiển đồ họa dừng, đang dùng FSR
+The graphics driver restarted | Trình điều khiển đồ họa đã khởi động lại
+Folders with your series and films | Thư mục chứa phim bộ và phim lẻ của bạn
+Where snapshots go | Nơi lưu ảnh chụp
+This picture cannot be read: {} | Không đọc được hình này: {}
+Could not save: {} | Không lưu được: {}
+Saved {} | Đã lưu {}
+Now pick Oxide Video Player in the window of Windows that opens | Giờ hãy chọn Oxide Video Player trong cửa sổ Windows vừa mở
+Windows did not accept it | Windows không chấp nhận
+Windows no longer offers Oxide Video Player for videos | Windows không còn đề xuất Oxide Video Player cho video
+Snapshot failed: {} | Chụp ảnh thất bại: {}
+nothing is playing | không có gì đang phát
+Loop off | Tắt lặp lại
+Loop one | Lặp lại một
+Loop all | Lặp lại tất cả
+Audio delay {} ms | Độ trễ âm thanh {} ms
+Subtitle timing {} s | Thời gian phụ đề {} giây
+Volume {}% | Âm lượng {}%
+Continuing from {} (Home key: start over) | Tiếp tục từ {} (phím Home: bắt đầu lại)
+Speed {}x | Tốc độ {}x
+This is the last episode | Đây là tập cuối
+This is the first episode | Đây là tập đầu
+Audio: {} | Âm thanh: {}
+Intro skipped | Đã bỏ qua mở đầu
+The sound of this film could not be read | Không đọc được âm thanh của phim này
+No clear match with the speech was found. Nothing was changed. | Không tìm thấy khớp rõ ràng với lời nói. Không thay đổi gì.
+Matched to the speech: {} s | Đã khớp với lời nói: {} giây
+Subtitles of this episode moved by {} s to fit the speech | Phụ đề tập này đã dời {} giây để khớp lời nói
+Open a film first, then add its subtitles | Hãy mở phim trước, rồi thêm phụ đề
+No subtitles for this film were found in it | Không tìm thấy phụ đề nào trong phim này
+That file is for {}, so the one for {} is used | Tệp đó dành cho {}, nên tệp cho {} được dùng
+Careful: this file seems to be for {} | Cẩn thận: tệp này có vẻ dành cho {}
+Subtitles on: {} ({} lines, next line at {}) | Đã bật phụ đề: {} ({} câu, câu tiếp lúc {})
+Subtitles on: {} ({} lines, none after this point) | Đã bật phụ đề: {} ({} câu, không còn câu nào sau đây)
+Subtitles on: {} ({} lines) | Đã bật phụ đề: {} ({} câu)
+Subtitle size {}% | Cỡ phụ đề {}%
+{} (subtitles are off) | {} (phụ đề đang tắt)
+Opening the file failed unexpectedly | Mở tệp thất bại ngoài dự kiến
+Cannot open {}: {} | Không mở được {}: {}
+Cannot read streams: {} | Không đọc được luồng: {}
+No playable video or audio was found in this file | Không tìm thấy video hoặc âm thanh phát được trong tệp này
+Seek failed: {} | Tua thất bại: {}
+Read error: {} | Lỗi đọc: {}
+This audio format is not supported | Không hỗ trợ định dạng âm thanh này
+No decoder for {} | Không có bộ giải mã cho {}
+Track {n} [{}] | Rãnh {} [{}]
+Track {n}: {} | Rãnh {}: {}
+Track {n} | Rãnh {}
+{} h {} min left | còn {} giờ {} phút
+Arabic | Tiếng Ả Rập
+English | Tiếng Anh
+French | Tiếng Pháp
+Spanish | Tiếng Tây Ban Nha
+German | Tiếng Đức
+Turkish | Tiếng Thổ Nhĩ Kỳ
+Japanese | Tiếng Nhật
+Italian | Tiếng Ý
+Portuguese | Tiếng Bồ Đào Nha
+Russian | Tiếng Nga
+Korean | Tiếng Hàn
+Chinese | Tiếng Trung
+Open Oxide Video Player | Mở Oxide Video Player
+All files | Tất cả tệp
+Pictures | Hình ảnh
+{n} s | {} giây
+{n} nits | {} nit
+{n} ms | {} ms
+{}, season {n} | {}, mùa {}
+{} ({}) | {} ({})
+Picture settings for each series | Cài đặt hình cho từng phim bộ
+Every series, and all films together, keep the settings made while they play. | Mỗi phim bộ, và mọi phim lẻ chung, giữ các cài đặt đã chỉnh khi phát.
+Remembered for all films | Đã nhớ cho mọi phim lẻ
+What you change here is kept for {} | Những gì bạn đổi ở đây được giữ cho {}
+What you change here is kept for all films | Những gì bạn đổi ở đây được giữ cho mọi phim lẻ
+Back to the usual | Về mặc định
+The settings of everything that has none of its own | Cài đặt của mọi thứ không có cài đặt riêng
+Make it the usual | Đặt làm mặc định
+For everything that has no settings of its own | Cho mọi thứ không có cài đặt riêng
+Find subtitles online | Tìm phụ đề trực tuyến
+Find subtitles online... | Tìm phụ đề trực tuyến...
+A button that searches OpenSubtitles.com. It needs your own free account. | Nút tìm trên OpenSubtitles.com. Cần tài khoản miễn phí của riêng bạn.
+Searches OpenSubtitles.com for this episode or film. | Tìm tập hoặc phim này trên OpenSubtitles.com.
+Subtitles come from OpenSubtitles.com, with your own free account. This is needed once. | Phụ đề lấy từ OpenSubtitles.com, bằng tài khoản miễn phí của riêng bạn. Chỉ cần làm một lần.
+Make a free account, or use the one you have. | Tạo tài khoản miễn phí, hoặc dùng tài khoản bạn đã có.
+Signed in there, open API consumers in your profile and make a new one. It gives you a key. | Sau khi đăng nhập ở đó, mở API consumers trong hồ sơ và tạo mới. Nó sẽ cho bạn một khóa.
+Put the key, your name and your password here. | Nhập khóa, tên người dùng và mật khẩu của bạn vào đây.
+Open the site | Mở trang web
+Open the page | Mở trang
+Key | Khóa
+User name | Tên người dùng
+Password | Mật khẩu
+They are kept on this computer, locked by Windows, and sent only to OpenSubtitles.com. | Được lưu trên máy này, khóa bởi Windows, và chỉ gửi đến OpenSubtitles.com.
+Check and save | Kiểm tra và lưu
+Forget the account | Quên tài khoản
+Name in English | Tên tiếng Anh
+Searching... | Đang tìm...
+Nothing was found in this language. Try another language, or the English name of the series. | Không tìm thấy gì bằng ngôn ngữ này. Hãy thử ngôn ngữ khác, hoặc tên tiếng Anh của phim bộ.
+A search sends the name, the episode and a checksum of the file. | Một lần tìm gửi tên, tập và mã kiểm tra của tệp.
+Account... | Tài khoản...
+Made for this file | Làm cho tệp này
+{n} downloads | {} lượt tải
+With [sounds] | Có [âm thanh]
+Download | Tải về
+It is on now, and kept for this film. | Đã bật, và được giữ cho phim này.
+It is on now. Downloads left today: {n} | Đã bật. Lượt tải còn lại hôm nay: {}
+The account works, but it could not be saved. | Tài khoản hoạt động, nhưng không lưu được.
+Something went wrong. Please try again. | Đã có lỗi. Vui lòng thử lại.
+The key has letters that do not belong in it. Please copy it again. | Khóa có ký tự không thuộc về nó. Vui lòng sao chép lại.
+The file is too large for subtitles. | Tệp quá lớn để là phụ đề.
+OpenSubtitles sent the player to another site, so it stopped. | OpenSubtitles đã chuyển trình phát sang trang khác, nên nó dừng lại.
+OpenSubtitles cannot be reached. Is the computer online? | Không kết nối được OpenSubtitles. Máy tính có đang trực tuyến không?
+OpenSubtitles is not answering properly right now. Try again later. | OpenSubtitles hiện không phản hồi đúng. Hãy thử lại sau.
+OpenSubtitles does not know this name and password. | OpenSubtitles không nhận ra tên và mật khẩu này.
+OpenSubtitles does not accept the account. Please check it. | OpenSubtitles không chấp nhận tài khoản. Vui lòng kiểm tra.
+OpenSubtitles does not accept the key. Please check it. | OpenSubtitles không chấp nhận khóa. Vui lòng kiểm tra.
+Your downloads for today are used up. More are possible tomorrow. | Lượt tải hôm nay đã hết. Ngày mai có thể tải thêm.
+The download has expired. Please try again. | Lượt tải đã hết hạn. Vui lòng thử lại.
+Too many requests in a short time. Try again in a minute. | Quá nhiều yêu cầu trong thời gian ngắn. Hãy thử lại sau một phút.
+OpenSubtitles refused ({n}) {} | OpenSubtitles đã từ chối ({}) {}
+That file holds no subtitles. Please take another one. | Tệp đó không chứa phụ đề. Vui lòng chọn tệp khác.
+Extras | Phần thêm
+DVD and Blu-ray | DVD và Blu-ray
+Discs, their folders and ISO files. In the menu Tools > Extras. | Đĩa, thư mục đĩa và tệp ISO. Trong menu Công cụ > Phần thêm.
+Record streams | Ghi luồng phát
+Keeps a stream from the network as a file. In the menu Tools > Extras. | Lưu một luồng từ mạng thành tệp. Trong menu Công cụ > Phần thêm.
+Play on the TV | Phát trên TV
+For Chromecast and Google TV. In the menu Tools > Extras. | Cho Chromecast và Google TV. Trong menu Công cụ > Phần thêm.
+Image of a disc | Ảnh đĩa
+Play the disc in {} | Phát đĩa trong {}
+Open a disc image (ISO)... | Mở ảnh đĩa (ISO)...
+Open the folder of a disc... | Mở thư mục của đĩa...
+Titles on this disc | Các tiêu đề trên đĩa này
+Title {n} {} | Tiêu đề {} {}
+Record this stream | Ghi luồng này
+End the recording ({n} MB) | Kết thúc ghi ({} MB)
+Recording. Choose the same again to end it. | Đang ghi. Chọn lại mục đó để kết thúc.
+Recording saved: {} | Đã lưu bản ghi: {}
+The stream could not be recorded: {} | Không ghi được luồng: {}
+Nothing came from the stream | Không nhận được gì từ luồng
+There is nothing in this stream that can be kept | Luồng này không có gì để lưu
+Play on the TV (Chromecast)... | Phát trên TV (Chromecast)...
+For televisions with Chromecast or Google TV in the same network. The film is sent as you see it, with its subtitles. | Cho TV có Chromecast hoặc Google TV trong cùng mạng. Phim được gửi đúng như bạn thấy, kèm phụ đề.
+Play a film first. | Hãy phát một phim trước.
+Looking for televisions... | Đang tìm TV...
+No television was found. | Không tìm thấy TV nào.
+Look again | Tìm lại
+Or its address, such as 192.168.1.20 | Hoặc địa chỉ của nó, ví dụ 192.168.1.20
+Connect | Kết nối
+Windows may ask once whether Oxide Video Player may use the network. The TV needs that to fetch the film. | Windows có thể hỏi một lần liệu Oxide Video Player có được dùng mạng không. TV cần điều đó để lấy phim.
+Only films on this computer can be shown on the TV | Chỉ phim trên máy này mới hiển thị được trên TV
+Connecting... | Đang kết nối...
+Starting the player on the TV... | Đang khởi động trình phát trên TV...
+Preparing the film... | Đang chuẩn bị phim...
+Waiting for the TV... | Đang chờ TV...
+Ending... | Đang kết thúc...
+End | Kết thúc
+Back 10 seconds | Lùi 10 giây
+Forward 10 seconds | Tới 10 giây
+Closing this window leaves the film on the TV. Tools > Extras brings it back. | Đóng cửa sổ này vẫn để phim trên TV. Công cụ > Phần thêm sẽ mở lại.
+The TV does not answer | TV không phản hồi
+The TV does not answer as expected ({}) | TV phản hồi không như mong đợi ({})
+The connection to the TV was lost | Mất kết nối với TV
+The TV did not start its player | TV không khởi động trình phát
+The TV did not take the film | TV không nhận phim
+The TV cannot play the film. Windows may be blocking it: allow Oxide Video Player in the firewall. | TV không phát được phim. Có thể Windows đang chặn: hãy cho phép Oxide Video Player trong tường lửa.
+The film could not be converted: {} | Không chuyển đổi được phim: {}
+This disc is copy protected, so it cannot be played here | Đĩa này được chống sao chép, nên không phát được ở đây
+The film is missing on this disc | Đĩa này thiếu phim
+The disc ends too early | Đĩa kết thúc quá sớm
+No DVD or Blu-ray film that can be played was found here. Copy protected discs do not work. | Không tìm thấy phim DVD hay Blu-ray nào phát được ở đây. Đĩa chống sao chép không hoạt động.
+Interface colour | Màu giao diện
+Of buttons, progress and what is chosen. Orange is the player's own. | Của nút, tiến trình và mục được chọn. Màu cam là màu riêng của trình phát.
+Your own colour | Màu của riêng bạn
+Orange | Cam
+Gold | Vàng kim
+Red | Đỏ
+Pink | Hồng
+Violet | Tím
+Blue | Xanh dương
+Teal | Xanh mòng két
+Green | Xanh lá
+One button for episodes and the playlist | Một nút cho các tập và danh sách phát
+During a series it shows its episodes; otherwise the files you opened. | Khi xem phim bộ, nó hiện các tập; nếu không, hiện các tệp bạn đã mở.
+The files you opened | Các tệp bạn đã mở
+Could not reach {}. Check the address and the connection. | Không kết nối được {}. Hãy kiểm tra địa chỉ và kết nối.
+{} is no longer there. It may have been moved or deleted. | {} không còn ở đó. Có thể nó đã bị di chuyển hoặc xóa.
+{} is empty. | {} trống.
+{} is damaged or is not a video. | {} bị hỏng hoặc không phải video.
+Going on with the next file | Chuyển sang tệp tiếp theo
+Remove from library | Gỡ khỏi thư viện
+{} was taken out of the library. Its files stay. | Đã đưa {} ra khỏi thư viện. Tệp của nó vẫn còn.
+Taken out of the library | Đã đưa ra khỏi thư viện
+Series and films you removed with a right click. Their files were never touched. | Phim bộ và phim lẻ bạn đã gỡ bằng nhấp chuột phải. Tệp của chúng chưa bao giờ bị động đến.
+Bring back all ({}) | Đưa tất cả trở lại ({})
+Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | Mọi thứ ở đây đã được đưa ra khỏi thư viện. Tùy chọn > Tệp > Đưa tất cả trở lại, hoặc chọn lại thư mục bằng Thư mục > Thêm thư mục.

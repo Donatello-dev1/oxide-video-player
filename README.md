@@ -235,11 +235,15 @@ On the start page the arrows, Enter and Esc go everywhere. What is removed from 
 
 ## Languages
 
-English and Arabic: *Preferences > Interface > Language*, or *View > Language*. *Automatic* takes Arabic where an Arabic
-keyboard is installed. The words are in `src/arabic.txt` (English | Arabic, {} for what changes), compiled into the player.
+English, Arabic, Spanish, French, German, Portuguese, Italian, Russian, Turkish, Indonesian, Vietnamese, Chinese, Japanese
+and Korean: *Preferences > Interface > Language*, or *View > Language*. *Automatic* takes the language of the first keyboard
+of Windows when there is one for it, otherwise English. The words are in `src/arabic.txt` and `src/words/*.txt` (English |
+translation, {} for what changes; lines starting with `=` count things, with Russian's three forms), compiled into the player.
+Chinese, Japanese and Korean letters come from Windows' own fonts, read only while that language is chosen.
 
 - All text passes one door in the drawing library, `vendor/epaint` (0.33.3 with a hook in `text/fonts.rs`). `src/lang.rs`
-  translates it there, joins the letters and orders every line. Names, files and spoken lines are marked `lang::literal`.
+  translates it there; for Arabic it also joins the letters and orders every line. Names, files and spoken lines are marked
+  `lang::literal`.
 - `src/mirror.rs` turns the finished layout over, and the mouse with it. Pictures and letters are not turned, nor is what runs
   along time: the bar with the time and buttons, the timing strip, the comparison (`mirror::keep`).
 - `--script "...,3:missing"` lists texts without a translation that were shown.

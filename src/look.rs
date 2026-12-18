@@ -191,6 +191,8 @@ pub fn between(a: Rect, b: Rect, k: f32) -> Rect {
     Rect::from_min_max(a.min + (b.min - a.min) * k, a.max + (b.max - a.max) * k)
 }
 
+const JA_DOWN: f32 = 0.2;
+
 pub fn install(ctx: &egui::Context) {
     let mut v = egui::Visuals::dark();
     v.panel_fill = SURFACE;
@@ -234,15 +236,29 @@ pub fn install(ctx: &egui::Context) {
     let semi = add("semi", &["seguisb.ttf", "segoeuib.ttf"]);
     let sign = add("sign", &["bahnschrift.ttf"]);
     let icons = add("icons", &["SegoeIcons.ttf", "segmdl2.ttf"]);
+    // Letters of Chinese, Japanese and Korean, read only for that language: each font is large.
+    let far = match crate::lang::code() {
+        "zh" => add("far", &["msyh.ttc", "simsun.ttc"]),
+        "ja" => add("far", &["YuGothM.ttc", "meiryo.ttc", "msgothic.ttc"]),
+        "ko" => add("far", &["malgun.ttf", "gulim.ttc"]),
+        _ => false,
+    };
+    // Yu Gothic sits higher than Segoe UI, so a line of both would wave.
+    if let Some(d) = f.font_data.get_mut("far").and_then(std::sync::Arc::get_mut).filter(|_| crate::lang::code() == "ja") {
+        d.tweak.y_offset_factor = JA_DOWN;
+    }
     let names = |list: &[(bool, &str)]| list.iter().filter(|x| x.0).map(|x| x.1.to_string()).collect::<Vec<_>>();
     let base = f.families[&FontFamily::Proportional].clone();
-    let with = |first: Vec<String>| first.into_iter().chain(base.iter().cloned()).collect::<Vec<_>>();
+    let with = |first: Vec<String>| first.into_iter().chain(far.then(|| "far".to_string())).chain(base.iter().cloned()).collect::<Vec<_>>();
     f.families.insert(FontFamily::Proportional, with(names(&[(segoe, "segoe")])));
     f.families.insert(family("semi"), with(names(&[(semi, "semi"), (segoe, "segoe")])));
     f.families.insert(family("title"), with(names(&[(sign, "sign"), (semi, "semi"), (segoe, "segoe")])));
     f.families.insert(family("icons"), with(names(&[(icons, "icons"), (segoe, "segoe")])));
     if segoe {
         f.families.get_mut(&FontFamily::Monospace).unwrap().push("segoe".into());
+    }
+    if far {
+        f.families.get_mut(&FontFamily::Monospace).unwrap().push("far".into());
     }
     ctx.set_fonts(f);
 }

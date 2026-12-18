@@ -197,7 +197,7 @@ pub fn shown(s: &Settings, c: Cmd) -> String {
 
 /// All of them, for the list of keys.
 pub fn listed(s: &Settings, c: Cmd) -> String {
-    keys(s, c).replace('|', if crate::lang::on() { "  /  " } else { "  or  " })
+    keys(s, c).replace('|', if crate::lang::active() { "  /  " } else { "  or  " })
 }
 
 /// A hint with the key behind it.

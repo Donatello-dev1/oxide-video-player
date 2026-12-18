@@ -1,0 +1,934 @@
+# The interface in Korean: English | Korean. {} stands for what changes; {0} {1} where the order differs.
+# Counted things: =what | one | other (Russian: one | few | many), {n} is the number.
+
+=episodes | {n}화
+=seasons | {n}개 시즌
+=extras | {n}개 부가 영상
+=min left | {n}분 남음
+=films and episodes | 영화와 에피소드 {n}개
+
+Media | 미디어
+Playback | 재생
+Audio | 오디오
+Video | 비디오
+Subtitles | 자막
+Tools | 도구
+View | 보기
+Help | 도움말
+Open files... | 파일 열기...
+Open folder... | 폴더 열기...
+Open network address... | 네트워크 주소 열기...
+Open recent | 최근 항목 열기
+Save playlist... | 재생 목록 저장...
+Back to the start page | 시작 페이지로 돌아가기
+Quit | 종료
+Play | 재생
+Pause | 일시 정지
+Stop | 정지
+Previous | 이전
+Next | 다음
+Jump forward | 앞으로 건너뛰기
+Jump back | 뒤로 건너뛰기
+From the beginning | 처음부터
+Next frame | 다음 프레임
+Speed | 속도
+Faster | 빠르게
+Slower | 느리게
+Chapters | 챕터
+Repeat | 반복
+Nothing | 없음
+This file | 이 파일
+The whole list | 전체 목록
+A part of the film begins here | 영화의 구간이 여기서 시작
+The part ends here | 구간이 여기서 끝남
+No part | 구간 없음
+Repeat from {} | {}부터 반복
+Repeating this part | 이 구간 반복 중
+Series | 시리즈
+Suggest the next episode | 다음 에피소드 추천
+Start it by itself | 자동으로 시작
+Offer to skip the intro | 오프닝 건너뛰기 제안
+Skip it without asking | 묻지 않고 건너뛰기
+Sound track | 오디오 트랙
+Play on | 재생 장치
+What Windows uses | Windows가 사용하는 장치
+{} is not connected; it is used again when it is back | {}이(가) 연결되지 않았습니다. 다시 연결되면 다시 사용합니다
+Louder | 크게
+Quieter | 작게
+Mute | 음소거
+Volume levelling | 볼륨 평준화
+Equaliser | 이퀄라이저
+Equaliser bands and delay... | 이퀄라이저 대역과 지연...
+Full screen | 전체 화면
+Leave full screen | 전체 화면 종료
+Small window on top | 항상 위 작은 창
+Small window | 작은 창
+Size and shape | 크기와 모양
+Upscaling | 업스케일링
+Frame generation | 프레임 생성
+Compare with the original | 원본과 비교
+Automatic deinterlacing | 자동 디인터레이스
+Take a snapshot | 스냅샷 찍기
+Use this moment as the library picture | 이 장면을 라이브러리 이미지로 사용
+Add subtitle file... | 자막 파일 추가...
+Second subtitles | 두 번째 자막
+Off | 끄기
+On | 켜기
+Automatic subtitles | 자동 자막
+Automatic subtitles on | 자동 자막 켜짐
+Automatic subtitles off | 자동 자막 꺼짐
+Size | 크기
+Larger | 크게
+Smaller | 작게
+Normal | 보통
+Match to speech | 음성에 맞추기
+Adjust timing | 싱크 조정
+Files, look and lines | 파일, 모양, 대사
+Media information | 미디어 정보
+Technology panel | 기술 패널
+Statistics over the picture | 화면 위 통계
+Xbox controller | Xbox 컨트롤러
+Use a controller | 컨트롤러 사용
+Vibration | 진동
+Show what the buttons do | 버튼 기능 보기
+Open videos with a double click... | 더블 클릭으로 동영상 열기...
+Surround sound | 서라운드 사운드
+Headphones | 헤드폰
+Films with 5.1 or 7.1. Automatic uses your speakers, or places the sound around your head in headphones. | 5.1 또는 7.1 영화용. 자동은 스피커를 사용하거나, 헤드폰에서는 소리를 머리 주위에 배치합니다.
+Active. The sound of this film is placed around your head. | 사용 중. 이 영화의 소리가 머리 주위에 배치됩니다.
+Active on {} speakers | 스피커 {}개에서 사용 중
+This film has surround sound. It is mixed for two speakers. | 이 영화는 서라운드 사운드입니다. 스피커 두 개용으로 믹스됩니다.
+This film has stereo sound. It is played as it is. | 이 영화는 스테레오입니다. 그대로 재생됩니다.
+Ready for headphones | 헤드폰 준비됨
+Ready for {} speakers | 스피커 {}개 준비됨
+Your device has two speakers. Surround sound is mixed for them. | 장치에 스피커가 두 개 있습니다. 서라운드 사운드는 여기에 맞게 믹스됩니다.
+HDR | HDR
+HDR on HDR screens | HDR 화면에서 HDR
+HDR films keep their full brightness and colours when the screen shows HDR. | 화면이 HDR을 표시하면 HDR 영화는 밝기와 색상을 모두 유지합니다.
+Off. HDR films are converted to standard colours. | 꺼짐. HDR 영화는 표준 색상으로 변환됩니다.
+Active. The screen goes up to {} nits. | 사용 중. 화면 밝기가 최대 {}니트입니다.
+Ready. HDR is on in Windows. | 준비됨. Windows에서 HDR이 켜져 있습니다.
+Your screen can show HDR, but it is off in Windows. | 화면이 HDR을 표시할 수 있지만 Windows에서 꺼져 있습니다.
+Display settings... | 디스플레이 설정...
+This screen does not show HDR. HDR films are converted to standard colours. | 이 화면은 HDR을 표시하지 않습니다. HDR 영화는 표준 색상으로 변환됩니다.
+This film is HDR. Switch HDR on in Windows to see it in full. | 이 영화는 HDR입니다. 제대로 보려면 Windows에서 HDR을 켜세요.
+Cut out a clip | 클립 잘라내기
+Cut out clips | 클립 잘라내기
+Saves a part of the film as a video to send to others | 영화의 일부를 동영상으로 저장해 다른 사람에게 보냅니다
+Begins here | 여기서 시작
+Ends here | 여기서 끝
+The clip begins at the picture you see | 클립은 지금 보이는 화면에서 시작합니다
+The clip ends at the picture you see | 클립은 지금 보이는 화면에서 끝납니다
+Play this part | 이 부분 재생
+Save clip | 클립 저장
+Show in folder | 폴더에서 보기
+Copy | 복사
+Then paste it into a chat or a folder | 그런 다음 채팅이나 폴더에 붙여 넣으세요
+The clip is copied. Paste it with Ctrl+V. | 클립을 복사했습니다. Ctrl+V로 붙여 넣으세요.
+With subtitles | 자막 포함
+Clips can only be cut from files on this computer | 클립은 이 컴퓨터의 파일에서만 잘라낼 수 있습니다
+Clip saved: {} | 클립 저장됨: {}
+The clip could not be made: {} | 클립을 만들 수 없습니다: {}
+Clips | 클립
+Subtitles in clips | 클립의 자막
+As you see them while watching | 시청할 때 보이는 그대로
+Folder of the clips | 클립 폴더
+Sleep timer | 취침 타이머
+The film pauses by itself after a while, or ends with the episode | 잠시 후 영화가 자동으로 일시 정지하거나 에피소드와 함께 끝납니다
+Then let the computer sleep | 그 후 컴퓨터를 절전 모드로
+After half a minute in which you can say no | 취소할 수 있는 30초 후
+Sleep timer off | 취침 타이머 꺼짐
+Sleep timer: {} min | 취침 타이머: {}분
+Sleep timer: until the end of this film | 취침 타이머: 이 영화가 끝날 때까지
+Sleep timer: good night. Your place is remembered. | 취침 타이머: 안녕히 주무세요. 재생 위치를 기억했습니다.
+{} min | {}분
+Until the end | 끝까지
+Until the end of this film | 이 영화가 끝날 때까지
+Pauses in {} | {} 후 일시 정지
+The film pauses in {} s | {}초 후 영화가 일시 정지됩니다
+The computer goes to sleep in {} s | {}초 후 컴퓨터가 절전 모드로 전환됩니다
+15 more minutes | 15분 더
+Stay awake | 깨어 있기
+Features | 기능
+Features... | 기능...
+Every switch on one page | 모든 스위치를 한 페이지에
+Every switch on one page. Changes take effect at once. | 모든 스위치를 한 페이지에. 변경 사항은 바로 적용됩니다.
+Button for this box | 이 창의 버튼
+Beside the settings. Without it the box is in the Tools menu. | 설정 옆에 있습니다. 없으면 이 창은 도구 메뉴에 있습니다.
+Button for the box of features | 기능 창의 버튼
+Also in the bar below the film. Without it the box is in the Tools menu. | 영화 아래 막대에도 있습니다. 없으면 이 창은 도구 메뉴에 있습니다.
+Preferences... | 환경 설정...
+Playlist | 재생 목록
+Episodes | 에피소드
+Library on the start page | 시작 페이지에 라이브러리
+Moving previews on the start page | 시작 페이지에 움직이는 미리 보기
+Pictures above the time bar | 시간 막대 위 미리 보기 이미지
+Chapter marks on the time bar | 시간 막대의 챕터 표시
+Title when paused | 일시 정지 시 제목
+Keys of the keyboard | 키보드 키
+Buttons of the controller | 컨트롤러 버튼
+About | 정보
+Play / pause | 재생 / 일시 정지
+Volume. Above 100% makes quiet films louder. | 볼륨. 100%를 넘으면 소리가 작은 영화가 커집니다.
+Preferences | 환경 설정
+Technology | 기술
+Upscaling and frame generation | 업스케일링과 프레임 생성
+Files, look, lines and timing of subtitles | 자막 파일, 모양, 대사, 싱크
+All episodes of this series | 이 시리즈의 모든 에피소드
+Home | 홈
+Back to the start page. Your place is remembered. | 시작 페이지로 돌아갑니다. 재생 위치를 기억했습니다.
+Close | 닫기
+Close ({}) | 닫기 ({})
+Close the film | 영화 닫기
+Back to the large window | 큰 창으로 돌아가기
+Original | 원본
+Enhanced | 향상됨
+Opening {} | {} 여는 중
+Skip intro | 오프닝 건너뛰기
+Enter | Enter
+Up next | 다음 순서
+Starts in {} s | {}초 후 시작
+Play now | 지금 재생
+Stay here | 여기 머물기
+Open or drop files to fill the list. | 파일을 열거나 끌어다 놓아 목록을 채우세요.
+watched | 시청함
+{} of {}, {} min left | {} / {}, {}분 남음
+Season {n}, episode {n}: {} | 시즌 {}, {}화: {}
+Episode {n}: {} | {}화: {}
+{}: {} | {}: {}
+Fill the screen | 화면 채우기
+No black bars: what does not fit is cut off at the edges. | 검은 여백 없음: 맞지 않는 부분은 가장자리에서 잘립니다.
+Stretch to the screen | 화면에 맞게 늘리기
+Nothing is cut off, but people get wider. | 잘리는 부분은 없지만 사람이 넓어 보입니다.
+Shape | 모양
+Back to the whole picture | 전체 화면 비율로 돌아가기
+Remembered for {} | {}에 대해 기억함
+As the film is | 영화 그대로
+whole picture | 전체 화면 비율
+fills the screen | 화면 채움
+stretched | 늘림
+Picture: {} | 화면: {}
+Restoration | 복원
+Colour | 색상
+Status | 상태
+GPU load | GPU 부하
+Enhances the picture when it is enlarged. | 화면을 확대할 때 화질을 향상합니다.
+Off. The picture is only fitted to the window. | 꺼짐. 화면은 창 크기에 맞추기만 합니다.
+AI-enhanced | AI 향상
+Standard scaling | 표준 스케일링
+AI model that reconstructs detail, sharpens edges and reduces compression artefacts. | 디테일을 재구성하고 가장자리를 선명하게 하며 압축 노이즈를 줄이는 AI 모델.
+AI upscaling provided by the graphics driver. | 그래픽 드라이버가 제공하는 AI 업스케일링.
+Films and series | 영화와 시리즈
+NVIDIA's counterpart to DLSS for video. DLSS itself relies on motion and depth data that only games provide. | 동영상을 위한 NVIDIA의 DLSS 대응 기술. DLSS 자체는 게임에만 있는 움직임과 깊이 데이터에 의존합니다.
+Convolutional neural network trained on anime. Restores crisp, clean line art. | 애니메이션으로 학습한 합성곱 신경망. 선명하고 깔끔한 선을 되살립니다.
+Anime and cartoons | 애니메이션과 만화
+Edge-adaptive spatial upscaling with contrast-adaptive sharpening. | 가장자리 적응형 공간 업스케일링과 대비 적응형 샤프닝.
+All content | 모든 콘텐츠
+Directional scaling with adaptive sharpening for a more pronounced, crisper image. | 적응형 샤프닝을 더한 방향성 스케일링으로 더 뚜렷하고 선명한 화면.
+Soft sources | 부드러운 원본
+High-precision resampling that stays faithful to the source, with no added sharpening. | 원본에 충실한 고정밀 리샘플링. 샤프닝을 더하지 않습니다.
+Accurate to the source | 원본에 충실
+Basic linear interpolation with minimal processing and a softer image. | 처리를 최소화한 기본 선형 보간. 화면이 더 부드럽습니다.
+Maximum efficiency | 최고 효율
+Sharpness | 선명도
+The GPU cannot sustain this mode at the current size. AMD FSR 1 is in use. | 현재 크기에서는 GPU가 이 모드를 유지할 수 없습니다. AMD FSR 1을 사용합니다.
+The GPU cannot sustain this mode together with frame generation. AMD FSR 1 is in use. Lower the output rate or turn frame generation off. | 프레임 생성과 함께는 GPU가 이 모드를 유지할 수 없습니다. AMD FSR 1을 사용합니다. 출력 빈도를 낮추거나 프레임 생성을 끄세요.
+Try again | 다시 시도
+Original on the left, enhanced on the right. Drag the divider on the picture. | 왼쪽은 원본, 오른쪽은 향상된 화면. 화면 위 구분선을 끄세요.
+Position | 위치
+Plays the original frames at their original rate. | 원본 프레임을 원래 빈도로 재생합니다.
+Tracks motion on dedicated hardware in the GPU and generates new frames along it. | GPU의 전용 하드웨어로 움직임을 추적하고 그에 따라 새 프레임을 생성합니다.
+DLSS 3 Frame Generation uses the same optical-flow hardware in games. | DLSS 3 프레임 생성은 게임에서 같은 광학 흐름 하드웨어를 사용합니다.
+Motion Interpolation | 모션 보간
+Estimates motion with compute shaders and generates new frames along it. | 컴퓨트 셰이더로 움직임을 추정하고 그에 따라 새 프레임을 생성합니다.
+All GPUs | 모든 GPU
+Frame Blending | 프레임 블렌딩
+Cross-fades between consecutive frames. Fast motion may show ghosting. | 연속된 프레임을 크로스페이드합니다. 빠른 움직임에서는 잔상이 보일 수 있습니다.
+Output frame rate | 출력 프레임 빈도
+Match display | 화면에 맞춤
+{} fps source  →  {} fps on a {} Hz display | 원본 {} fps  →  {} Hz 화면에서 {} fps
+The source already matches the display. No frames are generated. | 원본이 이미 화면과 일치합니다. 프레임을 생성하지 않습니다.
+Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | 일시 정지됨: GPU가 이 설정을 유지할 수 없습니다. 더 가벼운 업스케일링, 더 낮은 출력 빈도, 더 작은 창을 선택하세요.
+Noise reduction | 노이즈 감소
+Reduces film grain and compression noise. | 필름 그레인과 압축 노이즈를 줄입니다.
+Debanding | 밴딩 제거
+Smooths visible steps in skies and dark gradients. | 하늘과 어두운 그라데이션에 보이는 계단을 부드럽게 합니다.
+Sharpening | 샤프닝
+Enhances fine detail and edges. | 세부와 가장자리를 강조합니다.
+Removes comb lines from interlaced TV and DVD recordings. | 인터레이스 방식의 TV와 DVD 녹화에서 빗살무늬를 없앱니다.
+Light preset | 밝기 프리셋
+Reset | 초기화
+Brightness | 밝기
+Contrast | 대비
+Saturation | 채도
+Gamma | 감마
+Hue | 색조
+HDR tone mapping | HDR 톤 매핑
+Maps HDR video to the range of a standard display. | HDR 동영상을 일반 화면의 범위에 맞춥니다.
+Peak brightness | 최대 밝기
+Balances quiet dialogue and loud scenes. | 작은 대사와 큰 장면의 균형을 맞춥니다.
+Audio delay | 오디오 지연
+Ten bands with presets. | 프리셋이 있는 10개 대역.
+Flat | 플랫
+Bass | 저음
+Voice | 보컬
+Rock | 록
+Night | 야간
+Preamp | 프리앰프
+{n} kHz | {} kHz
+{n} Hz | {} Hz
+Show over the video | 동영상 위에 표시
+Keeps these figures on the picture. | 이 수치를 화면 위에 계속 표시합니다.
+Active | 사용 중
+Active  ·  motion field {} | 사용 중  ·  움직임 필드 {}
+Active  ·  {}  →  {} | 사용 중  ·  {}  →  {}
+{}  ·  {}  →  {} | {}  ·  {}  →  {}
+Not needed at this size  ·  {} shown at {} | 이 크기에서는 필요 없음  ·  {}을(를) {}로 표시
+Used instead of the AI upscaler: {} | AI 업스케일링 대신 사용: {}
+the graphics driver stopped responding | 그래픽 드라이버가 응답하지 않습니다
+this GPU does not support it | 이 GPU는 지원하지 않습니다
+HDR video is not supported | HDR 동영상은 지원되지 않습니다
+rotated video is not supported | 회전된 동영상은 지원되지 않습니다
+interlaced video is not supported | 인터레이스 동영상은 지원되지 않습니다
+{} is not being applied by the driver. Turn on "RTX video enhancement > Super resolution" in the NVIDIA app. | 드라이버가 {}을(를) 적용하지 않습니다. NVIDIA 앱에서 "RTX 비디오 향상 > 초해상도"를 켜세요.
+{}: checking... | {}: 확인 중...
+Motion Interpolation in use: NVIDIA Optical Flow is unavailable ({}) | 모션 보간 사용 중: NVIDIA Optical Flow를 사용할 수 없습니다 ({})
+Driver super resolution (not available on this GPU) | 드라이버 초해상도 (이 GPU에서는 사용 불가)
+Open network address | 네트워크 주소 열기
+The address of a video or a live stream | 동영상 또는 라이브 방송의 주소
+Nothing is playing. | 재생 중인 항목이 없습니다.
+Title | 제목
+Container | 컨테이너
+Length | 길이
+Encoder | 인코더
+Audio {n} | 오디오 {}
+Subtitle {n} | 자막 {}
+Chapter {n} | 챕터 {}
+Oxide Video Player 0.1, written in Rust. | Oxide Video Player 0.1, Rust로 작성.
+Decoding by FFmpeg (LGPL). | FFmpeg로 디코딩 (LGPL).
+Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | AMD FSR 1, NVIDIA Image Scaling, Anime4K (MIT) 포함.
+Interface | 인터페이스
+How the player looks and what it shows | 플레이어의 모양과 표시 항목
+Going on, skipping and jumping | 이어 보기, 건너뛰기, 이동
+Where the sound goes and how it is balanced | 소리의 출력 위치와 균형
+Upscaling, frame generation, restoration and colour | 업스케일링, 프레임 생성, 복원, 색상
+Finding, timing and the usual look | 찾기, 싱크, 기본 모양
+Hotkeys | 단축키
+What every key does | 각 키의 기능
+Controller | 컨트롤러
+Files | 파일
+Library, double click and what is kept | 라이브러리, 더블 클릭, 저장되는 항목
+Save | 저장
+Cancel | 취소
+Undoes everything changed since this window was opened | 이 창을 연 이후의 모든 변경을 되돌립니다
+Reset interface | 인터페이스 초기화
+Reset playback | 재생 초기화
+Reset audio | 오디오 초기화
+Reset video | 비디오 초기화
+Reset subtitles | 자막 초기화
+Reset hotkeys | 단축키 초기화
+Reset controller | 컨트롤러 초기화
+Reset files | 파일 초기화
+Really reset everything? | 정말 모두 초기화할까요?
+Reset all | 모두 초기화
+Your library, names, pictures and watch history stay. | 라이브러리, 이름, 이미지, 시청 기록은 유지됩니다.
+Search settings | 설정 검색
+Search | 검색
+Settings with "{}" | "{}" 포함 설정
+Nothing is called that. Try another word. | 그런 이름은 없습니다. 다른 단어로 시도해 보세요.
+{}  ›  {} | {}  ›  {}
+Look | 모양
+Language | 언어
+Menus, texts and the direction they are read in | 메뉴, 텍스트, 읽는 방향
+Automatic | 자동
+Size of menus and text | 메뉴와 글자 크기
+Larger is easier to read from the couch | 크게 하면 소파에서 읽기 쉽습니다
+Shows a moment before you go there | 이동하기 전에 그 장면을 보여 줍니다
+Small lines where chapters begin | 챕터가 시작되는 곳에 작은 선
+Show the title when paused | 일시 정지 시 제목 표시
+Series, episode and time left after a few seconds | 몇 초 후 시리즈, 에피소드, 남은 시간
+Frame rate, decoding and skipped frames | 프레임 빈도, 디코딩, 건너뛴 프레임
+Start page | 시작 페이지
+Large scene of the last film | 마지막 영화의 큰 장면
+Where you stopped, with the button to go on | 멈춘 곳과 이어 보기 버튼
+Library | 라이브러리
+All series and films of your folders | 폴더에 있는 모든 시리즈와 영화
+Moving previews | 움직이는 미리 보기
+Cards grow and play scenes you have already seen | 카드가 커지며 이미 본 장면을 재생합니다
+Window | 창
+Start films in full screen | 영화를 전체 화면으로 시작
+Pause when minimised | 최소화하면 일시 정지
+Goes on when the window is back | 창이 돌아오면 이어서 재생
+Open everything in this window | 모두 이 창에서 열기
+Files opened from a folder go to the player that is already open | 폴더에서 연 파일은 이미 열린 플레이어로 갑니다
+Stay ready after closing | 닫은 후에도 대기
+The closed window opens again at once. Quit always ends the player. | 닫은 창이 바로 다시 열립니다. 종료하면 항상 플레이어가 끝납니다.
+Near the end of an episode | 에피소드가 끝날 무렵
+When this one ends, unless you say no | 이번 회가 끝나면, 거절하지 않는 한
+Suggest it before the end | 끝나기 전에 추천
+Where the closing credits are not marked | 엔딩 크레딧이 표시되지 않은 경우
+Found by comparing the sound of two episodes | 두 에피소드의 소리를 비교해 찾습니다
+Jumps | 이동
+Jump | 이동
+Left and Right, and the cross of the controller | 왼쪽과 오른쪽, 그리고 컨트롤러의 방향 패드
+Short jump | 짧은 이동
+With Shift | Shift와 함께
+Long jump | 긴 이동
+With Ctrl | Ctrl과 함께
+When a film ends | 영화가 끝나면
+No | 아니요
+Memory | 기억
+Remember what I watch | 시청한 내용 기억
+To go on where you stopped. Kept only on this computer. | 멈춘 곳에서 이어 보기 위해서입니다. 이 컴퓨터에만 저장됩니다.
+Output | 출력
+Device | 장치
+When it is unplugged, Windows' choice stands in | 연결이 끊기면 Windows의 선택으로 바뀝니다
+Volume | 볼륨
+Above 100% makes quiet films louder | 100%를 넘으면 소리가 작은 영화가 커집니다
+Balance | 균형
+Balances quiet dialogue and loud scenes | 작은 대사와 큰 장면의 균형을 맞춥니다
+Delay | 지연
+When sound and picture do not fit | 소리와 화면이 맞지 않을 때
+Ten bands, with presets | 10개 대역, 프리셋 포함
+Bands | 대역
+Picture quality | 화질
+Decoding | 디코딩
+Decode on the graphics card | 그래픽 카드로 디코딩
+Off only when a file shows faults | 파일에 문제가 보일 때만 끄세요
+Width | 너비
+Of the window above all others | 항상 위 창의 너비
+Snapshots | 스냅샷
+Folder | 폴더
+Choose... | 선택...
+Usual | 기본
+Finding them | 찾는 곳
+From next to the film, inside it, the desktop and the downloads | 영화 옆, 영화 안, 바탕 화면, 다운로드
+First choice | 첫 번째 선택
+Others follow when there are none in it | 없으면 다른 언어가 이어집니다
+Look inside zip files | zip 파일 안도 찾기
+Also rar and 7z | rar와 7z도
+Films and special episodes | 영화와 특별편
+Not only numbered episodes | 번호가 붙은 에피소드만이 아니라
+Time them by the speech | 음성으로 싱크 맞추기
+Every episode on its own | 에피소드마다 따로
+Usual look | 기본 모양
+{} has a look of its own | {}에는 자체 모양이 있습니다
+What you set here does not show there | 여기서 설정한 내용은 거기에 표시되지 않습니다
+Use the usual look | 기본 모양 사용
+Font | 글꼴
+For everything without a look of its own | 자체 모양이 없는 모든 항목에
+Height | 높이
+0 at the bottom, 1 at the top | 0은 아래, 1은 위
+Outline | 윤곽선
+Shadow | 그림자
+Background | 배경
+A dark box behind the text | 글자 뒤의 어두운 상자
+Colours | 색상
+Text and outline | 글자와 윤곽선
+Text | 글자
+Bold | 굵게
+Anime and films for the deaf | 애니메이션과 청각 장애인용 영화
+Use the file's own styling | 파일 자체 스타일 사용
+Fonts and colours set by the subtitle itself | 자막 자체가 정한 글꼴과 색상
+Signs and effects | 간판과 효과
+Text that moves, turns, fades or is drawn | 움직이거나 회전하거나 사라지거나 그려지는 글자
+Hide [sounds] and speaker names | [효과음]과 화자 이름 숨기기
+The key it had from the start | 처음부터 지정된 키
+Press a key... | 키를 누르세요...
+none | 없음
+Click, then press the new key. Esc: leave it. Delete: no key. | 클릭한 뒤 새 키를 누르세요. Esc: 그대로 두기. Delete: 키 없음.
+Ctrl with C, X or V is for copying. Choose another key. | Ctrl과 C, X, V는 복사용입니다. 다른 키를 선택하세요.
+"{}" has no key now | "{}"에는 이제 키가 없습니다
+{} is now "{}". It no longer does "{}". | {}은(는) 이제 "{}"입니다. 더 이상 "{}"을(를) 하지 않습니다.
+{} is now "{}" | {}은(는) 이제 "{}"입니다
+{} is connected | {} 연결됨
+None is connected. It is found by itself, by cable or wireless. | 연결된 컨트롤러가 없습니다. 유선이나 무선으로 자동으로 찾습니다.
+Switched off | 꺼짐
+Small ticks while moving and at chapters | 이동할 때와 챕터에서 작은 진동
+In the bar at the bottom | 아래 막대에
+All buttons | 모든 버튼
+A picture of the controller that lights up with every button | 버튼을 누를 때마다 불이 들어오는 컨트롤러 그림
+Show | 보기
+Library folders | 라이브러리 폴더
+Not connected | 연결 안 됨
+Remove | 제거
+The files stay where they are | 파일은 그대로 있습니다
+Add folders | 폴더 추가
+Everything in them appears in the library | 그 안의 모든 항목이 라이브러리에 표시됩니다
+Windows | Windows
+Open videos with a double click | 더블 클릭으로 동영상 열기
+Known to Windows. Pick Oxide Video Player there for every kind of file. | Windows에 등록됨. 파일 종류마다 Oxide Video Player를 선택하세요.
+Windows asks you to pick the player yourself, once | Windows에서 플레이어를 한 번 직접 선택해야 합니다
+Choose again... | 다시 선택...
+Set up... | 설정...
+Take it back | 되돌리기
+Kept on this computer | 이 컴퓨터에 저장됨
+Watch history | 시청 기록
+Really clear it? | 정말 지울까요?
+Clear | 지우기
+Forgets where you stopped in every film. Cancel does not bring it back. | 모든 영화에서 멈춘 위치를 잊습니다. 취소해도 되돌아오지 않습니다.
+Folder of the player | 플레이어 폴더
+Open | 열기
+Sound | 소리
+Picture | 화면
+Player | 플레이어
+Play and pause | 재생 및 일시 정지
+Previous episode or file | 이전 에피소드 또는 파일
+Next episode or file | 다음 에피소드 또는 파일
+Short jump back | 짧게 뒤로
+Short jump forward | 짧게 앞으로
+Long jump back | 길게 뒤로
+Long jump forward | 길게 앞으로
+Normal speed | 보통 속도
+Repeat: off, file, list | 반복: 끄기, 파일, 목록
+Show the time | 시간 보기
+Next sound track | 다음 오디오 트랙
+Sound earlier | 소리 빠르게
+Sound later | 소리 늦게
+Shape of the picture | 화면 모양
+Enlarge the picture | 화면 확대
+Next subtitles | 다음 자막
+Subtitles earlier | 자막 빠르게
+Subtitles later | 자막 늦게
+Larger subtitles | 자막 크게
+Smaller subtitles | 자막 작게
+Normal size of subtitles | 자막 보통 크기
+Line before | 이전 대사
+Line after | 다음 대사
+Subtitle panel | 자막 패널
+Timing of subtitles | 자막 싱크
+Open files | 파일 열기
+Open a folder | 폴더 열기
+Open a network address | 네트워크 주소 열기
+Appearance | 모양
+Lines | 대사
+Larger subtitles (Ctrl and +, or Ctrl and the wheel over the picture) | 자막 크게 (Ctrl과 +, 또는 화면 위에서 Ctrl과 휠)
+Back to the normal size (Ctrl+0) | 보통 크기로 (Ctrl+0)
+Smaller subtitles (Ctrl and -) | 자막 작게 (Ctrl과 -)
+{} (in the film) | {} (영화 안)
+On: every film and next episode gets its subtitles by itself, from next to the film, inside it, the desktop or the downloads. | 켜짐: 모든 영화와 다음 에피소드가 영화 옆, 영화 안, 바탕 화면, 다운로드에서 자막을 자동으로 가져옵니다.
+Off: films start without subtitles and you choose them yourself. | 꺼짐: 영화가 자막 없이 시작되며 직접 선택합니다.
+Finds subtitles in zip, rar and 7z files on the desktop and in the downloads, without unpacking them yourself. | 바탕 화면과 다운로드의 zip, rar, 7z 파일에서 압축을 풀지 않고도 자막을 찾습니다.
+Also looks for subtitles of films, OVAs and specials among the downloads. | 다운로드에서 영화, OVA, 특별편 자막도 찾습니다.
+Check the timing of each episode | 에피소드마다 싱크 확인
+Times the subtitles of every episode by the sound you hear, also those inside the film. What you set by hand is left alone. | 들리는 소리에 맞춰 모든 에피소드의 자막 싱크를 맞춥니다. 영화 안 자막도 포함됩니다. 직접 설정한 것은 건드리지 않습니다.
+Play something to choose its subtitles. | 무언가를 재생하면 자막을 선택할 수 있습니다.
+Second subtitles, at the top | 두 번째 자막, 위쪽
+None were found inside the film, next to it, on the desktop or in the downloads. | 영화 안, 옆, 바탕 화면, 다운로드 어디에서도 찾지 못했습니다.
+Add a subtitle file... | 자막 파일 추가...
+Or drop it on the window. The same folder is searched for the other episodes too. | 또는 창에 끌어다 놓으세요. 같은 폴더에서 다른 에피소드 자막도 찾습니다.
+Show the timing strip (Ctrl+D) | 싱크 막대 보기 (Ctrl+D)
+Text encoding | 텍스트 인코딩
+Arabic (1256) | 아랍어 (1256)
+Western (1252) | 서유럽어 (1252)
+Cyrillic (1251) | 키릴 문자 (1251)
+Turkish (1254) | 터키어 (1254)
+Save corrected file... | 수정한 파일 저장...
+Writes an .srt with the timing you set, for use elsewhere. | 설정한 싱크로 .srt를 저장해 다른 곳에서 쓸 수 있습니다.
+Remembered for every episode of {} | {}의 모든 에피소드에 대해 기억함
+Your font and colours now replace those of the file | 이제 내 글꼴과 색상이 파일의 것을 대신합니다
+Fonts and colours set by the subtitle itself, as in anime. Signs keep their place either way. | 애니메이션처럼 자막 자체가 정한 글꼴과 색상. 간판은 어느 쪽이든 자리를 유지합니다.
+Signs and effects of anime subtitles | 애니메이션 자막의 간판과 효과
+Text that moves, turns, fades or is drawn, exactly as its makers meant it. It keeps its own size and font. | 움직이거나 회전하거나 사라지거나 그려지는 글자를 제작자가 의도한 그대로. 자체 크기와 글꼴을 유지합니다.
+Use for everything | 모두에 사용
+Makes this the look of all films and series. | 모든 영화와 시리즈의 모양으로 만듭니다.
+Reading... | 읽는 중...
+Switch subtitles on to list their lines. | 자막을 켜면 대사 목록이 나옵니다.
+Search the dialogue | 대사 검색
+Subtitle timing | 자막 싱크
+Earlier | 빠르게
+Later | 늦게
+Minus: earlier. Plus: later. Drag, or click to type. | 빼기: 빠르게. 더하기: 늦게. 끌거나 클릭해 입력하세요.
+Line starts now | 지금 대사 시작
+Press at the moment you hear the picked line, or the nearest one. | 선택한 대사나 가장 가까운 대사가 들리는 순간 누르세요.
+Finds the timing from the sound that is playing. After that every episode is timed by itself again. | 재생 중인 소리로 싱크를 찾습니다. 그 후 모든 에피소드는 다시 자동으로 맞춰집니다.
+Undo | 실행 취소
+Zero | 0으로
+Back 3 s | 3초 뒤로
+Hear the last seconds again | 마지막 몇 초 다시 듣기
+Listening to the film... | 영화를 듣는 중...
+Reading the subtitles... | 자막을 읽는 중...
+Switch subtitles on first (Subtitles menu). | 먼저 자막을 켜세요 (자막 메뉴).
+fits here | 여기서 맞음
+Timing: | 싱크:
+The player listens and times every episode by itself. | 플레이어가 듣고 모든 에피소드의 싱크를 자동으로 맞춥니다.
+Mine, all episodes | 내 설정, 모든 에피소드
+Mine | 내 설정
+Mine, this episode | 내 설정, 이 에피소드
+The timing you set. Every episode opens with it and nothing changes it. | 직접 설정한 싱크입니다. 모든 에피소드가 이것으로 열리며 아무것도 바꾸지 않습니다.
+For an episode that differs. What you change now leaves the other episodes alone. | 다른 에피소드와 다를 때. 지금 바꾸는 내용은 다른 에피소드에 영향을 주지 않습니다.
+saved | 저장됨
+matched to the speech | 음성에 맞춤
+the speech is unclear here, please check | 여기는 음성이 불분명합니다. 확인해 주세요
+listening... | 듣는 중...
+For subtitles that fit at the start but are seconds off by the end. Two steps correct everything in between. | 처음에는 맞지만 끝에서 몇 초 어긋나는 자막용. 두 단계로 그 사이를 모두 바로잡습니다.
+Gets worse over time? Fix it... | 갈수록 어긋나나요? 고치기...
+speed {n} | 속도 {}
+The subtitles run at another speed than their file, to correct drift. Zero removes it. | 어긋남을 바로잡기 위해 자막이 파일과 다른 속도로 흐릅니다. 0으로 없앱니다.
+drag the lines, scroll to zoom | 선을 끌고, 스크롤해 확대
+Step 1 of 2 | 1/2단계
+Step 2 of 2 | 2/2단계
+Near the start, drag the line until it fits the voice. | 처음 근처에서 목소리와 맞을 때까지 선을 끄세요.
+Go to the start | 처음으로 가기
+It fits here | 여기서 맞음
+The start is fixed. Now go to a scene near the end. | 처음이 고정되었습니다. 이제 끝 근처의 장면으로 가세요.
+Go near the end | 끝 근처로 가기
+Drag the line until it fits the voice here too. | 여기서도 목소리와 맞을 때까지 선을 끄세요.
+Done | 완료
+Corrected from start to end, and saved | 처음부터 끝까지 바로잡고 저장했습니다
+Nothing was changed | 변경된 내용이 없습니다
+Returns to the timing from before | 이전 싱크로 돌아갑니다
+Add your series and films | 시리즈와 영화를 추가하세요
+Pick their folders. Everything in them appears here, with pictures, seasons and episodes. | 폴더를 선택하세요. 그 안의 모든 항목이 이미지, 시즌, 에피소드와 함께 여기에 표시됩니다.
+Drop a video here | 여기에 동영상을 놓으세요
+Or open one from a folder. | 또는 폴더에서 여세요.
+Open one file | 파일 하나 열기
+You can also drop a video anywhere in this window. | 이 창 어디에든 동영상을 놓을 수도 있습니다.
+Open file | 파일 열기
+{} was removed | {} 제거됨
+Bring it back | 되돌리기
+Continue watching | 이어 보기
+Show fewer | 간단히 보기
+Show all {} | {}개 모두 보기
+Or drop it anywhere on the window | 또는 창 어디에든 놓으세요
+Next episode | 다음 에피소드
+Continue | 이어 보기
+Remove from this page | 이 페이지에서 제거
+Remove from this list | 이 목록에서 제거
+Play an episode to see the rest of its series here. | 에피소드를 재생하면 여기서 시리즈의 나머지를 볼 수 있습니다.
+No numbered episodes were found next to this file. | 이 파일 옆에서 번호가 붙은 에피소드를 찾지 못했습니다.
+Next: {} | 다음: {}
+Season {n} | 시즌 {}
+season {n} | 시즌 {}
+Episode {n} | {}화
+episode {n} | {}화
+Finished | 시청 완료
+This film is not in the library. Add its folder on the start page first. | 이 영화는 라이브러리에 없습니다. 먼저 시작 페이지에서 폴더를 추가하세요.
+This is now the picture of {} | 이제 {}의 이미지입니다
+Films and extras | 영화와 부가 영상
+Other episodes | 다른 에피소드
+Film | 영화
+Film, watched | 영화, 시청함
+Film {n} | 영화 {}
+Special | 특별편
+Special {n} | 특별편 {}
+Recap | 총집편
+Recap {n} | 총집편 {}
+film {n} | 영화 {}
+special {n} | 특별편 {}
+Take this folder out of the library. The files stay where they are. | 이 폴더를 라이브러리에서 뺍니다. 파일은 그대로 있습니다.
+(not connected) | (연결 안 됨)
+Add folders... | 폴더 추가...
+Look for new files now | 지금 새 파일 찾기
+Switch the library off | 라이브러리 끄기
+Back on again in the View menu. | 보기 메뉴에서 다시 켤 수 있습니다.
+Folders | 폴더
+Pick the folders that hold your series and films, once. All of them then appear here with pictures, seasons and episodes. | 시리즈와 영화가 있는 폴더를 한 번만 선택하세요. 모두 이미지, 시즌, 에피소드와 함께 여기에 표시됩니다.
+No series or films were found in these folders. | 이 폴더들에서 시리즈나 영화를 찾지 못했습니다.
+Nothing with that name. | 그 이름의 항목이 없습니다.
+Rename... | 이름 바꾸기...
+Choose picture... | 이미지 선택...
+Mark everything as watched | 모두 시청함으로 표시
+Mark everything as not watched | 모두 시청 안 함으로 표시
+Mark season as watched | 시즌을 시청함으로 표시
+Mark season as not watched | 시즌을 시청 안 함으로 표시
+Mark extras as watched | 부가 영상을 시청함으로 표시
+Mark extras as not watched | 부가 영상을 시청 안 함으로 표시
+Mark as watched | 시청함으로 표시
+Mark as not watched | 시청 안 함으로 표시
+Mark everything up to here as watched | 여기까지 모두 시청함으로 표시
+Marked as watched | 시청함으로 표시됨
+Marked as not watched | 시청 안 함으로 표시됨
+{} marked as watched | {}을(를) 시청함으로 표시함
+{} marked as not watched | {}을(를) 시청 안 함으로 표시함
+Name of the film | 영화 이름
+Name of the series | 시리즈 이름
+Empty: the name from the files | 비우면: 파일의 이름
+Only the name shown in the player changes. The files keep theirs. | 플레이어에 표시되는 이름만 바뀝니다. 파일 이름은 그대로입니다.
+Name from the files | 파일의 이름
+Picture for {} | {}의 이미지
+Episode before | 이전 에피소드
+Other moments | 다른 장면
+From a file... | 파일에서...
+Back to the picture the player picks by itself. | 플레이어가 직접 고른 이미지로 돌아갑니다.
+Back to the library | 라이브러리로 돌아가기
+Choose picture | 이미지 선택
+Pick a moment of any episode, or a picture file. | 아무 에피소드의 장면이나 이미지 파일을 선택하세요.
+Rename | 이름 바꾸기
+Give the series the name you like, also in Arabic. | 시리즈에 원하는 이름을 붙이세요. 어떤 언어든 됩니다.
+Play {} | {} 재생
+Continue {} | {} 이어 보기
+Play next: {} | 다음: {}
+Watch again: {} | 다시 보기: {}
+{n} watched | {}개 시청함
+For what you have seen elsewhere. Single episodes have a tick of their own under the mouse. | 다른 곳에서 본 것을 위해. 각 에피소드는 마우스를 올리면 자체 체크 표시가 있습니다.
+Muted | 음소거됨
+Sound on | 소리 켜짐
+Original on the left, enhanced on the right. The right stick moves the line. | 왼쪽은 원본, 오른쪽은 향상된 화면. 오른쪽 스틱으로 선을 움직입니다.
+Comparison off | 비교 꺼짐
+Subtitles off | 자막 꺼짐
+Subtitles: {} | 자막: {}
+No subtitles found | 자막을 찾지 못했습니다
+{} of {}, ends at {} | {} / {}, {}에 끝남
+Subtitle size | 자막 크기
+Subtitle timing | 자막 싱크
+Automatic ({}) | 자동 ({})
+Picture size | 화면 크기
+Skip intros by itself | 오프닝 자동 건너뛰기
+Go on to the next episode | 다음 에피소드로 이동
+More about subtitles | 자막 더 보기
+More about the picture | 화면 더 보기
+All episodes | 모든 에피소드
+Button hints | 버튼 도움말
+What the buttons do | 버튼 기능
+All preferences | 모든 환경 설정
+Leave the film | 영화 나가기
+Quit the player | 플레이어 종료
+What is this | 이게 뭔가요
+Go there | 거기로 가기
+Never mind | 괜찮아요
+Leave | 나가기
+Menu | 메뉴
+Choose | 선택
+Back | 뒤로
+Watched | 시청함
+Options | 옵션
+Season | 시즌
+Page | 페이지
+Quick menu | 빠른 메뉴
+Change | 변경
+Try the buttons: they light up here. | 버튼을 눌러 보세요. 여기에 불이 들어옵니다.
+Back to the series | 시리즈로 돌아가기
+Subtitles on and off | 자막 켜기와 끄기
+Skip the intro, play the next episode | 오프닝 건너뛰기, 다음 에피소드 재생
+Wind: the harder, the faster | 감기: 세게 밀수록 빠르게
+Left stick | 왼쪽 스틱
+Right stick | 오른쪽 스틱
+Wind gently | 천천히 감기
+Jump; up and down: volume | 이동, 위아래: 볼륨
+Next episode; LB: the one before | 다음 에피소드, LB: 이전 에피소드
+Compare with the original picture | 원본 화면과 비교
+Move; the left stick too | 이동, 왼쪽 스틱도 가능
+Options, or mark as watched | 옵션 또는 시청함으로 표시
+Continue where you stopped | 멈춘 곳에서 이어 보기
+Next season; LB: the one before | 다음 시즌, LB: 이전 시즌
+Leaf through long lists | 긴 목록 넘기기
+Pointer, like a mouse; press to click | 마우스 같은 포인터, 누르면 클릭
+Quick menu, everywhere | 빠른 메뉴, 어디서나
+Full screen, everywhere | 전체 화면, 어디서나
+While watching | 시청 중
+In the library | 라이브러리에서
+Got it | 알겠습니다
+Got it, or click anywhere | 알겠습니다. 아무 곳이나 클릭해도 됩니다
+Connected | 연결됨
+Connected, the battery is nearly empty | 연결됨, 배터리가 거의 없음
+Connected, battery low | 연결됨, 배터리 부족
+Connected, battery good | 연결됨, 배터리 양호
+Connected, battery full | 연결됨, 배터리 가득
+Controller disconnected | 컨트롤러 연결 끊김
+It is found again as soon as it is back. | 다시 연결되면 바로 찾습니다.
+Controller battery | 컨트롤러 배터리
+Nearly empty. Time for a cable or new batteries. | 거의 없습니다. 케이블을 연결하거나 새 배터리로 바꾸세요.
+Xbox Series controller | Xbox Series 컨트롤러
+Xbox Elite controller | Xbox Elite 컨트롤러
+Xbox One controller | Xbox One 컨트롤러
+Could not start: {} | 시작할 수 없습니다: {}
+Drawing error: {} | 그리기 오류: {}
+AI upscaling and frame generation together are too much, using FSR | AI 업스케일링과 프레임 생성을 함께 쓰기에는 부담이 커서 FSR을 사용합니다
+AI upscaling is too slow for this video on this GPU, using FSR | 이 GPU에서는 이 동영상의 AI 업스케일링이 너무 느려 FSR을 사용합니다
+Frame generation paused: the GPU cannot keep up | 프레임 생성 일시 정지: GPU가 따라가지 못합니다
+AI upscaling made the graphics driver stop, using FSR | AI 업스케일링으로 그래픽 드라이버가 멈춰 FSR을 사용합니다
+The graphics driver restarted | 그래픽 드라이버가 다시 시작되었습니다
+Folders with your series and films | 시리즈와 영화가 있는 폴더
+Where snapshots go | 스냅샷 저장 위치
+This picture cannot be read: {} | 이 이미지를 읽을 수 없습니다: {}
+Could not save: {} | 저장할 수 없습니다: {}
+Saved {} | 저장됨 {}
+Now pick Oxide Video Player in the window of Windows that opens | 열리는 Windows 창에서 Oxide Video Player를 선택하세요
+Windows did not accept it | Windows가 받아들이지 않았습니다
+Windows no longer offers Oxide Video Player for videos | Windows가 더 이상 동영상에 Oxide Video Player를 제안하지 않습니다
+Snapshot failed: {} | 스냅샷 실패: {}
+nothing is playing | 재생 중인 항목 없음
+Loop off | 반복 끄기
+Loop one | 한 개 반복
+Loop all | 전체 반복
+Audio delay {} ms | 오디오 지연 {}ms
+Subtitle timing {} s | 자막 싱크 {}초
+Volume {}% | 볼륨 {}%
+Continuing from {} (Home key: start over) | {}부터 이어서 재생 (Home 키: 처음부터)
+Speed {}x | 속도 {}x
+This is the last episode | 마지막 에피소드입니다
+This is the first episode | 첫 번째 에피소드입니다
+Audio: {} | 오디오: {}
+Intro skipped | 오프닝을 건너뛰었습니다
+The sound of this film could not be read | 이 영화의 소리를 읽을 수 없습니다
+No clear match with the speech was found. Nothing was changed. | 음성과 분명히 맞는 지점을 찾지 못했습니다. 변경된 내용이 없습니다.
+Matched to the speech: {} s | 음성에 맞춤: {}초
+Subtitles of this episode moved by {} s to fit the speech | 이 에피소드의 자막을 음성에 맞게 {}초 옮겼습니다
+Open a film first, then add its subtitles | 먼저 영화를 연 다음 자막을 추가하세요
+No subtitles for this film were found in it | 이 영화 안에서 자막을 찾지 못했습니다
+That file is for {}, so the one for {} is used | 그 파일은 {}용이므로 {}용 파일을 사용합니다
+Careful: this file seems to be for {} | 주의: 이 파일은 {}용인 것 같습니다
+Subtitles on: {} ({} lines, next line at {}) | 자막 켜짐: {} (대사 {}개, 다음 대사 {})
+Subtitles on: {} ({} lines, none after this point) | 자막 켜짐: {} (대사 {}개, 이 지점 이후 없음)
+Subtitles on: {} ({} lines) | 자막 켜짐: {} (대사 {}개)
+Subtitle size {}% | 자막 크기 {}%
+{} (subtitles are off) | {} (자막 꺼짐)
+Opening the file failed unexpectedly | 파일을 여는 중 예기치 않은 오류가 발생했습니다
+Cannot open {}: {} | {}을(를) 열 수 없습니다: {}
+Cannot read streams: {} | 스트림을 읽을 수 없습니다: {}
+No playable video or audio was found in this file | 이 파일에서 재생할 수 있는 영상이나 소리를 찾지 못했습니다
+Seek failed: {} | 이동 실패: {}
+Read error: {} | 읽기 오류: {}
+This audio format is not supported | 이 오디오 형식은 지원되지 않습니다
+No decoder for {} | {}용 디코더가 없습니다
+Track {n} [{}] | 트랙 {} [{}]
+Track {n}: {} | 트랙 {}: {}
+Track {n} | 트랙 {}
+{} h {} min left | {}시간 {}분 남음
+Arabic | 아랍어
+English | 영어
+French | 프랑스어
+Spanish | 스페인어
+German | 독일어
+Turkish | 터키어
+Japanese | 일본어
+Italian | 이탈리아어
+Portuguese | 포르투갈어
+Russian | 러시아어
+Korean | 한국어
+Chinese | 중국어
+Open Oxide Video Player | Oxide Video Player 열기
+All files | 모든 파일
+Pictures | 이미지
+{n} s | {}초
+{n} nits | {}니트
+{n} ms | {}ms
+{}, season {n} | {}, 시즌 {}
+{} ({}) | {} ({})
+Picture settings for each series | 시리즈별 화면 설정
+Every series, and all films together, keep the settings made while they play. | 각 시리즈와 모든 영화는 함께, 재생 중에 한 설정을 유지합니다.
+Remembered for all films | 모든 영화에 대해 기억함
+What you change here is kept for {} | 여기서 바꾼 내용은 {}에 저장됩니다
+What you change here is kept for all films | 여기서 바꾼 내용은 모든 영화에 저장됩니다
+Back to the usual | 기본으로 돌아가기
+The settings of everything that has none of its own | 자체 설정이 없는 모든 항목의 설정
+Make it the usual | 기본으로 만들기
+For everything that has no settings of its own | 자체 설정이 없는 모든 항목에
+Find subtitles online | 온라인에서 자막 찾기
+Find subtitles online... | 온라인에서 자막 찾기...
+A button that searches OpenSubtitles.com. It needs your own free account. | OpenSubtitles.com을 검색하는 버튼. 본인의 무료 계정이 필요합니다.
+Searches OpenSubtitles.com for this episode or film. | OpenSubtitles.com에서 이 에피소드나 영화를 검색합니다.
+Subtitles come from OpenSubtitles.com, with your own free account. This is needed once. | 자막은 본인의 무료 계정으로 OpenSubtitles.com에서 가져옵니다. 한 번만 하면 됩니다.
+Make a free account, or use the one you have. | 무료 계정을 만들거나 이미 있는 계정을 사용하세요.
+Signed in there, open API consumers in your profile and make a new one. It gives you a key. | 그곳에 로그인한 뒤 프로필에서 API consumers를 열고 새로 만드세요. 키를 받게 됩니다.
+Put the key, your name and your password here. | 키, 사용자 이름, 비밀번호를 여기에 입력하세요.
+Open the site | 사이트 열기
+Open the page | 페이지 열기
+Key | 키
+User name | 사용자 이름
+Password | 비밀번호
+They are kept on this computer, locked by Windows, and sent only to OpenSubtitles.com. | 이 컴퓨터에 Windows로 잠가 저장되며 OpenSubtitles.com에만 전송됩니다.
+Check and save | 확인 후 저장
+Forget the account | 계정 잊기
+Name in English | 영어 이름
+Searching... | 검색 중...
+Nothing was found in this language. Try another language, or the English name of the series. | 이 언어로는 찾지 못했습니다. 다른 언어나 시리즈의 영어 이름으로 시도해 보세요.
+A search sends the name, the episode and a checksum of the file. | 검색할 때 이름, 에피소드, 파일 체크섬을 보냅니다.
+Account... | 계정...
+Made for this file | 이 파일용
+{n} downloads | 다운로드 {}회
+With [sounds] | [효과음] 포함
+Download | 다운로드
+It is on now, and kept for this film. | 이제 켜졌으며 이 영화에 저장되었습니다.
+It is on now. Downloads left today: {n} | 이제 켜졌습니다. 오늘 남은 다운로드: {}
+The account works, but it could not be saved. | 계정은 작동하지만 저장할 수 없습니다.
+Something went wrong. Please try again. | 문제가 발생했습니다. 다시 시도해 주세요.
+The key has letters that do not belong in it. Please copy it again. | 키에 들어가면 안 되는 문자가 있습니다. 다시 복사해 주세요.
+The file is too large for subtitles. | 자막이라기에는 파일이 너무 큽니다.
+OpenSubtitles sent the player to another site, so it stopped. | OpenSubtitles가 플레이어를 다른 사이트로 보내서 멈췄습니다.
+OpenSubtitles cannot be reached. Is the computer online? | OpenSubtitles에 연결할 수 없습니다. 컴퓨터가 온라인인가요?
+OpenSubtitles is not answering properly right now. Try again later. | OpenSubtitles가 지금 제대로 응답하지 않습니다. 나중에 다시 시도하세요.
+OpenSubtitles does not know this name and password. | OpenSubtitles가 이 이름과 비밀번호를 알지 못합니다.
+OpenSubtitles does not accept the account. Please check it. | OpenSubtitles가 계정을 받아들이지 않습니다. 확인해 주세요.
+OpenSubtitles does not accept the key. Please check it. | OpenSubtitles가 키를 받아들이지 않습니다. 확인해 주세요.
+Your downloads for today are used up. More are possible tomorrow. | 오늘 다운로드를 모두 사용했습니다. 내일 더 받을 수 있습니다.
+The download has expired. Please try again. | 다운로드가 만료되었습니다. 다시 시도해 주세요.
+Too many requests in a short time. Try again in a minute. | 짧은 시간에 요청이 너무 많습니다. 1분 후에 다시 시도하세요.
+OpenSubtitles refused ({n}) {} | OpenSubtitles가 거부했습니다 ({}) {}
+That file holds no subtitles. Please take another one. | 그 파일에는 자막이 없습니다. 다른 파일을 선택하세요.
+Extras | 부가 기능
+DVD and Blu-ray | DVD와 블루레이
+Discs, their folders and ISO files. In the menu Tools > Extras. | 디스크, 디스크 폴더, ISO 파일. 도구 > 부가 기능 메뉴에 있습니다.
+Record streams | 스트림 녹화
+Keeps a stream from the network as a file. In the menu Tools > Extras. | 네트워크 스트림을 파일로 저장합니다. 도구 > 부가 기능 메뉴에 있습니다.
+Play on the TV | TV에서 재생
+For Chromecast and Google TV. In the menu Tools > Extras. | Chromecast와 Google TV용. 도구 > 부가 기능 메뉴에 있습니다.
+Image of a disc | 디스크 이미지
+Play the disc in {} | {}에서 디스크 재생
+Open a disc image (ISO)... | 디스크 이미지 (ISO) 열기...
+Open the folder of a disc... | 디스크 폴더 열기...
+Titles on this disc | 이 디스크의 타이틀
+Title {n} {} | 타이틀 {} {}
+Record this stream | 이 스트림 녹화
+End the recording ({n} MB) | 녹화 끝내기 ({} MB)
+Recording. Choose the same again to end it. | 녹화 중입니다. 같은 항목을 다시 선택하면 끝납니다.
+Recording saved: {} | 녹화 저장됨: {}
+The stream could not be recorded: {} | 스트림을 녹화할 수 없습니다: {}
+Nothing came from the stream | 스트림에서 아무것도 오지 않았습니다
+There is nothing in this stream that can be kept | 이 스트림에는 저장할 수 있는 것이 없습니다
+Play on the TV (Chromecast)... | TV에서 재생 (Chromecast)...
+For televisions with Chromecast or Google TV in the same network. The film is sent as you see it, with its subtitles. | 같은 네트워크에 있는 Chromecast 또는 Google TV 탑재 TV용. 영화는 보이는 그대로 자막과 함께 전송됩니다.
+Play a film first. | 먼저 영화를 재생하세요.
+Looking for televisions... | TV를 찾는 중...
+No television was found. | TV를 찾지 못했습니다.
+Look again | 다시 찾기
+Or its address, such as 192.168.1.20 | 또는 주소 (예: 192.168.1.20)
+Connect | 연결
+Windows may ask once whether Oxide Video Player may use the network. The TV needs that to fetch the film. | Windows가 Oxide Video Player의 네트워크 사용을 한 번 물어볼 수 있습니다. TV가 영화를 가져오려면 필요합니다.
+Only films on this computer can be shown on the TV | 이 컴퓨터에 있는 영화만 TV에 표시할 수 있습니다
+Connecting... | 연결 중...
+Starting the player on the TV... | TV에서 플레이어 시작 중...
+Preparing the film... | 영화 준비 중...
+Waiting for the TV... | TV를 기다리는 중...
+Ending... | 끝내는 중...
+End | 끝내기
+Back 10 seconds | 10초 뒤로
+Forward 10 seconds | 10초 앞으로
+Closing this window leaves the film on the TV. Tools > Extras brings it back. | 이 창을 닫아도 영화는 TV에 남습니다. 도구 > 부가 기능에서 다시 열 수 있습니다.
+The TV does not answer | TV가 응답하지 않습니다
+The TV does not answer as expected ({}) | TV가 예상과 다르게 응답합니다 ({})
+The connection to the TV was lost | TV와의 연결이 끊겼습니다
+The TV did not start its player | TV가 플레이어를 시작하지 않았습니다
+The TV did not take the film | TV가 영화를 받지 않았습니다
+The TV cannot play the film. Windows may be blocking it: allow Oxide Video Player in the firewall. | TV에서 영화를 재생할 수 없습니다. Windows가 막고 있을 수 있습니다: 방화벽에서 Oxide Video Player를 허용하세요.
+The film could not be converted: {} | 영화를 변환할 수 없습니다: {}
+This disc is copy protected, so it cannot be played here | 이 디스크는 복제 방지가 되어 있어 여기서 재생할 수 없습니다
+The film is missing on this disc | 이 디스크에 영화가 없습니다
+The disc ends too early | 디스크가 너무 일찍 끝납니다
+No DVD or Blu-ray film that can be played was found here. Copy protected discs do not work. | 재생할 수 있는 DVD나 블루레이 영화를 찾지 못했습니다. 복제 방지 디스크는 작동하지 않습니다.
+Interface colour | 인터페이스 색상
+Of buttons, progress and what is chosen. Orange is the player's own. | 버튼, 진행 상태, 선택한 항목의 색상. 주황색이 플레이어 고유의 색입니다.
+Your own colour | 나만의 색상
+Orange | 주황
+Gold | 골드
+Red | 빨강
+Pink | 분홍
+Violet | 보라
+Blue | 파랑
+Teal | 청록
+Green | 초록
+One button for episodes and the playlist | 에피소드와 재생 목록을 버튼 하나로
+During a series it shows its episodes; otherwise the files you opened. | 시리즈를 볼 때는 그 에피소드를, 아니면 연 파일을 보여 줍니다.
+The files you opened | 연 파일
+Could not reach {}. Check the address and the connection. | {}에 연결할 수 없습니다. 주소와 연결을 확인하세요.
+{} is no longer there. It may have been moved or deleted. | {}이(가) 더 이상 없습니다. 옮겨졌거나 삭제되었을 수 있습니다.
+{} is empty. | {}이(가) 비어 있습니다.
+{} is damaged or is not a video. | {}이(가) 손상되었거나 동영상이 아닙니다.
+Going on with the next file | 다음 파일로 넘어갑니다
+Remove from library | 라이브러리에서 제거
+{} was taken out of the library. Its files stay. | {}을(를) 라이브러리에서 뺐습니다. 파일은 남아 있습니다.
+Taken out of the library | 라이브러리에서 뺀 항목
+Series and films you removed with a right click. Their files were never touched. | 오른쪽 클릭으로 뺀 시리즈와 영화. 파일은 전혀 건드리지 않았습니다.
+Bring back all ({}) | 모두 되돌리기 ({})
+Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | 여기 있는 모든 항목은 라이브러리에서 뺐습니다. 환경 설정 > 파일 > 모두 되돌리기, 또는 폴더 > 폴더 추가로 폴더를 다시 선택하세요.

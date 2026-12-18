@@ -1,0 +1,934 @@
+# The interface in Indonesian: English | Indonesian. {} stands for what changes; {0} {1} where the order differs.
+# Counted things: =what | one | other (Russian: one | few | many), {n} is the number.
+
+=episodes | {n} episode
+=seasons | {n} musim
+=extras | {n} ekstra
+=min left | sisa {n} mnt
+=films and episodes | {n} film dan episode
+
+Media | Media
+Playback | Pemutaran
+Audio | Audio
+Video | Video
+Subtitles | Subtitle
+Tools | Alat
+View | Tampilan
+Help | Bantuan
+Open files... | Buka file...
+Open folder... | Buka folder...
+Open network address... | Buka alamat jaringan...
+Open recent | Buka terbaru
+Save playlist... | Simpan daftar putar...
+Back to the start page | Kembali ke halaman awal
+Quit | Keluar
+Play | Putar
+Pause | Jeda
+Stop | Berhenti
+Previous | Sebelumnya
+Next | Berikutnya
+Jump forward | Lompat maju
+Jump back | Lompat mundur
+From the beginning | Dari awal
+Next frame | Bingkai berikutnya
+Speed | Kecepatan
+Faster | Lebih cepat
+Slower | Lebih lambat
+Chapters | Bab
+Repeat | Ulangi
+Nothing | Tidak ada
+This file | File ini
+The whole list | Seluruh daftar
+A part of the film begins here | Bagian film dimulai di sini
+The part ends here | Bagian berakhir di sini
+No part | Tanpa bagian
+Repeat from {} | Ulangi dari {}
+Repeating this part | Mengulang bagian ini
+Series | Serial
+Suggest the next episode | Sarankan episode berikutnya
+Start it by itself | Mulai sendiri
+Offer to skip the intro | Tawarkan lewati intro
+Skip it without asking | Lewati tanpa bertanya
+Sound track | Trek suara
+Play on | Putar di
+What Windows uses | Yang dipakai Windows
+{} is not connected; it is used again when it is back | {} tidak tersambung; akan dipakai lagi saat kembali
+Louder | Lebih keras
+Quieter | Lebih pelan
+Mute | Bisukan
+Volume levelling | Penyeimbang volume
+Equaliser | Ekualiser
+Equaliser bands and delay... | Pita ekualiser dan jeda...
+Full screen | Layar penuh
+Leave full screen | Keluar dari layar penuh
+Small window on top | Jendela kecil di atas
+Small window | Jendela kecil
+Size and shape | Ukuran dan bentuk
+Upscaling | Peningkatan skala
+Frame generation | Pembuatan bingkai
+Compare with the original | Bandingkan dengan aslinya
+Automatic deinterlacing | Deinterlace otomatis
+Take a snapshot | Ambil cuplikan layar
+Use this moment as the library picture | Jadikan momen ini gambar pustaka
+Add subtitle file... | Tambah file subtitle...
+Second subtitles | Subtitle kedua
+Off | Mati
+On | Nyala
+Automatic subtitles | Subtitle otomatis
+Automatic subtitles on | Subtitle otomatis nyala
+Automatic subtitles off | Subtitle otomatis mati
+Size | Ukuran
+Larger | Lebih besar
+Smaller | Lebih kecil
+Normal | Normal
+Match to speech | Cocokkan dengan ucapan
+Adjust timing | Atur waktu
+Files, look and lines | File, tampilan, dan baris
+Media information | Informasi media
+Technology panel | Panel teknologi
+Statistics over the picture | Statistik di atas gambar
+Xbox controller | Kontroler Xbox
+Use a controller | Gunakan kontroler
+Vibration | Getaran
+Show what the buttons do | Tampilkan fungsi tombol
+Open videos with a double click... | Buka video dengan klik ganda...
+Surround sound | Suara surround
+Headphones | Headphone
+Films with 5.1 or 7.1. Automatic uses your speakers, or places the sound around your head in headphones. | Film dengan 5.1 atau 7.1. Otomatis memakai speaker Anda, atau menempatkan suara di sekeliling kepala Anda saat memakai headphone.
+Active. The sound of this film is placed around your head. | Aktif. Suara film ini ditempatkan di sekeliling kepala Anda.
+Active on {} speakers | Aktif di {} speaker
+This film has surround sound. It is mixed for two speakers. | Film ini memiliki suara surround. Dicampur untuk dua speaker.
+This film has stereo sound. It is played as it is. | Film ini memiliki suara stereo. Diputar apa adanya.
+Ready for headphones | Siap untuk headphone
+Ready for {} speakers | Siap untuk {} speaker
+Your device has two speakers. Surround sound is mixed for them. | Perangkat Anda punya dua speaker. Suara surround dicampur untuknya.
+HDR | HDR
+HDR on HDR screens | HDR pada layar HDR
+HDR films keep their full brightness and colours when the screen shows HDR. | Film HDR mempertahankan seluruh kecerahan dan warnanya saat layar menampilkan HDR.
+Off. HDR films are converted to standard colours. | Mati. Film HDR diubah ke warna standar.
+Active. The screen goes up to {} nits. | Aktif. Layar mencapai {} nit.
+Ready. HDR is on in Windows. | Siap. HDR menyala di Windows.
+Your screen can show HDR, but it is off in Windows. | Layar Anda bisa menampilkan HDR, tetapi mati di Windows.
+Display settings... | Pengaturan layar...
+This screen does not show HDR. HDR films are converted to standard colours. | Layar ini tidak menampilkan HDR. Film HDR diubah ke warna standar.
+This film is HDR. Switch HDR on in Windows to see it in full. | Film ini HDR. Nyalakan HDR di Windows untuk melihatnya sepenuhnya.
+Cut out a clip | Potong klip
+Cut out clips | Potong klip
+Saves a part of the film as a video to send to others | Menyimpan sebagian film sebagai video untuk dikirim ke orang lain
+Begins here | Mulai di sini
+Ends here | Berakhir di sini
+The clip begins at the picture you see | Klip dimulai pada gambar yang Anda lihat
+The clip ends at the picture you see | Klip berakhir pada gambar yang Anda lihat
+Play this part | Putar bagian ini
+Save clip | Simpan klip
+Show in folder | Tampilkan di folder
+Copy | Salin
+Then paste it into a chat or a folder | Lalu tempel ke obrolan atau folder
+The clip is copied. Paste it with Ctrl+V. | Klip sudah disalin. Tempel dengan Ctrl+V.
+With subtitles | Dengan subtitle
+Clips can only be cut from files on this computer | Klip hanya bisa dipotong dari file di komputer ini
+Clip saved: {} | Klip disimpan: {}
+The clip could not be made: {} | Klip tidak dapat dibuat: {}
+Clips | Klip
+Subtitles in clips | Subtitle di klip
+As you see them while watching | Seperti yang Anda lihat saat menonton
+Folder of the clips | Folder klip
+Sleep timer | Pengatur waktu tidur
+The film pauses by itself after a while, or ends with the episode | Film berhenti sendiri setelah beberapa saat, atau berakhir bersama episodenya
+Then let the computer sleep | Lalu biarkan komputer tidur
+After half a minute in which you can say no | Setelah setengah menit saat Anda bisa menolak
+Sleep timer off | Pengatur waktu tidur mati
+Sleep timer: {} min | Pengatur waktu tidur: {} mnt
+Sleep timer: until the end of this film | Pengatur waktu tidur: sampai film ini selesai
+Sleep timer: good night. Your place is remembered. | Pengatur waktu tidur: selamat malam. Posisi Anda diingat.
+{} min | {} mnt
+Until the end | Sampai akhir
+Until the end of this film | Sampai film ini selesai
+Pauses in {} | Jeda dalam {}
+The film pauses in {} s | Film dijeda dalam {} dtk
+The computer goes to sleep in {} s | Komputer tidur dalam {} dtk
+15 more minutes | 15 menit lagi
+Stay awake | Tetap terjaga
+Features | Fitur
+Features... | Fitur...
+Every switch on one page | Semua sakelar dalam satu halaman
+Every switch on one page. Changes take effect at once. | Semua sakelar dalam satu halaman. Perubahan langsung berlaku.
+Button for this box | Tombol untuk kotak ini
+Beside the settings. Without it the box is in the Tools menu. | Di samping pengaturan. Tanpanya, kotak ada di menu Alat.
+Button for the box of features | Tombol untuk kotak fitur
+Also in the bar below the film. Without it the box is in the Tools menu. | Juga di bilah di bawah film. Tanpanya, kotak ada di menu Alat.
+Preferences... | Preferensi...
+Playlist | Daftar putar
+Episodes | Episode
+Library on the start page | Pustaka di halaman awal
+Moving previews on the start page | Pratinjau bergerak di halaman awal
+Pictures above the time bar | Gambar di atas bilah waktu
+Chapter marks on the time bar | Tanda bab di bilah waktu
+Title when paused | Judul saat dijeda
+Keys of the keyboard | Tombol keyboard
+Buttons of the controller | Tombol kontroler
+About | Tentang
+Play / pause | Putar / jeda
+Volume. Above 100% makes quiet films louder. | Volume. Di atas 100% membuat film yang pelan lebih keras.
+Preferences | Preferensi
+Technology | Teknologi
+Upscaling and frame generation | Peningkatan skala dan pembuatan bingkai
+Files, look, lines and timing of subtitles | File, tampilan, baris, dan waktu subtitle
+All episodes of this series | Semua episode serial ini
+Home | Beranda
+Back to the start page. Your place is remembered. | Kembali ke halaman awal. Posisi Anda diingat.
+Close | Tutup
+Close ({}) | Tutup ({})
+Close the film | Tutup film
+Back to the large window | Kembali ke jendela besar
+Original | Asli
+Enhanced | Ditingkatkan
+Opening {} | Membuka {}
+Skip intro | Lewati intro
+Enter | Enter
+Up next | Berikutnya
+Starts in {} s | Mulai dalam {} dtk
+Play now | Putar sekarang
+Stay here | Tetap di sini
+Open or drop files to fill the list. | Buka atau jatuhkan file untuk mengisi daftar.
+watched | ditonton
+{} of {}, {} min left | {} dari {}, sisa {} mnt
+Season {n}, episode {n}: {} | Musim {}, episode {}: {}
+Episode {n}: {} | Episode {}: {}
+{}: {} | {}: {}
+Fill the screen | Penuhi layar
+No black bars: what does not fit is cut off at the edges. | Tanpa bilah hitam: yang tidak muat dipotong di tepi.
+Stretch to the screen | Regangkan ke layar
+Nothing is cut off, but people get wider. | Tidak ada yang dipotong, tetapi orang tampak lebih lebar.
+Shape | Bentuk
+Back to the whole picture | Kembali ke gambar utuh
+Remembered for {} | Diingat untuk {}
+As the film is | Seperti filmnya
+whole picture | gambar utuh
+fills the screen | memenuhi layar
+stretched | diregangkan
+Picture: {} | Gambar: {}
+Restoration | Pemulihan
+Colour | Warna
+Status | Status
+GPU load | Beban GPU
+Enhances the picture when it is enlarged. | Meningkatkan gambar saat diperbesar.
+Off. The picture is only fitted to the window. | Mati. Gambar hanya disesuaikan dengan jendela.
+AI-enhanced | Ditingkatkan AI
+Standard scaling | Penskalaan standar
+AI model that reconstructs detail, sharpens edges and reduces compression artefacts. | Model AI yang merekonstruksi detail, menajamkan tepi, dan mengurangi artefak kompresi.
+AI upscaling provided by the graphics driver. | Peningkatan skala AI dari driver grafis.
+Films and series | Film dan serial
+NVIDIA's counterpart to DLSS for video. DLSS itself relies on motion and depth data that only games provide. | Padanan DLSS dari NVIDIA untuk video. DLSS sendiri bergantung pada data gerak dan kedalaman yang hanya dimiliki game.
+Convolutional neural network trained on anime. Restores crisp, clean line art. | Jaringan saraf konvolusional yang dilatih dengan anime. Memulihkan garis yang tajam dan bersih.
+Anime and cartoons | Anime dan kartun
+Edge-adaptive spatial upscaling with contrast-adaptive sharpening. | Peningkatan skala spasial yang menyesuaikan tepi dengan penajaman yang menyesuaikan kontras.
+All content | Semua konten
+Directional scaling with adaptive sharpening for a more pronounced, crisper image. | Penskalaan terarah dengan penajaman adaptif untuk gambar yang lebih tegas dan tajam.
+Soft sources | Sumber lembut
+High-precision resampling that stays faithful to the source, with no added sharpening. | Resampling presisi tinggi yang setia pada sumber, tanpa penajaman tambahan.
+Accurate to the source | Setia pada sumber
+Basic linear interpolation with minimal processing and a softer image. | Interpolasi linear dasar dengan pemrosesan minimal dan gambar lebih lembut.
+Maximum efficiency | Efisiensi maksimum
+Sharpness | Ketajaman
+The GPU cannot sustain this mode at the current size. AMD FSR 1 is in use. | GPU tidak sanggup menjalankan mode ini pada ukuran saat ini. AMD FSR 1 digunakan.
+The GPU cannot sustain this mode together with frame generation. AMD FSR 1 is in use. Lower the output rate or turn frame generation off. | GPU tidak sanggup menjalankan mode ini bersama pembuatan bingkai. AMD FSR 1 digunakan. Turunkan laju keluaran atau matikan pembuatan bingkai.
+Try again | Coba lagi
+Original on the left, enhanced on the right. Drag the divider on the picture. | Asli di kiri, ditingkatkan di kanan. Seret pemisah di atas gambar.
+Position | Posisi
+Plays the original frames at their original rate. | Memutar bingkai asli pada laju aslinya.
+Tracks motion on dedicated hardware in the GPU and generates new frames along it. | Melacak gerakan dengan perangkat keras khusus di GPU dan membuat bingkai baru di sepanjangnya.
+DLSS 3 Frame Generation uses the same optical-flow hardware in games. | DLSS 3 Frame Generation memakai perangkat keras optical flow yang sama di game.
+Motion Interpolation | Interpolasi gerakan
+Estimates motion with compute shaders and generates new frames along it. | Memperkirakan gerakan dengan compute shader dan membuat bingkai baru di sepanjangnya.
+All GPUs | Semua GPU
+Frame Blending | Pembauran bingkai
+Cross-fades between consecutive frames. Fast motion may show ghosting. | Memudarkan antara bingkai berurutan. Gerakan cepat bisa menampilkan bayangan.
+Output frame rate | Laju bingkai keluaran
+Match display | Sesuai layar
+{} fps source  →  {} fps on a {} Hz display | Sumber {} fps  →  {} fps di layar {} Hz
+The source already matches the display. No frames are generated. | Sumber sudah sesuai dengan layar. Tidak ada bingkai yang dibuat.
+Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | Dijeda: GPU tidak sanggup dengan pengaturan ini. Pilih peningkatan skala yang lebih ringan, laju keluaran lebih rendah, atau jendela lebih kecil.
+Noise reduction | Pengurangan noise
+Reduces film grain and compression noise. | Mengurangi butiran film dan noise kompresi.
+Debanding | Penghapusan banding
+Smooths visible steps in skies and dark gradients. | Menghaluskan anak tangga yang terlihat di langit dan gradasi gelap.
+Sharpening | Penajaman
+Enhances fine detail and edges. | Menonjolkan detail halus dan tepi.
+Removes comb lines from interlaced TV and DVD recordings. | Menghapus garis sisir dari rekaman TV dan DVD interlaced.
+Light preset | Preset cahaya
+Reset | Atur ulang
+Brightness | Kecerahan
+Contrast | Kontras
+Saturation | Saturasi
+Gamma | Gamma
+Hue | Rona
+HDR tone mapping | Pemetaan nada HDR
+Maps HDR video to the range of a standard display. | Menyesuaikan video HDR dengan rentang layar standar.
+Peak brightness | Kecerahan puncak
+Balances quiet dialogue and loud scenes. | Menyeimbangkan dialog pelan dan adegan keras.
+Audio delay | Jeda audio
+Ten bands with presets. | Sepuluh pita dengan preset.
+Flat | Datar
+Bass | Bass
+Voice | Vokal
+Rock | Rock
+Night | Malam
+Preamp | Preamp
+{n} kHz | {} kHz
+{n} Hz | {} Hz
+Show over the video | Tampilkan di atas video
+Keeps these figures on the picture. | Menjaga angka-angka ini di atas gambar.
+Active | Aktif
+Active  ·  motion field {} | Aktif  ·  medan gerak {}
+Active  ·  {}  →  {} | Aktif  ·  {}  →  {}
+{}  ·  {}  →  {} | {}  ·  {}  →  {}
+Not needed at this size  ·  {} shown at {} | Tidak diperlukan pada ukuran ini  ·  {} ditampilkan pada {}
+Used instead of the AI upscaler: {} | Dipakai sebagai ganti peningkatan skala AI: {}
+the graphics driver stopped responding | driver grafis berhenti merespons
+this GPU does not support it | GPU ini tidak mendukungnya
+HDR video is not supported | video HDR tidak didukung
+rotated video is not supported | video yang diputar tidak didukung
+interlaced video is not supported | video interlaced tidak didukung
+{} is not being applied by the driver. Turn on "RTX video enhancement > Super resolution" in the NVIDIA app. | {} tidak diterapkan oleh driver. Nyalakan "Peningkatan video RTX > Resolusi super" di aplikasi NVIDIA.
+{}: checking... | {}: memeriksa...
+Motion Interpolation in use: NVIDIA Optical Flow is unavailable ({}) | Interpolasi gerakan dipakai: NVIDIA Optical Flow tidak tersedia ({})
+Driver super resolution (not available on this GPU) | Resolusi super driver (tidak tersedia di GPU ini)
+Open network address | Buka alamat jaringan
+The address of a video or a live stream | Alamat video atau siaran langsung
+Nothing is playing. | Tidak ada yang diputar.
+Title | Judul
+Container | Kontainer
+Length | Durasi
+Encoder | Encoder
+Audio {n} | Audio {}
+Subtitle {n} | Subtitle {}
+Chapter {n} | Bab {}
+Oxide Video Player 0.1, written in Rust. | Oxide Video Player 0.1, ditulis dengan Rust.
+Decoding by FFmpeg (LGPL). | Dekode oleh FFmpeg (LGPL).
+Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | Berisi AMD FSR 1, NVIDIA Image Scaling, dan Anime4K (MIT).
+Interface | Antarmuka
+How the player looks and what it shows | Tampilan pemutar dan apa yang ditampilkannya
+Going on, skipping and jumping | Melanjutkan, melewati, dan melompat
+Where the sound goes and how it is balanced | Ke mana suara pergi dan bagaimana diseimbangkan
+Upscaling, frame generation, restoration and colour | Peningkatan skala, pembuatan bingkai, pemulihan, dan warna
+Finding, timing and the usual look | Pencarian, waktu, dan tampilan biasa
+Hotkeys | Pintasan
+What every key does | Fungsi setiap tombol
+Controller | Kontroler
+Files | File
+Library, double click and what is kept | Pustaka, klik ganda, dan yang disimpan
+Save | Simpan
+Cancel | Batal
+Undoes everything changed since this window was opened | Membatalkan semua yang berubah sejak jendela ini dibuka
+Reset interface | Atur ulang antarmuka
+Reset playback | Atur ulang pemutaran
+Reset audio | Atur ulang audio
+Reset video | Atur ulang video
+Reset subtitles | Atur ulang subtitle
+Reset hotkeys | Atur ulang pintasan
+Reset controller | Atur ulang kontroler
+Reset files | Atur ulang file
+Really reset everything? | Yakin atur ulang semuanya?
+Reset all | Atur ulang semua
+Your library, names, pictures and watch history stay. | Pustaka, nama, gambar, dan riwayat tonton Anda tetap ada.
+Search settings | Cari pengaturan
+Search | Cari
+Settings with "{}" | Pengaturan dengan "{}"
+Nothing is called that. Try another word. | Tidak ada yang bernama itu. Coba kata lain.
+{}  ›  {} | {}  ›  {}
+Look | Tampilan
+Language | Bahasa
+Menus, texts and the direction they are read in | Menu, teks, dan arah bacanya
+Automatic | Otomatis
+Size of menus and text | Ukuran menu dan teks
+Larger is easier to read from the couch | Lebih besar lebih mudah dibaca dari sofa
+Shows a moment before you go there | Menampilkan momen sebelum Anda ke sana
+Small lines where chapters begin | Garis kecil di awal bab
+Show the title when paused | Tampilkan judul saat dijeda
+Series, episode and time left after a few seconds | Serial, episode, dan sisa waktu setelah beberapa detik
+Frame rate, decoding and skipped frames | Laju bingkai, dekode, dan bingkai yang dilewati
+Start page | Halaman awal
+Large scene of the last film | Adegan besar dari film terakhir
+Where you stopped, with the button to go on | Tempat Anda berhenti, dengan tombol untuk melanjutkan
+Library | Pustaka
+All series and films of your folders | Semua serial dan film di folder Anda
+Moving previews | Pratinjau bergerak
+Cards grow and play scenes you have already seen | Kartu membesar dan memutar adegan yang sudah Anda tonton
+Window | Jendela
+Start films in full screen | Mulai film dalam layar penuh
+Pause when minimised | Jeda saat diminimalkan
+Goes on when the window is back | Lanjut saat jendela kembali
+Open everything in this window | Buka semuanya di jendela ini
+Files opened from a folder go to the player that is already open | File yang dibuka dari folder masuk ke pemutar yang sudah terbuka
+Stay ready after closing | Tetap siap setelah ditutup
+The closed window opens again at once. Quit always ends the player. | Jendela yang ditutup langsung terbuka lagi. Keluar selalu menutup pemutar.
+Near the end of an episode | Menjelang akhir episode
+When this one ends, unless you say no | Saat yang ini selesai, kecuali Anda menolak
+Suggest it before the end | Sarankan sebelum selesai
+Where the closing credits are not marked | Di tempat kredit penutup tidak ditandai
+Found by comparing the sound of two episodes | Ditemukan dengan membandingkan suara dua episode
+Jumps | Lompatan
+Jump | Lompat
+Left and Right, and the cross of the controller | Kiri dan Kanan, serta tombol arah kontroler
+Short jump | Lompatan pendek
+With Shift | Dengan Shift
+Long jump | Lompatan panjang
+With Ctrl | Dengan Ctrl
+When a film ends | Saat film selesai
+No | Tidak
+Memory | Memori
+Remember what I watch | Ingat yang saya tonton
+To go on where you stopped. Kept only on this computer. | Untuk melanjutkan dari tempat Anda berhenti. Hanya disimpan di komputer ini.
+Output | Keluaran
+Device | Perangkat
+When it is unplugged, Windows' choice stands in | Saat dicabut, pilihan Windows menggantikannya
+Volume | Volume
+Above 100% makes quiet films louder | Di atas 100% membuat film yang pelan lebih keras
+Balance | Keseimbangan
+Balances quiet dialogue and loud scenes | Menyeimbangkan dialog pelan dan adegan keras
+Delay | Jeda
+When sound and picture do not fit | Saat suara dan gambar tidak cocok
+Ten bands, with presets | Sepuluh pita, dengan preset
+Bands | Pita
+Picture quality | Kualitas gambar
+Decoding | Dekode
+Decode on the graphics card | Dekode di kartu grafis
+Off only when a file shows faults | Matikan hanya jika sebuah file menunjukkan kesalahan
+Width | Lebar
+Of the window above all others | Dari jendela di atas semua yang lain
+Snapshots | Cuplikan layar
+Folder | Folder
+Choose... | Pilih...
+Usual | Biasa
+Finding them | Mencarinya
+From next to the film, inside it, the desktop and the downloads | Di samping film, di dalamnya, di desktop, dan di unduhan
+First choice | Pilihan pertama
+Others follow when there are none in it | Yang lain menyusul jika di dalamnya tidak ada
+Look inside zip files | Cari di dalam file zip
+Also rar and 7z | Juga rar dan 7z
+Films and special episodes | Film dan episode spesial
+Not only numbered episodes | Tidak hanya episode bernomor
+Time them by the speech | Sesuaikan waktunya dengan ucapan
+Every episode on its own | Setiap episode sendiri-sendiri
+Usual look | Tampilan biasa
+{} has a look of its own | {} punya tampilan sendiri
+What you set here does not show there | Yang Anda atur di sini tidak tampil di sana
+Use the usual look | Gunakan tampilan biasa
+Font | Font
+For everything without a look of its own | Untuk semua yang tanpa tampilan sendiri
+Height | Tinggi
+0 at the bottom, 1 at the top | 0 di bawah, 1 di atas
+Outline | Garis tepi
+Shadow | Bayangan
+Background | Latar belakang
+A dark box behind the text | Kotak gelap di belakang teks
+Colours | Warna
+Text and outline | Teks dan garis tepi
+Text | Teks
+Bold | Tebal
+Anime and films for the deaf | Anime dan film untuk tunarungu
+Use the file's own styling | Gunakan gaya file itu sendiri
+Fonts and colours set by the subtitle itself | Font dan warna yang ditetapkan subtitle itu sendiri
+Signs and effects | Tanda dan efek
+Text that moves, turns, fades or is drawn | Teks yang bergerak, berputar, memudar, atau digambar
+Hide [sounds] and speaker names | Sembunyikan [suara] dan nama pembicara
+The key it had from the start | Tombol yang dimilikinya sejak awal
+Press a key... | Tekan sebuah tombol...
+none | tidak ada
+Click, then press the new key. Esc: leave it. Delete: no key. | Klik, lalu tekan tombol baru. Esc: biarkan. Delete: tanpa tombol.
+Ctrl with C, X or V is for copying. Choose another key. | Ctrl dengan C, X, atau V untuk menyalin. Pilih tombol lain.
+"{}" has no key now | "{}" sekarang tidak punya tombol
+{} is now "{}". It no longer does "{}". | {} sekarang "{}". Tidak lagi untuk "{}".
+{} is now "{}" | {} sekarang "{}"
+{} is connected | {} tersambung
+None is connected. It is found by itself, by cable or wireless. | Tidak ada yang tersambung. Akan ditemukan sendiri, lewat kabel atau nirkabel.
+Switched off | Dimatikan
+Small ticks while moving and at chapters | Getaran kecil saat bergerak dan di bab
+In the bar at the bottom | Di bilah bawah
+All buttons | Semua tombol
+A picture of the controller that lights up with every button | Gambar kontroler yang menyala pada setiap tombol
+Show | Tampilkan
+Library folders | Folder pustaka
+Not connected | Tidak tersambung
+Remove | Hapus
+The files stay where they are | File tetap di tempatnya
+Add folders | Tambah folder
+Everything in them appears in the library | Semua isinya muncul di pustaka
+Windows | Windows
+Open videos with a double click | Buka video dengan klik ganda
+Known to Windows. Pick Oxide Video Player there for every kind of file. | Dikenal Windows. Pilih Oxide Video Player di sana untuk setiap jenis file.
+Windows asks you to pick the player yourself, once | Windows meminta Anda memilih pemutarnya sendiri, sekali
+Choose again... | Pilih lagi...
+Set up... | Siapkan...
+Take it back | Batalkan
+Kept on this computer | Disimpan di komputer ini
+Watch history | Riwayat tonton
+Really clear it? | Yakin menghapusnya?
+Clear | Hapus
+Forgets where you stopped in every film. Cancel does not bring it back. | Melupakan tempat Anda berhenti di setiap film. Batal tidak mengembalikannya.
+Folder of the player | Folder pemutar
+Open | Buka
+Sound | Suara
+Picture | Gambar
+Player | Pemutar
+Play and pause | Putar dan jeda
+Previous episode or file | Episode atau file sebelumnya
+Next episode or file | Episode atau file berikutnya
+Short jump back | Lompatan pendek mundur
+Short jump forward | Lompatan pendek maju
+Long jump back | Lompatan panjang mundur
+Long jump forward | Lompatan panjang maju
+Normal speed | Kecepatan normal
+Repeat: off, file, list | Ulangi: mati, file, daftar
+Show the time | Tampilkan waktu
+Next sound track | Trek suara berikutnya
+Sound earlier | Suara lebih awal
+Sound later | Suara lebih lambat
+Shape of the picture | Bentuk gambar
+Enlarge the picture | Perbesar gambar
+Next subtitles | Subtitle berikutnya
+Subtitles earlier | Subtitle lebih awal
+Subtitles later | Subtitle lebih lambat
+Larger subtitles | Subtitle lebih besar
+Smaller subtitles | Subtitle lebih kecil
+Normal size of subtitles | Ukuran subtitle normal
+Line before | Baris sebelumnya
+Line after | Baris berikutnya
+Subtitle panel | Panel subtitle
+Timing of subtitles | Waktu subtitle
+Open files | Buka file
+Open a folder | Buka folder
+Open a network address | Buka alamat jaringan
+Appearance | Tampilan
+Lines | Baris
+Larger subtitles (Ctrl and +, or Ctrl and the wheel over the picture) | Subtitle lebih besar (Ctrl dan +, atau Ctrl dan roda di atas gambar)
+Back to the normal size (Ctrl+0) | Kembali ke ukuran normal (Ctrl+0)
+Smaller subtitles (Ctrl and -) | Subtitle lebih kecil (Ctrl dan -)
+{} (in the film) | {} (di dalam film)
+On: every film and next episode gets its subtitles by itself, from next to the film, inside it, the desktop or the downloads. | Nyala: setiap film dan episode berikutnya mendapat subtitle sendiri, dari samping film, di dalamnya, desktop, atau unduhan.
+Off: films start without subtitles and you choose them yourself. | Mati: film dimulai tanpa subtitle dan Anda memilihnya sendiri.
+Finds subtitles in zip, rar and 7z files on the desktop and in the downloads, without unpacking them yourself. | Menemukan subtitle di file zip, rar, dan 7z di desktop dan unduhan, tanpa perlu Anda ekstrak.
+Also looks for subtitles of films, OVAs and specials among the downloads. | Juga mencari subtitle film, OVA, dan spesial di antara unduhan.
+Check the timing of each episode | Periksa waktu setiap episode
+Times the subtitles of every episode by the sound you hear, also those inside the film. What you set by hand is left alone. | Menyesuaikan waktu subtitle setiap episode dengan suara yang Anda dengar, termasuk yang ada di dalam film. Yang Anda atur manual tidak diubah.
+Play something to choose its subtitles. | Putar sesuatu untuk memilih subtitlenya.
+Second subtitles, at the top | Subtitle kedua, di atas
+None were found inside the film, next to it, on the desktop or in the downloads. | Tidak ada yang ditemukan di dalam film, di sampingnya, di desktop, atau di unduhan.
+Add a subtitle file... | Tambah file subtitle...
+Or drop it on the window. The same folder is searched for the other episodes too. | Atau jatuhkan ke jendela. Folder yang sama juga dicari untuk episode lain.
+Show the timing strip (Ctrl+D) | Tampilkan strip waktu (Ctrl+D)
+Text encoding | Pengodean teks
+Arabic (1256) | Arab (1256)
+Western (1252) | Barat (1252)
+Cyrillic (1251) | Sirilik (1251)
+Turkish (1254) | Turki (1254)
+Save corrected file... | Simpan file yang diperbaiki...
+Writes an .srt with the timing you set, for use elsewhere. | Menulis .srt dengan waktu yang Anda atur, untuk dipakai di tempat lain.
+Remembered for every episode of {} | Diingat untuk setiap episode {}
+Your font and colours now replace those of the file | Font dan warna Anda kini menggantikan milik file
+Fonts and colours set by the subtitle itself, as in anime. Signs keep their place either way. | Font dan warna yang ditetapkan subtitle itu sendiri, seperti di anime. Tanda tetap di tempatnya dalam kedua kasus.
+Signs and effects of anime subtitles | Tanda dan efek subtitle anime
+Text that moves, turns, fades or is drawn, exactly as its makers meant it. It keeps its own size and font. | Teks yang bergerak, berputar, memudar, atau digambar, persis seperti yang dimaksud pembuatnya. Tetap dengan ukuran dan fontnya sendiri.
+Use for everything | Gunakan untuk semuanya
+Makes this the look of all films and series. | Menjadikan ini tampilan semua film dan serial.
+Reading... | Membaca...
+Switch subtitles on to list their lines. | Nyalakan subtitle untuk menampilkan barisnya.
+Search the dialogue | Cari di dialog
+Subtitle timing | Waktu subtitle
+Earlier | Lebih awal
+Later | Lebih lambat
+Minus: earlier. Plus: later. Drag, or click to type. | Minus: lebih awal. Plus: lebih lambat. Seret, atau klik untuk mengetik.
+Line starts now | Baris dimulai sekarang
+Press at the moment you hear the picked line, or the nearest one. | Tekan saat Anda mendengar baris yang dipilih, atau yang terdekat.
+Finds the timing from the sound that is playing. After that every episode is timed by itself again. | Menemukan waktu dari suara yang sedang diputar. Setelah itu setiap episode disesuaikan sendiri lagi.
+Undo | Urungkan
+Zero | Nol
+Back 3 s | Mundur 3 dtk
+Hear the last seconds again | Dengar lagi detik-detik terakhir
+Listening to the film... | Mendengarkan film...
+Reading the subtitles... | Membaca subtitle...
+Switch subtitles on first (Subtitles menu). | Nyalakan subtitle dulu (menu Subtitle).
+fits here | cocok di sini
+Timing: | Waktu:
+The player listens and times every episode by itself. | Pemutar mendengarkan dan menyesuaikan waktu setiap episode sendiri.
+Mine, all episodes | Punya saya, semua episode
+Mine | Punya saya
+Mine, this episode | Punya saya, episode ini
+The timing you set. Every episode opens with it and nothing changes it. | Waktu yang Anda atur. Setiap episode dibuka dengannya dan tidak ada yang mengubahnya.
+For an episode that differs. What you change now leaves the other episodes alone. | Untuk episode yang berbeda. Yang Anda ubah sekarang tidak menyentuh episode lain.
+saved | disimpan
+matched to the speech | disesuaikan dengan ucapan
+the speech is unclear here, please check | ucapan tidak jelas di sini, harap periksa
+listening... | mendengarkan...
+For subtitles that fit at the start but are seconds off by the end. Two steps correct everything in between. | Untuk subtitle yang pas di awal tetapi meleset beberapa detik di akhir. Dua langkah memperbaiki semua di antaranya.
+Gets worse over time? Fix it... | Makin buruk seiring waktu? Perbaiki...
+speed {n} | kecepatan {}
+The subtitles run at another speed than their file, to correct drift. Zero removes it. | Subtitle berjalan dengan kecepatan lain dari filenya, untuk memperbaiki pergeseran. Nol menghapusnya.
+drag the lines, scroll to zoom | seret garis, gulir untuk memperbesar
+Step 1 of 2 | Langkah 1 dari 2
+Step 2 of 2 | Langkah 2 dari 2
+Near the start, drag the line until it fits the voice. | Dekat awal, seret garis sampai cocok dengan suara.
+Go to the start | Ke awal
+It fits here | Cocok di sini
+The start is fixed. Now go to a scene near the end. | Awal sudah ditetapkan. Sekarang ke adegan dekat akhir.
+Go near the end | Ke dekat akhir
+Drag the line until it fits the voice here too. | Seret garis sampai cocok dengan suara di sini juga.
+Done | Selesai
+Corrected from start to end, and saved | Diperbaiki dari awal sampai akhir, dan disimpan
+Nothing was changed | Tidak ada yang diubah
+Returns to the timing from before | Kembali ke waktu sebelumnya
+Add your series and films | Tambahkan serial dan film Anda
+Pick their folders. Everything in them appears here, with pictures, seasons and episodes. | Pilih foldernya. Semua isinya muncul di sini, dengan gambar, musim, dan episode.
+Drop a video here | Jatuhkan video di sini
+Or open one from a folder. | Atau buka dari folder.
+Open one file | Buka satu file
+You can also drop a video anywhere in this window. | Anda juga bisa menjatuhkan video di mana saja di jendela ini.
+Open file | Buka file
+{} was removed | {} dihapus
+Bring it back | Kembalikan
+Continue watching | Lanjutkan menonton
+Show fewer | Tampilkan lebih sedikit
+Show all {} | Tampilkan semua {}
+Or drop it anywhere on the window | Atau jatuhkan di mana saja di jendela
+Next episode | Episode berikutnya
+Continue | Lanjutkan
+Remove from this page | Hapus dari halaman ini
+Remove from this list | Hapus dari daftar ini
+Play an episode to see the rest of its series here. | Putar sebuah episode untuk melihat sisa serialnya di sini.
+No numbered episodes were found next to this file. | Tidak ada episode bernomor di samping file ini.
+Next: {} | Berikutnya: {}
+Season {n} | Musim {}
+season {n} | musim {}
+Episode {n} | Episode {}
+episode {n} | episode {}
+Finished | Selesai ditonton
+This film is not in the library. Add its folder on the start page first. | Film ini tidak ada di pustaka. Tambahkan dulu foldernya di halaman awal.
+This is now the picture of {} | Ini sekarang gambar untuk {}
+Films and extras | Film dan ekstra
+Other episodes | Episode lain
+Film | Film
+Film, watched | Film, ditonton
+Film {n} | Film {}
+Special | Spesial
+Special {n} | Spesial {}
+Recap | Rangkuman
+Recap {n} | Rangkuman {}
+film {n} | film {}
+special {n} | spesial {}
+Take this folder out of the library. The files stay where they are. | Keluarkan folder ini dari pustaka. File tetap di tempatnya.
+(not connected) | (tidak tersambung)
+Add folders... | Tambah folder...
+Look for new files now | Cari file baru sekarang
+Switch the library off | Matikan pustaka
+Back on again in the View menu. | Nyalakan lagi di menu Tampilan.
+Folders | Folder
+Pick the folders that hold your series and films, once. All of them then appear here with pictures, seasons and episodes. | Pilih sekali folder yang berisi serial dan film Anda. Semuanya lalu muncul di sini dengan gambar, musim, dan episode.
+No series or films were found in these folders. | Tidak ada serial atau film di folder ini.
+Nothing with that name. | Tidak ada dengan nama itu.
+Rename... | Ganti nama...
+Choose picture... | Pilih gambar...
+Mark everything as watched | Tandai semua sudah ditonton
+Mark everything as not watched | Tandai semua belum ditonton
+Mark season as watched | Tandai musim sudah ditonton
+Mark season as not watched | Tandai musim belum ditonton
+Mark extras as watched | Tandai ekstra sudah ditonton
+Mark extras as not watched | Tandai ekstra belum ditonton
+Mark as watched | Tandai sudah ditonton
+Mark as not watched | Tandai belum ditonton
+Mark everything up to here as watched | Tandai semua sampai sini sudah ditonton
+Marked as watched | Ditandai sudah ditonton
+Marked as not watched | Ditandai belum ditonton
+{} marked as watched | {} ditandai sudah ditonton
+{} marked as not watched | {} ditandai belum ditonton
+Name of the film | Nama film
+Name of the series | Nama serial
+Empty: the name from the files | Kosong: nama dari file
+Only the name shown in the player changes. The files keep theirs. | Hanya nama yang tampil di pemutar yang berubah. File tetap dengan namanya.
+Name from the files | Nama dari file
+Picture for {} | Gambar untuk {}
+Episode before | Episode sebelumnya
+Other moments | Momen lain
+From a file... | Dari file...
+Back to the picture the player picks by itself. | Kembali ke gambar yang dipilih pemutar sendiri.
+Back to the library | Kembali ke pustaka
+Choose picture | Pilih gambar
+Pick a moment of any episode, or a picture file. | Pilih momen dari episode mana saja, atau file gambar.
+Rename | Ganti nama
+Give the series the name you like, also in Arabic. | Beri serial nama yang Anda suka, dalam bahasa apa pun.
+Play {} | Putar {}
+Continue {} | Lanjutkan {}
+Play next: {} | Berikutnya: {}
+Watch again: {} | Tonton lagi: {}
+{n} watched | {} ditonton
+For what you have seen elsewhere. Single episodes have a tick of their own under the mouse. | Untuk yang sudah Anda tonton di tempat lain. Setiap episode punya tanda centang sendiri di bawah mouse.
+Muted | Dibisukan
+Sound on | Suara nyala
+Original on the left, enhanced on the right. The right stick moves the line. | Asli di kiri, ditingkatkan di kanan. Stik kanan menggeser garis.
+Comparison off | Perbandingan mati
+Subtitles off | Subtitle mati
+Subtitles: {} | Subtitle: {}
+No subtitles found | Subtitle tidak ditemukan
+{} of {}, ends at {} | {} dari {}, selesai pukul {}
+Subtitle size | Ukuran subtitle
+Subtitle timing | Waktu subtitle
+Automatic ({}) | Otomatis ({})
+Picture size | Ukuran gambar
+Skip intros by itself | Lewati intro sendiri
+Go on to the next episode | Lanjut ke episode berikutnya
+More about subtitles | Lainnya tentang subtitle
+More about the picture | Lainnya tentang gambar
+All episodes | Semua episode
+Button hints | Petunjuk tombol
+What the buttons do | Fungsi tombol
+All preferences | Semua preferensi
+Leave the film | Tinggalkan film
+Quit the player | Keluar dari pemutar
+What is this | Apa ini
+Go there | Pergi ke sana
+Never mind | Tidak jadi
+Leave | Tinggalkan
+Menu | Menu
+Choose | Pilih
+Back | Kembali
+Watched | Ditonton
+Options | Opsi
+Season | Musim
+Page | Halaman
+Quick menu | Menu cepat
+Change | Ubah
+Try the buttons: they light up here. | Coba tombolnya: tombol menyala di sini.
+Back to the series | Kembali ke serial
+Subtitles on and off | Subtitle nyala dan mati
+Skip the intro, play the next episode | Lewati intro, putar episode berikutnya
+Wind: the harder, the faster | Putar cepat: makin kuat, makin cepat
+Left stick | Stik kiri
+Right stick | Stik kanan
+Wind gently | Putar cepat perlahan
+Jump; up and down: volume | Lompat; atas dan bawah: volume
+Next episode; LB: the one before | Episode berikutnya; LB: sebelumnya
+Compare with the original picture | Bandingkan dengan gambar asli
+Move; the left stick too | Bergerak; juga stik kiri
+Options, or mark as watched | Opsi, atau tandai sudah ditonton
+Continue where you stopped | Lanjutkan dari tempat Anda berhenti
+Next season; LB: the one before | Musim berikutnya; LB: sebelumnya
+Leaf through long lists | Membalik daftar panjang
+Pointer, like a mouse; press to click | Penunjuk, seperti mouse; tekan untuk klik
+Quick menu, everywhere | Menu cepat, di mana saja
+Full screen, everywhere | Layar penuh, di mana saja
+While watching | Saat menonton
+In the library | Di pustaka
+Got it | Mengerti
+Got it, or click anywhere | Mengerti, atau klik di mana saja
+Connected | Tersambung
+Connected, the battery is nearly empty | Tersambung, baterai hampir habis
+Connected, battery low | Tersambung, baterai lemah
+Connected, battery good | Tersambung, baterai baik
+Connected, battery full | Tersambung, baterai penuh
+Controller disconnected | Kontroler terputus
+It is found again as soon as it is back. | Akan ditemukan lagi begitu kembali.
+Controller battery | Baterai kontroler
+Nearly empty. Time for a cable or new batteries. | Hampir habis. Saatnya kabel atau baterai baru.
+Xbox Series controller | Kontroler Xbox Series
+Xbox Elite controller | Kontroler Xbox Elite
+Xbox One controller | Kontroler Xbox One
+Could not start: {} | Tidak dapat memulai: {}
+Drawing error: {} | Kesalahan menggambar: {}
+AI upscaling and frame generation together are too much, using FSR | Peningkatan skala AI dan pembuatan bingkai bersamaan terlalu berat, memakai FSR
+AI upscaling is too slow for this video on this GPU, using FSR | Peningkatan skala AI terlalu lambat untuk video ini di GPU ini, memakai FSR
+Frame generation paused: the GPU cannot keep up | Pembuatan bingkai dijeda: GPU tidak mampu mengikuti
+AI upscaling made the graphics driver stop, using FSR | Peningkatan skala AI membuat driver grafis berhenti, memakai FSR
+The graphics driver restarted | Driver grafis dimulai ulang
+Folders with your series and films | Folder berisi serial dan film Anda
+Where snapshots go | Tempat cuplikan layar disimpan
+This picture cannot be read: {} | Gambar ini tidak bisa dibaca: {}
+Could not save: {} | Tidak dapat menyimpan: {}
+Saved {} | Disimpan {}
+Now pick Oxide Video Player in the window of Windows that opens | Sekarang pilih Oxide Video Player di jendela Windows yang terbuka
+Windows did not accept it | Windows tidak menerimanya
+Windows no longer offers Oxide Video Player for videos | Windows tidak lagi menawarkan Oxide Video Player untuk video
+Snapshot failed: {} | Cuplikan layar gagal: {}
+nothing is playing | tidak ada yang diputar
+Loop off | Ulangi mati
+Loop one | Ulangi satu
+Loop all | Ulangi semua
+Audio delay {} ms | Jeda audio {} ms
+Subtitle timing {} s | Waktu subtitle {} dtk
+Volume {}% | Volume {}%
+Continuing from {} (Home key: start over) | Melanjutkan dari {} (tombol Home: mulai ulang)
+Speed {}x | Kecepatan {}x
+This is the last episode | Ini episode terakhir
+This is the first episode | Ini episode pertama
+Audio: {} | Audio: {}
+Intro skipped | Intro dilewati
+The sound of this film could not be read | Suara film ini tidak bisa dibaca
+No clear match with the speech was found. Nothing was changed. | Tidak ditemukan kecocokan jelas dengan ucapan. Tidak ada yang diubah.
+Matched to the speech: {} s | Disesuaikan dengan ucapan: {} dtk
+Subtitles of this episode moved by {} s to fit the speech | Subtitle episode ini digeser {} dtk agar cocok dengan ucapan
+Open a film first, then add its subtitles | Buka film dulu, lalu tambahkan subtitlenya
+No subtitles for this film were found in it | Tidak ditemukan subtitle di dalam film ini
+That file is for {}, so the one for {} is used | File itu untuk {}, jadi yang untuk {} dipakai
+Careful: this file seems to be for {} | Hati-hati: file ini tampaknya untuk {}
+Subtitles on: {} ({} lines, next line at {}) | Subtitle nyala: {} ({} baris, baris berikutnya pukul {})
+Subtitles on: {} ({} lines, none after this point) | Subtitle nyala: {} ({} baris, tidak ada setelah titik ini)
+Subtitles on: {} ({} lines) | Subtitle nyala: {} ({} baris)
+Subtitle size {}% | Ukuran subtitle {}%
+{} (subtitles are off) | {} (subtitle mati)
+Opening the file failed unexpectedly | Membuka file gagal secara tak terduga
+Cannot open {}: {} | Tidak dapat membuka {}: {}
+Cannot read streams: {} | Tidak dapat membaca stream: {}
+No playable video or audio was found in this file | Tidak ditemukan video atau audio yang bisa diputar di file ini
+Seek failed: {} | Pencarian posisi gagal: {}
+Read error: {} | Kesalahan baca: {}
+This audio format is not supported | Format audio ini tidak didukung
+No decoder for {} | Tidak ada dekoder untuk {}
+Track {n} [{}] | Trek {} [{}]
+Track {n}: {} | Trek {}: {}
+Track {n} | Trek {}
+{} h {} min left | sisa {} jam {} mnt
+Arabic | Arab
+English | Inggris
+French | Prancis
+Spanish | Spanyol
+German | Jerman
+Turkish | Turki
+Japanese | Jepang
+Italian | Italia
+Portuguese | Portugis
+Russian | Rusia
+Korean | Korea
+Chinese | Tionghoa
+Open Oxide Video Player | Buka Oxide Video Player
+All files | Semua file
+Pictures | Gambar
+{n} s | {} dtk
+{n} nits | {} nit
+{n} ms | {} ms
+{}, season {n} | {}, musim {}
+{} ({}) | {} ({})
+Picture settings for each series | Pengaturan gambar untuk setiap serial
+Every series, and all films together, keep the settings made while they play. | Setiap serial, dan semua film bersama, menyimpan pengaturan yang dibuat saat diputar.
+Remembered for all films | Diingat untuk semua film
+What you change here is kept for {} | Yang Anda ubah di sini disimpan untuk {}
+What you change here is kept for all films | Yang Anda ubah di sini disimpan untuk semua film
+Back to the usual | Kembali ke biasa
+The settings of everything that has none of its own | Pengaturan untuk semua yang tidak punya pengaturan sendiri
+Make it the usual | Jadikan biasa
+For everything that has no settings of its own | Untuk semua yang tidak punya pengaturan sendiri
+Find subtitles online | Cari subtitle daring
+Find subtitles online... | Cari subtitle daring...
+A button that searches OpenSubtitles.com. It needs your own free account. | Tombol yang mencari di OpenSubtitles.com. Perlu akun gratis Anda sendiri.
+Searches OpenSubtitles.com for this episode or film. | Mencari episode atau film ini di OpenSubtitles.com.
+Subtitles come from OpenSubtitles.com, with your own free account. This is needed once. | Subtitle berasal dari OpenSubtitles.com, dengan akun gratis Anda sendiri. Ini perlu sekali saja.
+Make a free account, or use the one you have. | Buat akun gratis, atau pakai yang sudah ada.
+Signed in there, open API consumers in your profile and make a new one. It gives you a key. | Setelah masuk di sana, buka API consumers di profil Anda dan buat yang baru. Itu memberi Anda sebuah kunci.
+Put the key, your name and your password here. | Masukkan kunci, nama pengguna, dan kata sandi Anda di sini.
+Open the site | Buka situs
+Open the page | Buka halaman
+Key | Kunci
+User name | Nama pengguna
+Password | Kata sandi
+They are kept on this computer, locked by Windows, and sent only to OpenSubtitles.com. | Disimpan di komputer ini, dikunci oleh Windows, dan hanya dikirim ke OpenSubtitles.com.
+Check and save | Periksa dan simpan
+Forget the account | Lupakan akun
+Name in English | Nama dalam bahasa Inggris
+Searching... | Mencari...
+Nothing was found in this language. Try another language, or the English name of the series. | Tidak ada yang ditemukan dalam bahasa ini. Coba bahasa lain, atau nama serial dalam bahasa Inggris.
+A search sends the name, the episode and a checksum of the file. | Pencarian mengirim nama, episode, dan checksum file.
+Account... | Akun...
+Made for this file | Dibuat untuk file ini
+{n} downloads | {} unduhan
+With [sounds] | Dengan [suara]
+Download | Unduh
+It is on now, and kept for this film. | Sekarang menyala, dan disimpan untuk film ini.
+It is on now. Downloads left today: {n} | Sekarang menyala. Sisa unduhan hari ini: {}
+The account works, but it could not be saved. | Akun berfungsi, tetapi tidak dapat disimpan.
+Something went wrong. Please try again. | Terjadi kesalahan. Silakan coba lagi.
+The key has letters that do not belong in it. Please copy it again. | Kunci berisi karakter yang tidak semestinya. Silakan salin lagi.
+The file is too large for subtitles. | File terlalu besar untuk subtitle.
+OpenSubtitles sent the player to another site, so it stopped. | OpenSubtitles mengarahkan pemutar ke situs lain, jadi pemutar berhenti.
+OpenSubtitles cannot be reached. Is the computer online? | OpenSubtitles tidak dapat dihubungi. Apakah komputer sedang daring?
+OpenSubtitles is not answering properly right now. Try again later. | OpenSubtitles sedang tidak merespons dengan benar. Coba lagi nanti.
+OpenSubtitles does not know this name and password. | OpenSubtitles tidak mengenali nama dan kata sandi ini.
+OpenSubtitles does not accept the account. Please check it. | OpenSubtitles tidak menerima akun ini. Silakan periksa.
+OpenSubtitles does not accept the key. Please check it. | OpenSubtitles tidak menerima kunci ini. Silakan periksa.
+Your downloads for today are used up. More are possible tomorrow. | Unduhan Anda hari ini sudah habis. Besok bisa lagi.
+The download has expired. Please try again. | Unduhan sudah kedaluwarsa. Silakan coba lagi.
+Too many requests in a short time. Try again in a minute. | Terlalu banyak permintaan dalam waktu singkat. Coba lagi dalam satu menit.
+OpenSubtitles refused ({n}) {} | OpenSubtitles menolak ({}) {}
+That file holds no subtitles. Please take another one. | File itu tidak berisi subtitle. Silakan ambil yang lain.
+Extras | Ekstra
+DVD and Blu-ray | DVD dan Blu-ray
+Discs, their folders and ISO files. In the menu Tools > Extras. | Cakram, foldernya, dan file ISO. Di menu Alat > Ekstra.
+Record streams | Rekam siaran
+Keeps a stream from the network as a file. In the menu Tools > Extras. | Menyimpan siaran dari jaringan sebagai file. Di menu Alat > Ekstra.
+Play on the TV | Putar di TV
+For Chromecast and Google TV. In the menu Tools > Extras. | Untuk Chromecast dan Google TV. Di menu Alat > Ekstra.
+Image of a disc | Image cakram
+Play the disc in {} | Putar cakram di {}
+Open a disc image (ISO)... | Buka image cakram (ISO)...
+Open the folder of a disc... | Buka folder cakram...
+Titles on this disc | Judul di cakram ini
+Title {n} {} | Judul {} {}
+Record this stream | Rekam siaran ini
+End the recording ({n} MB) | Akhiri perekaman ({} MB)
+Recording. Choose the same again to end it. | Merekam. Pilih yang sama lagi untuk mengakhirinya.
+Recording saved: {} | Rekaman disimpan: {}
+The stream could not be recorded: {} | Siaran tidak dapat direkam: {}
+Nothing came from the stream | Tidak ada yang datang dari siaran
+There is nothing in this stream that can be kept | Tidak ada di siaran ini yang bisa disimpan
+Play on the TV (Chromecast)... | Putar di TV (Chromecast)...
+For televisions with Chromecast or Google TV in the same network. The film is sent as you see it, with its subtitles. | Untuk TV dengan Chromecast atau Google TV di jaringan yang sama. Film dikirim seperti yang Anda lihat, dengan subtitlenya.
+Play a film first. | Putar film dulu.
+Looking for televisions... | Mencari TV...
+No television was found. | Tidak ada TV yang ditemukan.
+Look again | Cari lagi
+Or its address, such as 192.168.1.20 | Atau alamatnya, misalnya 192.168.1.20
+Connect | Sambungkan
+Windows may ask once whether Oxide Video Player may use the network. The TV needs that to fetch the film. | Windows mungkin bertanya sekali apakah Oxide Video Player boleh memakai jaringan. TV memerlukannya untuk mengambil film.
+Only films on this computer can be shown on the TV | Hanya film di komputer ini yang bisa ditampilkan di TV
+Connecting... | Menyambungkan...
+Starting the player on the TV... | Memulai pemutar di TV...
+Preparing the film... | Menyiapkan film...
+Waiting for the TV... | Menunggu TV...
+Ending... | Mengakhiri...
+End | Akhiri
+Back 10 seconds | Mundur 10 detik
+Forward 10 seconds | Maju 10 detik
+Closing this window leaves the film on the TV. Tools > Extras brings it back. | Menutup jendela ini membiarkan film tetap di TV. Alat > Ekstra membukanya kembali.
+The TV does not answer | TV tidak menjawab
+The TV does not answer as expected ({}) | TV tidak menjawab seperti yang diharapkan ({})
+The connection to the TV was lost | Sambungan ke TV terputus
+The TV did not start its player | TV tidak memulai pemutarnya
+The TV did not take the film | TV tidak menerima film
+The TV cannot play the film. Windows may be blocking it: allow Oxide Video Player in the firewall. | TV tidak dapat memutar film. Windows mungkin memblokirnya: izinkan Oxide Video Player di firewall.
+The film could not be converted: {} | Film tidak dapat dikonversi: {}
+This disc is copy protected, so it cannot be played here | Cakram ini dilindungi dari penyalinan, jadi tidak bisa diputar di sini
+The film is missing on this disc | Film tidak ada di cakram ini
+The disc ends too early | Cakram berakhir terlalu cepat
+No DVD or Blu-ray film that can be played was found here. Copy protected discs do not work. | Tidak ditemukan film DVD atau Blu-ray yang bisa diputar di sini. Cakram yang dilindungi dari penyalinan tidak berfungsi.
+Interface colour | Warna antarmuka
+Of buttons, progress and what is chosen. Orange is the player's own. | Untuk tombol, kemajuan, dan yang dipilih. Oranye adalah warna pemutar sendiri.
+Your own colour | Warna Anda sendiri
+Orange | Oranye
+Gold | Emas
+Red | Merah
+Pink | Merah muda
+Violet | Ungu
+Blue | Biru
+Teal | Hijau toska
+Green | Hijau
+One button for episodes and the playlist | Satu tombol untuk episode dan daftar putar
+During a series it shows its episodes; otherwise the files you opened. | Saat serial, menampilkan episodenya; selain itu, file yang Anda buka.
+The files you opened | File yang Anda buka
+Could not reach {}. Check the address and the connection. | Tidak dapat menjangkau {}. Periksa alamat dan sambungan.
+{} is no longer there. It may have been moved or deleted. | {} sudah tidak ada. Mungkin dipindahkan atau dihapus.
+{} is empty. | {} kosong.
+{} is damaged or is not a video. | {} rusak atau bukan video.
+Going on with the next file | Lanjut ke file berikutnya
+Remove from library | Hapus dari pustaka
+{} was taken out of the library. Its files stay. | {} dikeluarkan dari pustaka. Filenya tetap ada.
+Taken out of the library | Dikeluarkan dari pustaka
+Series and films you removed with a right click. Their files were never touched. | Serial dan film yang Anda hapus dengan klik kanan. Filenya tidak pernah disentuh.
+Bring back all ({}) | Kembalikan semua ({})
+Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | Semua di sini dikeluarkan dari pustaka. Preferensi > File > Kembalikan semua, atau pilih lagi foldernya dengan Folder > Tambah folder.

@@ -1,0 +1,934 @@
+# The interface in Chinese: English | Chinese. {} stands for what changes; {0} {1} where the order differs.
+# Counted things: =what | one | other (Russian: one | few | many), {n} is the number.
+
+=episodes | {n} 集
+=seasons | {n} 季
+=extras | {n} 个花絮
+=min left | 剩余 {n} 分钟
+=films and episodes | {n} 部影片和剧集
+
+Media | 媒体
+Playback | 播放
+Audio | 音频
+Video | 视频
+Subtitles | 字幕
+Tools | 工具
+View | 查看
+Help | 帮助
+Open files... | 打开文件...
+Open folder... | 打开文件夹...
+Open network address... | 打开网络地址...
+Open recent | 最近打开
+Save playlist... | 保存播放列表...
+Back to the start page | 返回首页
+Quit | 退出
+Play | 播放
+Pause | 暂停
+Stop | 停止
+Previous | 上一个
+Next | 下一个
+Jump forward | 快进
+Jump back | 快退
+From the beginning | 从头开始
+Next frame | 下一帧
+Speed | 速度
+Faster | 加快
+Slower | 减慢
+Chapters | 章节
+Repeat | 重复
+Nothing | 无
+This file | 此文件
+The whole list | 整个列表
+A part of the film begins here | 影片的片段从这里开始
+The part ends here | 片段在这里结束
+No part | 无片段
+Repeat from {} | 从 {} 重复
+Repeating this part | 正在重复此片段
+Series | 剧集
+Suggest the next episode | 推荐下一集
+Start it by itself | 自动开始
+Offer to skip the intro | 提供跳过片头
+Skip it without asking | 不询问直接跳过
+Sound track | 音轨
+Play on | 播放设备
+What Windows uses | Windows 使用的设备
+{} is not connected; it is used again when it is back | {} 未连接；重新连接后会再次使用
+Louder | 调大音量
+Quieter | 调小音量
+Mute | 静音
+Volume levelling | 音量均衡
+Equaliser | 均衡器
+Equaliser bands and delay... | 均衡器频段和延迟...
+Full screen | 全屏
+Leave full screen | 退出全屏
+Small window on top | 置顶小窗口
+Small window | 小窗口
+Size and shape | 大小和形状
+Upscaling | 超分辨率
+Frame generation | 插帧
+Compare with the original | 与原画对比
+Automatic deinterlacing | 自动去隔行
+Take a snapshot | 截图
+Use this moment as the library picture | 将此刻设为媒体库图片
+Add subtitle file... | 添加字幕文件...
+Second subtitles | 第二字幕
+Off | 关
+On | 开
+Automatic subtitles | 自动字幕
+Automatic subtitles on | 自动字幕已开启
+Automatic subtitles off | 自动字幕已关闭
+Size | 大小
+Larger | 放大
+Smaller | 缩小
+Normal | 正常
+Match to speech | 匹配语音
+Adjust timing | 调整时间轴
+Files, look and lines | 文件、外观和台词
+Media information | 媒体信息
+Technology panel | 技术面板
+Statistics over the picture | 画面上的统计信息
+Xbox controller | Xbox 手柄
+Use a controller | 使用手柄
+Vibration | 振动
+Show what the buttons do | 显示按键功能
+Open videos with a double click... | 双击打开视频...
+Surround sound | 环绕声
+Headphones | 耳机
+Films with 5.1 or 7.1. Automatic uses your speakers, or places the sound around your head in headphones. | 5.1 或 7.1 声道的影片。自动模式使用你的扬声器，戴耳机时则把声音放在你的头部四周。
+Active. The sound of this film is placed around your head. | 已启用。此影片的声音被放在你的头部四周。
+Active on {} speakers | 已在 {} 个扬声器上启用
+This film has surround sound. It is mixed for two speakers. | 此影片为环绕声，已为两个扬声器混音。
+This film has stereo sound. It is played as it is. | 此影片为立体声，按原样播放。
+Ready for headphones | 已为耳机准备好
+Ready for {} speakers | 已为 {} 个扬声器准备好
+Your device has two speakers. Surround sound is mixed for them. | 你的设备有两个扬声器，环绕声会为它们混音。
+HDR | HDR
+HDR on HDR screens | 在 HDR 屏幕上使用 HDR
+HDR films keep their full brightness and colours when the screen shows HDR. | 屏幕显示 HDR 时，HDR 影片保留全部亮度和色彩。
+Off. HDR films are converted to standard colours. | 关闭。HDR 影片会转换为标准色彩。
+Active. The screen goes up to {} nits. | 已启用。屏幕亮度最高 {} 尼特。
+Ready. HDR is on in Windows. | 已就绪。Windows 已开启 HDR。
+Your screen can show HDR, but it is off in Windows. | 你的屏幕可以显示 HDR，但在 Windows 中已关闭。
+Display settings... | 显示设置...
+This screen does not show HDR. HDR films are converted to standard colours. | 此屏幕不显示 HDR。HDR 影片会转换为标准色彩。
+This film is HDR. Switch HDR on in Windows to see it in full. | 此影片为 HDR。在 Windows 中开启 HDR 即可完整观看。
+Cut out a clip | 剪辑片段
+Cut out clips | 剪辑片段
+Saves a part of the film as a video to send to others | 把影片的一部分保存为视频，方便发给别人
+Begins here | 从这里开始
+Ends here | 到这里结束
+The clip begins at the picture you see | 片段从你看到的画面开始
+The clip ends at the picture you see | 片段在你看到的画面结束
+Play this part | 播放这一段
+Save clip | 保存片段
+Show in folder | 在文件夹中显示
+Copy | 复制
+Then paste it into a chat or a folder | 然后粘贴到聊天或文件夹中
+The clip is copied. Paste it with Ctrl+V. | 片段已复制。用 Ctrl+V 粘贴。
+With subtitles | 带字幕
+Clips can only be cut from files on this computer | 只能从本电脑上的文件剪辑片段
+Clip saved: {} | 片段已保存：{}
+The clip could not be made: {} | 无法生成片段：{}
+Clips | 片段
+Subtitles in clips | 片段中的字幕
+As you see them while watching | 与观看时看到的一样
+Folder of the clips | 片段文件夹
+Sleep timer | 睡眠定时器
+The film pauses by itself after a while, or ends with the episode | 影片过一会儿自动暂停，或随本集结束
+Then let the computer sleep | 然后让电脑进入睡眠
+After half a minute in which you can say no | 在半分钟内你可以取消
+Sleep timer off | 睡眠定时器已关闭
+Sleep timer: {} min | 睡眠定时器：{} 分钟
+Sleep timer: until the end of this film | 睡眠定时器：到本片结束
+Sleep timer: good night. Your place is remembered. | 睡眠定时器：晚安。已记住播放位置。
+{} min | {} 分钟
+Until the end | 到结束
+Until the end of this film | 到本片结束
+Pauses in {} | {} 后暂停
+The film pauses in {} s | 影片将在 {} 秒后暂停
+The computer goes to sleep in {} s | 电脑将在 {} 秒后睡眠
+15 more minutes | 再看 15 分钟
+Stay awake | 保持唤醒
+Features | 功能
+Features... | 功能...
+Every switch on one page | 所有开关集中在一页
+Every switch on one page. Changes take effect at once. | 所有开关集中在一页。更改立即生效。
+Button for this box | 此窗口的按钮
+Beside the settings. Without it the box is in the Tools menu. | 在设置旁边。没有它时，窗口位于“工具”菜单中。
+Button for the box of features | 功能窗口的按钮
+Also in the bar below the film. Without it the box is in the Tools menu. | 也在影片下方的栏中。没有它时，窗口位于“工具”菜单中。
+Preferences... | 首选项...
+Playlist | 播放列表
+Episodes | 剧集
+Library on the start page | 首页显示媒体库
+Moving previews on the start page | 首页显示动态预览
+Pictures above the time bar | 时间条上方的预览图
+Chapter marks on the time bar | 时间条上的章节标记
+Title when paused | 暂停时显示标题
+Keys of the keyboard | 键盘按键
+Buttons of the controller | 手柄按键
+About | 关于
+Play / pause | 播放 / 暂停
+Volume. Above 100% makes quiet films louder. | 音量。超过 100% 可让声音小的影片更响。
+Preferences | 首选项
+Technology | 技术
+Upscaling and frame generation | 超分辨率和插帧
+Files, look, lines and timing of subtitles | 字幕的文件、外观、台词和时间轴
+All episodes of this series | 本剧所有剧集
+Home | 首页
+Back to the start page. Your place is remembered. | 返回首页。已记住播放位置。
+Close | 关闭
+Close ({}) | 关闭（{}）
+Close the film | 关闭影片
+Back to the large window | 返回大窗口
+Original | 原画
+Enhanced | 增强
+Opening {} | 正在打开 {}
+Skip intro | 跳过片头
+Enter | 回车
+Up next | 接下来
+Starts in {} s | {} 秒后开始
+Play now | 立即播放
+Stay here | 留在这里
+Open or drop files to fill the list. | 打开或拖入文件来填充列表。
+watched | 已看
+{} of {}, {} min left | {} / {}，剩余 {} 分钟
+Season {n}, episode {n}: {} | 第 {} 季 第 {} 集：{}
+Episode {n}: {} | 第 {} 集：{}
+{}: {} | {}：{}
+Fill the screen | 填满屏幕
+No black bars: what does not fit is cut off at the edges. | 没有黑边：放不下的部分会在边缘被裁掉。
+Stretch to the screen | 拉伸到屏幕
+Nothing is cut off, but people get wider. | 不会裁掉任何内容，但人物会变宽。
+Shape | 形状
+Back to the whole picture | 恢复完整画面
+Remembered for {} | 已为 {} 记住
+As the film is | 保持影片原样
+whole picture | 完整画面
+fills the screen | 填满屏幕
+stretched | 拉伸
+Picture: {} | 画面：{}
+Restoration | 修复
+Colour | 色彩
+Status | 状态
+GPU load | GPU 负载
+Enhances the picture when it is enlarged. | 在画面放大时进行增强。
+Off. The picture is only fitted to the window. | 关闭。画面仅适应窗口大小。
+AI-enhanced | AI 增强
+Standard scaling | 标准缩放
+AI model that reconstructs detail, sharpens edges and reduces compression artefacts. | 重建细节、锐化边缘并减少压缩伪影的 AI 模型。
+AI upscaling provided by the graphics driver. | 由显卡驱动提供的 AI 超分辨率。
+Films and series | 电影和剧集
+NVIDIA's counterpart to DLSS for video. DLSS itself relies on motion and depth data that only games provide. | NVIDIA 针对视频的 DLSS 对应技术。DLSS 本身依赖只有游戏才提供的运动和深度数据。
+Convolutional neural network trained on anime. Restores crisp, clean line art. | 在动漫上训练的卷积神经网络。还原清晰干净的线条。
+Anime and cartoons | 动漫和卡通
+Edge-adaptive spatial upscaling with contrast-adaptive sharpening. | 边缘自适应的空间超分辨率，配合对比度自适应锐化。
+All content | 所有内容
+Directional scaling with adaptive sharpening for a more pronounced, crisper image. | 方向性缩放配合自适应锐化，画面更分明、更清晰。
+Soft sources | 柔和片源
+High-precision resampling that stays faithful to the source, with no added sharpening. | 忠于片源的高精度重采样，不额外锐化。
+Accurate to the source | 忠于片源
+Basic linear interpolation with minimal processing and a softer image. | 基础线性插值，处理最少，画面更柔和。
+Maximum efficiency | 最高效率
+Sharpness | 锐度
+The GPU cannot sustain this mode at the current size. AMD FSR 1 is in use. | GPU 无法在当前尺寸下维持此模式。正在使用 AMD FSR 1。
+The GPU cannot sustain this mode together with frame generation. AMD FSR 1 is in use. Lower the output rate or turn frame generation off. | GPU 无法在插帧的同时维持此模式。正在使用 AMD FSR 1。请降低输出帧率或关闭插帧。
+Try again | 重试
+Original on the left, enhanced on the right. Drag the divider on the picture. | 左边是原画，右边是增强。拖动画面上的分隔线。
+Position | 位置
+Plays the original frames at their original rate. | 以原始帧率播放原始帧。
+Tracks motion on dedicated hardware in the GPU and generates new frames along it. | 用 GPU 中的专用硬件追踪运动，并沿运动生成新帧。
+DLSS 3 Frame Generation uses the same optical-flow hardware in games. | DLSS 3 帧生成在游戏中使用同一光流硬件。
+Motion Interpolation | 运动插值
+Estimates motion with compute shaders and generates new frames along it. | 用计算着色器估算运动，并沿运动生成新帧。
+All GPUs | 所有 GPU
+Frame Blending | 帧混合
+Cross-fades between consecutive frames. Fast motion may show ghosting. | 在相邻帧之间淡入淡出。快速运动可能出现重影。
+Output frame rate | 输出帧率
+Match display | 匹配显示器
+{} fps source  →  {} fps on a {} Hz display | {} fps 片源  →  {} Hz 显示器上 {} fps
+The source already matches the display. No frames are generated. | 片源已与显示器匹配，不生成新帧。
+Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | 已暂停：GPU 无法维持这些设置。请选择更轻的超分辨率、更低的输出帧率或更小的窗口。
+Noise reduction | 降噪
+Reduces film grain and compression noise. | 减少胶片颗粒和压缩噪点。
+Debanding | 去色带
+Smooths visible steps in skies and dark gradients. | 平滑天空和暗部渐变中可见的阶梯。
+Sharpening | 锐化
+Enhances fine detail and edges. | 增强细节和边缘。
+Removes comb lines from interlaced TV and DVD recordings. | 去除电视和 DVD 隔行录像中的梳状纹。
+Light preset | 光线预设
+Reset | 重置
+Brightness | 亮度
+Contrast | 对比度
+Saturation | 饱和度
+Gamma | 伽马
+Hue | 色调
+HDR tone mapping | HDR 色调映射
+Maps HDR video to the range of a standard display. | 将 HDR 视频映射到标准显示器的范围。
+Peak brightness | 峰值亮度
+Balances quiet dialogue and loud scenes. | 平衡小声的对白和响亮的场景。
+Audio delay | 音频延迟
+Ten bands with presets. | 十个频段，带预设。
+Flat | 平直
+Bass | 低音
+Voice | 人声
+Rock | 摇滚
+Night | 夜间
+Preamp | 前置放大
+{n} kHz | {} kHz
+{n} Hz | {} Hz
+Show over the video | 在视频上显示
+Keeps these figures on the picture. | 把这些数据保留在画面上。
+Active | 已启用
+Active  ·  motion field {} | 已启用  ·  运动场 {}
+Active  ·  {}  →  {} | 已启用  ·  {}  →  {}
+{}  ·  {}  →  {} | {}  ·  {}  →  {}
+Not needed at this size  ·  {} shown at {} | 此尺寸下不需要  ·  {} 以 {} 显示
+Used instead of the AI upscaler: {} | 代替 AI 超分辨率使用：{}
+the graphics driver stopped responding | 显卡驱动停止响应
+this GPU does not support it | 此 GPU 不支持
+HDR video is not supported | 不支持 HDR 视频
+rotated video is not supported | 不支持旋转的视频
+interlaced video is not supported | 不支持隔行视频
+{} is not being applied by the driver. Turn on "RTX video enhancement > Super resolution" in the NVIDIA app. | 驱动未应用 {}。请在 NVIDIA 应用中打开“RTX 视频增强 > 超分辨率”。
+{}: checking... | {}：正在检查...
+Motion Interpolation in use: NVIDIA Optical Flow is unavailable ({}) | 正在使用运动插值：NVIDIA Optical Flow 不可用（{}）
+Driver super resolution (not available on this GPU) | 驱动超分辨率（此 GPU 不可用）
+Open network address | 打开网络地址
+The address of a video or a live stream | 视频或直播的地址
+Nothing is playing. | 没有正在播放的内容。
+Title | 标题
+Container | 容器
+Length | 时长
+Encoder | 编码器
+Audio {n} | 音频 {}
+Subtitle {n} | 字幕 {}
+Chapter {n} | 章节 {}
+Oxide Video Player 0.1, written in Rust. | Oxide Video Player 0.1，使用 Rust 编写。
+Decoding by FFmpeg (LGPL). | 解码由 FFmpeg 提供（LGPL）。
+Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | 包含 AMD FSR 1、NVIDIA Image Scaling 和 Anime4K（MIT）。
+Interface | 界面
+How the player looks and what it shows | 播放器的外观和显示内容
+Going on, skipping and jumping | 继续、跳过和跳转
+Where the sound goes and how it is balanced | 声音去向和平衡方式
+Upscaling, frame generation, restoration and colour | 超分辨率、插帧、修复和色彩
+Finding, timing and the usual look | 查找、时间轴和常用外观
+Hotkeys | 快捷键
+What every key does | 每个按键的作用
+Controller | 手柄
+Files | 文件
+Library, double click and what is kept | 媒体库、双击和保存的内容
+Save | 保存
+Cancel | 取消
+Undoes everything changed since this window was opened | 撤销自打开此窗口以来的所有更改
+Reset interface | 重置界面
+Reset playback | 重置播放
+Reset audio | 重置音频
+Reset video | 重置视频
+Reset subtitles | 重置字幕
+Reset hotkeys | 重置快捷键
+Reset controller | 重置手柄
+Reset files | 重置文件
+Really reset everything? | 确定要全部重置吗？
+Reset all | 全部重置
+Your library, names, pictures and watch history stay. | 你的媒体库、名称、图片和观看记录会保留。
+Search settings | 搜索设置
+Search | 搜索
+Settings with "{}" | 包含“{}”的设置
+Nothing is called that. Try another word. | 没有叫这个的设置。换个词试试。
+{}  ›  {} | {}  ›  {}
+Look | 外观
+Language | 语言
+Menus, texts and the direction they are read in | 菜单、文字及其阅读方向
+Automatic | 自动
+Size of menus and text | 菜单和文字大小
+Larger is easier to read from the couch | 更大的字在沙发上更容易看清
+Shows a moment before you go there | 跳转前先显示那一刻
+Small lines where chapters begin | 章节开始处的小竖线
+Show the title when paused | 暂停时显示标题
+Series, episode and time left after a few seconds | 几秒后显示剧集、集数和剩余时间
+Frame rate, decoding and skipped frames | 帧率、解码和跳过的帧
+Start page | 首页
+Large scene of the last film | 上一部影片的大幅画面
+Where you stopped, with the button to go on | 你停下的位置，附带继续按钮
+Library | 媒体库
+All series and films of your folders | 你文件夹中的所有剧集和电影
+Moving previews | 动态预览
+Cards grow and play scenes you have already seen | 卡片放大并播放你已看过的场景
+Window | 窗口
+Start films in full screen | 以全屏开始播放影片
+Pause when minimised | 最小化时暂停
+Goes on when the window is back | 窗口恢复时继续
+Open everything in this window | 在此窗口中打开所有内容
+Files opened from a folder go to the player that is already open | 从文件夹打开的文件会进入已打开的播放器
+Stay ready after closing | 关闭后保持就绪
+The closed window opens again at once. Quit always ends the player. | 关闭的窗口会立即重新打开。“退出”总是会结束播放器。
+Near the end of an episode | 在一集快结束时
+When this one ends, unless you say no | 本集结束时，除非你拒绝
+Suggest it before the end | 在结束前推荐
+Where the closing credits are not marked | 片尾字幕未标记时
+Found by comparing the sound of two episodes | 通过比较两集的声音找到
+Jumps | 跳转
+Jump | 跳转
+Left and Right, and the cross of the controller | 左右键，以及手柄的十字键
+Short jump | 短跳转
+With Shift | 按住 Shift
+Long jump | 长跳转
+With Ctrl | 按住 Ctrl
+When a film ends | 影片结束时
+No | 否
+Memory | 记忆
+Remember what I watch | 记住我看过的内容
+To go on where you stopped. Kept only on this computer. | 用于从停下的地方继续。仅保存在本电脑上。
+Output | 输出
+Device | 设备
+When it is unplugged, Windows' choice stands in | 拔出后改用 Windows 的选择
+Volume | 音量
+Above 100% makes quiet films louder | 超过 100% 可让声音小的影片更响
+Balance | 均衡
+Balances quiet dialogue and loud scenes | 平衡小声的对白和响亮的场景
+Delay | 延迟
+When sound and picture do not fit | 声音和画面不同步时
+Ten bands, with presets | 十个频段，带预设
+Bands | 频段
+Picture quality | 画质
+Decoding | 解码
+Decode on the graphics card | 使用显卡解码
+Off only when a file shows faults | 仅在文件出现问题时关闭
+Width | 宽度
+Of the window above all others | 置顶窗口的宽度
+Snapshots | 截图
+Folder | 文件夹
+Choose... | 选择...
+Usual | 常用
+Finding them | 查找字幕
+From next to the film, inside it, the desktop and the downloads | 影片旁、影片内、桌面和下载文件夹
+First choice | 首选
+Others follow when there are none in it | 没有时依次使用其他语言
+Look inside zip files | 在 zip 文件中查找
+Also rar and 7z | 还有 rar 和 7z
+Films and special episodes | 电影和特别篇
+Not only numbered episodes | 不只是有编号的剧集
+Time them by the speech | 按语音校准时间
+Every episode on its own | 每集单独处理
+Usual look | 常用外观
+{} has a look of its own | {} 有自己的外观
+What you set here does not show there | 你在这里的设置不会显示在那里
+Use the usual look | 使用常用外观
+Font | 字体
+For everything without a look of its own | 用于所有没有自己外观的字幕
+Height | 高度
+0 at the bottom, 1 at the top | 0 在底部，1 在顶部
+Outline | 描边
+Shadow | 阴影
+Background | 背景
+A dark box behind the text | 文字后面的深色框
+Colours | 颜色
+Text and outline | 文字和描边
+Text | 文字
+Bold | 粗体
+Anime and films for the deaf | 动漫和听障字幕影片
+Use the file's own styling | 使用文件自带的样式
+Fonts and colours set by the subtitle itself | 字幕本身设定的字体和颜色
+Signs and effects | 标牌和特效
+Text that moves, turns, fades or is drawn | 会移动、旋转、淡出或逐笔绘制的文字
+Hide [sounds] and speaker names | 隐藏[声音]和说话人姓名
+The key it had from the start | 最初的按键
+Press a key... | 按下一个键...
+none | 无
+Click, then press the new key. Esc: leave it. Delete: no key. | 点击后按下新键。Esc：保留。Delete：不设按键。
+Ctrl with C, X or V is for copying. Choose another key. | Ctrl 加 C、X 或 V 用于复制。请选择其他按键。
+"{}" has no key now | “{}”现在没有按键
+{} is now "{}". It no longer does "{}". | {} 现在是“{}”。它不再执行“{}”。
+{} is now "{}" | {} 现在是“{}”
+{} is connected | {} 已连接
+None is connected. It is found by itself, by cable or wireless. | 未连接手柄。通过有线或无线连接后会自动识别。
+Switched off | 已关闭
+Small ticks while moving and at chapters | 移动时和章节处轻微振动
+In the bar at the bottom | 在底部栏中
+All buttons | 所有按键
+A picture of the controller that lights up with every button | 手柄示意图，每个按键按下时都会亮起
+Show | 显示
+Library folders | 媒体库文件夹
+Not connected | 未连接
+Remove | 移除
+The files stay where they are | 文件保留在原处
+Add folders | 添加文件夹
+Everything in them appears in the library | 其中的所有内容都会出现在媒体库中
+Windows | Windows
+Open videos with a double click | 双击打开视频
+Known to Windows. Pick Oxide Video Player there for every kind of file. | 已在 Windows 中登记。请在那里为每种文件类型选择 Oxide Video Player。
+Windows asks you to pick the player yourself, once | Windows 会要求你亲自选择一次播放器
+Choose again... | 重新选择...
+Set up... | 设置...
+Take it back | 撤回
+Kept on this computer | 保存在本电脑上
+Watch history | 观看记录
+Really clear it? | 确定要清除吗？
+Clear | 清除
+Forgets where you stopped in every film. Cancel does not bring it back. | 忘记每部影片的观看位置。“取消”无法恢复。
+Folder of the player | 播放器文件夹
+Open | 打开
+Sound | 声音
+Picture | 画面
+Player | 播放器
+Play and pause | 播放和暂停
+Previous episode or file | 上一集或上一个文件
+Next episode or file | 下一集或下一个文件
+Short jump back | 短跳转后退
+Short jump forward | 短跳转前进
+Long jump back | 长跳转后退
+Long jump forward | 长跳转前进
+Normal speed | 正常速度
+Repeat: off, file, list | 重复：关、文件、列表
+Show the time | 显示时间
+Next sound track | 下一个音轨
+Sound earlier | 声音提前
+Sound later | 声音延后
+Shape of the picture | 画面形状
+Enlarge the picture | 放大画面
+Next subtitles | 下一个字幕
+Subtitles earlier | 字幕提前
+Subtitles later | 字幕延后
+Larger subtitles | 字幕放大
+Smaller subtitles | 字幕缩小
+Normal size of subtitles | 字幕正常大小
+Line before | 上一句
+Line after | 下一句
+Subtitle panel | 字幕面板
+Timing of subtitles | 字幕时间轴
+Open files | 打开文件
+Open a folder | 打开文件夹
+Open a network address | 打开网络地址
+Appearance | 外观
+Lines | 台词
+Larger subtitles (Ctrl and +, or Ctrl and the wheel over the picture) | 字幕放大（Ctrl 加 +，或在画面上按住 Ctrl 滚动滚轮）
+Back to the normal size (Ctrl+0) | 恢复正常大小（Ctrl+0）
+Smaller subtitles (Ctrl and -) | 字幕缩小（Ctrl 加 -）
+{} (in the film) | {}（影片内）
+On: every film and next episode gets its subtitles by itself, from next to the film, inside it, the desktop or the downloads. | 开启：每部影片和下一集都会自动获得字幕，来自影片旁、影片内、桌面或下载文件夹。
+Off: films start without subtitles and you choose them yourself. | 关闭：影片开始时没有字幕，由你自己选择。
+Finds subtitles in zip, rar and 7z files on the desktop and in the downloads, without unpacking them yourself. | 在桌面和下载文件夹的 zip、rar 和 7z 文件中查找字幕，无需你手动解压。
+Also looks for subtitles of films, OVAs and specials among the downloads. | 也会在下载文件夹中查找电影、OVA 和特别篇的字幕。
+Check the timing of each episode | 检查每集的时间轴
+Times the subtitles of every episode by the sound you hear, also those inside the film. What you set by hand is left alone. | 按你听到的声音校准每集的字幕，包括影片内的字幕。你手动设置的内容不会改变。
+Play something to choose its subtitles. | 播放内容后即可选择其字幕。
+Second subtitles, at the top | 第二字幕，在顶部
+None were found inside the film, next to it, on the desktop or in the downloads. | 在影片内、影片旁、桌面或下载文件夹中都没有找到。
+Add a subtitle file... | 添加字幕文件...
+Or drop it on the window. The same folder is searched for the other episodes too. | 或拖到窗口上。也会在同一文件夹中查找其他剧集的字幕。
+Show the timing strip (Ctrl+D) | 显示时间轴条（Ctrl+D）
+Text encoding | 文字编码
+Arabic (1256) | 阿拉伯语（1256）
+Western (1252) | 西欧（1252）
+Cyrillic (1251) | 西里尔文（1251）
+Turkish (1254) | 土耳其语（1254）
+Save corrected file... | 保存校正后的文件...
+Writes an .srt with the timing you set, for use elsewhere. | 写出带有你所设时间轴的 .srt，供其他地方使用。
+Remembered for every episode of {} | 已为 {} 的每一集记住
+Your font and colours now replace those of the file | 你的字体和颜色现在替代文件中的设置
+Fonts and colours set by the subtitle itself, as in anime. Signs keep their place either way. | 字幕本身设定的字体和颜色，如动漫字幕。标牌无论如何都会保持原位。
+Signs and effects of anime subtitles | 动漫字幕的标牌和特效
+Text that moves, turns, fades or is drawn, exactly as its makers meant it. It keeps its own size and font. | 会移动、旋转、淡出或逐笔绘制的文字，完全按制作者的本意呈现。保持自己的大小和字体。
+Use for everything | 用于全部
+Makes this the look of all films and series. | 将其设为所有电影和剧集的外观。
+Reading... | 正在读取...
+Switch subtitles on to list their lines. | 开启字幕即可列出台词。
+Search the dialogue | 搜索对白
+Subtitle timing | 字幕时间轴
+Earlier | 提前
+Later | 延后
+Minus: earlier. Plus: later. Drag, or click to type. | 减：提前。加：延后。拖动，或点击输入。
+Line starts now | 台词从现在开始
+Press at the moment you hear the picked line, or the nearest one. | 在听到所选台词或最近一句的瞬间按下。
+Finds the timing from the sound that is playing. After that every episode is timed by itself again. | 根据正在播放的声音找出时间轴。之后每集都会再次自动校准。
+Undo | 撤销
+Zero | 归零
+Back 3 s | 后退 3 秒
+Hear the last seconds again | 重听最后几秒
+Listening to the film... | 正在聆听影片...
+Reading the subtitles... | 正在读取字幕...
+Switch subtitles on first (Subtitles menu). | 请先开启字幕（“字幕”菜单）。
+fits here | 这里对上了
+Timing: | 时间轴：
+The player listens and times every episode by itself. | 播放器会聆听并自动校准每一集。
+Mine, all episodes | 我的，所有剧集
+Mine | 我的
+Mine, this episode | 我的，本集
+The timing you set. Every episode opens with it and nothing changes it. | 你设置的时间轴。每集打开时都用它，不会被改动。
+For an episode that differs. What you change now leaves the other episodes alone. | 用于与众不同的一集。现在的更改不会影响其他剧集。
+saved | 已保存
+matched to the speech | 已匹配语音
+the speech is unclear here, please check | 这里的语音不清楚，请检查
+listening... | 正在聆听...
+For subtitles that fit at the start but are seconds off by the end. Two steps correct everything in between. | 适用于开头对得上、结尾却差几秒的字幕。两步即可校正中间的所有内容。
+Gets worse over time? Fix it... | 越往后越不准？去修正...
+speed {n} | 速度 {}
+The subtitles run at another speed than their file, to correct drift. Zero removes it. | 字幕以不同于文件的速度运行，以修正漂移。归零可取消。
+drag the lines, scroll to zoom | 拖动台词条，滚动可缩放
+Step 1 of 2 | 第 1 步，共 2 步
+Step 2 of 2 | 第 2 步，共 2 步
+Near the start, drag the line until it fits the voice. | 在开头附近，拖动台词条直到与人声对齐。
+Go to the start | 跳到开头
+It fits here | 这里对上了
+The start is fixed. Now go to a scene near the end. | 开头已固定。现在跳到接近结尾的一个场景。
+Go near the end | 跳到接近结尾
+Drag the line until it fits the voice here too. | 拖动台词条，直到这里也与人声对齐。
+Done | 完成
+Corrected from start to end, and saved | 已从头到尾校正并保存
+Nothing was changed | 没有任何更改
+Returns to the timing from before | 恢复之前的时间轴
+Add your series and films | 添加你的剧集和电影
+Pick their folders. Everything in them appears here, with pictures, seasons and episodes. | 选择它们所在的文件夹。其中的所有内容都会带着图片、季和集出现在这里。
+Drop a video here | 把视频拖到这里
+Or open one from a folder. | 或从文件夹中打开一个。
+Open one file | 打开一个文件
+You can also drop a video anywhere in this window. | 你也可以把视频拖到此窗口的任何位置。
+Open file | 打开文件
+{} was removed | 已移除 {}
+Bring it back | 恢复
+Continue watching | 继续观看
+Show fewer | 收起
+Show all {} | 显示全部 {} 项
+Or drop it anywhere on the window | 或拖到窗口的任何位置
+Next episode | 下一集
+Continue | 继续
+Remove from this page | 从此页面移除
+Remove from this list | 从此列表移除
+Play an episode to see the rest of its series here. | 播放一集即可在这里看到该剧的其余剧集。
+No numbered episodes were found next to this file. | 此文件旁没有找到带编号的剧集。
+Next: {} | 接下来：{}
+Season {n} | 第 {} 季
+season {n} | 第 {} 季
+Episode {n} | 第 {} 集
+episode {n} | 第 {} 集
+Finished | 已看完
+This film is not in the library. Add its folder on the start page first. | 此影片不在媒体库中。请先在首页添加它的文件夹。
+This is now the picture of {} | 现在这是 {} 的图片
+Films and extras | 电影和花絮
+Other episodes | 其他剧集
+Film | 电影
+Film, watched | 电影，已看
+Film {n} | 电影 {}
+Special | 特别篇
+Special {n} | 特别篇 {}
+Recap | 总集篇
+Recap {n} | 总集篇 {}
+film {n} | 电影 {}
+special {n} | 特别篇 {}
+Take this folder out of the library. The files stay where they are. | 将此文件夹移出媒体库。文件保留在原处。
+(not connected) | （未连接）
+Add folders... | 添加文件夹...
+Look for new files now | 立即查找新文件
+Switch the library off | 关闭媒体库
+Back on again in the View menu. | 可在“查看”菜单中重新开启。
+Folders | 文件夹
+Pick the folders that hold your series and films, once. All of them then appear here with pictures, seasons and episodes. | 只需选择一次存放剧集和电影的文件夹。之后它们都会带着图片、季和集出现在这里。
+No series or films were found in these folders. | 这些文件夹中没有找到剧集或电影。
+Nothing with that name. | 没有这个名字的内容。
+Rename... | 重命名...
+Choose picture... | 选择图片...
+Mark everything as watched | 全部标记为已看
+Mark everything as not watched | 全部标记为未看
+Mark season as watched | 将本季标记为已看
+Mark season as not watched | 将本季标记为未看
+Mark extras as watched | 将花絮标记为已看
+Mark extras as not watched | 将花絮标记为未看
+Mark as watched | 标记为已看
+Mark as not watched | 标记为未看
+Mark everything up to here as watched | 将到此为止的全部标记为已看
+Marked as watched | 已标记为已看
+Marked as not watched | 已标记为未看
+{} marked as watched | {} 已标记为已看
+{} marked as not watched | {} 已标记为未看
+Name of the film | 电影名称
+Name of the series | 剧集名称
+Empty: the name from the files | 留空：使用文件中的名称
+Only the name shown in the player changes. The files keep theirs. | 只改变播放器中显示的名称。文件保留原名。
+Name from the files | 文件中的名称
+Picture for {} | {} 的图片
+Episode before | 上一集
+Other moments | 其他时刻
+From a file... | 来自文件...
+Back to the picture the player picks by itself. | 恢复播放器自动选择的图片。
+Back to the library | 返回媒体库
+Choose picture | 选择图片
+Pick a moment of any episode, or a picture file. | 选择任意一集中的某个时刻，或一个图片文件。
+Rename | 重命名
+Give the series the name you like, also in Arabic. | 给剧集起一个你喜欢的名字，任何语言都可以。
+Play {} | 播放 {}
+Continue {} | 继续 {}
+Play next: {} | 接下来：{}
+Watch again: {} | 重看：{}
+{n} watched | 已看 {}
+For what you have seen elsewhere. Single episodes have a tick of their own under the mouse. | 用于你在别处看过的内容。单集在鼠标下有自己的勾选标记。
+Muted | 已静音
+Sound on | 声音已开启
+Original on the left, enhanced on the right. The right stick moves the line. | 左边是原画，右边是增强。右摇杆移动分隔线。
+Comparison off | 对比已关闭
+Subtitles off | 字幕已关闭
+Subtitles: {} | 字幕：{}
+No subtitles found | 未找到字幕
+{} of {}, ends at {} | {} / {}，{} 结束
+Subtitle size | 字幕大小
+Subtitle timing | 字幕时间轴
+Automatic ({}) | 自动（{}）
+Picture size | 画面大小
+Skip intros by itself | 自动跳过片头
+Go on to the next episode | 继续下一集
+More about subtitles | 更多字幕选项
+More about the picture | 更多画面选项
+All episodes | 所有剧集
+Button hints | 按键提示
+What the buttons do | 按键的作用
+All preferences | 所有首选项
+Leave the film | 离开影片
+Quit the player | 退出播放器
+What is this | 这是什么
+Go there | 前往
+Never mind | 算了
+Leave | 离开
+Menu | 菜单
+Choose | 选择
+Back | 返回
+Watched | 已看
+Options | 选项
+Season | 季
+Page | 页
+Quick menu | 快捷菜单
+Change | 更改
+Try the buttons: they light up here. | 试试按键：它们会在这里亮起。
+Back to the series | 返回剧集
+Subtitles on and off | 开关字幕
+Skip the intro, play the next episode | 跳过片头，播放下一集
+Wind: the harder, the faster | 快进：越用力越快
+Left stick | 左摇杆
+Right stick | 右摇杆
+Wind gently | 缓慢快进
+Jump; up and down: volume | 跳转；上下：音量
+Next episode; LB: the one before | 下一集；LB：上一集
+Compare with the original picture | 与原始画面对比
+Move; the left stick too | 移动；左摇杆也可以
+Options, or mark as watched | 选项，或标记为已看
+Continue where you stopped | 从停下的地方继续
+Next season; LB: the one before | 下一季；LB：上一季
+Leaf through long lists | 翻阅长列表
+Pointer, like a mouse; press to click | 像鼠标一样的指针；按下即点击
+Quick menu, everywhere | 快捷菜单，随处可用
+Full screen, everywhere | 全屏，随处可用
+While watching | 观看时
+In the library | 在媒体库中
+Got it | 知道了
+Got it, or click anywhere | 知道了，或点击任意位置
+Connected | 已连接
+Connected, the battery is nearly empty | 已连接，电量即将耗尽
+Connected, battery low | 已连接，电量低
+Connected, battery good | 已连接，电量良好
+Connected, battery full | 已连接，电量充足
+Controller disconnected | 手柄已断开
+It is found again as soon as it is back. | 重新连接后会立即识别。
+Controller battery | 手柄电量
+Nearly empty. Time for a cable or new batteries. | 电量即将耗尽。该接上数据线或换新电池了。
+Xbox Series controller | Xbox Series 手柄
+Xbox Elite controller | Xbox Elite 手柄
+Xbox One controller | Xbox One 手柄
+Could not start: {} | 无法启动：{}
+Drawing error: {} | 绘制错误：{}
+AI upscaling and frame generation together are too much, using FSR | AI 超分辨率和插帧同时开启负担过重，改用 FSR
+AI upscaling is too slow for this video on this GPU, using FSR | AI 超分辨率对此视频在此 GPU 上太慢，改用 FSR
+Frame generation paused: the GPU cannot keep up | 插帧已暂停：GPU 跟不上
+AI upscaling made the graphics driver stop, using FSR | AI 超分辨率导致显卡驱动停止，改用 FSR
+The graphics driver restarted | 显卡驱动已重启
+Folders with your series and films | 存放剧集和电影的文件夹
+Where snapshots go | 截图保存位置
+This picture cannot be read: {} | 无法读取此图片：{}
+Could not save: {} | 无法保存：{}
+Saved {} | 已保存 {}
+Now pick Oxide Video Player in the window of Windows that opens | 现在请在打开的 Windows 窗口中选择 Oxide Video Player
+Windows did not accept it | Windows 没有接受
+Windows no longer offers Oxide Video Player for videos | Windows 不再为视频提供 Oxide Video Player
+Snapshot failed: {} | 截图失败：{}
+nothing is playing | 没有正在播放的内容
+Loop off | 关闭重复
+Loop one | 单个重复
+Loop all | 全部重复
+Audio delay {} ms | 音频延迟 {} 毫秒
+Subtitle timing {} s | 字幕时间轴 {} 秒
+Volume {}% | 音量 {}%
+Continuing from {} (Home key: start over) | 从 {} 继续（Home 键：从头开始）
+Speed {}x | 速度 {}x
+This is the last episode | 这是最后一集
+This is the first episode | 这是第一集
+Audio: {} | 音频：{}
+Intro skipped | 已跳过片头
+The sound of this film could not be read | 无法读取此影片的声音
+No clear match with the speech was found. Nothing was changed. | 没有找到与语音明确匹配的位置。没有任何更改。
+Matched to the speech: {} s | 已匹配语音：{} 秒
+Subtitles of this episode moved by {} s to fit the speech | 本集字幕已移动 {} 秒以匹配语音
+Open a film first, then add its subtitles | 请先打开影片，再添加字幕
+No subtitles for this film were found in it | 此影片内没有找到字幕
+That file is for {}, so the one for {} is used | 该文件属于 {}，因此使用 {} 的文件
+Careful: this file seems to be for {} | 注意：此文件似乎属于 {}
+Subtitles on: {} ({} lines, next line at {}) | 字幕已开启：{}（{} 句，下一句在 {}）
+Subtitles on: {} ({} lines, none after this point) | 字幕已开启：{}（{} 句，此处之后没有）
+Subtitles on: {} ({} lines) | 字幕已开启：{}（{} 句）
+Subtitle size {}% | 字幕大小 {}%
+{} (subtitles are off) | {}（字幕已关闭）
+Opening the file failed unexpectedly | 打开文件时意外失败
+Cannot open {}: {} | 无法打开 {}：{}
+Cannot read streams: {} | 无法读取流：{}
+No playable video or audio was found in this file | 此文件中没有找到可播放的视频或音频
+Seek failed: {} | 跳转失败：{}
+Read error: {} | 读取错误：{}
+This audio format is not supported | 不支持此音频格式
+No decoder for {} | 没有 {} 的解码器
+Track {n} [{}] | 音轨 {} [{}]
+Track {n}: {} | 音轨 {}：{}
+Track {n} | 音轨 {}
+{} h {} min left | 剩余 {} 小时 {} 分钟
+Arabic | 阿拉伯语
+English | 英语
+French | 法语
+Spanish | 西班牙语
+German | 德语
+Turkish | 土耳其语
+Japanese | 日语
+Italian | 意大利语
+Portuguese | 葡萄牙语
+Russian | 俄语
+Korean | 韩语
+Chinese | 中文
+Open Oxide Video Player | 打开 Oxide Video Player
+All files | 所有文件
+Pictures | 图片
+{n} s | {} 秒
+{n} nits | {} 尼特
+{n} ms | {} 毫秒
+{}, season {n} | {}，第 {} 季
+{} ({}) | {}（{}）
+Picture settings for each series | 每部剧集的画面设置
+Every series, and all films together, keep the settings made while they play. | 每部剧集，以及所有电影共同，都会保留播放时所做的设置。
+Remembered for all films | 已为所有电影记住
+What you change here is kept for {} | 你在这里的更改会为 {} 保留
+What you change here is kept for all films | 你在这里的更改会为所有电影保留
+Back to the usual | 恢复常用
+The settings of everything that has none of its own | 所有没有自己设置的内容所用的设置
+Make it the usual | 设为常用
+For everything that has no settings of its own | 用于所有没有自己设置的内容
+Find subtitles online | 在线查找字幕
+Find subtitles online... | 在线查找字幕...
+A button that searches OpenSubtitles.com. It needs your own free account. | 在 OpenSubtitles.com 上搜索的按钮。需要你自己的免费账户。
+Searches OpenSubtitles.com for this episode or film. | 在 OpenSubtitles.com 上搜索此集或此影片。
+Subtitles come from OpenSubtitles.com, with your own free account. This is needed once. | 字幕来自 OpenSubtitles.com，使用你自己的免费账户。只需设置一次。
+Make a free account, or use the one you have. | 注册一个免费账户，或使用已有账户。
+Signed in there, open API consumers in your profile and make a new one. It gives you a key. | 在那里登录后，打开个人资料中的 API consumers 并新建一个。它会给你一个密钥。
+Put the key, your name and your password here. | 在这里填入密钥、用户名和密码。
+Open the site | 打开网站
+Open the page | 打开页面
+Key | 密钥
+User name | 用户名
+Password | 密码
+They are kept on this computer, locked by Windows, and sent only to OpenSubtitles.com. | 它们保存在本电脑上，由 Windows 加密，只会发送到 OpenSubtitles.com。
+Check and save | 检查并保存
+Forget the account | 忘记账户
+Name in English | 英文名称
+Searching... | 正在搜索...
+Nothing was found in this language. Try another language, or the English name of the series. | 此语言下没有找到结果。请尝试其他语言，或剧集的英文名称。
+A search sends the name, the episode and a checksum of the file. | 搜索会发送名称、集数和文件的校验和。
+Account... | 账户...
+Made for this file | 专为此文件制作
+{n} downloads | {} 次下载
+With [sounds] | 含[声音]
+Download | 下载
+It is on now, and kept for this film. | 已开启，并为此影片保存。
+It is on now. Downloads left today: {n} | 已开启。今天剩余下载次数：{}
+The account works, but it could not be saved. | 账户可用，但无法保存。
+Something went wrong. Please try again. | 出了点问题。请重试。
+The key has letters that do not belong in it. Please copy it again. | 密钥中有不该出现的字符。请重新复制。
+The file is too large for subtitles. | 文件太大，不像是字幕。
+OpenSubtitles sent the player to another site, so it stopped. | OpenSubtitles 把播放器转到了其他网站，因此已停止。
+OpenSubtitles cannot be reached. Is the computer online? | 无法连接 OpenSubtitles。电脑联网了吗？
+OpenSubtitles is not answering properly right now. Try again later. | OpenSubtitles 目前响应异常。请稍后重试。
+OpenSubtitles does not know this name and password. | OpenSubtitles 不认识此用户名和密码。
+OpenSubtitles does not accept the account. Please check it. | OpenSubtitles 不接受此账户。请检查。
+OpenSubtitles does not accept the key. Please check it. | OpenSubtitles 不接受此密钥。请检查。
+Your downloads for today are used up. More are possible tomorrow. | 今天的下载次数已用完。明天可以继续下载。
+The download has expired. Please try again. | 下载已过期。请重试。
+Too many requests in a short time. Try again in a minute. | 短时间内请求过多。请一分钟后重试。
+OpenSubtitles refused ({n}) {} | OpenSubtitles 拒绝了（{}）{}
+That file holds no subtitles. Please take another one. | 该文件不含字幕。请换一个。
+Extras | 附加功能
+DVD and Blu-ray | DVD 和蓝光
+Discs, their folders and ISO files. In the menu Tools > Extras. | 光盘、光盘文件夹和 ISO 文件。在“工具 > 附加功能”菜单中。
+Record streams | 录制直播流
+Keeps a stream from the network as a file. In the menu Tools > Extras. | 把网络上的流保存为文件。在“工具 > 附加功能”菜单中。
+Play on the TV | 在电视上播放
+For Chromecast and Google TV. In the menu Tools > Extras. | 适用于 Chromecast 和 Google TV。在“工具 > 附加功能”菜单中。
+Image of a disc | 光盘映像
+Play the disc in {} | 在 {} 中播放光盘
+Open a disc image (ISO)... | 打开光盘映像（ISO）...
+Open the folder of a disc... | 打开光盘文件夹...
+Titles on this disc | 此光盘上的标题
+Title {n} {} | 标题 {} {}
+Record this stream | 录制此流
+End the recording ({n} MB) | 结束录制（{} MB）
+Recording. Choose the same again to end it. | 正在录制。再次选择同一项即可结束。
+Recording saved: {} | 录制已保存：{}
+The stream could not be recorded: {} | 无法录制此流：{}
+Nothing came from the stream | 流中没有收到任何内容
+There is nothing in this stream that can be kept | 此流中没有可保存的内容
+Play on the TV (Chromecast)... | 在电视上播放（Chromecast）...
+For televisions with Chromecast or Google TV in the same network. The film is sent as you see it, with its subtitles. | 适用于同一网络中带 Chromecast 或 Google TV 的电视。影片按你看到的样子发送，包括字幕。
+Play a film first. | 请先播放一部影片。
+Looking for televisions... | 正在查找电视...
+No television was found. | 没有找到电视。
+Look again | 重新查找
+Or its address, such as 192.168.1.20 | 或输入它的地址，例如 192.168.1.20
+Connect | 连接
+Windows may ask once whether Oxide Video Player may use the network. The TV needs that to fetch the film. | Windows 可能会询问一次是否允许 Oxide Video Player 使用网络。电视需要这样才能获取影片。
+Only films on this computer can be shown on the TV | 只有本电脑上的影片可以在电视上播放
+Connecting... | 正在连接...
+Starting the player on the TV... | 正在电视上启动播放器...
+Preparing the film... | 正在准备影片...
+Waiting for the TV... | 正在等待电视...
+Ending... | 正在结束...
+End | 结束
+Back 10 seconds | 后退 10 秒
+Forward 10 seconds | 前进 10 秒
+Closing this window leaves the film on the TV. Tools > Extras brings it back. | 关闭此窗口后影片仍在电视上播放。“工具 > 附加功能”可再次打开。
+The TV does not answer | 电视没有响应
+The TV does not answer as expected ({}) | 电视的响应不符合预期（{}）
+The connection to the TV was lost | 与电视的连接已断开
+The TV did not start its player | 电视没有启动播放器
+The TV did not take the film | 电视没有接收影片
+The TV cannot play the film. Windows may be blocking it: allow Oxide Video Player in the firewall. | 电视无法播放此影片。可能被 Windows 阻止：请在防火墙中允许 Oxide Video Player。
+The film could not be converted: {} | 无法转换影片：{}
+This disc is copy protected, so it cannot be played here | 此光盘有复制保护，因此无法在这里播放
+The film is missing on this disc | 此光盘上缺少影片
+The disc ends too early | 光盘过早结束
+No DVD or Blu-ray film that can be played was found here. Copy protected discs do not work. | 这里没有找到可播放的 DVD 或蓝光影片。有复制保护的光盘无法使用。
+Interface colour | 界面颜色
+Of buttons, progress and what is chosen. Orange is the player's own. | 按钮、进度和选中项的颜色。橙色是播放器自己的颜色。
+Your own colour | 你自己的颜色
+Orange | 橙色
+Gold | 金色
+Red | 红色
+Pink | 粉色
+Violet | 紫色
+Blue | 蓝色
+Teal | 青色
+Green | 绿色
+One button for episodes and the playlist | 剧集和播放列表共用一个按钮
+During a series it shows its episodes; otherwise the files you opened. | 观看剧集时显示其剧集；否则显示你打开的文件。
+The files you opened | 你打开的文件
+Could not reach {}. Check the address and the connection. | 无法连接 {}。请检查地址和网络连接。
+{} is no longer there. It may have been moved or deleted. | {} 已不在原处。可能已被移动或删除。
+{} is empty. | {} 是空的。
+{} is damaged or is not a video. | {} 已损坏或不是视频。
+Going on with the next file | 继续播放下一个文件
+Remove from library | 从媒体库移除
+{} was taken out of the library. Its files stay. | {} 已移出媒体库。其文件仍在。
+Taken out of the library | 已移出媒体库
+Series and films you removed with a right click. Their files were never touched. | 你用右键移除的剧集和电影。它们的文件从未被改动。
+Bring back all ({}) | 全部恢复（{}）
+Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | 这里的所有内容都已移出媒体库。首选项 > 文件 > 全部恢复，或通过“文件夹 > 添加文件夹”重新选择该文件夹。
