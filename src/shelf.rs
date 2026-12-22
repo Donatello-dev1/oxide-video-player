@@ -2,14 +2,15 @@
 use crate::app::{Action, UiState};
 use crate::arabic::shown;
 use crate::history::Seen;
-use crate::library::{self, Artist, Entry, Found, Job, Reach, Title, EXTRA};
+use crate::library::{self, Artist, Entry, Job, Reach, Stock, Title, Watch, EXTRA};
 use crate::player::Player;
 use crate::settings::Settings;
 use crate::look::{self, icon};
 use crate::ui::{accent, GOOD};
 use egui::{Align, Align2, Color32, FontId, Layout, Rect, RichText, Sense, Stroke, TextureHandle, Ui};
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
 use std::sync::mpsc::{channel, Receiver, TryRecvError};
 use std::sync::Arc;
@@ -19,16 +20,22 @@ const DIM: Color32 = look::DIM;
 const GAP: f32 = 18.0;
 
 /// What was found in the folders, sorted, and which of them could be reached.
-type Look = (Vec<Found>, Vec<Title>, Vec<Reach>);
+type Look = (Stock, Vec<Title>, Vec<Reach>);
+
+/// How long the drives may take to answer before the first picture is drawn. Those that are awake need far less.
+const MOMENT: Duration = Duration::from_millis(60);
 
 #[derive(Default)]
 pub struct Shelf {
-    titles: Vec<Title>,
+    /// Shared with whoever draws them, as there may be thousands.
+    titles: Rc<Vec<Title>>,
     /// Folders the titles come from, to notice a change.
     folders: Vec<String>,
     looked: Option<Instant>,
     looking: Option<Receiver<Look>>,
-    known: Vec<Found>,
+    known: Stock,
+    /// It differs from what is kept in the file.
+    unsaved: bool,
     artist: Option<Artist>,
     pictures: HashMap<String, Option<TextureHandle>>,
     wanted: Vec<Job>,
@@ -52,10 +59,9 @@ pub struct Shelf {
     marks: Vec<(Vec<String>, bool)>,
     /// Taken out of the library a moment ago, which can still be brought back from the bar at the bottom.
     removed: Option<(Title, Instant)>,
-    /// Which of the folders could be reached, and the thread that looks whether that has changed.
+    /// How it stood with the folders when they were last looked through, and how it stands now.
     here: Vec<Reach>,
-    drives: Option<Receiver<Vec<Reach>>>,
-    drives_seen: Option<Instant>,
+    drives: Watch,
     /// library::SHOWN when the titles were last sorted.
     shown: u64,
 }
@@ -153,7 +159,18 @@ impl Shelf {
 
     /// Names and pictures have changed.
     fn renew(&mut self) {
-        self.titles = library::titles(&self.known);
+        self.titles = Rc::new(library::titles(&self.known));
+    }
+
+    /// Asks how it stands with the folders. The start page does it by itself, but it is not always there.
+    pub fn watch(&mut self, s: &Settings) {
+        self.drives.step(&s.library.iter().map(PathBuf::from).collect::<Vec<_>>(), Duration::ZERO);
+    }
+
+    /// Whether a folder can be reached, as far as its drive has said; asking here and now could hold up the window.
+    /// `None` as long as it has said nothing.
+    pub fn connected(&self, folder: &str) -> Option<bool> {
+        self.drives.said(Path::new(folder)).map(|r| r == Reach::Here)
     }
 
     /// Ends choosing a picture; `None` goes back to the one found by itself.
@@ -176,18 +193,20 @@ impl Shelf {
 
     fn poster(&mut self, t: &Title) -> Option<TextureHandle> {
         let first = &t.entries[0].path;
-        // The picture beside the files is out of reach with them, but there is a copy.
-        if t.art.is_none() && t.away() {
-            return self.picture(format!("away {first}"), first, None, true);
+        let copy = format!("away {first}");
+        // The picture beside the files is out of reach with them, or not known yet, but there is a copy.
+        if t.art.is_none() && (t.away() || !self.known.knows_posters()) {
+            return self.picture(copy, first, None, true);
         }
-        let key = format!("title {first} {}", t.art.as_ref().map_or(String::new(), |a| a.display().to_string()));
-        self.picture(key, first, t.art.as_ref(), true)
+        let key = t.art.as_ref().map_or_else(|| format!("title {first} "), |a| format!("poster {first} {}", a.display()));
+        let now = self.picture(key, first, t.art.as_ref(), true);
+        now.or_else(|| self.pictures.get(&copy)?.clone()) // until it is there
     }
 
     /// The picture of the series a file belongs to.
     pub fn any_picture(&mut self, path: &str) -> Option<TextureHandle> {
-        let t = self.titles.iter().find(|t| t.entries.iter().any(|e| e.path == path)).cloned()?;
-        self.poster(&t)
+        let all = self.titles.clone();
+        self.poster(all.iter().find(|t| t.entries.iter().any(|e| e.path == path))?)
     }
 
     fn done(&self, e: &Entry) -> bool {
@@ -229,24 +248,22 @@ impl Shelf {
         }
         let store = p.history.folder();
         let roots: Vec<PathBuf> = s.library.iter().map(PathBuf::from).collect();
-        if self.looked.is_none() && !s.library.is_empty() {
+        let first = self.looked.is_none() && !s.library.is_empty();
+        if first {
             // Last time's list at once, then the folders themselves.
             self.known = library::remembered(store.as_deref());
-            library::mark_away(&mut self.known, &roots);
-            self.titles = library::titles(&self.known);
         }
-        // A drive that comes or goes is noticed within seconds. On a thread, as a network drive may take long to answer.
-        let mut moved = false;
-        if let Some(r) = self.drives.as_ref().and_then(|d| d.try_recv().ok()) {
-            self.drives = None;
-            moved = self.looking.is_none() && self.folders == s.library && r != self.here;
+        // A drive that comes, goes or wakes up is noticed within seconds.
+        self.drives.step(&roots, if first { MOMENT } else { Duration::ZERO });
+        if self.drives.take_news() || first {
+            let changed = self.drives.mark(&mut self.known);
+            self.unsaved |= changed;
+            if changed || first {
+                self.pictures.retain(|_, p| p.is_some()); // those that could not be made may be possible now
+                self.renew();
+            }
         }
-        if self.drives.is_none() && self.looking.is_none() && self.drives_seen.is_none_or(|t| t.elapsed() > Duration::from_secs(3)) {
-            self.drives_seen = Some(Instant::now());
-            let ((tx, rx), roots) = (channel(), roots.clone());
-            std::thread::spawn(move || _ = tx.send(library::reach(&roots)));
-            self.drives = Some(rx);
-        }
+        let moved = self.folders == s.library && roots.iter().zip(&self.here).any(|(f, r)| self.drives.said(f).is_some_and(|n| n != *r));
         let old = moved || self.looked.is_none_or(|t| t.elapsed() > Duration::from_secs(120));
         let picked = if self.looking.is_none() { library::take_picked() } else { vec![] };
         if self.looking.is_none() && (old || self.folders != s.library || !picked.is_empty()) {
@@ -267,14 +284,16 @@ impl Shelf {
         }
         if let Some((found, titles, here)) = self.looking.as_ref().and_then(|r| r.try_recv().ok()) {
             self.looking = None;
-            if found != self.known {
+            if found != self.known || self.unsaved {
                 library::remember(store.as_deref(), &found);
-                self.known = found;
+                (self.known, self.unsaved) = (found, false);
             }
+            // Newer than what the drives said meanwhile.
+            self.folders.iter().zip(&here).for_each(|(f, r)| self.drives.set(Path::new(f), *r));
             if std::mem::replace(&mut self.here, here) != self.here {
-                self.pictures.retain(|_, p| p.is_some()); // those that could not be made may be possible now
+                self.pictures.retain(|_, p| p.is_some());
             }
-            self.titles = titles;
+            self.titles = Rc::new(titles);
         }
         if self.revision != p.history.revision {
             self.revision = p.history.revision;
@@ -375,11 +394,8 @@ fn folders(ui: &mut Ui, s: &mut Settings, u: &mut UiState) {
             if ui.button(look::ic(icon::CLOSE, 12.0)).on_hover_text("Take this folder out of the library. The files stay where they are.").clicked() {
                 gone = Some(i);
             }
-            // As last looked, since asking a network drive that is off would hold up the window.
-            let shelf = &u.home.shelf;
-            let there = shelf.folders.iter().position(|x| x == f).and_then(|i| shelf.here.get(i)).is_none_or(|r| *r == Reach::Here);
             ui.label(crate::lang::literal(f));
-            if !there {
+            if u.home.shelf.connected(f) == Some(false) {
                 ui.weak("(not connected)");
             }
         });
@@ -430,7 +446,8 @@ pub fn library(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
     let shelf = &mut u.home.shelf;
     shelf.pad = (u.pad.on, u.pad.options);
     let find = crate::subs::for_search(shelf.search.trim());
-    let titles: Vec<Title> = shelf.titles.iter().filter(|t| find.is_empty() || crate::subs::for_search(&format!("{}\n{}", t.name, t.original)).contains(&find)).cloned().collect();
+    let all = shelf.titles.clone();
+    let titles: Vec<&Title> = all.iter().filter(|t| find.is_empty() || crate::subs::for_search(&format!("{}\n{}", t.name, t.original)).contains(&find)).collect();
     if titles.is_empty() && shelf.looking.is_none() {
         let text = if !find.is_empty() {
             "Nothing with that name."
@@ -452,7 +469,7 @@ pub fn library(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
     ui.spacing_mut().item_spacing = egui::vec2(GAP, GAP);
     for row in titles.chunks(columns) {
         ui.horizontal(|ui| {
-            for t in row {
+            for &t in row {
                 let (r, resp) = ui.allocate_exact_size(size, Sense::click());
                 if shelf.left.as_ref() == Some(&t.entries[0].path) {
                     u.pad.prefer = Some(resp.id);
@@ -470,7 +487,7 @@ pub fn library(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
                     } else if !t.film {
                         shelf.rise = look::by_mouse(ui.ctx()).then(|| (pic, Instant::now()));
                     }
-                    open = Some(t.clone());
+                    open = Some(t);
                 }
             }
         });
@@ -493,7 +510,7 @@ fn start(p: &mut Player, s: &Settings, e: &Entry) {
     if e.away && library::within(Duration::from_millis(200), move || file.is_file()) != Some(true) {
         p.say("This is on a drive that is not connected");
     } else {
-        p.open_files(vec![e.path.clone()], s);
+        p.open_film(&e.path, s);
     }
 }
 
@@ -580,11 +597,11 @@ fn changes(ctx: &egui::Context, p: &mut Player, u: &mut UiState) {
                 ui.label(RichText::new(if t.film { "Name of the film" } else { "Name of the series" }).size(18.0).strong());
                 ui.add_space(6.0);
                 let f = crate::arabic::field(ui, text, "Empty: the name from the files", 420.0, 17.0);
+                // The press that opened this window is not meant for it.
+                save = f.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
                 if !save && !ui.memory(|m| m.focused().is_some()) {
                     f.request_focus();
                 }
-                // The press that opened this window is not meant for it.
-                save = f.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
                 ui.label(RichText::new("Only the name shown in the player changes. The files keep theirs.").size(13.0).color(DIM));
                 ui.add_space(8.0);
                 ui.horizontal(|ui| {
@@ -751,7 +768,8 @@ pub fn page(ui: &mut Ui, area: Rect, p: &mut Player, s: &mut Settings, u: &mut U
     u.home.shelf.refresh(p, s);
     let shelf = &mut u.home.shelf;
     let (first, mut season) = shelf.page.clone().unwrap();
-    let Some(t) = shelf.titles.iter().find(|t| t.entries.iter().any(|e| e.path == first)).cloned() else {
+    let all = shelf.titles.clone();
+    let Some(t) = all.iter().find(|t| t.entries.iter().any(|e| e.path == first)) else {
         shelf.page = None; // deleted or taken out of the library
         return false;
     };

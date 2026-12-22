@@ -304,7 +304,7 @@ Encoder | Bộ mã hóa
 Audio {n} | Âm thanh {}
 Subtitle {n} | Phụ đề {}
 Chapter {n} | Chương {}
-Rust Video Player 0.1, written in Rust. | Rust Video Player 0.1, viết bằng Rust.
+{}, written in Rust. | {}, viết bằng Rust.
 Decoding by FFmpeg (LGPL). | Giải mã bằng FFmpeg (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | Bao gồm AMD FSR 1, NVIDIA Image Scaling và Anime4K (MIT).
 Interface | Giao diện

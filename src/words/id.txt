@@ -304,7 +304,7 @@ Encoder | Encoder
 Audio {n} | Audio {}
 Subtitle {n} | Subtitle {}
 Chapter {n} | Bab {}
-Rust Video Player 0.1, written in Rust. | Rust Video Player 0.1, ditulis dengan Rust.
+{}, written in Rust. | {}, ditulis dengan Rust.
 Decoding by FFmpeg (LGPL). | Dekode oleh FFmpeg (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | Berisi AMD FSR 1, NVIDIA Image Scaling, dan Anime4K (MIT).
 Interface | Antarmuka

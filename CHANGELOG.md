@@ -1,5 +1,25 @@
 # Changes
 
+## 0.2.2, 22 December 2026
+
+**Fixed**
+- *About* shows the version of the player. It said 0.1 in every version.
+- A hard disk that has to wake up no longer holds up the start page: the library and what was begun are shown at once,
+  and a film opens as soon as the disk is ready. Its titles are not called *not connected* meanwhile.
+- *Continue watching* no longer waits for a network drive that is switched off, nor does *Preferences > Files*.
+- Two windows open at the same time keep what each has noted: the place in a film, names, subtitle timing and settings.
+- The still picture of a film taken off *Continue watching* is deleted when the player is closed right after, too.
+- JPEG pictures can be chosen for a series, and those lying beside the files (*poster.jpg*, *fanart.jpg* and others) are
+  used.
+- *Enter* saves the new name of a film or series.
+- Screens that do not tell their refresh rate, such as virtual ones, no longer upset the timing of the film.
+- A line with impossible sizes in a subtitle file no longer interrupts the film.
+- *Rust Video Player.exe* finds a file given by its name alone on the command line.
+- *Cancel* in the preferences no longer lets the player ask for a new version twice a day.
+
+**Improved**
+- Large libraries open faster and need less of the processor.
+
 ## 0.2.1, 22 December 2026
 
 **Fixed**

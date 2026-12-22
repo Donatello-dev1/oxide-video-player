@@ -291,8 +291,13 @@ fn load_from(p: &Path) -> Settings {
     crate::store::read_with(p, read).unwrap_or_default()
 }
 
-fn save_to(p: &Path, s: &Settings) {
-    crate::store::write(p, s);
+/// Writes what was changed since `was`. The rest stays as another window may have left it.
+fn save_to(p: &Path, s: &Settings, was: &Settings) {
+    crate::store::alone(|| {
+        let now = std::fs::read(p).ok().and_then(|b| serde_json::from_slice(&b).ok());
+        let both = now.and_then(|now| crate::store::together(was, s, now));
+        crate::store::write(p, both.as_ref().unwrap_or(s));
+    });
 }
 
 fn path() -> Option<PathBuf> {
@@ -358,6 +363,13 @@ impl Settings {
         }
     }
 
+    /// Takes over what the player itself notes in `now`, such as how the window lies and when it asked for a new version:
+    /// that is nothing the user set and could take back.
+    pub fn keep_notes(&mut self, now: &Settings) {
+        (self.window, self.maximized, self.pad_known) = (now.window, now.maximized, now.pad_known);
+        (self.update_newest, self.update_asked, self.update_told) = (now.update_newest.clone(), now.update_asked, now.update_told.clone());
+    }
+
     /// The switch for upscaling goes back to what was chosen before.
     pub fn upscaling(&mut self, on: bool) {
         if on && self.upscaler == Upscaler::Off {
@@ -376,9 +388,10 @@ impl Settings {
     pub fn load() -> Self {
         path().map(|p| load_from(&p)).unwrap_or_default()
     }
-    pub fn save(&self) {
+    /// `was`: as they were when they were last loaded or saved.
+    pub fn save(&self, was: &Settings) {
         if let Some(p) = path() {
-            save_to(&p, self);
+            save_to(&p, self, was);
         }
     }
 }
@@ -430,7 +443,7 @@ mod tests {
         let d = std::env::temp_dir().join(format!("rust-video-player-settings-{}", std::process::id()));
         let f = d.join("settings.json");
         let s = Settings { volume: 0.3, library: vec!["E:\\".into()], upscaler: Upscaler::Nis, ..Default::default() };
-        save_to(&f, &s);
+        save_to(&f, &s, &Settings::default());
         assert!(load_from(&f) == s);
         // One word that this version does not know.
         let t = std::fs::read_to_string(&f).unwrap();
@@ -438,7 +451,7 @@ mod tests {
         let x = load_from(&f);
         assert!(x.volume == 0.3 && x.library == s.library && x.upscaler == Upscaler::DriverAi);
         // Half a file, zeros, nothing: as it was last time.
-        save_to(&f, &s);
+        save_to(&f, &s, &Settings::default());
         load_from(&f);
         for b in [t[..t.len() / 2].as_bytes(), &[0; 900], b""] {
             std::fs::write(&f, b).unwrap();
@@ -448,6 +461,34 @@ mod tests {
         assert!(load_from(&f) == s);
         std::fs::remove_dir_all(&d).unwrap();
         assert!(load_from(&f) == Settings::default());
+    }
+
+    #[test]
+    fn two_windows_save_what_each_has_changed() {
+        let d = std::env::temp_dir().join(format!("rust-video-player-settings-windows-{}", std::process::id()));
+        let f = d.join("settings.json");
+        let was = Settings { volume: 0.3, gamma: 1.1, ..Default::default() };
+        save_to(&f, &was, &was);
+        let one = Settings { library: vec!["E:\\".into()], keys: [("Mute".to_string(), "K".to_string())].into(), ..was.clone() };
+        let mut other = Settings { volume: 0.9, keys: [("Quit".to_string(), "X".to_string())].into(), ..was.clone() };
+        other.pictures.insert("kite".into(), Picture { sharpen: 0.7, ..Default::default() });
+        save_to(&f, &one, &was);
+        save_to(&f, &other, &was);
+        let both = load_from(&f);
+        assert!(both.library == one.library && both.volume == 0.9 && both.gamma == 1.1 && both.keys.len() == 2 && both.pictures["kite"].sharpen == 0.7);
+        save_to(&f, &Settings { volume: 0.1, ..one.clone() }, &one);
+        assert!(load_from(&f).pictures.len() == 1 && load_from(&f).volume == 0.1);
+        std::fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn taking_changes_back_leaves_the_notes() {
+        let old = Settings { volume: 0.5, update_asked: 1, ..Default::default() };
+        let now = Settings { volume: 1.2, updates: false, update_asked: 900, update_newest: "9.0.0".into(), update_told: "8.0.0".into(), maximized: Some(true), window: Some((1, 2, 3, 4)), pad_known: true, ..Default::default() };
+        let mut back = old.clone();
+        back.keep_notes(&now);
+        assert!(back.volume == 0.5 && back.updates, "what the user changed is as before");
+        assert!(back == Settings { volume: 0.5, updates: true, ..now });
     }
 
     #[test]

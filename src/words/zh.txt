@@ -304,7 +304,7 @@ Encoder | 编码器
 Audio {n} | 音频 {}
 Subtitle {n} | 字幕 {}
 Chapter {n} | 章节 {}
-Rust Video Player 0.1, written in Rust. | Rust Video Player 0.1，使用 Rust 编写。
+{}, written in Rust. | {}，使用 Rust 编写。
 Decoding by FFmpeg (LGPL). | 解码由 FFmpeg 提供（LGPL）。
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | 包含 AMD FSR 1、NVIDIA Image Scaling 和 Anime4K（MIT）。
 Interface | 界面

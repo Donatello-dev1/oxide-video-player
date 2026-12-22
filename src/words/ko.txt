@@ -304,7 +304,7 @@ Encoder | 인코더
 Audio {n} | 오디오 {}
 Subtitle {n} | 자막 {}
 Chapter {n} | 챕터 {}
-Rust Video Player 0.1, written in Rust. | Rust Video Player 0.1, Rust로 작성.
+{}, written in Rust. | {}, Rust로 작성.
 Decoding by FFmpeg (LGPL). | FFmpeg로 디코딩 (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | AMD FSR 1, NVIDIA Image Scaling, Anime4K (MIT) 포함.
 Interface | 인터페이스

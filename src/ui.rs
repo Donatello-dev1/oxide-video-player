@@ -659,7 +659,7 @@ fn menus(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
                 let n = crate::episodes::name(std::path::Path::new(&x.path));
                 let text = if n.group.is_empty() { n.main } else { format!("{}, {}", n.group, n.main) };
                 if entry(ui, "", &shown(&text), "", true) {
-                    p.open_files(vec![x.path.clone()], s);
+                    p.open_film(&x.path, s);
                 }
             }
         });
@@ -1712,7 +1712,7 @@ fn windows(ctx: &egui::Context, p: &mut Player, s: &Settings, u: &mut UiState) {
     }
     if u.about_open {
         let close = look::window(ctx, "About", 420.0, |ui| {
-            for t in ["Rust Video Player 0.1, written in Rust.", "Decoding by FFmpeg (LGPL).", "Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT)."] {
+            for t in [concat!("Rust Video Player ", env!("CARGO_PKG_VERSION"), ", written in Rust."), "Decoding by FFmpeg (LGPL).", "Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT)."] {
                 ui.label(t);
             }
         });

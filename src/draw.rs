@@ -527,14 +527,20 @@ impl SubtitleText {
                         let p = D2D1_LAYER_PARAMETERS { contentBounds: whole, maskTransform: windows_numerics::Matrix3x2::identity(), opacity: *seen, ..Default::default() };
                         rt.PushLayer(&p, None);
                     }
-                    let r = self.block(rt, size, film, *slot == 1, l, style, &mut low, &mut high);
+                    // A line that cannot be drawn costs only itself, neither the others nor the film.
+                    if let Err(e) = self.block(rt, size, film, *slot == 1, l, style, &mut low, &mut high) {
+                        eprintln!("a line of the subtitles is left out: {e}");
+                    }
                     if *seen < 1.0 {
                         rt.PopLayer();
                     }
-                    r?;
                 }
-                rt.EndDraw(None, None)?;
+                let done = rt.EndDraw(None, None);
                 self.shown = key;
+                if let Err(e) = done {
+                    self.target = None; // it takes nothing more
+                    return Err(e.into());
+                }
             }
             Ok(Some(tex.clone()))
         }
@@ -630,6 +636,8 @@ impl SubtitleText {
             }
         }
         x = x.round();
+        // Far beyond any screen, or no place at all, which would spoil the whole drawing.
+        anyhow::ensure!([x, y, m.width, m.height].iter().all(|v| v.abs() < 1e6), "it has no place on the picture");
         if style.back > 0.0 {
             let pad = px * 0.2;
             let r = D2D_RECT_F { left: x + m.left - pad, top: y - pad * 0.3, right: x + m.left + m.width + pad, bottom: y + m.height + pad * 0.3 };

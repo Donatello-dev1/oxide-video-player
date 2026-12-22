@@ -99,7 +99,7 @@ Windows, with these in `%USERPROFILE%\Tools`: llvm-mingw 20261202 (ucrt-x86_64),
 | `src/lang.rs`, `arabic.rs`, `mirror.rs`, `src/words/` | the 14 languages and right-to-left layout |
 | `src/app.rs`, `ui.rs`, `draw.rs`, `look.rs` | window, interface, drawing, colours and letters |
 | `src/settings.rs`, `prefs.rs`, `features.rs`, `hotkeys.rs` | saved settings, preferences, the box of features, keys |
-| `src/store.rs`, `update.rs` | files with a copy in case of damage, the notice of new versions |
+| `src/store.rs`, `update.rs` | files with a copy in case of damage, which two windows can share; the notice of new versions |
 | `src/bin/launch.rs` | `Rust Video Player.exe`, which starts the player in `lib` |
 
 ## Contributing

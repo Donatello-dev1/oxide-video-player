@@ -1,6 +1,7 @@
 //! Which subtitles are shown, when and how, remembered for each series.
 use crate::episodes;
 use crate::media::Track;
+use crate::store::Kept;
 use crate::subs::{self, SubItem};
 use crate::subsync::{self, Fit, Speech};
 use anyhow::Result;
@@ -209,7 +210,7 @@ impl Default for Options {
     }
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 #[serde(default)]
 struct Saved {
     style: Style,
@@ -300,7 +301,9 @@ type Lines = Result<Vec<SubItem>>;
 
 pub struct Subtitles {
     saved: Saved,
-    file: Option<PathBuf>,
+    /// The same as it was last read or written, to tell what was changed since.
+    kept: Saved,
+    file: Option<Kept>,
     changed: Option<Instant>,
     path: PathBuf,
     key: String,
@@ -353,9 +356,10 @@ pub struct Subtitles {
 impl Subtitles {
     /// `folder` holds the remembered settings; without one they last until the player closes.
     pub fn new(folder: Option<PathBuf>) -> Self {
-        let file = folder.map(|f| f.join("subtitles.json"));
-        let saved = file.as_ref().and_then(|f| crate::store::read(f)).unwrap_or_default();
+        let mut file = folder.map(|f| Kept::new(f.join("subtitles.json")));
+        let saved: Saved = file.as_mut().and_then(|f| f.read()).unwrap_or_default();
         Self {
+            kept: saved.clone(),
             saved,
             file,
             changed: None,
@@ -407,6 +411,9 @@ impl Subtitles {
 
     pub fn open(&mut self, path: &str, inside: &[Track], inside_default: Option<i32>) {
         self.close();
+        if let Some(now) = self.file.as_mut().and_then(|f| f.news::<Saved>()) {
+            (self.kept, self.saved) = (now.clone(), now); // set in another window
+        }
         self.manual &= self.path == Path::new(path); // the same film opened again, as after a driver restart
         self.path = path.into();
         (self.key, self.title, self.series) = identity(&self.path);
@@ -519,8 +526,15 @@ impl Subtitles {
         if self.changed.take().is_none() {
             return;
         }
-        let Some(f) = &self.file else { return };
-        crate::store::write(f, &self.saved);
+        let Some(f) = &mut self.file else { return };
+        crate::store::alone(|| {
+            // Another window may have set something since, for this series or others.
+            if let Some(both) = f.news().and_then(|now| crate::store::together(&self.kept, &self.saved, now)) {
+                self.saved = both;
+            }
+            f.write(&self.saved);
+        });
+        self.kept = self.saved.clone();
     }
 
     /// Picks up finished background work. Call once per frame.
@@ -1424,6 +1438,29 @@ mod tests {
             std::thread::sleep(Duration::from_millis(5));
         }
         panic!("still busy");
+    }
+
+    #[test]
+    fn what_two_windows_set_all_stays() {
+        let d = Folder::new("subtitle-windows");
+        let (mut one, mut other) = (Subtitles::new(Some(d.0.clone())), Subtitles::new(Some(d.0.clone())));
+        let zoom = |s: &mut Subtitles, series: &str, z: f32| {
+            s.key = series.into();
+            s.edit(|p| p.shape.zoom = z);
+            s.save();
+        };
+        zoom(&mut one, "kite", 1.2);
+        zoom(&mut other, "alma", 1.3);
+        other.saved.language = Some("Arabic".into());
+        zoom(&mut other, "alma", 1.4);
+        zoom(&mut one, "kite", 1.5);
+        let now = Subtitles::new(Some(d.0.clone())).saved.clone();
+        assert_eq!((now.series["kite"].shape.zoom, now.series["alma"].shape.zoom, now.language.as_deref()), (1.5, 1.4, Some("Arabic")));
+        // A film opened later has what the other window set for its series.
+        zoom(&mut one, "alma", 1.1);
+        other.open(&d.put("Alma.S01E01.mkv"), &[], None);
+        assert_eq!(other.shape().zoom, 1.1);
+        std::fs::remove_dir_all(&d.0).unwrap();
     }
 
     struct Folder(PathBuf);

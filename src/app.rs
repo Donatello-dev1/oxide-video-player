@@ -327,9 +327,10 @@ pub fn run(setup: Setup) -> Result<()> {
         app.ui.extras.end();
         app.player.stop();
         app.keep_picture();
+        app.player.history.end();
         app.saving.drain(..).for_each(|t| drop(t.join()));
         if app.persist {
-            app.settings.save();
+            app.save_settings();
         }
     }
     Ok(())
@@ -604,7 +605,7 @@ impl App {
         }
         if self.ui.sleep.step(&mut self.player, &self.settings) {
             if self.persist {
-                self.settings.save();
+                self.save_settings();
                 crate::sleep::computer();
             } else {
                 println!("the computer would sleep now");
@@ -706,6 +707,11 @@ impl View {
     }
 }
 
+/// Refreshes of the screen in a second. Windows says 0 or 1 where it does not know, as for virtual screens and remote ones.
+fn refresh_rate(said: Option<u32>) -> f64 {
+    said.filter(|r| *r >= 20_000).map_or(60.0, |r| r as f64 / 1000.0)
+}
+
 /// A rectangle in window pixels: left, top, width, height.
 pub type Area = (f32, f32, f32, f32);
 
@@ -765,8 +771,8 @@ impl App {
         }
         self.media_key = 0;
         window.set_title(crate::name::NAME);
-        self.settings.save();
-        self.saved = (self.settings.clone(), Instant::now());
+        self.player.history.end();
+        self.save_settings();
         self.awake = false;
         self.resident = true;
         crate::signs::tidy(); // it may stay for weeks
@@ -843,7 +849,7 @@ impl App {
     }
 
     fn draw(&mut self, v: &mut View, el: &ActiveEventLoop) -> Result<()> {
-        let hz = v.window.current_monitor().and_then(|m| m.refresh_rate_millihertz()).map_or(60.0, |r| r as f64 / 1000.0);
+        let hz = refresh_rate(v.window.current_monitor().and_then(|m| m.refresh_rate_millihertz()));
         self.run_script();
         self.fuzz();
         // The start page may have looked for a picture before it was written.
@@ -1301,9 +1307,13 @@ impl App {
         }
         self.keep_awake();
         if self.persist && self.saved.0 != self.settings && self.saved.1.elapsed() > Duration::from_secs(2) {
-            self.settings.save();
-            self.saved = (self.settings.clone(), Instant::now());
+            self.save_settings();
         }
+    }
+
+    fn save_settings(&mut self) {
+        self.settings.save(&self.saved.0);
+        self.saved = (self.settings.clone(), Instant::now());
     }
 
     /// Settings to use for this frame after accounting for GPU load.
@@ -1887,6 +1897,12 @@ pub fn volume(p: &mut Player, s: &mut Settings, d: f32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_screen_that_does_not_know_its_rate() {
+        assert_eq!([None, Some(0), Some(1000)].map(refresh_rate), [60.0; 3]);
+        assert_eq!([Some(23_000), Some(59_940), Some(165_000)].map(refresh_rate), [23.0, 59.94, 165.0]);
+    }
 
     #[test]
     fn drawing_is_set_up_anew_but_not_all_the_time() {

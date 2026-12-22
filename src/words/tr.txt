@@ -304,7 +304,7 @@ Encoder | Kodlayıcı
 Audio {n} | Ses {}
 Subtitle {n} | Altyazı {}
 Chapter {n} | Kısım {}
-Rust Video Player 0.1, written in Rust. | Rust Video Player 0.1, Rust ile yazıldı.
+{}, written in Rust. | {}, Rust ile yazıldı.
 Decoding by FFmpeg (LGPL). | Kod çözme FFmpeg ile (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | AMD FSR 1, NVIDIA Image Scaling ve Anime4K (MIT) içerir.
 Interface | Arayüz

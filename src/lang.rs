@@ -456,6 +456,11 @@ mod tests {
         assert!(tr("Season 1, episode 3, 23 min left").contains("23"));
         at("ja");
         assert!(!tr("Episodes").is_empty());
+        for (code, ..) in &LANGUAGES[1..] {
+            at(code);
+            let t = tr(concat!("Rust Video Player ", env!("CARGO_PKG_VERSION"), ", written in Rust."));
+            assert!(t.contains(env!("CARGO_PKG_VERSION")) && !t.contains("written"), "{code}: {t}");
+        }
         NOW.store(0, Relaxed);
     }
 }

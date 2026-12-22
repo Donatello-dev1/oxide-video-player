@@ -302,7 +302,7 @@ Encoder | برنامج الترميز
 Audio {n} | الصوت {}
 Subtitle {n} | الترجمة {}
 Chapter {n} | الفصل {}
-Rust Video Player 0.1, written in Rust. | Rust Video Player 0.1، مكتوب بلغة Rust.
+{}, written in Rust. | {}، مكتوب بلغة Rust.
 Decoding by FFmpeg (LGPL). | فك الترميز بمكتبة FFmpeg (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | يتضمن AMD FSR 1 وNVIDIA Image Scaling وAnime4K (MIT).
 # ---------------------------------------------------------------- preferences

@@ -229,6 +229,11 @@ fn old_place(v: u8) -> Option<u8> {
     }
 }
 
+/// A number as a file should have it. Rust also reads "inf" and "nan", which would spoil every size and place reckoned from them.
+fn real(s: &str) -> Option<f32> {
+    s.trim().parse().ok().filter(|v: &f32| v.is_finite())
+}
+
 impl Styles {
     pub fn parse(header: &str) -> Self {
         let end = header.find("[Events]").or_else(|| header.find("[events]")).unwrap_or(header.len());
@@ -241,8 +246,8 @@ impl Styles {
             }
             let Some((k, v)) = l.split_once(':') else { continue };
             match k.trim() {
-                "PlayResX" => s.width = v.trim().parse().unwrap_or(s.width),
-                "PlayResY" => s.height = v.trim().parse().unwrap_or(s.height),
+                "PlayResX" => s.width = real(v).unwrap_or(s.width),
+                "PlayResY" => s.height = real(v).unwrap_or(s.height),
                 "Format" if columns.is_empty() || v.contains("Fontname") => columns = v.split(',').map(|c| c.trim().to_lowercase()).collect(),
                 "Style" => {
                     let f: Vec<&str> = v.split(',').map(str::trim).collect();
@@ -250,7 +255,7 @@ impl Styles {
                     let on = |n: &str| get(n).starts_with('-') || get(n) == "1";
                     let style = Style {
                         font: get("fontname").trim_start_matches('@').to_string(),
-                        size: get("fontsize").parse().unwrap_or(0.0),
+                        size: real(get("fontsize")).unwrap_or(0.0),
                         color: ass_color(get("primarycolour")),
                         outline: ass_color(get("outlinecolour")),
                         bold: on("bold"),
@@ -295,18 +300,18 @@ impl Styles {
                 add(&mut look, &now, &rest[..i]);
             }
             for code in rest[i + 1..i + j].split('\\').skip(1).map(str::trim) {
-                let num = |p: &str| code.strip_prefix(p).and_then(|v| v.trim().parse::<f32>().ok());
+                let num = |p: &str| code.strip_prefix(p).and_then(real);
                 if let Some(v) = code.strip_prefix("an").and_then(|v| v.parse::<u8>().ok()).filter(|v| (1..=9).contains(v)) {
                     look.align = v;
                 } else if let Some(v) = code.strip_prefix('a').and_then(|v| v.parse().ok()).and_then(old_place) {
                     look.align = v;
                 } else if let Some(v) = code.strip_prefix("pos(").or(code.strip_prefix("move(")) {
-                    let n: Vec<f32> = v.trim_end_matches(')').split(',').filter_map(|x| x.trim().parse().ok()).collect();
+                    let n: Vec<f32> = v.trim_end_matches(')').split(',').filter_map(real).collect();
                     if n.len() >= 2 {
                         look.pos = Some((n[0] / w, n[1] / h));
                     }
                 } else if let Some(v) = code.strip_prefix("fad(") {
-                    let n: Vec<f32> = v.trim_end_matches(')').split(',').filter_map(|x| x.trim().parse().ok()).collect();
+                    let n: Vec<f32> = v.trim_end_matches(')').split(',').filter_map(real).collect();
                     if let [a, b] = n[..] {
                         look.fade = Some((a / 1000.0, b / 1000.0));
                     }
@@ -382,7 +387,7 @@ fn time(s: &str) -> Option<f64> {
     for p in s.split(':') {
         t = t * 60.0 + p.trim().parse::<f64>().ok()?;
     }
-    Some(t)
+    Some(t).filter(|t| t.is_finite())
 }
 
 fn sorted(mut v: Vec<SubItem>) -> Vec<SubItem> {
@@ -1062,6 +1067,16 @@ mod tests {
         assert_eq!((l.runs[1].color, l.runs[0].size, l.outline), (Some([0, 255, 0]), Some(0.1), Some([0, 0, 255])));
         assert_eq!(l.runs[2].color, Some([255, 0, 0]), "back to the colour of the style");
         assert_eq!(l.runs[0].font.as_deref(), Some("Impact"));
+    }
+
+    #[test]
+    fn impossible_numbers_are_passed_over() {
+        let f = "[Script Info]\nPlayResX: nan\nPlayResY: inf\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, Alignment\nStyle: Default,Arial,infinity,2\n[Events]\nFormat: Layer, Start, End, Style, Text\nDialogue: 0,0:00:01.00,0:00:02.00,Default,{\\fsinf\\pos(nan,inf)\\fad(inf,inf)}One{\\fs-nan} two\nDialogue: 0,0:00:inf,0:00:09.00,Default,Never\n";
+        let s = parse_ass(f);
+        assert_eq!(s.iter().map(|i| i.text.as_str()).collect::<Vec<_>>(), ["One two"]);
+        let l = s[0].look.as_ref().unwrap();
+        assert_eq!((l.pos, l.fade, s[0].seen(1.5)), (None, None, 1.0));
+        assert!(l.runs.iter().all(|r| r.size.is_none()), "{l:?}");
     }
 
     fn texts(s: &[SubItem]) -> Vec<(f64, f64, &str)> {

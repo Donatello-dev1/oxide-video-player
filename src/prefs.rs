@@ -232,7 +232,7 @@ pub fn window(ctx: &egui::Context, p: &mut Player, s: &mut Settings, u: &mut UiS
     u.sub_effects = s.sub_effects;
     if cancel {
         if let Some((mut old, subs)) = u.prefs.before.take() {
-            (old.window, old.maximized, old.pad_known) = (s.window, s.maximized, s.pad_known);
+            old.keep_notes(s);
             let decode = old.hw_decode != s.hw_decode;
             *s = old;
             // Another film may have begun since then, and these were not for it.
@@ -613,9 +613,13 @@ fn files(ui: &mut Ui, r: &mut Rows, p: &mut Player, s: &mut Settings, u: &mut Ui
     r.switch(ui, "Play on the TV", "For Chromecast and Google TV. In the menu Tools > Extras.", &mut s.tv);
     r.head("Library folders");
     let mut gone = None;
+    u.home.shelf.watch(s);
     for (i, f) in s.library.iter().enumerate() {
-        let there = std::path::Path::new(f).is_dir();
-        r.row(ui, &crate::lang::literal(f), if there { "" } else { "Not connected" }, |ui| {
+        let there = u.home.shelf.connected(f);
+        if there.is_none() {
+            ui.ctx().request_repaint_after(Duration::from_millis(200)); // until its drive has answered
+        }
+        r.row(ui, &crate::lang::literal(f), if there == Some(false) { "Not connected" } else { "" }, |ui| {
             if ui.button("Remove").on_hover_text("The files stay where they are").clicked() {
                 gone = Some(i);
             }
@@ -646,7 +650,7 @@ fn files(ui: &mut Ui, r: &mut Rows, p: &mut Player, s: &mut Settings, u: &mut Ui
         }
     });
     r.head("Kept on this computer");
-    let n = p.history.seen().len();
+    let n = p.history.count();
     r.row(ui, "Watch history", &format!("{n} films and episodes"), |ui| {
         let sure = u.prefs.sure_clear;
         let b = egui::Button::new(if sure { RichText::new("Really clear it?").color(accent()) } else { RichText::new("Clear") });

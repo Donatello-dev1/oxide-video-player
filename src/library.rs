@@ -5,8 +5,9 @@ use egui::ColorImage;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::{channel, Receiver};
+use std::sync::mpsc::{channel, Receiver, RecvTimeoutError};
 use std::sync::{Arc, Condvar, Mutex};
+use std::time::{Duration, Instant};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Entry {
@@ -58,9 +59,24 @@ pub struct Found {
     root: PathBuf,
     path: PathBuf,
     size: u64,
-    /// On a drive that is not connected now.
-    #[serde(skip)]
+    /// On a drive that is not connected now, or was not when it last answered.
+    #[serde(default)]
     away: bool,
+}
+
+/// All that was found in the folders of the library.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Stock {
+    films: Vec<Found>,
+    /// The poster that other programs, or the one who made the collection, left in a folder, by that folder.
+    /// `None` when that is not known, as versions up to 0.2.1 did not keep it.
+    posters: Option<BTreeMap<PathBuf, PathBuf>>,
+}
+
+impl Stock {
+    pub fn knows_posters(&self) -> bool {
+        self.posters.is_some()
+    }
 }
 
 /// Clips from chats, cameras and games are not films.
@@ -72,9 +88,10 @@ const SKIP: [&str; 17] = [
     "node_modules", "target", "sample", "samples",
 ];
 
-pub fn find(roots: &[PathBuf]) -> Vec<Found> {
-    fn walk(root: &Path, d: &Path, deep: u32, out: &mut Vec<Found>) {
+pub fn find(roots: &[PathBuf]) -> Stock {
+    fn walk(root: &Path, d: &Path, deep: u32, out: &mut Vec<Found>, posters: &mut BTreeMap<PathBuf, PathBuf>) {
         let mut dirs = vec![];
+        let mut art = vec![];
         for e in std::fs::read_dir(d).into_iter().flatten().flatten() {
             // Links are not followed, so nothing is visited twice.
             let Ok(t) = e.file_type() else { continue };
@@ -84,6 +101,8 @@ pub fn find(roots: &[PathBuf]) -> Vec<Found> {
                 if deep > 0 && !n.starts_with('.') && !SKIP.contains(&n.as_str()) {
                     dirs.push(p);
                 }
+            } else if let Some(n) = poster_name(&p) {
+                art.push((n, p));
             } else if t.is_file() && out.len() < 20_000 && crate::player::is_media(&p) && !sound(&p) && !unfinished(&p) {
                 let size = e.metadata().map_or(0, |m| m.len());
                 if size >= SMALL {
@@ -91,16 +110,19 @@ pub fn find(roots: &[PathBuf]) -> Vec<Found> {
                 }
             }
         }
-        dirs.iter().for_each(|d| walk(root, d, deep - 1, out));
+        if let Some((_, p)) = art.into_iter().min() {
+            posters.insert(d.into(), p);
+        }
+        dirs.iter().for_each(|d| walk(root, d, deep - 1, out, posters));
     }
-    let mut out = vec![];
+    let (mut films, mut posters) = (vec![], BTreeMap::new());
     for r in roots {
-        walk(r, r, 6, &mut out);
+        walk(r, r, 6, &mut films, &mut posters);
     }
     // One folder may lie in another.
     let mut known = std::collections::HashSet::new();
-    out.retain(|f| known.insert(f.path.clone()));
-    out
+    films.retain(|f| known.insert(f.path.clone()));
+    Stock { films, posters: Some(posters) }
 }
 
 /// How it stands with a folder of the library.
@@ -121,43 +143,121 @@ fn reach_one(r: &Path) -> Reach {
     if r.ancestors().last().is_some_and(|d| d != r && d.is_dir()) { Reach::Gone } else { Reach::Away }
 }
 
-pub fn reach(roots: &[PathBuf]) -> Vec<Reach> {
-    roots.iter().map(|r| reach_one(r)).collect()
-}
-
 /// The answer of `f`, unless it takes too long, as a network drive that is off may.
-pub fn within<T: Send + 'static>(limit: std::time::Duration, f: impl FnOnce() -> T + Send + 'static) -> Option<T> {
+pub fn within<T: Send + 'static>(limit: Duration, f: impl FnOnce() -> T + Send + 'static) -> Option<T> {
     let (tx, rx) = channel();
     std::thread::spawn(move || _ = tx.send(f()));
     rx.recv_timeout(limit).ok()
 }
 
-/// Marks what is out of reach in last time's list. A drive that does not answer at once counts as away until it does.
-pub fn mark_away(known: &mut [Found], roots: &[PathBuf]) {
-    let end = std::time::Instant::now() + std::time::Duration::from_millis(300);
-    let asked: Vec<_> = roots
-        .iter()
-        .map(|r| {
-            let ((tx, rx), one) = (channel(), r.clone());
-            std::thread::spawn(move || _ = tx.send(reach_one(&one)));
-            (r, rx)
-        })
-        .collect();
-    let away: Vec<&PathBuf> = asked.iter().filter(|(_, rx)| rx.recv_timeout(end.saturating_duration_since(std::time::Instant::now())).unwrap_or(Reach::Away) == Reach::Away).map(|a| a.0).collect();
-    known.iter_mut().for_each(|f| f.away = away.iter().any(|a| f.path.starts_with(a)));
+/// On another computer: a share, or a letter that stands for one.
+pub fn remote(p: &Path) -> bool {
+    use std::path::{Component, Prefix::*};
+    const DRIVE_REMOTE: u32 = 4;
+    let Some(Component::Prefix(x)) = p.components().next() else { return false };
+    match x.kind() {
+        UNC(..) | VerbatimUNC(..) => true,
+        Disk(d) | VerbatimDisk(d) => unsafe { windows::Win32::Storage::FileSystem::GetDriveTypeW(&windows::core::HSTRING::from(format!("{}:\\", d as char))) == DRIVE_REMOTE },
+        _ => false,
+    }
+}
+
+/// How it stands with the folders of the library, asked every few seconds, so that a drive that comes or goes is
+/// noticed. Each has a thread of its own, as one that has to wake up, or is on the network and off, takes long to answer.
+pub struct Watch {
+    places: Vec<Place>,
+    ask: fn(&Path) -> Reach,
+    /// One of them has said something new.
+    news: bool,
+}
+
+struct Place {
+    folder: PathBuf,
+    said: Option<Reach>,
+    asked: Option<Receiver<Reach>>,
+    when: Option<Instant>,
+}
+
+impl Default for Watch {
+    fn default() -> Self {
+        Self { places: vec![], ask: reach_one, news: false }
+    }
+}
+
+impl Watch {
+    /// Asks, and takes in what has been said. Call it often; `wait` is how long the answers may take now.
+    pub fn step(&mut self, folders: &[PathBuf], wait: Duration) {
+        if !self.places.iter().map(|p| &p.folder).eq(folders) {
+            let mut old = std::mem::take(&mut self.places);
+            self.places = folders
+                .iter()
+                .map(|f| match old.iter().position(|p| p.folder == *f) {
+                    Some(i) => old.swap_remove(i),
+                    None => Place { folder: f.clone(), said: None, asked: None, when: None },
+                })
+                .collect();
+        }
+        for p in self.places.iter_mut().filter(|p| p.asked.is_none() && p.when.is_none_or(|t| t.elapsed() > Duration::from_secs(3))) {
+            let ((tx, rx), ask, folder) = (channel(), self.ask, p.folder.clone());
+            std::thread::spawn(move || _ = tx.send(ask(&folder)));
+            (p.asked, p.when) = (Some(rx), Some(Instant::now()));
+        }
+        let end = Instant::now() + wait;
+        for p in &mut self.places {
+            match p.asked.as_ref().map(|a| a.recv_timeout(end.saturating_duration_since(Instant::now()))) {
+                None | Some(Err(RecvTimeoutError::Timeout)) => continue,
+                Some(Ok(r)) => self.news |= p.said.replace(r) != Some(r),
+                Some(Err(RecvTimeoutError::Disconnected)) => {}
+            }
+            p.asked = None;
+        }
+    }
+
+    /// What was said last of a folder, if anything.
+    pub fn said(&self, folder: &Path) -> Option<Reach> {
+        self.places.iter().find(|p| p.folder == folder)?.said
+    }
+
+    /// It was seen otherwise.
+    pub fn set(&mut self, folder: &Path, r: Reach) {
+        if let Some(p) = self.places.iter_mut().find(|p| p.folder == folder) {
+            self.news |= p.said.replace(r) != Some(r);
+        }
+    }
+
+    /// Something new was said since this was last asked.
+    pub fn take_news(&mut self) -> bool {
+        std::mem::take(&mut self.news)
+    }
+
+    /// Marks what is out of reach. A drive in this computer that has not said anything yet is there and has to wake up;
+    /// one on the network counts as it did last time. Returns whether anything changed.
+    pub fn mark(&self, known: &mut Stock) -> bool {
+        let places: Vec<(&Path, Option<bool>)> = self.places.iter().map(|p| (&*p.folder, p.said.map(|r| r == Reach::Away).or_else(|| (!remote(&p.folder)).then_some(false)))).collect();
+        let mut changed = false;
+        for f in &mut known.films {
+            let away = places.iter().filter(|p| f.path.starts_with(p.0)).filter_map(|p| p.1).reduce(|a, b| a || b);
+            changed |= away.is_some_and(|a| std::mem::replace(&mut f.away, a) != a);
+        }
+        changed
+    }
 }
 
 /// Looks through the folders; what was known of those that cannot be reached now stays, marked as away.
 /// Returns how it stands with each folder, too.
-pub fn look(roots: &[PathBuf], known: &[Found]) -> (Vec<Found>, Vec<Reach>) {
+pub fn look(roots: &[PathBuf], known: &Stock) -> (Stock, Vec<Reach>) {
     let mut out = find(roots);
     // Asked afterwards, as a drive may be pulled out in the middle.
-    let here = reach(roots);
+    let here: Vec<Reach> = roots.iter().map(|r| reach_one(r)).collect();
     let away: Vec<&PathBuf> = roots.iter().zip(&here).filter(|r| *r.1 == Reach::Away).map(|r| r.0).collect();
     if !away.is_empty() {
-        let have: std::collections::HashSet<PathBuf> = out.iter().map(|f| f.path.clone()).collect();
-        out.iter_mut().filter(|f| away.contains(&&f.root)).for_each(|f| f.away = true);
-        out.extend(known.iter().filter(|f| away.iter().any(|a| f.path.starts_with(a)) && !have.contains(&f.path)).cloned().map(|f| Found { away: true, ..f }));
+        let gone = |p: &Path| away.iter().any(|a| p.starts_with(a));
+        let have: std::collections::HashSet<PathBuf> = out.films.iter().map(|f| f.path.clone()).collect();
+        out.films.iter_mut().filter(|f| away.contains(&&f.root)).for_each(|f| f.away = true);
+        out.films.extend(known.films.iter().filter(|f| gone(&f.path) && !have.contains(&f.path)).cloned().map(|f| Found { away: true, ..f }));
+        for (d, p) in known.posters.iter().flatten().filter(|x| gone(x.0)) {
+            out.posters.get_or_insert_default().entry(d.clone()).or_insert(p.clone());
+        }
     }
     (out, here)
 }
@@ -200,19 +300,19 @@ struct Group {
     files: Vec<(Found, Entry)>,
 }
 
-/// Sorts videos into series and films, leaving out those the user took out of the library.
-pub fn titles(found: &[Found]) -> Vec<Title> {
-    let mut out = every_title(found);
+/// Sorts videos into series and films, leaving out those the user took out of the library. Asks no drive for anything.
+pub fn titles(stock: &Stock) -> Vec<Title> {
+    let mut out = every_title(stock);
     out.retain(|t| !is_hidden(t));
     out
 }
 
 /// Brings back what was taken out of the library and lies in these folders, as they were added again.
-pub fn show_in(folders: &[PathBuf], found: &[Found]) {
+pub fn show_in(folders: &[PathBuf], stock: &Stock) {
     if folders.is_empty() || hidden() == 0 {
         return;
     }
-    let back: Vec<Title> = every_title(found).into_iter().filter(|t| is_hidden(t) && t.entries.iter().any(|e| folders.iter().any(|f| Path::new(&e.path).starts_with(f)))).collect();
+    let back: Vec<Title> = every_title(stock).into_iter().filter(|t| is_hidden(t) && t.entries.iter().any(|e| folders.iter().any(|f| Path::new(&e.path).starts_with(f)))).collect();
     if !back.is_empty() {
         change_own(|o| back.iter().flat_map(|t| &t.keys).for_each(|k| _ = o.hidden.remove(k)));
     }
@@ -230,7 +330,8 @@ pub fn take_picked() -> Vec<PathBuf> {
     std::mem::take(&mut *AGAIN.lock().unwrap())
 }
 
-fn every_title(found: &[Found]) -> Vec<Title> {
+fn every_title(stock: &Stock) -> Vec<Title> {
+    let found = &stock.films;
     let mut groups: BTreeMap<String, Group> = BTreeMap::new();
     let mut extras = vec![];
     let mut films: Vec<(&Found, String)> = vec![];
@@ -307,14 +408,14 @@ fn every_title(found: &[Found]) -> Vec<Title> {
             // Of two copies of an episode the larger one is shown, but one that can be played comes first.
             g.files.sort_by(|(f, a), (h, b)| (a.season, a.number, f.away, std::cmp::Reverse(f.size)).cmp(&(b.season, b.number, h.away, std::cmp::Reverse(h.size))));
             g.files.dedup_by(|b, a| a.1.season != EXTRA && (a.1.season, a.1.number) == (b.1.season, b.1.number));
-            let art = own_picture(&g.keys[0]).or_else(|| poster(&g.files.iter().map(|f| &f.0).collect::<Vec<_>>()));
+            let art = own_picture(&g.keys[0]).or_else(|| poster(&g.files.iter().map(|f| &f.0).collect::<Vec<_>>(), stock));
             Title { name: g.name, original: g.words, keys: g.keys, film: false, entries: g.files.into_iter().map(|f| f.1).collect(), art }
         })
         .collect();
     for (f, stem) in films.into_iter().filter(|f| f.0.size >= SMALL_FILM) {
         let (original, path) = (without_tags(&stem), f.path.to_string_lossy().into_owned());
         let name = own_name(&path).unwrap_or_else(|| original.clone());
-        let art = own_picture(&path).or_else(|| poster(&[f]));
+        let art = own_picture(&path).or_else(|| poster(&[f], stock));
         let entry = Entry { path: path.clone(), season: 0, number: 0, main: name.clone(), title: String::new(), away: f.away };
         out.push(Title { name, original, keys: vec![path], film: true, entries: vec![entry], art });
     }
@@ -349,39 +450,39 @@ pub fn show_all() {
 /// Counts the times everything was brought back from elsewhere, for the start page to sort its titles again.
 pub static SHOWN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
-/// A picture that other programs, or the one who made the collection, left in its folder.
-fn poster(files: &[&Found]) -> Option<PathBuf> {
-    // Asking a network drive that is off could take very long.
+/// Whether a file is the picture of what lies beside it. The lowest number is the best: wide ones, as they are shown.
+fn poster_name(p: &Path) -> Option<usize> {
+    let kind = p.extension()?.to_str()?;
+    ["jpg", "jpeg", "png", "webp"].iter().find(|k| kind.eq_ignore_ascii_case(k))?;
+    let name = p.file_stem()?.to_str()?;
+    ["fanart", "backdrop", "poster", "folder", "cover"].iter().position(|n| name.eq_ignore_ascii_case(n))
+}
+
+/// The poster in the folder that holds all of these files.
+fn poster(files: &[&Found], stock: &Stock) -> Option<PathBuf> {
+    // One that is out of reach cannot be read. There is a copy for that time.
     let files: Vec<&Found> = files.iter().copied().filter(|f| !f.away).collect();
     let first = files.first()?;
-    let mut dir = first.path.parent()?.to_path_buf();
-    while !files.iter().all(|f| f.path.starts_with(&dir)) {
-        dir = dir.parent()?.to_path_buf();
+    let mut dir = first.path.parent()?;
+    while !files.iter().all(|f| f.path.starts_with(dir)) {
+        dir = dir.parent()?;
     }
     // In a folder of many films it would belong to none of them.
     if dir == first.root && files.len() == 1 {
         return None;
     }
-    let names = ["poster", "folder", "cover", "fanart", "backdrop"];
-    let mut found: Vec<(usize, PathBuf)> = std::fs::read_dir(&dir)
-        .ok()?
-        .flatten()
-        .map(|e| e.path())
-        .filter(|p| p.extension().is_some_and(|e| ["jpg", "jpeg", "png", "webp"].contains(&e.to_string_lossy().to_lowercase().as_str())))
-        .filter_map(|p| Some((names.iter().position(|n| p.file_stem().is_some_and(|s| s.to_string_lossy().eq_ignore_ascii_case(n)))?, p)))
-        .collect();
-    found.sort();
-    found.into_iter().next().map(|f| f.1)
+    stock.posters.as_ref()?.get(dir).cloned()
 }
 
 /// What was found last time, to show it at once on the next start.
-pub fn remembered(folder: Option<&Path>) -> Vec<Found> {
-    folder.and_then(|f| crate::store::read(&f.join("library.json"))).unwrap_or_default()
+pub fn remembered(folder: Option<&Path>) -> Stock {
+    let read = |b: &[u8]| serde_json::from_slice(b).ok().or_else(|| Some(Stock { films: serde_json::from_slice(b).ok()?, posters: None }));
+    folder.and_then(|f| crate::store::read_with(&f.join("library.json"), read)).unwrap_or_default()
 }
 
-pub fn remember(folder: Option<&Path>, found: &[Found]) {
+pub fn remember(folder: Option<&Path>, stock: &Stock) {
     if let Some(f) = folder {
-        crate::store::write(&f.join("library.json"), &found);
+        crate::store::write(&f.join("library.json"), stock);
     }
 }
 
@@ -396,14 +497,34 @@ struct Own {
     hidden: std::collections::BTreeSet<String>,
     #[serde(skip)]
     folder: Option<PathBuf>,
+    #[serde(skip)]
+    file: Option<crate::store::Kept>,
 }
 
 static OWN: std::sync::RwLock<Option<Own>> = std::sync::RwLock::new(None);
 
+impl Own {
+    fn load(folder: Option<PathBuf>) -> Self {
+        let mut file = folder.as_ref().map(|f| crate::store::Kept::new(f.join("titles.json")));
+        let o: Own = file.as_mut().and_then(|f| f.read()).unwrap_or_default();
+        Own { folder, file, ..o }
+    }
+
+    fn change(&mut self, f: impl FnOnce(&mut Own)) {
+        // Another window may have changed others since.
+        if let Some(now) = self.file.as_mut().and_then(|k| k.news::<Own>()) {
+            (self.names, self.pictures, self.hidden) = (now.names, now.pictures, now.hidden);
+        }
+        f(self);
+        if let Some(mut k) = self.file.take() {
+            k.write(self);
+            self.file = Some(k);
+        }
+    }
+}
+
 pub fn load_own(folder: Option<PathBuf>) {
-    let mut o: Own = folder.as_ref().and_then(|f| crate::store::read(&f.join("titles.json"))).unwrap_or_default();
-    o.folder = folder;
-    *OWN.write().unwrap() = Some(o);
+    *OWN.write().unwrap() = Some(Own::load(folder));
 }
 
 pub fn own_name(key: &str) -> Option<String> {
@@ -417,12 +538,7 @@ fn own_picture(key: &str) -> Option<PathBuf> {
 }
 
 fn change_own(f: impl FnOnce(&mut Own)) {
-    let mut g = OWN.write().unwrap();
-    let o = g.get_or_insert_default();
-    f(o);
-    if let Some(d) = &o.folder {
-        crate::store::write(&d.join("titles.json"), &*o);
-    }
+    crate::store::alone(|| OWN.write().unwrap().get_or_insert_default().change(f));
 }
 
 /// An empty name returns to what the files say.
@@ -549,9 +665,9 @@ fn paint(j: &Job, folder: Option<&Path>) -> Option<ColorImage> {
         return [&j.key, &format!("title {first} ")].iter().find_map(|k| load(&place(k)?));
     }
     let file = place(&j.key);
-    let keep = |f: &Path| {
+    let keep = |f: &Path, new: bool| {
         // Made from a picture beside the files: a copy for when their drive is not connected.
-        if let Some(c) = j.art.as_ref().and_then(|_| place(&format!("away {}", j.film.to_string_lossy()))).filter(|c| j.large && !c.exists()) {
+        if let Some(c) = j.art.as_ref().and_then(|_| place(&format!("away {}", j.film.to_string_lossy()))).filter(|c| j.large && (new || !c.exists())) {
             let _ = std::fs::copy(f, c);
         }
     };
@@ -560,7 +676,7 @@ fn paint(j: &Job, folder: Option<&Path>) -> Option<ColorImage> {
         return Some(i);
     }
     if let Some((f, i)) = file.as_ref().and_then(|f| Some((f, load(f)?))) {
-        keep(f);
+        keep(f, false);
         return Some(i);
     }
     let width = if j.large { 720 } else { 320 };
@@ -571,7 +687,11 @@ fn paint(j: &Job, folder: Option<&Path>) -> Option<ColorImage> {
     if let Some(f) = file {
         let _ = std::fs::create_dir_all(f.parent().unwrap());
         write(&f, &image);
-        keep(&f);
+        keep(&f, true);
+        // Up to version 0.2.1 a JPEG could not be read, and a picture from the film stood in for it under this name.
+        if let Some(old) = j.key.strip_prefix("poster ").and_then(|k| place(&format!("title {k}"))) {
+            let _ = std::fs::remove_file(old);
+        }
     }
     Some(image)
 }
@@ -601,11 +721,11 @@ pub fn next_up(t: &Title, seen: &HashMap<String, crate::history::Seen>) -> (usiz
 
 /// `--library FOLDER...`: what would be shown. Changes nothing.
 pub fn report(folders: &[String]) {
-    let began = std::time::Instant::now();
+    let began = Instant::now();
     let found = find(&folders.iter().map(PathBuf::from).collect::<Vec<_>>());
     let took = began.elapsed();
     let list = titles(&found);
-    println!("{} videos in {took:.1?}, sorted in {:.1?}", found.len(), began.elapsed() - took);
+    println!("{} videos in {took:.1?}, sorted in {:.1?}", found.films.len(), began.elapsed() - took);
     for t in &list {
         println!("{} ({}), poster {:?}", t.name, if t.film { "film" } else { "series" }, t.art);
         for s in t.seasons().into_iter().filter(|_| !t.film) {
@@ -621,6 +741,20 @@ mod tests {
 
     fn found(p: &str) -> Found {
         Found { root: "E:\\".into(), path: Path::new("E:\\").join(p), size: 300_000_000, away: false }
+    }
+
+    fn titles(films: &[Found]) -> Vec<Title> {
+        super::titles(&Stock { films: films.to_vec(), posters: None })
+    }
+
+    /// A folder of its own for one test, with empty files that look as large as films.
+    fn folder(name: &str, films: &[&str]) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("rust-video-player-{name}-{}", std::process::id()));
+        for f in films.iter().map(|f| d.join(f)) {
+            std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+            std::fs::File::create(f).unwrap().set_len(120_000_000).unwrap();
+        }
+        d
     }
 
     #[test]
@@ -648,37 +782,98 @@ mod tests {
 
     #[test]
     fn a_drive_that_is_pulled_out_keeps_its_titles() {
-        let d = std::env::temp_dir().join(format!("rust-video-player-drives-{}", std::process::id()));
+        let d = folder("drives", &["a\\Alma.mkv", "b\\Kite.S01E01.mkv", "b\\Kite.S01E02.mkv", "b\\folder.jpg"]);
         let (a, b) = (d.join("a"), d.join("b"));
-        for f in [a.join("Alma.mkv"), b.join("Kite.S01E01.mkv"), b.join("Kite.S01E02.mkv")] {
-            std::fs::create_dir_all(f.parent().unwrap()).unwrap();
-            std::fs::File::create(f).unwrap().set_len(120_000_000).unwrap();
-        }
-        let (all, here) = look(&[a.clone(), b.clone()], &[]);
-        assert_eq!((all.len(), here, titles(&all).len()), (3, vec![Reach::Here; 2], 2));
+        let (all, here) = look(&[a.clone(), b.clone()], &Stock::default());
+        assert_eq!((all.films.len(), here, super::titles(&all).len()), (3, vec![Reach::Here; 2], 2));
         // As it is kept in the file, and as if the second folder were on a drive that is not there.
-        let mut kept: Vec<Found> = serde_json::from_slice(&serde_json::to_vec(&all).unwrap()).unwrap();
+        let mut kept: Stock = serde_json::from_slice(&serde_json::to_vec(&all).unwrap()).unwrap();
+        assert_eq!(kept, all);
         let off = ('D'..='Z').rev().map(|c| PathBuf::from(format!("{c}:\\"))).find(|p| !p.exists()).unwrap().join("b");
-        for f in kept.iter_mut().filter(|f| f.root == b) {
+        for f in kept.films.iter_mut().filter(|f| f.root == b) {
             (f.path, f.root) = (off.join(f.path.file_name().unwrap()), off.clone());
         }
+        kept.posters = Some([(off.clone(), off.join("folder.jpg"))].into());
         let roots = [a.clone(), off.clone()];
-        let mut marked = kept.clone();
-        mark_away(&mut marked, &roots);
-        assert_eq!(marked.iter().map(|f| f.away).collect::<Vec<_>>(), [false, true, true]);
+        let (mut marked, mut w) = (kept.clone(), Watch::default());
+        w.step(&roots, Duration::from_secs(9));
+        assert!(w.take_news() && !w.take_news() && w.mark(&mut marked) && !w.mark(&mut marked));
+        assert_eq!(marked.films.iter().map(|f| f.away).collect::<Vec<_>>(), [false, true, true]);
         let (now, here) = look(&roots, &kept);
-        assert_eq!((now.len(), here), (3, vec![Reach::Here, Reach::Away]));
-        let t = titles(&now);
-        assert_eq!(t.iter().map(|t| (t.name.as_str(), t.away())).collect::<Vec<_>>(), [("Alma", false), ("Kite", true)]);
+        assert_eq!((now.films.len(), here), (3, vec![Reach::Here, Reach::Away]));
+        let t = super::titles(&now);
+        assert_eq!(t.iter().map(|t| (t.name.as_str(), t.away(), t.art.is_some())).collect::<Vec<_>>(), [("Alma", false, false), ("Kite", true, false)]);
         assert_eq!(look(&roots, &now).0, now, "nothing piles up");
-        assert_eq!(look(&roots[..1], &now).0.len(), 1, "a folder the user took out is gone");
+        assert_eq!(now.posters, kept.posters, "known when the drive is back");
+        let (left, _) = look(&roots[..1], &now);
+        assert_eq!((left.films.len(), left.posters), (1, Some(BTreeMap::new())), "a folder the user took out is gone");
         std::fs::remove_file(b.join("Kite.S01E02.mkv")).unwrap();
         let (back, _) = look(&[a.clone(), b.clone()], &all);
-        assert!(back.len() == 2 && back.iter().all(|f| !f.away), "what was deleted meanwhile is gone");
+        assert!(back.films.len() == 2 && back.films.iter().all(|f| !f.away), "what was deleted meanwhile is gone");
         // A folder that was renamed is not on a drive that is away.
         std::fs::rename(&b, d.join("c")).unwrap();
         let (left, here) = look(&[a.clone(), b.clone()], &back);
-        assert_eq!((left.len(), here), (1, vec![Reach::Here, Reach::Gone]));
+        assert_eq!((left.films.len(), here), (1, vec![Reach::Here, Reach::Gone]));
+        std::fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn a_drive_that_has_to_wake_up_is_not_away() {
+        fn slow(_: &Path) -> Reach {
+            std::thread::sleep(Duration::from_millis(300));
+            Reach::Here
+        }
+        let films = |away| ["C:\\films\\a.mkv", "\\\\server\\films\\b.mkv", "Z:\\c.mkv"].map(|p| Found { away, path: p.into(), ..found("x") }).to_vec();
+        let mut known = Stock { films: films(true), posters: None };
+        let away = |s: &Stock| s.films.iter().map(|f| f.away).collect::<Vec<_>>();
+        let roots = ["C:\\films", "\\\\server\\films"].map(PathBuf::from);
+        let (mut w, began) = (Watch { ask: slow, ..Default::default() }, Instant::now());
+        w.step(&roots, Duration::from_millis(20));
+        assert!(began.elapsed() < Duration::from_millis(250) && w.said(&roots[0]).is_none() && !w.take_news());
+        assert!(w.mark(&mut known));
+        assert_eq!(away(&known), [false, true, true], "one on the network as it was last time");
+        known.films = films(false);
+        assert!(!w.mark(&mut known));
+        w.step(&roots, Duration::from_secs(9));
+        assert_eq!((w.said(&roots[0]), w.said(&roots[1]), w.take_news()), (Some(Reach::Here), Some(Reach::Here), true));
+        known.films = films(true);
+        w.mark(&mut known);
+        assert_eq!(away(&known), [false, false, true], "and one that is no folder of the library is left alone");
+        // Pulled out, as a look through the folders finds; a folder taken out of the library is asked no more.
+        w.set(&roots[1], Reach::Away);
+        w.step(&roots[1..], Duration::ZERO);
+        assert_eq!((w.said(&roots[0]), w.said(&roots[1]), w.take_news()), (None, Some(Reach::Away), true));
+        assert!(remote(&roots[1]) && !remote(Path::new("C:\\")) && !remote(Path::new("a.mkv")));
+    }
+
+    #[test]
+    fn posters_are_found_and_kept() {
+        let d = folder("posters", &["Kite\\Season 1\\Kite.S01E01.mkv", "Kite\\Season 2\\Kite.S02E01.mkv", "Kite\\Season 2\\fanart.jpg", "Kite\\cover.png", "Kite\\Folder.JPG", "Alma\\Alma.mkv", "Alma\\alma.jpg", "Bo.mkv", "poster.jpg", "Cy\\Cy.mkv", "Cy\\poster.webp"]);
+        let art = |s: &Stock| super::titles(s).into_iter().map(|t| (t.name, t.art.map(|a| a.strip_prefix(&d).unwrap().to_string_lossy().into_owned()))).collect::<Vec<_>>();
+        let now = find(&[d.clone()]);
+        let want = [("Alma", None), ("Bo", None), ("Cy", Some("Cy\\poster.webp")), ("Kite", Some("Kite\\Folder.JPG"))];
+        assert_eq!(art(&now), want.map(|(n, a)| (n.to_string(), a.map(str::to_string))));
+        let home = d.join("data");
+        remember(Some(&home), &now);
+        std::fs::remove_dir_all(d.join("Kite")).unwrap();
+        let kept = remembered(Some(&home));
+        assert!(kept == now && kept.knows_posters() && art(&kept)[3].1.is_some(), "without asking the drive");
+        // As versions up to 0.2.1 kept it.
+        std::fs::write(home.join("library.json"), serde_json::to_vec(&now.films).unwrap()).unwrap();
+        let old = remembered(Some(&home));
+        assert!(old.films == now.films && !old.knows_posters());
+        std::fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn names_given_in_two_windows_all_stay() {
+        let d = folder("names", &[]);
+        let (mut one, mut other) = (Own::load(Some(d.clone())), Own::load(Some(d.clone())));
+        one.change(|o| _ = o.names.insert("kite".into(), "Kite!".into()));
+        other.change(|o| _ = o.hidden.insert("alma".into()));
+        one.change(|o| _ = o.names.insert("bo".into(), "Bo!".into()));
+        let now = Own::load(Some(d.clone()));
+        assert!(now.names.len() == 2 && now.hidden.contains("alma") && one.hidden.contains("alma"));
         std::fs::remove_dir_all(d).unwrap();
     }
 
@@ -694,10 +889,10 @@ mod tests {
 
     #[test]
     fn a_slow_drive_does_not_hold_up_the_window() {
-        let limit = std::time::Duration::from_millis(50);
+        let limit = Duration::from_millis(50);
         assert_eq!(within(limit, || 1), Some(1));
-        let began = std::time::Instant::now();
-        assert_eq!(within(limit, || std::thread::sleep(std::time::Duration::from_secs(3))), None);
+        let began = Instant::now();
+        assert_eq!(within(limit, || std::thread::sleep(Duration::from_secs(3))), None);
         assert!(began.elapsed().as_secs_f32() < 1.0);
     }
 

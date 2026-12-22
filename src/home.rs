@@ -11,7 +11,7 @@ use crate::ui::{accent, GOOD};
 use egui::{Align2, Color32, FontId, Rect, RichText, Sense, TextureHandle, Ui};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::{channel, Receiver};
+use std::sync::mpsc::{channel, Receiver, TryRecvError};
 use std::time::{Duration, Instant};
 
 /// Work that reads folders, done away from the interface thread.
@@ -22,12 +22,23 @@ impl<T: Send + 'static> Task<T> {
         std::thread::spawn(move || drop(tx.send(f())));
         Self(rx)
     }
+
+    /// Work that tells what it knows so far, and more later.
+    fn telling(f: impl FnOnce(&dyn Fn(T)) + Send + 'static) -> Self {
+        let (tx, rx) = channel();
+        std::thread::spawn(move || f(&|x| drop(tx.send(x))));
+        Self(rx)
+    }
 }
 
 #[derive(Default)]
 pub struct Home {
     cards: Vec<Card>,
     cards_task: Option<Task<Vec<Card>>>,
+    /// What there is to go on with has been looked up, at least on the drives that answer.
+    looked: bool,
+    /// When it was last seen whether another window has noted something.
+    followed: Option<Instant>,
     revision: u64,
     pictures: HashMap<String, Option<TextureHandle>>,
     /// Series whose episodes are listed when nothing is playing.
@@ -116,22 +127,34 @@ impl Home {
         let s = self.scene.as_mut()?;
         match s.1.as_ref().map(|t| t.0.try_recv()) {
             Some(Ok(i)) => (s.1, s.2) = (None, i.map(|i| (ctx.load_texture("scene", i, egui::TextureOptions::LINEAR), Instant::now()))),
-            Some(Err(std::sync::mpsc::TryRecvError::Disconnected)) => s.1 = None,
+            Some(Err(TryRecvError::Disconnected)) => s.1 = None,
             _ => {}
         }
         s.2.as_ref().map(|(t, since)| (t.clone(), (since.elapsed().as_secs_f32() / 0.35).min(1.0)))
     }
 
-    fn refresh(&mut self, p: &Player) {
+    fn refresh(&mut self, p: &mut Player) {
+        if self.followed.is_none_or(|t| t.elapsed() > Duration::from_secs(2)) {
+            self.followed = Some(Instant::now());
+            p.history.follow();
+        }
         if self.revision != p.history.revision {
             self.revision = p.history.revision;
             let seen = p.history.seen();
-            self.cards_task = Some(Task::new(move || cards(&seen, 24)));
+            self.cards_task = Some(Task::telling(move |tell| cards(seen, 24, tell)));
         }
-        if let Some(c) = self.cards_task.as_ref().and_then(|t| t.0.try_recv().ok()) {
-            self.cards = c;
-            self.cards_task = None;
-            self.pictures.clear();
+        while let Some(r) = self.cards_task.as_ref().map(|t| t.0.try_recv()) {
+            match r {
+                Ok(c) => {
+                    self.looked = true;
+                    if self.cards != c {
+                        self.cards = c;
+                        self.pictures.clear();
+                    }
+                }
+                Err(TryRecvError::Disconnected) => self.cards_task = None,
+                Err(TryRecvError::Empty) => break,
+            }
         }
     }
 
@@ -212,7 +235,7 @@ pub fn first_screen(ui: &mut Ui, area: Rect, p: &mut Player, s: &mut Settings, u
     u.home.refresh(p);
     if u.pad.go_on && !u.home.shelf.open() {
         if let Some(c) = u.home.cards.first() {
-            p.open_files(vec![c.play.clone()], s);
+            p.open_film(&c.play, s);
             return true;
         }
     }
@@ -221,8 +244,7 @@ pub fn first_screen(ui: &mut Ui, area: Rect, p: &mut Player, s: &mut Settings, u
         return true;
     }
     undo(ui, area, p);
-    let looked = u.home.cards_task.is_none();
-    if u.home.cards.is_empty() && looked && (!s.show_library || s.library.is_empty()) {
+    if u.home.cards.is_empty() && u.home.looked && (!s.show_library || s.library.is_empty()) {
         return false;
     }
     let mut ui = ui.new_child(egui::UiBuilder::new().max_rect(area));
@@ -364,7 +386,7 @@ fn hero(ui: &mut Ui, area: Rect, c: &Card, p: &mut Player, s: &mut Settings, u: 
     if go.clicked() {
         // The picture is of the moment where the film goes on.
         u.flight = pictures.last().filter(|_| c.play == c.last).and_then(|x| crate::ui::Flight::start(ui.ctx(), x.0, look::scene_place(r)));
-        p.open_files(vec![c.play.clone()], s);
+        p.open_film(&c.play, s);
     }
     let asked = u.pad.options && go.has_focus();
     if c.series && (look::quiet(&mut ui2, icon::EPISODES, "Episodes", button).clicked() || asked) && !(s.show_library && u.home.shelf.show(&c.last)) {
@@ -443,7 +465,7 @@ fn card(ui: &mut Ui, c: &Card, r: Rect, k: f32, hot: bool, p: &mut Player, s: &S
     });
     if open {
         u.flight = flies.and_then(|t| crate::ui::Flight::start(ui.ctx(), &t, pic));
-        p.open_files(vec![c.play.clone()], s);
+        p.open_film(&c.play, s);
     }
     resp
 }
@@ -519,6 +541,6 @@ pub fn episode_list(ui: &mut Ui, p: &mut Player, s: &Settings, u: &mut UiState) 
         crate::couch::follow_at(ui, target);
     });
     if let Some(f) = open {
-        p.open_files(vec![f], s);
+        p.open_film(&f, s);
     }
 }

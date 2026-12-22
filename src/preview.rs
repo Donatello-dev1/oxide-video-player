@@ -203,6 +203,8 @@ struct Film {
     stream: i32,
     base: f64,
     width: i32,
+    /// Just opened, and nothing read yet.
+    fresh: bool,
 }
 
 impl Drop for Film {
@@ -228,7 +230,7 @@ impl Film {
             let mut fmt = ff::avformat_alloc_context();
             (*fmt).interrupt_callback = ff::AVIOInterruptCB { callback: Some(stopped), opaque: Arc::as_ptr(stop) as *mut _ };
             crate::disc::open(&mut fmt, &path.to_string_lossy(), null_mut())?;
-            let mut f = Self { fmt, dec: null_mut(), sws: ff::sws_alloc_context(), pkt: ff::av_packet_alloc(), frame: ff::av_frame_alloc(), small: ff::av_frame_alloc(), stream: -1, base: 0.0, width: WIDTH };
+            let mut f = Self { fmt, dec: null_mut(), sws: ff::sws_alloc_context(), pkt: ff::av_packet_alloc(), frame: ff::av_frame_alloc(), small: ff::av_frame_alloc(), stream: -1, base: 0.0, width: WIDTH, fresh: true };
             if crate::disc::streams(fmt) < 0 {
                 bail!("no streams");
             }
@@ -327,8 +329,11 @@ impl Film {
     /// Sends the picture at `to`, and before it the nearest one that can be had at once. Gives up when `stale` says so.
     fn still(&mut self, to: f64, stale: impl Fn() -> bool, mut send: impl FnMut(bool, ColorImage)) -> Result<()> {
         unsafe {
-            ff::av_seek_frame(self.fmt, -1, ((to + self.base) * 1e6) as i64, ff::AVSEEK_FLAG_BACKWARD as i32);
-            ff::avcodec_flush_buffers(self.dec);
+            // A JPEG that was opened is read already, and gives nothing more after going back to its start.
+            if !std::mem::take(&mut self.fresh) || to > 0.0 {
+                ff::av_seek_frame(self.fmt, -1, ((to + self.base) * 1e6) as i64, ff::AVSEEK_FLAG_BACKWARD as i32);
+                ff::avcodec_flush_buffers(self.dec);
+            }
             let tb = (**(*self.fmt).streams.add(self.stream as usize)).time_base;
             let base = self.base;
             let time = |ts: i64| ts as f64 * tb.num as f64 / tb.den as f64 - base;
@@ -459,6 +464,14 @@ fn looks(i: &ColorImage) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn picture_files_are_read() {
+        for f in ["docs/images/upscaling.jpg", "docs/images/library.jpg"] {
+            let i = best_picture(&Path::new(env!("CARGO_MANIFEST_DIR")).join(f), 320, &[0.0]).unwrap_or_else(|e| panic!("{f}: {e}"));
+            assert!(i.size[0] == 320 && i.size[1] > 60 && looks(&i) > 1.0, "{f}: {:?}", i.size);
+        }
+    }
 
     #[test]
     fn scenes_never_show_what_was_not_seen() {

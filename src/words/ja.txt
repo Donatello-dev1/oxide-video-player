@@ -304,7 +304,7 @@ Encoder | エンコーダー
 Audio {n} | 音声 {}
 Subtitle {n} | 字幕 {}
 Chapter {n} | チャプター {}
-Rust Video Player 0.1, written in Rust. | Rust Video Player 0.1、Rust で作成。
+{}, written in Rust. | {}、Rust で作成。
 Decoding by FFmpeg (LGPL). | デコードは FFmpeg (LGPL)。
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | AMD FSR 1、NVIDIA Image Scaling、Anime4K (MIT) を含みます。
 Interface | インターフェース

@@ -304,7 +304,7 @@ Encoder | Codificador
 Audio {n} | Áudio {}
 Subtitle {n} | Legenda {}
 Chapter {n} | Capítulo {}
-Rust Video Player 0.1, written in Rust. | Rust Video Player 0.1, escrito em Rust.
+{}, written in Rust. | {}, escrito em Rust.
 Decoding by FFmpeg (LGPL). | Decodificação pelo FFmpeg (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | Inclui AMD FSR 1, NVIDIA Image Scaling e Anime4K (MIT).
 Interface | Interface

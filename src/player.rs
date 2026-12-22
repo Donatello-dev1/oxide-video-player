@@ -216,6 +216,12 @@ impl Player {
         }
     }
 
+    /// Opens what is known to be a film, without asking its drive, which may have to wake up first: that is left to the
+    /// thread that opens it.
+    pub fn open_film(&mut self, file: &str, s: &Settings) {
+        self.open_list(vec![file.to_string()], s);
+    }
+
     fn open_list(&mut self, list: Vec<String>, s: &Settings) {
         // Another episode of the list that is already there.
         if let ([one], true) = (list.as_slice(), self.whole_series) {
@@ -226,12 +232,12 @@ impl Player {
         if !list.is_empty() {
             (self.whole_series, self.listing) = (false, None);
             if let [one] = list.as_slice() {
-                if !one.contains("://") && !crate::disc::is(std::path::Path::new(one)) {
+                if !one.contains("://") {
                     let (tx, rx) = std::sync::mpsc::channel();
                     let f = std::path::PathBuf::from(one);
                     std::thread::spawn(move || {
                         let extra = f.file_stem().is_some_and(|s| crate::episodes::is_extra(&s.to_string_lossy()));
-                        let all = if extra { vec![] } else { crate::episodes::all(&f) };
+                        let all = if extra || crate::disc::is(&f) { vec![] } else { crate::episodes::all(&f) };
                         let _ = tx.send(all.into_iter().map(|(p, _)| p.to_string_lossy().into_owned()).collect());
                     });
                     self.listing = Some(rx);
@@ -301,6 +307,7 @@ impl Player {
             self.select_audio(audio);
         }
         crate::mem::note("film: subtitles and intro asked");
+        self.history.follow(); // it may have been watched in another window
         if let Some(t) = r.time {
             self.seek(t);
         } else if let Some(t) = self.history.resume_at(url).filter(|_| s.remember && self.worth_noting()) {
