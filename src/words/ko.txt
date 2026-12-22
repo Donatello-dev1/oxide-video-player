@@ -305,6 +305,7 @@ Audio {n} | 오디오 {}
 Subtitle {n} | 자막 {}
 Chapter {n} | 챕터 {}
 {}, written in Rust. | {}, Rust로 작성.
+Free software under the GNU GPL, version 3 or later. | GNU GPL 버전 3 이상을 따르는 자유 소프트웨어입니다.
 Decoding by FFmpeg (LGPL). | FFmpeg로 디코딩 (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | AMD FSR 1, NVIDIA Image Scaling, Anime4K (MIT) 포함.
 Interface | 인터페이스

@@ -305,6 +305,7 @@ Audio {n} | Ses {}
 Subtitle {n} | Altyazı {}
 Chapter {n} | Kısım {}
 {}, written in Rust. | {}, Rust ile yazıldı.
+Free software under the GNU GPL, version 3 or later. | GNU GPL sürüm 3 veya üzeri lisanslı özgür yazılım.
 Decoding by FFmpeg (LGPL). | Kod çözme FFmpeg ile (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | AMD FSR 1, NVIDIA Image Scaling ve Anime4K (MIT) içerir.
 Interface | Arayüz

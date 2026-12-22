@@ -305,6 +305,7 @@ Audio {n} | Audio {}
 Subtitle {n} | Subtitle {}
 Chapter {n} | Bab {}
 {}, written in Rust. | {}, ditulis dengan Rust.
+Free software under the GNU GPL, version 3 or later. | Perangkat lunak bebas dengan lisensi GNU GPL, versi 3 atau yang lebih baru.
 Decoding by FFmpeg (LGPL). | Dekode oleh FFmpeg (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | Berisi AMD FSR 1, NVIDIA Image Scaling, dan Anime4K (MIT).
 Interface | Antarmuka

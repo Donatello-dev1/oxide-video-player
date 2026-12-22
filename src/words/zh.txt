@@ -305,6 +305,7 @@ Audio {n} | 音频 {}
 Subtitle {n} | 字幕 {}
 Chapter {n} | 章节 {}
 {}, written in Rust. | {}，使用 Rust 编写。
+Free software under the GNU GPL, version 3 or later. | 自由软件，采用 GNU GPL 第 3 版或更高版本许可。
 Decoding by FFmpeg (LGPL). | 解码由 FFmpeg 提供（LGPL）。
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | 包含 AMD FSR 1、NVIDIA Image Scaling 和 Anime4K（MIT）。
 Interface | 界面

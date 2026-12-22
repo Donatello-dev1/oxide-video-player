@@ -305,6 +305,7 @@ Audio {n} | Audio {}
 Subtitle {n} | Untertitel {}
 Chapter {n} | Kapitel {}
 {}, written in Rust. | {}, geschrieben in Rust.
+Free software under the GNU GPL, version 3 or later. | Freie Software unter der GNU GPL, Version 3 oder neuer.
 Decoding by FFmpeg (LGPL). | Dekodierung durch FFmpeg (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | Enthält AMD FSR 1, NVIDIA Image Scaling und Anime4K (MIT).
 Interface | Oberfläche

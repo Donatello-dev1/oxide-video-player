@@ -305,6 +305,7 @@ Audio {n} | Âm thanh {}
 Subtitle {n} | Phụ đề {}
 Chapter {n} | Chương {}
 {}, written in Rust. | {}, viết bằng Rust.
+Free software under the GNU GPL, version 3 or later. | Phần mềm tự do theo giấy phép GNU GPL, phiên bản 3 trở lên.
 Decoding by FFmpeg (LGPL). | Giải mã bằng FFmpeg (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | Bao gồm AMD FSR 1, NVIDIA Image Scaling và Anime4K (MIT).
 Interface | Giao diện

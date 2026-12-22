@@ -303,6 +303,7 @@ Audio {n} | الصوت {}
 Subtitle {n} | الترجمة {}
 Chapter {n} | الفصل {}
 {}, written in Rust. | {}، مكتوب بلغة Rust.
+Free software under the GNU GPL, version 3 or later. | برنامج حر برخصة GNU GPL، الإصدار 3 أو أحدث.
 Decoding by FFmpeg (LGPL). | فك الترميز بمكتبة FFmpeg (LGPL).
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | يتضمن AMD FSR 1 وNVIDIA Image Scaling وAnime4K (MIT).
 # ---------------------------------------------------------------- preferences

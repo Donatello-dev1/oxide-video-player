@@ -28,6 +28,7 @@
 
 **Improved**
 - Comparing subtitles with the speech takes a twentieth of the memory: 30 MB instead of 600 for a film of two hours.
+- *About* names the licence of the player itself, the GNU GPL, beside those of the parts it uses.
 
 ## 0.2.4, 22 December 2026
 

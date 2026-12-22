@@ -305,6 +305,7 @@ Audio {n} | 音声 {}
 Subtitle {n} | 字幕 {}
 Chapter {n} | チャプター {}
 {}, written in Rust. | {}、Rust で作成。
+Free software under the GNU GPL, version 3 or later. | GNU GPL バージョン 3 以降で公開されている自由ソフトウェアです。
 Decoding by FFmpeg (LGPL). | デコードは FFmpeg (LGPL)。
 Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | AMD FSR 1、NVIDIA Image Scaling、Anime4K (MIT) を含みます。
 Interface | インターフェース

@@ -1712,7 +1712,7 @@ fn windows(ctx: &egui::Context, p: &mut Player, s: &Settings, u: &mut UiState) {
     }
     if u.about_open {
         let close = look::window(ctx, "About", 420.0, |ui| {
-            for t in [concat!("Rust Video Player ", env!("CARGO_PKG_VERSION"), ", written in Rust."), "Decoding by FFmpeg (LGPL).", "Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT)."] {
+            for t in [concat!("Rust Video Player ", env!("CARGO_PKG_VERSION"), ", written in Rust."), "Free software under the GNU GPL, version 3 or later.", "Decoding by FFmpeg (LGPL).", "Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT)."] {
                 ui.label(t);
             }
         });
