@@ -167,6 +167,11 @@ pub struct Settings {
     pub pad_known: bool,
     /// How the window was left: filling the screen, and otherwise its place and size in pixels.
     pub maximized: Option<bool>,
+    /// Tell of new versions. The newest one heard of, when it was asked for (Unix seconds), and the one waved away.
+    pub updates: bool,
+    pub update_newest: String,
+    pub update_asked: u64,
+    pub update_told: String,
     pub window: Option<(i32, i32, u32, u32)>,
 }
 
@@ -249,6 +254,10 @@ impl Default for Settings {
             pad_hints: true,
             pad_known: false,
             maximized: None,
+            updates: true,
+            update_newest: String::new(),
+            update_asked: 0,
+            update_told: String::new(),
             window: None,
         }
     }
@@ -279,21 +288,11 @@ fn read(b: &[u8]) -> Option<Settings> {
 
 /// The settings, or those of the last time they could be read.
 fn load_from(p: &Path) -> Settings {
-    let spare = p.with_extension("bak");
-    if let Some(s) = std::fs::read(p).ok().and_then(|b| read(&b)) {
-        let _ = std::fs::copy(p, spare);
-        return s;
-    }
-    std::fs::read(spare).ok().and_then(|b| read(&b)).unwrap_or_default()
+    crate::store::read_with(p, read).unwrap_or_default()
 }
 
-/// Written beside and swapped in, so that the computer going down cannot leave half a file.
 fn save_to(p: &Path, s: &Settings) {
-    let _ = std::fs::create_dir_all(p.parent().unwrap_or(p));
-    let temp = p.with_extension("tmp");
-    if serde_json::to_vec_pretty(s).is_ok_and(|b| std::fs::write(&temp, b).is_ok()) {
-        let _ = std::fs::rename(temp, p);
-    }
+    crate::store::write(p, s);
 }
 
 fn path() -> Option<PathBuf> {

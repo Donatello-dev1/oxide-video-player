@@ -942,3 +942,11 @@ Taken out of the library | ما أُزيل من المكتبة
 Series and films you removed with a right click. Their files were never touched. | مسلسلات وأفلام أزلتها بالزر الأيمن. لم يُمسّ أي ملف منها.
 Bring back all ({}) | إرجاع الكل ({})
 Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | كل ما هنا أُزيل من المكتبة. أرجعه من الإعدادات ← الملفات ← إرجاع الكل، أو اختر المجلد مرة أخرى من المجلدات ← إضافة مجلدات.
+not connected | غير متصل
+This is on a drive that is not connected | هذا على قرص غير متصل
+Version {} is out | صدرت النسخة {}
+See what is new | شاهد الجديد
+Opens the page of the player in your browser | تفتح صفحة المشغّل في المتصفح
+Not now | ليس الآن
+Tell me about new versions | أخبرني بالنسخ الجديدة
+Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | يسأل GitHub مرة في اليوم عن أحدث نسخة. لا يُحمَّل شيء من تلقاء نفسه.

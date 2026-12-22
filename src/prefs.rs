@@ -346,6 +346,7 @@ fn interface(ui: &mut Ui, r: &mut Rows, s: &mut Settings) {
     r.switch(ui, "Pause when minimised", "Goes on when the window is back", &mut s.pause_minimized);
     r.switch(ui, "Open everything in this window", "Files opened from a folder go to the player that is already open", &mut s.one_window);
     r.switch(ui, "Stay ready after closing", "The closed window opens again at once. Quit always ends the player.", &mut s.keep_ready);
+    r.switch(ui, "Tell me about new versions", "Asks GitHub once a day for the newest version. Nothing is downloaded by itself.", &mut s.updates);
 }
 
 fn playback(ui: &mut Ui, r: &mut Rows, s: &mut Settings) {
@@ -672,7 +673,7 @@ fn reset(page: usize, p: &mut Player, s: &mut Settings) {
         ($($f:ident),*) => {{ $(s.$f = d.$f.clone();)* }};
     }
     match page {
-        0 => back!(language, ui_scale, accent, one_list, thumbnails, chapter_marks, pause_title, show_stats, show_library, hero, box_button, previews, start_full, pause_minimized, one_window, keep_ready),
+        0 => back!(language, ui_scale, accent, one_list, thumbnails, chapter_marks, pause_title, show_stats, show_library, hero, box_button, previews, start_full, pause_minimized, one_window, keep_ready, updates),
         1 => back!(suggest_next, auto_next, next_lead, skip_intro, auto_skip, jump, jump_short, jump_long, loop_mode, sleep_timer, sleep_pc, remember),
         2 => back!(audio_device, normalize, surround, audio_delay, eq_on, eq_preamp, eq),
         3 => {

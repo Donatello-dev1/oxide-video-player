@@ -354,7 +354,7 @@ impl Subtitles {
     /// `folder` holds the remembered settings; without one they last until the player closes.
     pub fn new(folder: Option<PathBuf>) -> Self {
         let file = folder.map(|f| f.join("subtitles.json"));
-        let saved = file.as_ref().and_then(|f| std::fs::read(f).ok()).and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+        let saved = file.as_ref().and_then(|f| crate::store::read(f)).unwrap_or_default();
         Self {
             saved,
             file,
@@ -520,11 +520,7 @@ impl Subtitles {
             return;
         }
         let Some(f) = &self.file else { return };
-        let _ = std::fs::create_dir_all(f.parent().unwrap());
-        let temp = f.with_extension("tmp");
-        if serde_json::to_vec_pretty(&self.saved).is_ok_and(|b| std::fs::write(&temp, b).is_ok()) {
-            let _ = std::fs::rename(&temp, f);
-        }
+        crate::store::write(f, &self.saved);
     }
 
     /// Picks up finished background work. Call once per frame.

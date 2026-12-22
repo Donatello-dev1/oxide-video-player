@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 use std::ptr::{null, null_mut};
 use std::sync::mpsc::{channel, Receiver};
 use std::sync::{Arc, Condvar, Mutex};
+use std::time::Duration;
 
 /// One line as the file has it.
 #[derive(Debug, PartialEq)]
@@ -255,6 +256,52 @@ fn folder() -> PathBuf {
     std::env::temp_dir().join(crate::name::FOLDER)
 }
 
+/// Fonts of films seen this long ago go, and the oldest ones beyond this many bytes.
+const KEEP: Duration = Duration::from_secs(14 * 24 * 3600);
+const ROOM: u64 = 300 << 20;
+
+/// Clears out what the player itself left in the folder for passing files, on a thread of its own.
+pub fn tidy() {
+    std::thread::spawn(|| {
+        std::thread::sleep(Duration::from_secs(20)); // starting comes first
+        unsafe {
+            use windows::Win32::System::Threading::*;
+            let _ = SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_LOWEST);
+        }
+        tidy_in(&folder(), std::time::SystemTime::now());
+    });
+}
+
+fn tidy_in(folder: &Path, now: std::time::SystemTime) {
+    let age = |p: &Path| std::fs::metadata(p).and_then(|m| m.modified()).ok().map(|t| now.duration_since(t).unwrap_or_default());
+    let day = Duration::from_secs(24 * 3600);
+    let mut fonts = vec![];
+    for e in std::fs::read_dir(folder).into_iter().flatten().flatten() {
+        let (p, name) = (e.path(), e.file_name().to_string_lossy().into_owned());
+        let Ok(kind) = e.file_type() else { continue };
+        if kind.is_dir() && name.starts_with("fonts-") {
+            let Some(a) = age(&p.join("done")).or_else(|| age(&p)) else { continue };
+            let size: u64 = std::fs::read_dir(&p).into_iter().flatten().flatten().filter_map(|f| Some(f.metadata().ok()?.len())).sum();
+            fonts.push((a, size, p));
+        } else if kind.is_dir() && name.starts_with("tv-") && age(&p).is_some_and(|a| a > day) {
+            let _ = std::fs::remove_dir_all(&p);
+        } else if kind.is_file() && name.ends_with(".ass") && (name.starts_with("signs-") || name.starts_with("clip-")) && age(&p).is_some_and(|a| a > day) {
+            let _ = std::fs::remove_file(&p);
+        }
+    }
+    fonts.sort();
+    let mut all = 0;
+    for (a, size, p) in fonts {
+        all += size;
+        // What was used within the hour may be in use now.
+        if a > KEEP || all > ROOM && a > Duration::from_secs(3600) {
+            // Without this mark a folder that is only half gone is filled again.
+            let _ = std::fs::remove_file(p.join("done"));
+            let _ = std::fs::remove_dir_all(&p);
+        }
+    }
+}
+
 /// Several players may run at once.
 fn script_file() -> PathBuf {
     folder().join(format!("signs-{}.ass", std::process::id()))
@@ -277,6 +324,7 @@ fn fonts(film: &Path) -> Result<Option<PathBuf>> {
     let h = name.bytes().fold(0xcbf29ce484222325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3));
     let dir = folder().join(format!("fonts-{h:016x}"));
     if dir.join("done").exists() {
+        let _ = std::fs::write(dir.join("done"), b""); // used today, see `tidy`
         return Ok(Some(dir));
     }
     unsafe {
@@ -449,6 +497,32 @@ mod tests {
             t += &format!("Dialogue: 0,0:00:{a:05.2},0:00:{b:05.2},Default,,0,0,0,,{x}\n");
         }
         crate::subs::parse_ass(&t)
+    }
+
+    #[test]
+    fn only_old_leftovers_are_cleared_out() {
+        let d = std::env::temp_dir().join(format!("rust-video-player-tidy-{}", std::process::id()));
+        let now = std::time::SystemTime::now();
+        let put = |name: &str, days: f64, size: u64| {
+            let f = d.join(name);
+            std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+            let f = std::fs::File::create(f).unwrap();
+            f.set_len(size).unwrap();
+            f.set_modified(now - Duration::from_secs_f64(days * 86400.0)).unwrap();
+        };
+        for (n, days, size) in [("fonts-old", 20.0, 1), ("fonts-new", 1.0, 200 << 20), ("fonts-big", 2.0, 200 << 20), ("fonts-now", 0.01, 1)] {
+            put(&format!("{n}/0.ttf"), 30.0, size);
+            put(&format!("{n}/done"), days, 0);
+        }
+        put("signs-1.ass", 2.0, 5);
+        put("signs-2.ass", 0.1, 5);
+        put("downloaded/x/film.srt", 90.0, 5);
+        put("notes.ass", 90.0, 5);
+        tidy_in(&d, now);
+        let mut left: Vec<String> = std::fs::read_dir(&d).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+        left.sort();
+        assert_eq!(left, ["downloaded", "fonts-new", "fonts-now", "notes.ass", "signs-2.ass"]);
+        std::fs::remove_dir_all(d).unwrap();
     }
 
     #[test]

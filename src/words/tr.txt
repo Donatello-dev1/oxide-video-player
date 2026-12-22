@@ -932,3 +932,11 @@ Taken out of the library | Kütüphaneden çıkarılanlar
 Series and films you removed with a right click. Their files were never touched. | Sağ tıklamayla kaldırdığınız diziler ve filmler. Dosyalarına hiç dokunulmadı.
 Bring back all ({}) | Tümünü geri getir ({})
 Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | Buradaki her şey kütüphaneden çıkarıldı. Tercihler > Dosyalar > Tümünü geri getir, ya da Klasörler > Klasör ekle ile klasörü yeniden seçin.
+not connected | bağlı değil
+This is on a drive that is not connected | Bu, bağlı olmayan bir sürücüde
+Version {} is out | {} sürümü çıktı
+See what is new | Yenilikleri gör
+Opens the page of the player in your browser | Oynatıcının sayfasını tarayıcıda açar
+Not now | Şimdi değil
+Tell me about new versions | Yeni sürümleri bildir
+Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | Günde bir kez GitHub'a en yeni sürümü sorar. Hiçbir şey kendiliğinden indirilmez.

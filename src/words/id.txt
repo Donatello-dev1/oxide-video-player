@@ -932,3 +932,11 @@ Taken out of the library | Dikeluarkan dari pustaka
 Series and films you removed with a right click. Their files were never touched. | Serial dan film yang Anda hapus dengan klik kanan. Filenya tidak pernah disentuh.
 Bring back all ({}) | Kembalikan semua ({})
 Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | Semua di sini dikeluarkan dari pustaka. Preferensi > File > Kembalikan semua, atau pilih lagi foldernya dengan Folder > Tambah folder.
+not connected | tidak terhubung
+This is on a drive that is not connected | Ini ada di drive yang tidak terhubung
+Version {} is out | Versi {} telah dirilis
+See what is new | Lihat yang baru
+Opens the page of the player in your browser | Membuka halaman pemutar di browser
+Not now | Jangan sekarang
+Tell me about new versions | Beri tahu saya tentang versi baru
+Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | Menanyakan versi terbaru ke GitHub sekali sehari. Tidak ada yang diunduh sendiri.

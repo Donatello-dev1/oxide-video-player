@@ -932,3 +932,11 @@ Taken out of the library | ライブラリから外したもの
 Series and films you removed with a right click. Their files were never touched. | 右クリックで外したシリーズと映画。ファイルには一切手を加えていません。
 Bring back all ({}) | すべて戻す ({})
 Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | ここのものはすべてライブラリから外しました。設定 > ファイル > すべて戻す、またはフォルダー > フォルダーを追加 でフォルダーを選び直してください。
+not connected | 未接続
+This is on a drive that is not connected | 接続されていないドライブにあります
+Version {} is out | バージョン {} が公開されました
+See what is new | 新機能を見る
+Opens the page of the player in your browser | プレーヤーのページをブラウザーで開きます
+Not now | 今はしない
+Tell me about new versions | 新しいバージョンを知らせる
+Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | 1 日 1 回、GitHub に最新バージョンを問い合わせます。自動でダウンロードされるものはありません。

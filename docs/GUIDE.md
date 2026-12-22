@@ -12,6 +12,9 @@ The start page holds a *Library*: pick folders once (*Folders > Add folders*, a 
 appears with a picture taken from the film, or with `poster.jpg`/`folder.jpg` when there is one. A series opens a page with its seasons,
 episodes, extras and what was watched. Folders of phones, games and programs are passed over, and so are clips under 25 MB. *View > Library on the start page*
 switches it off. `rust-video-player --library FOLDER` lists what would be shown.
+What lies on a drive that is not connected stays there, darker and marked *not connected*, until the drive is back.
+Once a day the player asks GitHub for the number of its newest version and says so on this page when there is one. Nothing about
+you or the computer is sent along and nothing is downloaded; *Preferences > Interface > Tell me about new versions* switches it off.
 A title can be renamed, also in Arabic, and given another picture: a moment of any episode, a picture file, or what is on screen (*Video > Use this moment
 as the library picture*). Episodes, seasons or everything can be marked as watched; pressing the same button again takes that back. Names and pictures are
 kept in `%APPDATA%\Rust Video Player\titles.json`; the files themselves are never touched.

@@ -163,6 +163,11 @@ fn fetch(method: &str, url: &str, headers: &[(&str, &str)], body: Option<&[u8]>)
     }
 }
 
+/// Status and contents of a page, without saying who asks.
+pub fn get(url: &str) -> Result<(u16, Vec<u8>)> {
+    fetch("GET", url, &[], None).map(|a| (a.status, a.body))
+}
+
 /// Like [`fetch`], and goes on where it is sent to as long as `may` allows it.
 fn follow(method: &str, url: &str, headers: &[(&str, &str)], body: Option<&[u8]>, may: fn(&str) -> bool) -> Result<Answer> {
     let mut url = url.to_string();

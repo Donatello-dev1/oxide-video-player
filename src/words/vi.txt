@@ -932,3 +932,11 @@ Taken out of the library | Đã đưa ra khỏi thư viện
 Series and films you removed with a right click. Their files were never touched. | Phim bộ và phim lẻ bạn đã gỡ bằng nhấp chuột phải. Tệp của chúng chưa bao giờ bị động đến.
 Bring back all ({}) | Đưa tất cả trở lại ({})
 Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | Mọi thứ ở đây đã được đưa ra khỏi thư viện. Tùy chọn > Tệp > Đưa tất cả trở lại, hoặc chọn lại thư mục bằng Thư mục > Thêm thư mục.
+not connected | chưa kết nối
+This is on a drive that is not connected | Tệp này nằm trên ổ đĩa chưa được kết nối
+Version {} is out | Đã có phiên bản {}
+See what is new | Xem có gì mới
+Opens the page of the player in your browser | Mở trang của trình phát trong trình duyệt
+Not now | Để sau
+Tell me about new versions | Báo cho tôi khi có phiên bản mới
+Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | Hỏi GitHub mỗi ngày một lần về phiên bản mới nhất. Không tự tải gì về.

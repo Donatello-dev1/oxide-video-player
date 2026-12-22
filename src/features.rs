@@ -55,7 +55,7 @@ fn pick<T: PartialEq + Copy>(ui: &mut Ui, name: &str, v: &mut T, all: &[(T, &str
     });
 }
 
-const GROUPS: [(&str, usize); 9] = [("Start page", 4), ("Series", 5), ("Controller", 3), ("Picture", 6), ("Playback", 7), ("Sound", 3), ("Subtitles", 8), ("Window", 6), ("Extras", 3)];
+const GROUPS: [(&str, usize); 9] = [("Start page", 4), ("Series", 5), ("Controller", 3), ("Picture", 6), ("Playback", 7), ("Sound", 3), ("Subtitles", 8), ("Window", 7), ("Extras", 3)];
 
 fn group(ui: &mut Ui, n: usize, p: &mut Player, s: &mut Settings, u: &mut UiState) {
     match n {
@@ -133,6 +133,7 @@ fn group(ui: &mut Ui, n: usize, p: &mut Player, s: &mut Settings, u: &mut UiStat
             row(ui, true, "Pause when minimised", "Goes on when the window is back", &mut s.pause_minimized);
             row(ui, true, "Open everything in this window", "Files opened from a folder go to the player that is already open", &mut s.one_window);
             row(ui, true, "Stay ready after closing", "The closed window opens again at once. Quit always ends the player.", &mut s.keep_ready);
+            row(ui, true, "Tell me about new versions", "Asks GitHub once a day for the newest version. Nothing is downloaded by itself.", &mut s.updates);
         }
         _ => {
             row(ui, true, "DVD and Blu-ray", "Discs, their folders and ISO files. In the menu Tools > Extras.", &mut s.discs);

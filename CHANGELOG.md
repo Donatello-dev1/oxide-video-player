@@ -1,5 +1,18 @@
 # Changes
 
+## 0.2.0, 22 December 2026
+
+**Added**
+- A small notice on the start page when a new version is out. The player asks GitHub once a day for the number of the
+  newest one; nothing is downloaded by itself. Switch: *Preferences > Interface > Tell me about new versions*.
+
+**Improved**
+- Films and series on a drive that is not connected stay in the library, marked as such, and work again within seconds
+  after the drive is back.
+- The watch history, subtitle settings, library and names each have a copy that stands in when their file is damaged.
+- When the picture cannot be drawn the menus stay, and the player sets the graphics up anew by itself.
+- Fonts and other passing files in the temporary folder are cleared out when they are old.
+
 ## 0.1.0, download renewed on 21 December 2026
 
 **Fixed**

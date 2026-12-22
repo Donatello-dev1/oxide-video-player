@@ -932,3 +932,11 @@ Taken out of the library | Убрано из библиотеки
 Series and films you removed with a right click. Their files were never touched. | Сериалы и фильмы, убранные правым щелчком. Их файлы никто не трогал.
 Bring back all ({}) | Вернуть все ({})
 Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | Всё здесь убрано из библиотеки. Настройки > Файлы > Вернуть все, или снова выберите папку через Папки > Добавить папки.
+not connected | не подключено
+This is on a drive that is not connected | Это на диске, который не подключён
+Version {} is out | Вышла версия {}
+See what is new | Что нового
+Opens the page of the player in your browser | Открывает страницу плеера в браузере
+Not now | Не сейчас
+Tell me about new versions | Сообщать о новых версиях
+Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | Раз в день спрашивает у GitHub о последней версии. Само ничего не загружается.

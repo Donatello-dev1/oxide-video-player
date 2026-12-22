@@ -210,6 +210,10 @@ pub fn build(ctx: &egui::Context, p: &mut Player, s: &mut Settings, u: &mut UiSt
         offer_next(ctx, p, s, area);
         offer_skip(ctx, p, s, area, show);
         good_night(ctx, p, u, area);
+        if p.media.is_none() && p.opening.is_none() {
+            let free = !u.home.shelf.taken_out() && p.history.forgotten().is_none();
+            crate::update::show(ctx, s, &mut u.update, free, u.real);
+        }
     }
     windows(ctx, p, s, u);
     prefs::window(ctx, p, s, u, pipe, hz);

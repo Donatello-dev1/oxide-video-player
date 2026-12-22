@@ -932,3 +932,11 @@ Taken out of the library | Tolti dalla libreria
 Series and films you removed with a right click. Their files were never touched. | Serie e film che hai rimosso con il clic destro. I loro file non sono mai stati toccati.
 Bring back all ({}) | Riporta tutto ({})
 Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | Tutto qui è stato tolto dalla libreria. Preferenze > File > Riporta tutto, oppure scegli di nuovo la cartella con Cartelle > Aggiungi cartelle.
+not connected | non collegato
+This is on a drive that is not connected | Si trova su un'unità non collegata
+Version {} is out | È uscita la versione {}
+See what is new | Vedi le novità
+Opens the page of the player in your browser | Apre la pagina del lettore nel browser
+Not now | Non ora
+Tell me about new versions | Avvisami delle nuove versioni
+Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | Chiede a GitHub una volta al giorno l'ultima versione. Nulla viene scaricato da solo.

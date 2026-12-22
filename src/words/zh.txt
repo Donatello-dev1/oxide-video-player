@@ -932,3 +932,11 @@ Taken out of the library | 已移出媒体库
 Series and films you removed with a right click. Their files were never touched. | 你用右键移除的剧集和电影。它们的文件从未被改动。
 Bring back all ({}) | 全部恢复（{}）
 Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | 这里的所有内容都已移出媒体库。首选项 > 文件 > 全部恢复，或通过“文件夹 > 添加文件夹”重新选择该文件夹。
+not connected | 未连接
+This is on a drive that is not connected | 它位于未连接的驱动器上
+Version {} is out | 版本 {} 已发布
+See what is new | 查看新内容
+Opens the page of the player in your browser | 在浏览器中打开播放器的页面
+Not now | 以后再说
+Tell me about new versions | 有新版本时告诉我
+Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | 每天向 GitHub 询问一次最新版本。不会自动下载任何内容。

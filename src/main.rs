@@ -23,6 +23,7 @@ mod assoc;
 mod lists;
 mod shape;
 mod signs;
+mod store;
 mod sleep;
 mod home;
 mod hotkeys;
@@ -56,6 +57,7 @@ mod surround;
 mod timing;
 mod tray;
 mod ui;
+mod update;
 
 /// Usage: rust-video-player [files, folders or addresses...]
 ///

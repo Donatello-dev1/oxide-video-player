@@ -16,6 +16,8 @@ pub struct Entry {
     number: u32,
     pub main: String,
     pub title: String,
+    /// On a drive that is not connected now.
+    pub away: bool,
 }
 
 pub const EXTRA: u32 = u32::MAX;
@@ -40,6 +42,11 @@ impl Title {
         s
     }
 
+    /// Nothing of it can be played now.
+    pub fn away(&self) -> bool {
+        self.entries.iter().all(|e| e.away)
+    }
+
     pub fn episodes(&self) -> usize {
         self.entries.iter().filter(|e| e.season != EXTRA).count()
     }
@@ -51,6 +58,9 @@ pub struct Found {
     root: PathBuf,
     path: PathBuf,
     size: u64,
+    /// On a drive that is not connected now.
+    #[serde(skip)]
+    away: bool,
 }
 
 /// Clips from chats, cameras and games are not films.
@@ -77,7 +87,7 @@ pub fn find(roots: &[PathBuf]) -> Vec<Found> {
             } else if t.is_file() && out.len() < 20_000 && crate::player::is_media(&p) && !sound(&p) && !unfinished(&p) {
                 let size = e.metadata().map_or(0, |m| m.len());
                 if size >= SMALL {
-                    out.push(Found { root: root.into(), path: p, size });
+                    out.push(Found { root: root.into(), path: p, size, away: false });
                 }
             }
         }
@@ -91,6 +101,26 @@ pub fn find(roots: &[PathBuf]) -> Vec<Found> {
     let mut known = std::collections::HashSet::new();
     out.retain(|f| known.insert(f.path.clone()));
     out
+}
+
+/// Which of these folders can be reached.
+pub fn reach(roots: &[PathBuf]) -> Vec<bool> {
+    roots.iter().map(|r| r.is_dir()).collect()
+}
+
+/// Looks through the folders; what was known of those that cannot be reached now stays, marked as away.
+/// Returns which could be reached, too.
+pub fn look(roots: &[PathBuf], known: &[Found]) -> (Vec<Found>, Vec<bool>) {
+    let mut out = find(roots);
+    // Asked afterwards, as a drive may be pulled out in the middle.
+    let here = reach(roots);
+    let away: Vec<&PathBuf> = roots.iter().zip(&here).filter(|r| !r.1).map(|r| r.0).collect();
+    if !away.is_empty() {
+        let have: std::collections::HashSet<PathBuf> = out.iter().map(|f| f.path.clone()).collect();
+        out.iter_mut().filter(|f| away.contains(&&f.root)).for_each(|f| f.away = true);
+        out.extend(known.iter().filter(|f| away.iter().any(|a| f.path.starts_with(a)) && !have.contains(&f.path)).cloned().map(|f| Found { away: true, ..f }));
+    }
+    (out, here)
 }
 
 fn sound(p: &Path) -> bool {
@@ -171,7 +201,7 @@ fn every_title(found: &[Found]) -> Vec<Title> {
             extras.push((f, x, stem));
         } else if let (Some(e), Some((key, name))) = (episodes::of(&f.path), episodes::show(&f.path)) {
             let n = episodes::name(&f.path);
-            let entry = Entry { path: f.path.to_string_lossy().into_owned(), season: e.season, number: e.number, main: n.main, title: n.title };
+            let entry = Entry { path: f.path.to_string_lossy().into_owned(), season: e.season, number: e.number, main: n.main, title: n.title, away: f.away };
             let words = if e.named() { e.series().to_string() } else { episodes::plain(&Path::new(&key).file_name().unwrap_or_default().to_string_lossy()) };
             let g = groups.entry(key.clone()).or_insert_with(|| Group { keys: vec![key], words, name, shelves: vec![], files: vec![] });
             g.shelves.push(shelf(f));
@@ -230,7 +260,7 @@ fn every_title(found: &[Found]) -> Vec<Title> {
         let number = x.number.unwrap_or(0);
         let main = if number > 0 { format!("{kind} {number}") } else { kind.to_string() };
         let title = if title.is_empty() { title } else { film_name(&title) };
-        all[i].files.push((f.clone(), Entry { path: f.path.to_string_lossy().into_owned(), season: EXTRA, number: order * 10_000 + number, main, title }));
+        all[i].files.push((f.clone(), Entry { path: f.path.to_string_lossy().into_owned(), season: EXTRA, number: order * 10_000 + number, main, title, away: f.away }));
     }
     let mut out: Vec<Title> = all
         .into_iter()
@@ -245,7 +275,7 @@ fn every_title(found: &[Found]) -> Vec<Title> {
         let (original, path) = (without_tags(&stem), f.path.to_string_lossy().into_owned());
         let name = own_name(&path).unwrap_or_else(|| original.clone());
         let art = own_picture(&path).or_else(|| poster(&[f]));
-        let entry = Entry { path: path.clone(), season: 0, number: 0, main: name.clone(), title: String::new() };
+        let entry = Entry { path: path.clone(), season: 0, number: 0, main: name.clone(), title: String::new(), away: f.away };
         out.push(Title { name, original, keys: vec![path], film: true, entries: vec![entry], art });
     }
     out.sort_by_key(|t| t.name.to_lowercase());
@@ -304,15 +334,12 @@ fn poster(files: &[&Found]) -> Option<PathBuf> {
 
 /// What was found last time, to show it at once on the next start.
 pub fn remembered(folder: Option<&Path>) -> Vec<Found> {
-    folder.and_then(|f| std::fs::read(f.join("library.json")).ok()).and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+    folder.and_then(|f| crate::store::read(&f.join("library.json"))).unwrap_or_default()
 }
 
 pub fn remember(folder: Option<&Path>, found: &[Found]) {
-    let Some(f) = folder else { return };
-    let temp = f.join("library.tmp");
-    let _ = std::fs::create_dir_all(f);
-    if serde_json::to_vec(found).is_ok_and(|b| std::fs::write(&temp, b).is_ok()) {
-        let _ = std::fs::rename(&temp, f.join("library.json"));
+    if let Some(f) = folder {
+        crate::store::write(&f.join("library.json"), &found);
     }
 }
 
@@ -332,9 +359,7 @@ struct Own {
 static OWN: std::sync::RwLock<Option<Own>> = std::sync::RwLock::new(None);
 
 pub fn load_own(folder: Option<PathBuf>) {
-    // A file saved again by another program may begin with the mark of UTF-8, which serde does not take.
-    let read = |b: Vec<u8>| serde_json::from_slice(b.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(&b)).ok();
-    let mut o: Own = folder.as_ref().and_then(|f| std::fs::read(f.join("titles.json")).ok()).and_then(read).unwrap_or_default();
+    let mut o: Own = folder.as_ref().and_then(|f| crate::store::read(&f.join("titles.json"))).unwrap_or_default();
     o.folder = folder;
     *OWN.write().unwrap() = Some(o);
 }
@@ -354,11 +379,7 @@ fn change_own(f: impl FnOnce(&mut Own)) {
     let o = g.get_or_insert_default();
     f(o);
     if let Some(d) = &o.folder {
-        let temp = d.join("titles.tmp");
-        let _ = std::fs::create_dir_all(d);
-        if serde_json::to_vec_pretty(&*o).is_ok_and(|b| std::fs::write(&temp, b).is_ok()) {
-            let _ = std::fs::rename(&temp, d.join("titles.json"));
-        }
+        crate::store::write(&d.join("titles.json"), &*o);
     }
 }
 
@@ -478,13 +499,26 @@ impl Artist {
 }
 
 fn paint(j: &Job, folder: Option<&Path>) -> Option<ColorImage> {
-    let h = j.key.bytes().fold(0xcbf29ce484222325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3));
-    let file = folder.map(|f| f.join("posters").join(format!("{h:016x}.png")));
+    let place = |key: &str| {
+        let h = key.bytes().fold(0xcbf29ce484222325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3));
+        folder.map(|f| f.join("posters").join(format!("{h:016x}.png")))
+    };
+    if let Some(first) = j.key.strip_prefix("away ") {
+        return [&j.key, &format!("title {first} ")].iter().find_map(|k| load(&place(k)?));
+    }
+    let file = place(&j.key);
+    let keep = |f: &Path| {
+        // Made from a picture beside the files: a copy for when their drive is not connected.
+        if let Some(c) = j.art.as_ref().and_then(|_| place(&format!("away {}", j.film.to_string_lossy()))).filter(|c| j.large && !c.exists()) {
+            let _ = std::fs::copy(f, c);
+        }
+    };
     // A picture the user chose is kept already.
     if let Some(i) = j.art.as_ref().filter(|a| file.as_ref().is_some_and(|f| a.parent() == f.parent())).and_then(|a| load(a)) {
         return Some(i);
     }
-    if let Some(i) = file.as_ref().and_then(|f| load(f)) {
+    if let Some((f, i)) = file.as_ref().and_then(|f| Some((f, load(f)?))) {
+        keep(f);
         return Some(i);
     }
     let width = if j.large { 720 } else { 320 };
@@ -495,6 +529,7 @@ fn paint(j: &Job, folder: Option<&Path>) -> Option<ColorImage> {
     if let Some(f) = file {
         let _ = std::fs::create_dir_all(f.parent().unwrap());
         write(&f, &image);
+        keep(&f);
     }
     Some(image)
 }
@@ -543,7 +578,7 @@ mod tests {
     use super::*;
 
     fn found(p: &str) -> Found {
-        Found { root: "E:\\".into(), path: Path::new("E:\\").join(p), size: 300_000_000 }
+        Found { root: "E:\\".into(), path: Path::new("E:\\").join(p), size: 300_000_000, away: false }
     }
 
     #[test]
@@ -567,6 +602,34 @@ mod tests {
         let list: Vec<(&str, &str)> = k.entries.iter().map(|e| (e.main.as_str(), e.title.as_str())).collect();
         assert_eq!(list, [("Episode 1", "One"), ("Episode 2", "Two"), ("Episode 1", "Sea"), ("OVA 4", "No Return Part 1"), ("Special 1", "LAST CHAPTERS")]);
         assert_eq!((t[0].entries[1].main.as_str(), t[0].entries[1].title.as_str()), ("Film 2", "The Final Errand"));
+    }
+
+    #[test]
+    fn a_drive_that_is_pulled_out_keeps_its_titles() {
+        let d = std::env::temp_dir().join(format!("rust-video-player-drives-{}", std::process::id()));
+        let (a, b) = (d.join("a"), d.join("b"));
+        for f in [a.join("Alma.mkv"), b.join("Kite.S01E01.mkv"), b.join("Kite.S01E02.mkv")] {
+            std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+            std::fs::File::create(f).unwrap().set_len(120_000_000).unwrap();
+        }
+        let roots = [a.clone(), b.clone()];
+        let (all, here) = look(&roots, &[]);
+        assert_eq!((all.len(), here, titles(&all).len()), (3, vec![true, true], 2));
+        // As it is kept in the file.
+        let kept: Vec<Found> = serde_json::from_slice(&serde_json::to_vec(&all).unwrap()).unwrap();
+        let gone = d.join("gone");
+        std::fs::rename(&b, &gone).unwrap();
+        let (now, here) = look(&roots, &kept);
+        assert_eq!((now.len(), here), (3, vec![true, false]));
+        let t = titles(&now);
+        assert_eq!(t.iter().map(|t| (t.name.as_str(), t.away())).collect::<Vec<_>>(), [("Alma", false), ("Kite", true)]);
+        assert_eq!(look(&roots, &now).0, now, "nothing piles up");
+        assert_eq!(look(&roots[..1], &now).0.len(), 1, "a folder the user took out is gone");
+        std::fs::rename(&gone, &b).unwrap();
+        std::fs::remove_file(b.join("Kite.S01E02.mkv")).unwrap();
+        let (back, _) = look(&roots, &now);
+        assert!(back.len() == 2 && back.iter().all(|f| !f.away), "what was deleted meanwhile is gone");
+        std::fs::remove_dir_all(d).unwrap();
     }
 
     #[test]

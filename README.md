@@ -26,7 +26,7 @@
 2. Right-click it and choose *Extract All*.
 3. Open the new folder and double-click `Rust Video Player.exe`, then drop a video on the window.
 
-Nothing is installed, and there is no account and no tracking: the folder can be moved or deleted. Windows may warn the first time because the file is not signed; choose *More info > Run anyway*. Windows 10 or 11, 64-bit, with a DirectX 11 graphics card.
+Nothing is installed, and there is no account and no tracking (once a day the player asks GitHub whether a new version is out, which can be switched off): the folder can be moved or deleted. Windows may warn the first time because the file is not signed; choose *More info > Run anyway*. Windows 10 or 11, 64-bit, with a DirectX 11 graphics card.
 
 ## Features
 
@@ -99,6 +99,7 @@ Windows, with these in `%USERPROFILE%\Tools`: llvm-mingw 20261202 (ucrt-x86_64),
 | `src/lang.rs`, `arabic.rs`, `mirror.rs`, `src/words/` | the 14 languages and right-to-left layout |
 | `src/app.rs`, `ui.rs`, `draw.rs`, `look.rs` | window, interface, drawing, colours and letters |
 | `src/settings.rs`, `prefs.rs`, `features.rs`, `hotkeys.rs` | saved settings, preferences, the box of features, keys |
+| `src/store.rs`, `update.rs` | files with a copy in case of damage, the notice of new versions |
 | `src/bin/launch.rs` | `Rust Video Player.exe`, which starts the player in `lib` |
 
 ## Contributing

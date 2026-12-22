@@ -9,7 +9,7 @@ use crate::look::{self, icon};
 use crate::ui::{accent, GOOD};
 use egui::{Align, Align2, Color32, FontId, Layout, Rect, RichText, Sense, Stroke, TextureHandle, Ui};
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
 use std::sync::mpsc::{channel, Receiver, TryRecvError};
 use std::sync::Arc;
@@ -18,13 +18,16 @@ use std::time::{Duration, Instant};
 const DIM: Color32 = look::DIM;
 const GAP: f32 = 18.0;
 
+/// What was found in the folders, sorted, and which of them could be reached.
+type Look = (Vec<Found>, Vec<Title>, Vec<bool>);
+
 #[derive(Default)]
 pub struct Shelf {
     titles: Vec<Title>,
     /// Folders the titles come from, to notice a change.
     folders: Vec<String>,
     looked: Option<Instant>,
-    looking: Option<Receiver<(Vec<Found>, Vec<Title>)>>,
+    looking: Option<Receiver<Look>>,
     known: Vec<Found>,
     artist: Option<Artist>,
     pictures: HashMap<String, Option<TextureHandle>>,
@@ -49,6 +52,10 @@ pub struct Shelf {
     marks: Vec<(Vec<String>, bool)>,
     /// Taken out of the library a moment ago, which can still be brought back from the bar at the bottom.
     removed: Option<(Title, Instant)>,
+    /// Which of the folders could be reached, and the thread that looks whether that has changed.
+    here: Vec<bool>,
+    drives: Option<Receiver<Vec<bool>>>,
+    drives_seen: Option<Instant>,
     /// library::SHOWN when the titles were last sorted.
     shown: u64,
 }
@@ -124,6 +131,11 @@ impl Shelf {
         self.ask.is_some()
     }
 
+    /// The bar at the bottom offers to bring something back.
+    pub fn taken_out(&self) -> bool {
+        self.removed.is_some()
+    }
+
     pub fn open(&self) -> bool {
         self.page.is_some()
     }
@@ -164,6 +176,10 @@ impl Shelf {
 
     fn poster(&mut self, t: &Title) -> Option<TextureHandle> {
         let first = &t.entries[0].path;
+        // The picture beside the files is out of reach with them, but there is a copy.
+        if t.art.is_none() && t.away() {
+            return self.picture(format!("away {first}"), first, None, true);
+        }
         let key = format!("title {first} {}", t.art.as_ref().map_or(String::new(), |a| a.display().to_string()));
         self.picture(key, first, t.art.as_ref(), true)
     }
@@ -217,7 +233,20 @@ impl Shelf {
             self.known = library::remembered(store.as_deref());
             self.titles = library::titles(&self.known);
         }
-        let old = self.looked.is_none_or(|t| t.elapsed() > Duration::from_secs(120));
+        // A drive that comes or goes is noticed within seconds. On a thread, as a network drive may take long to answer.
+        let roots: Vec<PathBuf> = s.library.iter().map(PathBuf::from).collect();
+        let mut moved = false;
+        if let Some(r) = self.drives.as_ref().and_then(|d| d.try_recv().ok()) {
+            self.drives = None;
+            moved = self.looking.is_none() && self.folders == s.library && r != self.here;
+        }
+        if self.drives.is_none() && self.looking.is_none() && self.drives_seen.is_none_or(|t| t.elapsed() > Duration::from_secs(3)) {
+            self.drives_seen = Some(Instant::now());
+            let ((tx, rx), roots) = (channel(), roots.clone());
+            std::thread::spawn(move || _ = tx.send(library::reach(&roots)));
+            self.drives = Some(rx);
+        }
+        let old = moved || self.looked.is_none_or(|t| t.elapsed() > Duration::from_secs(120));
         let picked = if self.looking.is_none() { library::take_picked() } else { vec![] };
         if self.looking.is_none() && (old || self.folders != s.library || !picked.is_empty()) {
             // A folder added now is asked for again: whatever in it was taken out of the library comes back. Not on
@@ -226,20 +255,23 @@ impl Shelf {
             added.extend(picked);
             (self.looked, self.folders) = (Some(Instant::now()), s.library.clone());
             let (tx, rx) = channel();
-            let roots: Vec<PathBuf> = s.library.iter().map(PathBuf::from).collect();
+            let known = self.known.clone();
             std::thread::spawn(move || {
-                let found = library::find(&roots);
+                let (found, here) = library::look(&roots, &known);
                 library::show_in(&added, &found);
                 let titles = library::titles(&found);
-                let _ = tx.send((found, titles));
+                let _ = tx.send((found, titles, here));
             });
             self.looking = Some(rx);
         }
-        if let Some((found, titles)) = self.looking.as_ref().and_then(|r| r.try_recv().ok()) {
+        if let Some((found, titles, here)) = self.looking.as_ref().and_then(|r| r.try_recv().ok()) {
             self.looking = None;
             if found != self.known {
                 library::remember(store.as_deref(), &found);
                 self.known = found;
+            }
+            if std::mem::replace(&mut self.here, here) != self.here {
+                self.pictures.retain(|_, p| p.is_some()); // those that could not be made may be possible now
             }
             self.titles = titles;
         }
@@ -430,9 +462,9 @@ pub fn library(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
                 press.end(ui, &resp, 0.015);
                 if clicked {
                     let pic = r.with_max_y(r.min.y + r.width() * 9.0 / 16.0);
-                    if t.film {
+                    if t.film && !t.away() {
                         u.flight = shelf.poster(t).and_then(|x| crate::ui::Flight::start(ui.ctx(), &x, pic));
-                    } else {
+                    } else if !t.film {
                         shelf.rise = look::by_mouse(ui.ctx()).then(|| (pic, Instant::now()));
                     }
                     open = Some(t.clone());
@@ -443,12 +475,22 @@ pub fn library(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
     shelf.exchange(ui.ctx());
     if let Some(t) = open {
         if t.film {
-            p.open_files(vec![t.entries[0].path.clone()], s);
+            start(p, s, &t.entries[0]);
         } else {
             shelf.show(&t.entries[0].path);
         }
     }
     changes(ui.ctx(), p, u);
+}
+
+/// Plays a film or episode, or says why not.
+fn start(p: &mut Player, s: &Settings, e: &Entry) {
+    // The drive may have come back this very moment.
+    if e.away && !Path::new(&e.path).is_file() {
+        p.say("This is on a drive that is not connected");
+    } else {
+        p.open_files(vec![e.path.clone()], s);
+    }
 }
 
 /// What can be changed about a title.
@@ -649,10 +691,10 @@ fn tile(ui: &Ui, t: &Title, r: Rect, resp: &egui::Response, shelf: &mut Shelf) -
     let pic = Rect::from_min_size(r.min, egui::vec2(r.width(), r.width() * 9.0 / 16.0));
     let first = &t.entries[0].path;
     match shelf.poster(t) {
-        Some(i) => cover(draw, &i, pic, 10.0, Color32::from_gray(if hot { 255 } else { 228 })),
+        Some(i) => cover(draw, &i, pic, 10.0, Color32::from_gray(if t.away() { 95 } else if hot { 255 } else { 228 })),
         None => _ = draw.rect_filled(pic, 10.0, look::SURFACE),
     }
-    if t.film && hot {
+    if t.film && hot && !t.away() {
         draw.circle_filled(pic.center(), 26.0, Color32::from_black_alpha(190));
         look::play_sign(draw, pic.center(), 19.0, false, accent());
     }
@@ -674,6 +716,7 @@ fn tile(ui: &Ui, t: &Title, r: Rect, resp: &egui::Response, shelf: &mut Shelf) -
     } else {
         contents(t)
     };
+    let below = if t.away() { format!("{below}, not connected") } else { below };
     line(ui, draw, &below, FontId::proportional(13.5), DIM, egui::pos2(r.min.x + 1.0, y + 26.0), r.width() - 4.0, 1);
     if hot && !shelf.pad.0 {
         draw.rect_stroke(pic, 10.0, Stroke::new(2.0_f32, Color32::WHITE), egui::StrokeKind::Inside);
@@ -802,7 +845,7 @@ pub fn page(ui: &mut Ui, area: Rect, p: &mut Player, s: &mut Settings, u: &mut U
     let list: Vec<(usize, &Entry)> = t.entries.iter().enumerate().filter(|e| e.1.season == season).collect();
     let arrive = std::mem::take(&mut shelf.arrive);
     // Room for a second line only where one is needed.
-    let below = if list.iter().any(|(_, e)| !e.title.is_empty() || (0.001..1.0).contains(&shelf.share(&e.path))) { 58.0 } else { 34.0 };
+    let below = if list.iter().any(|(_, e)| e.away || !e.title.is_empty() || (0.001..1.0).contains(&shelf.share(&e.path))) { 58.0 } else { 34.0 };
     egui::ScrollArea::vertical().id_salt(("season", &t.name, season)).auto_shrink(false).show(ui, |ui| {
         let width = ui.available_width() - 14.0;
         let columns = (((width + GAP) / (270.0 + GAP)) as usize).clamp(1, 8);
@@ -848,8 +891,8 @@ pub fn page(ui: &mut Ui, area: Rect, p: &mut Player, s: &mut Settings, u: &mut U
     u.flight = shelf.flies.take().and_then(|(x, r)| crate::ui::Flight::start(ui.ctx(), &x, r)).or(u.flight.take());
     shelf.page = (!back).then_some((first, season));
     changes(ui.ctx(), p, u);
-    if let Some(f) = play {
-        p.open_files(vec![f], s);
+    if let Some(e) = play.and_then(|f| t.entries.iter().find(|e| e.path == f)) {
+        start(p, s, e);
     }
     true
 }
@@ -863,7 +906,7 @@ fn episode(ui: &Ui, e: &Entry, next: bool, r: Rect, resp: &egui::Response, shelf
     let d = shelf.done(e);
     let pic = Rect::from_min_size(r.min, egui::vec2(r.width(), r.width() * 9.0 / 16.0));
     // What was watched steps back.
-    let light = if hot { 255 } else if d { 130 } else { 228 };
+    let light = if e.away { 95 } else if hot { 255 } else if d { 130 } else { 228 };
     match shelf.picture(format!("episode {}", e.path), &e.path, None, false) {
         Some(i) => cover(draw, &i, pic, 8.0, Color32::from_gray(light)),
         None => _ = draw.rect_filled(pic, 8.0, look::SURFACE),
@@ -885,6 +928,7 @@ fn episode(ui: &Ui, e: &Entry, next: bool, r: Rect, resp: &egui::Response, shelf
         Some(s) => format!("{}, {}", crate::history::left(s), e.title),
         None => e.title.clone(),
     };
+    let below = if !e.away { below } else if below.is_empty() { "Not connected".into() } else { format!("{below}, not connected") };
     line(ui, draw, &below, FontId::proportional(12.5), DIM, egui::pos2(r.min.x + 1.0, y), r.width() - 4.0, 1);
     if next {
         draw.rect_stroke(pic, 8.0, Stroke::new(2.0_f32, accent()), egui::StrokeKind::Inside);

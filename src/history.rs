@@ -44,7 +44,7 @@ const UNDO: Duration = Duration::from_secs(10);
 impl History {
     /// `folder` is where the list and the pictures live; without one nothing is written.
     pub fn load(folder: Option<PathBuf>) -> Self {
-        let seen = folder.as_ref().and_then(|f| std::fs::read(f.join("history.json")).ok()).and_then(|b| serde_json::from_slice(&b).ok());
+        let seen = folder.as_ref().and_then(|f| crate::store::read(&f.join("history.json")));
         Self { seen: seen.unwrap_or_default(), folder, before: None, gone: None, revision: 1 }
     }
 
@@ -55,12 +55,7 @@ impl History {
     fn save(&mut self) {
         self.revision += 1;
         let Some(f) = &self.folder else { return };
-        // Written beside and swapped in, so a crash cannot leave half a list.
-        let temp = f.join("history.tmp");
-        let _ = std::fs::create_dir_all(f);
-        if serde_json::to_vec(&self.seen).is_ok_and(|b| std::fs::write(&temp, b).is_ok()) {
-            let _ = std::fs::rename(&temp, f.join("history.json"));
-        }
+        crate::store::write(&f.join("history.json"), &self.seen);
     }
 
     pub fn get(&self, path: &str) -> Option<&Seen> {
@@ -160,6 +155,9 @@ impl History {
             self.drop_picture(&s.path);
         }
         self.save();
+        if let Some(f) = &self.folder {
+            crate::store::forget_copy(&f.join("history.json"));
+        }
     }
 
     pub fn picture(&self, path: &str) -> Option<PathBuf> {
@@ -283,8 +281,13 @@ mod tests {
         assert_eq!(h.seen()[0].path, "b.mkv");
         h.note("a.mkv", 5.0, 3000.0);
         assert_eq!(h.resume_at("a.mkv"), None, "restarted from the beginning");
+        // Half a list, as after the power went: the one from the last start stands in.
+        std::fs::write(d.join("history.json"), b"[{\"path\": \"a.m").unwrap();
+        assert_eq!(History::load(Some(d.clone())).seen().len(), 2);
         h.clear();
         assert!(History::load(Some(d.clone())).seen().is_empty());
+        std::fs::write(d.join("history.json"), b"").unwrap();
+        assert!(History::load(Some(d.clone())).seen().is_empty(), "what was cleared does not come back");
         std::fs::remove_dir_all(d).unwrap();
     }
 

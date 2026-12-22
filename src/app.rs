@@ -66,6 +66,9 @@ pub struct UiState {
     pub names: std::collections::HashMap<String, crate::episodes::Name>,
     pub info_open: bool,
     pub about_open: bool,
+    pub update: crate::update::Update,
+    /// The user's own player, not a test.
+    pub real: bool,
     pub url: Option<String>,
     pub split: f32,
     pub fullscreen: bool,
@@ -252,6 +255,44 @@ pub struct App {
     started: Instant,
     /// Startup milestones in milliseconds, printed by --probe.
     marks: Vec<(&'static str, u128)>,
+    faults: Faults,
+}
+
+/// Errors while drawing. The menus are drawn whatever happens to the film's picture, and what keeps failing is set up anew.
+#[derive(Default)]
+struct Faults {
+    /// Frames in a row in which something failed, and when setting up anew was last tried.
+    row: u32,
+    renewed: Option<Instant>,
+    /// How often in this run, as what does not help is tried less and less.
+    tries: u32,
+    said: Option<Instant>,
+    /// For tests: frames whose picture, or whose whole drawing, is made to fail.
+    pretend: (u32, u32),
+}
+
+/// So many failed frames in a row are more than a hiccup.
+const FAULTS: u32 = 5;
+
+impl Faults {
+    /// Something could not be drawn. Returns whether to tell the user, which happens now and then only.
+    fn note(&mut self, now: Instant) -> bool {
+        self.row += 1;
+        let say = self.said.is_none_or(|t| now.duration_since(t) > Duration::from_secs(10));
+        if say {
+            self.said = Some(now);
+        }
+        say
+    }
+
+    /// Everything on the graphics card should be set up anew now. Not again and again, as each time takes a moment.
+    fn renew(&mut self, now: Instant) -> bool {
+        let yes = self.row >= FAULTS && self.renewed.is_none_or(|t| now.duration_since(t) > Duration::from_secs(20 << self.tries.min(8)));
+        if yes {
+            (self.row, self.renewed, self.tries) = (0, Some(now), self.tries + 1);
+        }
+        yes
+    }
 }
 
 /// Time since Windows created this process, which includes loading the DLLs.
@@ -352,6 +393,8 @@ impl Starter {
                 retry: false,
                 episodes_open: false,
                 home: Home::default(),
+                update: Default::default(),
+                real: persist,
                 subs: SubtitleUi::default(),
                 thumbs: None,
                 pad: Default::default(),
@@ -405,6 +448,7 @@ impl Starter {
             before_mini: None,
             paused_hidden: false,
             idle: true,
+            faults: Faults::default(),
         };
         if app.settings.sub_delay != 0.0 || app.settings.sub_size != 1.0 {
             // These used to apply to everything; now each series has its own.
@@ -451,6 +495,7 @@ impl ApplicationHandler<Wake> for Starter {
                 if a.persist {
                     let wake = self.wake.clone();
                     a._tray = Tray::new(move |w| drop(wake.send_event(w)));
+                    crate::signs::tidy();
                 }
                 self.app = Some(a);
             }
@@ -531,8 +576,14 @@ impl App {
                         self.recover(el);
                         return;
                     }
-                    self.player.say(format!("Drawing error: {e}"));
+                    if self.faults.note(Instant::now()) {
+                        self.player.say(format!("Drawing error: {e}"));
+                    }
                     std::thread::sleep(Duration::from_millis(50));
+                }
+                if self.faults.renew(Instant::now()) {
+                    eprintln!("drawing keeps failing, setting up anew");
+                    self.new_device(el);
                 }
             }
             _ => {}
@@ -544,7 +595,7 @@ impl App {
             el.set_control_flow(ControlFlow::Wait);
             return;
         }
-        self.give_back();
+        self.give_back(el);
         if !self.dropped.is_empty() {
             let mut all = std::mem::take(&mut self.dropped);
             all.sort_by_key(|f| f.to_lowercase());
@@ -565,6 +616,7 @@ impl App {
             || Instant::now() < self.redraw_until
             || self.player.message.as_ref().is_some_and(|m| m.1.elapsed() < Duration::from_secs(3))
             || self.ui.home.busy()
+            || self.ui.update.ready()
             || ui::title_moving(&self.player, &self.settings, &self.ui)
             || self.player.subs.busy()
             || self.ui.sleep.close()
@@ -717,6 +769,7 @@ impl App {
         self.saved = (self.settings.clone(), Instant::now());
         self.awake = false;
         self.resident = true;
+        crate::signs::tidy(); // it may stay for weeks
         self.ui.thumbs = None;
         self.ui.home.leave();
         unsafe {
@@ -812,7 +865,7 @@ impl App {
         v.screen.set_waiting(&self.gpu, waiting);
         let next = self.player.update(&eff, hz, waiting);
         self.follow_media(&v.window);
-        self.follow_light(v)?;
+        let mut fault = self.follow_light(v).err();
         self.idle |= self.player.media.is_none() && self.player.opening.is_none();
 
         // Interface first: it decides how much room the video gets.
@@ -872,11 +925,21 @@ impl App {
             (free.min.x * ppp, free.min.y * ppp, free.width() * ppp, free.height() * ppp)
         };
         v.screen.clear(&self.gpu, [0.0, 0.0, 0.0, 1.0]);
-        let video = self.draw_video(v, area, next, &eff)?;
-        self.draw_subtitles(v, area, video)?;
+        // Without its menus the player could not even be told to stop, so they are drawn whatever happens here.
+        let video = self.draw_video(v, area, next, &eff).unwrap_or_else(|e| {
+            fault = Some(e);
+            area
+        });
+        if let Err(e) = self.draw_subtitles(v, area, video) {
+            fault = Some(e);
+        }
         let prims = v.egui.tessellate(out.shapes, ppp);
         v.painter.egui(&self.gpu, &v.screen, ppp, &out.textures_delta, &prims)?;
         v.painter.finish(&self.gpu, &v.screen);
+        if self.faults.pretend.1 > 0 {
+            self.faults.pretend.1 -= 1;
+            anyhow::bail!("made up for a test");
+        }
 
         let finished = self.probe.as_ref().filter(|p| self.began.elapsed().as_secs_f64() > p.after).map(|p| p.png.clone());
         if let Some(png) = &finished {
@@ -891,6 +954,19 @@ impl App {
             std::thread::sleep(Duration::from_millis(15));
         }
         self.after_present();
+        match fault {
+            None => self.faults.row = 0,
+            Some(e) => {
+                eprintln!("draw: {e:#}");
+                // A lost device is dealt with by the caller.
+                if self.gpu.lost() {
+                    return Err(e);
+                }
+                if self.faults.note(Instant::now()) {
+                    self.player.say(format!("Drawing error: {e}"));
+                }
+            }
+        }
         if let (true, Some((sent, seen, refresh))) = (self.probe.is_some() && self.player.playing() && self.began.elapsed().as_secs_f64() > 4.0, v.screen.shown()) {
             self.sent.push((sent, self.showing));
             let pos = self.sent.iter().find(|x| x.0 == seen).map(|x| x.1);
@@ -1004,6 +1080,10 @@ impl App {
                 self.light_forced = a.parse().ok().zip(b.parse().ok()).filter(|x: &(f32, f32)| x.0 > 0.0);
                 continue;
             }
+            if let Some((a, b)) = c.strip_prefix("faults=").and_then(|v| v.split_once('/')) {
+                self.faults.pretend = (a.parse().unwrap_or(0), b.parse().unwrap_or(0));
+                continue;
+            }
             if c == "missing" {
                 crate::lang::missing().iter().for_each(|t| println!("MISSING {t:?}"));
                 continue;
@@ -1036,7 +1116,7 @@ impl App {
     }
 
     /// After a burst of work, when nothing much happens: a film has settled, a pause, the start page.
-    fn give_back(&mut self) {
+    fn give_back(&mut self, el: &ActiveEventLoop) {
         let now = (self.media_key, self.player.paused || self.player.media.is_none());
         // A technology that was switched off leaves room behind.
         let used = (self.settings.upscaler, self.settings.framegen);
@@ -1061,7 +1141,7 @@ impl App {
         // Not in the middle of a film: it would stop for half a second. In a pause, on the start page, or as the next one begins.
         if self.fresh && !busy && (now.1 || new_film) {
             self.fresh = false;
-            self.new_device();
+            self.new_device(el);
         }
         let Some((at, whole)) = self.calm.filter(|c| Instant::now() >= c.0 && !busy) else { return };
         self.calm = None;
@@ -1141,6 +1221,10 @@ impl App {
         let info = self.player.media.as_ref().and_then(|m| m.info.video.as_ref());
         let (Some(cur), Some(vi)) = (self.player.cur.clone(), info) else { return Ok(area) };
         let rect = self.player.subs.shape().place(area, vi.aspect as f32);
+        if self.faults.pretend.0 > 0 {
+            self.faults.pretend.0 -= 1;
+            anyhow::bail!("made up for a test");
+        }
         // What is cut off needs no care: very large pictures are made smaller and stretched at the end.
         let k = (area.2 * 1.4 / rect.2).min(area.3 * 1.4 / rect.3).min(1.0);
         let made = ((rect.2 * k) as u32, (rect.3 * k) as u32);
@@ -1259,7 +1343,7 @@ impl App {
 
     /// What the driver keeps for its own scaler and motion search goes only with the device. So after those were
     /// switched off the device is made anew, and the film goes on where it was.
-    fn new_device(&mut self) {
+    fn new_device(&mut self, el: &ActiveEventLoop) {
         let Some(v) = self.view.take() else { return };
         let window = v.window.clone();
         let t = Instant::now();
@@ -1273,8 +1357,8 @@ impl App {
             self.gpu.ctx.ClearState();
             self.gpu.ctx.Flush();
         }
-        if let Err(e) = self.rebuild(window.clone()) {
-            eprintln!("new device: {e:#}");
+        if !self.rebuild_patiently(&window, el) {
+            return;
         }
         self.heavy = false;
         self.player.restore(resume, &self.settings);
@@ -1306,22 +1390,26 @@ impl App {
             self.gpu.ctx.ClearState();
             self.gpu.ctx.Flush();
         }
-        // While a driver is being replaced there may be no usable device for a few seconds.
+        if self.rebuild_patiently(&window, el) {
+            self.player.restore(resume, &self.settings);
+            self.player.say(if self.scaler_blocked { "AI upscaling made the graphics driver stop, using FSR" } else { "The graphics driver restarted" });
+            window.request_redraw();
+        }
+    }
+
+    /// While a driver is being replaced there may be no usable device for a few seconds. Without any the player ends.
+    fn rebuild_patiently(&mut self, window: &Arc<Window>, el: &ActiveEventLoop) -> bool {
         let mut last_error = String::new();
         for _ in 0..30 {
             match self.rebuild(window.clone()) {
-                Ok(()) => {
-                    self.player.restore(resume, &self.settings);
-                    self.player.say(if self.scaler_blocked { "AI upscaling made the graphics driver stop, using FSR" } else { "The graphics driver restarted" });
-                    window.request_redraw();
-                    return;
-                }
+                Ok(()) => return true,
                 Err(e) => last_error = format!("{e:#}"),
             }
             std::thread::sleep(Duration::from_millis(500));
         }
         rfd::MessageDialog::new().set_title(crate::name::NAME).set_description(format!("The graphics card stopped responding: {last_error}")).show();
         el.exit();
+        false
     }
 
     fn rebuild(&mut self, window: Arc<Window>) -> Result<()> {
@@ -1781,4 +1869,22 @@ pub fn volume(p: &mut Player, s: &mut Settings, d: f32) {
     s.volume = ((s.volume + d) * 100.0).round().clamp(0.0, 150.0) / 100.0;
     s.muted = false;
     p.say(format!("Volume {:.0}%", s.volume * 100.0));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn drawing_is_set_up_anew_but_not_all_the_time() {
+        let (mut f, now) = (Faults::default(), Instant::now());
+        let after = |s: u64| now + Duration::from_secs(s);
+        assert!(f.note(now) && !f.note(now) && !f.renew(now), "said once, and a hiccup passes");
+        (0..3).for_each(|_| _ = f.note(now));
+        assert!(f.renew(now) && !f.renew(now));
+        (0..9).for_each(|_| _ = f.note(after(30)));
+        assert!(!f.renew(after(30)) && f.renew(after(41)));
+        (0..9).for_each(|_| _ = f.note(after(100)));
+        assert!(!f.renew(after(100)) && f.renew(after(122)));
+    }
 }
