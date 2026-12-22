@@ -217,6 +217,9 @@ fn watch(tx: &Sender<Event>, orders: &Receiver<Vec<Buzz>>, axes: &Mutex<Axes>, f
             let Some(g) = read(i as u32) else {
                 known[i] = None;
                 news = true;
+                if i == current {
+                    *axes.lock().unwrap() = Axes::default(); // it may have gone with a trigger held down
+                }
                 if known.iter().all(|k| k.is_none()) {
                     *axes.lock().unwrap() = Axes::default();
                     (until, armed) = (None, false);

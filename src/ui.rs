@@ -343,9 +343,9 @@ fn side(ctx: &egui::Context, title: &str, key: &str, left: bool, width: f32, con
 
 /// The line between original and enhanced picture, dragged with the mouse. A double click centres it.
 fn divider(ui: &mut Ui, area: Rect, p: &Player, u: &mut UiState, visible: bool) {
-    let Some(v) = p.media.as_ref().and_then(|m| m.info.video.as_ref()) else { return };
+    let Some(aspect) = p.aspect() else { return };
     let k = ui.ctx().pixels_per_point();
-    let (x, y, w, h) = p.subs.shape().place((area.min.x * k, area.min.y * k, area.width() * k, area.height() * k), v.aspect as f32);
+    let (x, y, w, h) = p.subs.shape().place((area.min.x * k, area.min.y * k, area.width() * k, area.height() * k), aspect as f32);
     let film = Rect::from_min_size(egui::pos2(x / k, y / k), egui::vec2(w / k, h / k));
     let line = |split: f32| film.min.x + film.width() * split;
     let grip = Rect::from_x_y_ranges(line(u.split) - 14.0..=line(u.split) + 14.0, film.y_range()).intersect(area);

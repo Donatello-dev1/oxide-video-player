@@ -6,7 +6,7 @@ use ffmpeg_sys_next as ff;
 use std::collections::VecDeque;
 use std::ffi::CString;
 use std::ptr::null_mut;
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering::SeqCst};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering::SeqCst};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -26,14 +26,18 @@ struct Ring {
     /// Media time just after the last queued sample.
     end: f64,
     speed: f64,
-    /// When `at` happened, the sample at media time `pts` left the speakers.
-    mark: Option<(Instant, f64)>,
+    /// How far the times of the sound went back since it was started, as they do where recordings were joined.
+    back: f64,
+    /// When this happened, the sample at this media time left the speakers; and `back` for it.
+    mark: Option<(Instant, f64, f64)>,
 }
 
 pub struct AudioShared {
     ring: Mutex<Ring>,
     pub params: Mutex<AudioParams>,
     pub playing: AtomicBool,
+    /// Where the film is, in the time of the sound; what comes late waits for it.
+    now: AtomicU64,
     pub lost: AtomicBool,
     pub normalize: AtomicBool,
     speed: AtomicU32,
@@ -66,21 +70,26 @@ impl AudioShared {
         r.buf.clear();
         r.end = pts;
         r.speed = speed;
+        r.back = 0.0;
         r.mark = None;
+        self.set_now(pts);
         self.speed.store((speed as f32).to_bits(), SeqCst);
     }
     pub fn set_speed(&self, s: f64) {
         self.speed.store((s as f32).to_bits(), SeqCst);
     }
+    pub fn set_now(&self, t: f64) {
+        self.now.store(t.to_bits(), SeqCst);
+    }
     fn speed(&self) -> f64 {
         f32::from_bits(self.speed.load(SeqCst)) as f64
     }
-    /// Media time being heard right now.
-    pub fn time(&self) -> Option<f64> {
+    /// Media time being heard right now, and how far it went back in all since the sound was started.
+    pub fn time(&self) -> Option<(f64, f64)> {
         let r = self.ring.lock().unwrap();
-        let (t, p) = r.mark?;
+        let (t, p, back) = r.mark?;
         let dt = if t > Instant::now() { -(t - Instant::now()).as_secs_f64() } else { t.elapsed().as_secs_f64() };
-        (dt < 0.5).then_some(p + dt * r.speed)
+        (dt < 0.5).then_some((p + dt * r.speed, back))
     }
     pub fn buffered(&self) -> f64 {
         let r = self.ring.lock().unwrap();
@@ -186,9 +195,10 @@ fn watch() {
 impl AudioShared {
     fn new(rate: u32) -> Arc<Self> {
         Arc::new(Self {
-            ring: Mutex::new(Ring { buf: VecDeque::new(), width: 2, end: 0.0, speed: 1.0, mark: None }),
+            ring: Mutex::new(Ring { buf: VecDeque::new(), width: 2, end: 0.0, speed: 1.0, back: 0.0, mark: None }),
             params: Mutex::new(AudioParams { volume: 1.0, eq: None }),
             playing: AtomicBool::new(false),
+            now: AtomicU64::new(0),
             lost: AtomicBool::new(false),
             normalize: AtomicBool::new(false),
             speed: AtomicU32::new(1f32.to_bits()),
@@ -212,7 +222,7 @@ impl AudioShared {
         let samples = n * r.width;
         r.buf.drain(..samples);
         let pts = r.end - (r.buf.len() as f64 / r.width as f64 - *owed) / rate * r.speed;
-        r.mark = Some((now, pts));
+        r.mark = Some((now, pts, r.back));
     }
 }
 
@@ -247,7 +257,7 @@ impl AudioOut {
                 let on = s.playing.load(SeqCst) && !r.buf.is_empty();
                 if on {
                     let pts = r.end - r.buf.len() as f64 / r.width as f64 / rate as f64 * r.speed;
-                    r.mark = Some((Instant::now() + latency, pts));
+                    r.mark = Some((Instant::now() + latency, pts, r.back));
                 } else {
                     r.mark = None;
                 }
@@ -402,7 +412,6 @@ struct Graph {
     width: usize,
     room: Option<crate::surround::Room>,
     first: f64,
-    fed: f64,
     out_frames: u64,
     speed: f64,
 }
@@ -412,24 +421,35 @@ impl Drop for Graph {
     }
 }
 
-type Key = (i32, i32, i32, f64, bool, u32, u32);
+/// Rate, format, how many channels and which.
+pub type Kind = (i32, i32, i32, u64);
+type Key = (Kind, f64, bool, u32, u32);
 
-unsafe fn graph_key(f: *const ff::AVFrame, s: &AudioShared) -> Key {
-    ((*f).sample_rate, (*f).format, (*f).ch_layout.nb_channels, s.speed(), s.normalize.load(SeqCst), s.rate.load(SeqCst), s.spread.load(SeqCst))
+/// What has to be set up anew when it changes, as from surround to stereo in the middle of a recording. Channels that
+/// the file does not name get their usual places.
+pub unsafe fn kind(f: *mut ff::AVFrame) -> Kind {
+    use ff::AVChannelOrder::*;
+    let n = (*f).ch_layout.nb_channels;
+    if (*f).ch_layout.order == AV_CHANNEL_ORDER_UNSPEC {
+        ff::av_channel_layout_default(&mut (*f).ch_layout, n);
+    }
+    let which = if (*f).ch_layout.order == AV_CHANNEL_ORDER_NATIVE { (*f).ch_layout.u.mask } else { 0 };
+    ((*f).sample_rate, (*f).format, n, which)
+}
+
+unsafe fn graph_key(f: *mut ff::AVFrame, s: &AudioShared) -> Key {
+    (kind(f), s.speed(), s.normalize.load(SeqCst), s.rate.load(SeqCst), s.spread.load(SeqCst))
 }
 
 impl Graph {
     unsafe fn new(f: *mut ff::AVFrame, pts: f64, s: &AudioShared) -> Result<Self> {
         let key = graph_key(f, s);
+        let (from, tempo, level, rate, spread) = key;
         let mut name = [0 as std::ffi::c_char; 128];
-        if (*f).ch_layout.order == ff::AVChannelOrder::AV_CHANNEL_ORDER_UNSPEC {
-            let n = (*f).ch_layout.nb_channels;
-            ff::av_channel_layout_default(&mut (*f).ch_layout, n);
-        }
         ff::av_channel_layout_describe(&(*f).ch_layout, name.as_mut_ptr(), name.len());
         let layout = std::ffi::CStr::from_ptr(name.as_ptr()).to_string_lossy().into_owned();
-        let mut d = format!("abuffer@in=sample_rate={}:sample_fmt={}:channel_layout={layout}:time_base=1/{}", key.0, key.1, key.0);
-        let mut sp = key.3;
+        let mut d = format!("abuffer@in=sample_rate={}:sample_fmt={}:channel_layout={layout}:time_base=1/{}", from.0, from.1, from.0);
+        let mut sp = tempo;
         while sp < 0.5 {
             d += ",atempo=0.5";
             sp *= 2.0;
@@ -437,21 +457,21 @@ impl Graph {
         if (sp - 1.0).abs() > 1e-3 {
             d += &format!(",atempo={sp:.4}");
         }
-        if key.4 {
+        if level {
             d += ",dynaudnorm=f=150:g=7:m=6";
         }
-        s.source.store(key.2.max(0) as u32, SeqCst);
-        let (out, width) = match key.6 {
-            HEAD if key.2 > 6 => ("7.1", 8),
-            HEAD if key.2 > 2 => ("5.1(side)", 6),
+        s.source.store(from.2.max(0) as u32, SeqCst);
+        let (out, width) = match spread {
+            HEAD if from.2 > 6 => ("7.1", 8),
+            HEAD if from.2 > 2 => ("5.1(side)", 6),
             4 => ("quad", 4),
             6 => ("5.1", 6),
             8 => ("7.1", 8),
             _ => ("stereo", 2),
         };
-        let room = (key.6 == HEAD && width > 2).then(|| crate::surround::Room::new(key.5 as f32, width));
-        d += &format!(",aresample={},aformat=sample_fmts=flt:channel_layouts={out},abuffersink@out", key.5);
-        let mut s = Self { g: ff::avfilter_graph_alloc(), src: null_mut(), sink: null_mut(), key, width, room, first: pts, fed: pts, out_frames: 0, speed: key.3 };
+        let room = (spread == HEAD && width > 2).then(|| crate::surround::Room::new(rate as f32, width));
+        d += &format!(",aresample={},aformat=sample_fmts=flt:channel_layouts={out},abuffersink@out", rate);
+        let mut s = Self { g: ff::avfilter_graph_alloc(), src: null_mut(), sink: null_mut(), key, width, room, first: pts, out_frames: 0, speed: tempo };
         let (mut i, mut o) = (null_mut(), null_mut());
         let c = CString::new(d.clone())?;
         let r = ff::avfilter_graph_parse2(s.g, c.as_ptr(), &mut i, &mut o);
@@ -467,38 +487,33 @@ impl Graph {
     }
 }
 
+/// Fills the time from one moment of the film to another, bit by bit as it is played.
+fn silence(out: &AudioShared, mut from: f64, to: f64, over: impl Fn() -> bool) {
+    let speed = out.speed().max(0.01);
+    while from < to && !over() {
+        if out.buffered() >= 0.35 {
+            std::thread::sleep(Duration::from_millis(5));
+            continue;
+        }
+        let step = (to - from).min(0.05 * speed);
+        let n = (step / speed * out.rate.load(SeqCst) as f64).round() as usize;
+        from += step;
+        let mut r = out.ring.lock().unwrap();
+        let width = r.width;
+        r.buf.extend(std::iter::repeat_n(0.0, n * width));
+        (r.end, r.speed) = (from, speed);
+    }
+}
+
 pub fn decode_thread(input: AudioIn, out: Arc<AudioShared>) {
     let mut graph: Option<Graph> = None;
+    // Where the sound handed on so far ends, and how far the times of what comes next went back.
+    let (mut fed, mut back) = (0.0, 0.0);
     unsafe {
         let mut tmp = ff::av_frame_alloc();
         let mut ears: Vec<f32> = vec![];
-        input.run(|i, serial, m| {
-            let frame = match m {
-                AudioMsg::Reset(t) => {
-                    graph = None;
-                    if serial == i.serial_now() {
-                        out.reset(t, out.speed());
-                    }
-                    return;
-                }
-                AudioMsg::Frame(f, pts) => Some((f, pts)),
-                AudioMsg::End => None,
-            };
-            if let Some((f, pts)) = frame {
-                let expected = graph.as_ref().map_or(0.0, |g| g.fed);
-                let pts = if pts.is_nan() { expected } else { pts };
-                let stale = graph.as_ref().map_or(true, |g| g.key != graph_key(f, &out) || (g.fed - pts).abs() > 0.1);
-                if stale {
-                    graph = Graph::new(f, pts, &out).map_err(|e| eprintln!("{e}")).ok();
-                }
-                let Some(g) = graph.as_mut() else { return };
-                g.fed = pts + (*f).nb_samples as f64 / (*f).sample_rate as f64;
-                (*f).pts = ff::AV_NOPTS_VALUE;
-                ff::av_buffersrc_add_frame_flags(g.src, f, ff::AV_BUFFERSRC_FLAG_KEEP_REF as i32);
-            } else if let Some(g) = graph.as_mut() {
-                ff::av_buffersrc_add_frame_flags(g.src, null_mut(), 0);
-            }
-            let Some(g) = graph.as_mut() else { return };
+        // Hands on what has come through.
+        let mut drain = |g: &mut Graph, i: &AudioIn, serial: u64, back: &mut f64| {
             while ff::av_buffersink_get_frame(g.sink, tmp) >= 0 {
                 let n = (*tmp).nb_samples as usize;
                 let data = std::slice::from_raw_parts((*tmp).data[0] as *const f32, n * g.width);
@@ -511,7 +526,7 @@ pub fn decode_thread(input: AudioIn, out: Arc<AudioShared>) {
                     None => (data, g.width),
                 };
                 g.out_frames += n as u64;
-                let end = g.first + g.out_frames as f64 / g.key.5 as f64 * g.speed;
+                let end = g.first + g.out_frames as f64 / g.key.3 as f64 * g.speed;
                 loop {
                     if i.quitting() || i.serial_now() != serial {
                         break;
@@ -525,11 +540,54 @@ pub fn decode_thread(input: AudioIn, out: Arc<AudioShared>) {
                         r.buf.extend(data);
                         r.end = end;
                         r.speed = g.speed;
+                        r.back += std::mem::take(back);
                         break;
                     }
                     std::thread::sleep(Duration::from_millis(5));
                 }
                 ff::av_frame_unref(tmp);
+            }
+        };
+        input.run(|i, serial, m| {
+            let frame = match m {
+                AudioMsg::Reset(t) => {
+                    (graph, fed, back) = (None, t, 0.0);
+                    if serial == i.serial_now() {
+                        out.reset(t, out.speed());
+                    }
+                    return;
+                }
+                AudioMsg::Frame(f, pts) => Some((f, pts)),
+                AudioMsg::End => None,
+            };
+            if let Some((f, pts)) = frame {
+                let pts = if pts.is_nan() { fed } else { pts };
+                let stale = graph.as_ref().is_none_or(|g| g.key != graph_key(f, &out)) || (fed - pts).abs() > 0.1;
+                if stale {
+                    if let Some(mut g) = graph.take() {
+                        // What is still in the old one comes first.
+                        ff::av_buffersrc_add_frame_flags(g.src, null_mut(), 0);
+                        drain(&mut g, i, serial, &mut back);
+                        if pts < fed - 1.0 {
+                            back += fed - pts;
+                        }
+                    }
+                    if pts > fed + 0.1 {
+                        // It begins later than the picture, or has a hole. The film may have gone on into that already.
+                        let from = fed.max(f64::from_bits(out.now.load(SeqCst)));
+                        silence(&out, from, pts, || i.quitting() || i.serial_now() != serial);
+                    }
+                    graph = Graph::new(f, pts, &out).map_err(|e| eprintln!("{e}")).ok();
+                }
+                fed = pts + (*f).nb_samples as f64 / (*f).sample_rate.max(1) as f64;
+                let Some(g) = graph.as_mut() else { return };
+                (*f).pts = ff::AV_NOPTS_VALUE;
+                ff::av_buffersrc_add_frame_flags(g.src, f, ff::AV_BUFFERSRC_FLAG_KEEP_REF as i32);
+            } else if let Some(g) = graph.as_mut() {
+                ff::av_buffersrc_add_frame_flags(g.src, null_mut(), 0);
+            }
+            if let Some(g) = graph.as_mut() {
+                drain(g, i, serial, &mut back);
             }
         });
         ff::av_frame_free(&mut tmp);
@@ -570,9 +628,10 @@ mod tests {
     /// Half a second of 5.1 through the whole chain. `play` gives each speaker's sample.
     fn through(spread: u32, play: impl Fn(usize, usize) -> f32) -> (usize, Vec<f32>) {
         let s = AudioShared {
-            ring: Mutex::new(Ring { buf: VecDeque::new(), width: 2, end: 0.0, speed: 1.0, mark: None }),
+            ring: Mutex::new(Ring { buf: VecDeque::new(), width: 2, end: 0.0, speed: 1.0, back: 0.0, mark: None }),
             params: Mutex::new(AudioParams { volume: 1.0, eq: None }),
             playing: AtomicBool::new(false),
+            now: AtomicU64::new(0),
             lost: AtomicBool::new(false),
             normalize: AtomicBool::new(false),
             speed: AtomicU32::new(1f32.to_bits()),
@@ -609,6 +668,54 @@ mod tests {
             assert_eq!(s.source.load(SeqCst), 6);
             (width, out)
         }
+    }
+
+    #[test]
+    fn a_change_of_channels_is_noticed() {
+        unsafe {
+            let mut f = ff::av_frame_alloc();
+            ((*f).nb_samples, (*f).sample_rate, (*f).format) = (1000, 48000, ff::AVSampleFormat::AV_SAMPLE_FMT_FLT as i32);
+            // Three speakers in front, then two and one behind: the same number, but others.
+            let kinds = [c"3.0", c"3.0(back)", c"5.1", c"5.1(side)"].map(|n| {
+                assert!(ff::av_channel_layout_from_string(&mut (*f).ch_layout, n.as_ptr()) >= 0);
+                kind(f)
+            });
+            for (i, a) in kinds.iter().enumerate() {
+                assert!(kinds[i + 1..].iter().all(|b| a != b), "{kinds:?}");
+            }
+            // A file that only says how many there are: every frame gets the same places, so all of them are taken.
+            ff::av_channel_layout_uninit(&mut (*f).ch_layout);
+            for _ in 0..2 {
+                ((*f).ch_layout.order, (*f).ch_layout.nb_channels, (*f).ch_layout.u.mask) = (ff::AVChannelOrder::AV_CHANNEL_ORDER_UNSPEC, 6, 0);
+                assert_eq!(kind(f), kinds[2]);
+            }
+            ff::av_frame_free(&mut f);
+        }
+    }
+
+    #[test]
+    fn a_hole_is_filled_with_silence() {
+        let s = AudioShared::new(1000);
+        // Twice as fast: two seconds of the film are one of sound, of which the ring takes a third at a time.
+        s.set_speed(2.0);
+        s.ring.lock().unwrap().width = 6;
+        let (heard, over) = (std::cell::Cell::new(0), std::cell::Cell::new(0));
+        silence(&s, 10.0, 12.0, || {
+            over.set(over.get() + 1);
+            if s.buffered() >= 0.35 {
+                let waiting = s.buffered();
+                let end = s.ring.lock().unwrap().end;
+                assert!((end - 10.0 - (heard.get() as f64 / 1000.0 + waiting) * 2.0).abs() < 1e-6);
+                heard.set(heard.get() + 200);
+                s.ring.lock().unwrap().buf.drain(..200 * 6);
+            }
+            over.get() > 1000
+        });
+        heard.set(heard.get() + (s.buffered() * 1000.0).round() as usize);
+        assert_eq!((heard.get(), s.ring.lock().unwrap().end), (1000, 12.0));
+        silence(&s, 5.0, 4.0, || false);
+        silence(&s, 5.0, 9.0, || true);
+        assert_eq!(s.ring.lock().unwrap().end, 12.0, "nothing to fill, and stopped");
     }
 
     fn power(width: usize, d: &[f32]) -> Vec<f32> {

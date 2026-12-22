@@ -105,7 +105,7 @@ fn main() {
     if let Err(e) = start() {
         eprintln!("{e:#}");
         // Build and test commands run unattended: a message box would leave them waiting for a click.
-        let tool = std::env::args().any(|a| matches!(a.as_str(), "--selftest" | "--uptest" | "--fgtest" | "--subs" | "--subsync" | "--library" | "--pad" | "--lines" | "--disc" | "--intros" | "--compile-shaders" | "--probe"));
+        let tool = args().any(|a| matches!(a.as_str(), "--selftest" | "--uptest" | "--fgtest" | "--clip" | "--subs" | "--subsync" | "--library" | "--pad" | "--lines" | "--disc" | "--intros" | "--compile-shaders" | "--probe"));
         if !tool {
             rfd::MessageDialog::new().set_title(name::NAME).set_description(format!("{e:#}")).show();
         }
@@ -113,10 +113,15 @@ fn main() {
     }
 }
 
+/// What was given on the command line. A name can hold half a letter, as when it was cut off within an emoji.
+fn args() -> impl Iterator<Item = String> {
+    std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned())
+}
+
 fn start() -> anyhow::Result<()> {
-    let mut args = std::env::args().skip(1);
+    let mut args = args();
     let (mut files, mut settings, mut probe, mut tab, mut seek, mut script, mut history) = (vec![], None, None, None, None, vec![], None);
-    let need = |a: &mut std::iter::Skip<std::env::Args>| a.next().ok_or_else(|| anyhow::anyhow!("missing value on the command line"));
+    let need = |a: &mut dyn Iterator<Item = String>| a.next().ok_or_else(|| anyhow::anyhow!("missing value on the command line"));
     while let Some(a) = args.next() {
         match a.as_str() {
             "--selftest" => return selftest::run(&need(&mut args)?, &need(&mut args)?, &need(&mut args)?),

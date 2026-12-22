@@ -299,6 +299,9 @@ impl<T> Drop for Task<T> {
 
 type Lines = Result<Vec<SubItem>>;
 
+/// So many lines may begin after one that is still to be seen, such as a sign that stays through a whole song.
+pub const BACK: usize = 4000;
+
 pub struct Subtitles {
     saved: Saved,
     /// The same as it was last read or written, to tell what was changed since.
@@ -320,6 +323,8 @@ pub struct Subtitles {
     pub on: [Option<Loaded>; 2],
     reading: [Option<Task<Lines>>; 2],
     searching: Option<Task<Vec<SubFile>>>,
+    /// The subtitles in an archive that was added by hand, while it is being unpacked.
+    unpacking: Option<Task<Vec<PathBuf>>>,
     inside_default: Option<i32>,
     /// Pictures per second of the film; some files count them.
     pub fps: f64,
@@ -374,6 +379,7 @@ impl Subtitles {
             on: [None, None],
             reading: [None, None],
             searching: None,
+            unpacking: None,
             inside_default: None,
             fps: 0.0,
             speech: None,
@@ -505,6 +511,7 @@ impl Subtitles {
         self.on = [None, None];
         self.reading = [None, None];
         (self.searching, self.listening, self.matching, self.speech) = (None, None, None, None);
+        self.unpacking = None;
         (self.second_wanted, self.second) = (false, None);
         (self.match_wanted, self.checking) = (false, false);
         (self.anchor, self.drift) = (None, None);
@@ -545,6 +552,13 @@ impl Subtitles {
         if let Some(f) = self.searching.as_ref().and_then(|t| t.take()) {
             self.searching = None;
             self.files_found(f);
+        }
+        if let Some(all) = self.unpacking.as_ref().and_then(|t| t.take()) {
+            self.unpacking = None;
+            match self.packed(&all) {
+                Some(f) => self.add(&f),
+                None => self.message = Some("No subtitles for this film were found in it".into()),
+            }
         }
         for i in 0..2 {
             if let Some(r) = self.reading[i].as_ref().and_then(|t| t.take()) {
@@ -588,6 +602,14 @@ impl Subtitles {
                 self.store_spoken(id, timing, &items);
             }
         }
+        // Switched off by now, or never on: there is nothing to compare with the speech.
+        if self.match_wanted && self.searching.is_none() && self.reading[0].is_none() && self.lines(0).is_none() {
+            self.match_wanted = false;
+            if !std::mem::take(&mut self.checking) {
+                self.message = Some("Switch subtitles on first (Subtitles menu).".into());
+            }
+        }
+        self.second_wanted &= self.lines(1).is_some();
         if self.match_wanted && self.matching.is_none() {
             if let (Some(s), Some(items)) = (self.speech.clone(), self.lines(0)) {
                 self.matching = Some(Task::new(move |_| subsync::fit(&s, &items, 60.0)));
@@ -702,7 +724,7 @@ impl Subtitles {
     }
 
     pub fn busy(&self) -> bool {
-        self.searching.is_some() || self.reading.iter().any(|r| r.is_some()) || self.listening.is_some() || self.match_wanted || self.second_wanted
+        self.searching.is_some() || self.unpacking.is_some() || self.reading.iter().any(|r| r.is_some()) || self.listening.is_some() || self.match_wanted || self.second_wanted
     }
 
     /// Switches on what was used last for this series.
@@ -848,10 +870,8 @@ impl Subtitles {
         self.note = None;
         let kind = path.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
         if ARCHIVES.contains(&kind.as_str()) {
-            match self.packed(path) {
-                Some(f) => self.add(&f),
-                None => self.message = Some("No subtitles for this film were found in it".into()),
-            }
+            let (archive, cache) = (path.to_path_buf(), self.unpacked.clone().unwrap_or_else(|| std::env::temp_dir().join(crate::name::FOLDER)));
+            self.unpacking = Some(Task::new(move |_| crate::subfind::inside(&archive, &cache)));
             return;
         }
         let mut path = path;
@@ -885,10 +905,8 @@ impl Subtitles {
         self.edit(|p| _ = p.added.insert(film, file));
     }
 
-    /// The file for this film out of an archive.
-    fn packed(&self, archive: &Path) -> Option<PathBuf> {
-        let cache = self.unpacked.clone().unwrap_or_else(|| std::env::temp_dir().join(crate::name::FOLDER));
-        let all = crate::subfind::inside(archive, &cache);
+    /// The file for this film among all those of an archive.
+    fn packed(&self, all: &[PathBuf]) -> Option<PathBuf> {
         let fits = |f: &&PathBuf| match (episodes::of(&self.path), belongs_to(f)) {
             (Some(a), Some(b)) => a.number == b.number && (a.season == b.season || a.season == 0 || b.season == 0),
             _ => all.len() <= 12, // several languages of one film, rather than a season without numbers
@@ -1164,7 +1182,7 @@ impl Subtitles {
     pub fn showing(&self, slot: usize, t: f64, live: &[SubItem]) -> Vec<SubItem> {
         let Some(l) = &self.on[slot] else { return vec![] };
         let t = self.timing_of(slot).in_file(t);
-        let at = |v: &[SubItem]| v[..v.partition_point(|i| i.start <= t)].iter().rev().take(200).filter(|i| t < i.end).cloned().collect::<Vec<_>>();
+        let at = |v: &[SubItem]| v[..v.partition_point(|i| i.start <= t)].iter().rev().take(BACK).filter(|i| t < i.end).cloned().collect::<Vec<_>>();
         let mut v = match &l.items {
             Some(v) => at(v),
             None if slot == 0 && matches!(l.source, Source::Inside(_)) => at(live),
@@ -1479,6 +1497,67 @@ mod tests {
         fn drop(&mut self) {
             let _ = std::fs::remove_dir_all(&self.0);
         }
+    }
+
+    #[test]
+    fn a_long_line_outlasts_many_short_ones() {
+        let d = Folder::new("long-line");
+        let film = d.put("Film (2001).mkv");
+        let mut text = String::from("1\n00:00:01,000 --> 00:10:00,000\nA sign that stays\n");
+        for i in 0..600 {
+            let t = |s: usize, ms: usize| format!("00:{:02}:{:02},{ms:03}", s / 60, s % 60);
+            text += &format!("\n{}\n{} --> {}\nword {i}\n", i + 2, t(i / 2 + 2, i % 2 * 500), t(i / 2 + 2, i % 2 * 500 + 400));
+        }
+        std::fs::write(d.0.join("Film (2001).srt"), text).unwrap();
+        let mut s = Subtitles::new(None);
+        s.open(&film, &[], None);
+        wait(&mut s);
+        let f = s.files[0].path.clone();
+        s.choose(0, Some(Source::File(f)));
+        wait(&mut s);
+        assert_eq!(s.lines(0).unwrap().len(), 601);
+        assert_eq!(s.showing(0, 301.2, &[]).iter().map(|l| l.text.as_str()).collect::<Vec<_>>(), ["A sign that stays", "word 598"]);
+    }
+
+    #[test]
+    fn without_subtitles_nothing_is_matched_for_ever() {
+        let d = Folder::new("nothing-on");
+        let film = d.put("Film (2001).mkv");
+        let mut s = Subtitles::new(None);
+        s.open(&film, &[], None);
+        wait(&mut s);
+        s.speech = Some(Arc::new(subsync::Speech { level: vec![0.0; 100] }));
+        s.match_speech();
+        assert!(s.busy());
+        wait(&mut s);
+        assert_eq!(s.message.as_deref(), Some("Switch subtitles on first (Subtitles menu)."));
+        // Switched off while the player compared them on its own: no word about it.
+        s.message = None;
+        (s.match_wanted, s.checking) = (true, true);
+        wait(&mut s);
+        assert_eq!((s.message.as_deref(), s.checking), (None, false));
+    }
+
+    #[test]
+    fn an_archive_with_all_its_fonts_is_not_too_large_when_picked() {
+        let d = Folder::new("large-archive");
+        let film = d.put("tv/Show.S01E02.mkv");
+        (1..=3).for_each(|i| _ = d.put(&format!("pack/Show.S01E0{i}.srt")));
+        let mut n = 1u32;
+        let noise: Vec<u8> = (0..22_000_000).map(|_| { n = n.wrapping_mul(1664525).wrapping_add(1013904223); (n >> 24) as u8 }).collect();
+        std::fs::write(d.0.join("pack/font.ttf"), noise).unwrap();
+        let zip = d.0.join("Show.zip");
+        let tool = Path::new(&std::env::var_os("SystemRoot").unwrap()).join("System32").join("tar.exe");
+        assert!(std::process::Command::new(tool).arg("-a").arg("-cf").arg(&zip).arg("-C").arg(d.0.join("pack")).arg(".").status().unwrap().success());
+        assert!(zip.metadata().unwrap().len() > 20_000_000);
+        let mut s = Subtitles::new(None);
+        s.unpacked = Some(d.0.join("unpacked"));
+        s.open(&film, &[], None);
+        wait(&mut s);
+        s.add(&zip);
+        assert!(s.busy(), "the window goes on meanwhile");
+        wait(&mut s);
+        assert_eq!(s.on[0].as_ref().map(|l| l.label.as_str()), Some("Show.S01E02.srt"), "{:?}", s.message);
     }
 
     #[test]

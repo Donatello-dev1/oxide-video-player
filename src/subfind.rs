@@ -201,8 +201,8 @@ fn weight(d: &Path, deep: u32) -> u64 {
 }
 
 /// Takes the subtitles out of the archives lying in `places`, once for each archive, and returns where they are.
-/// Windows brings a tool that reads zip, rar and 7z.
-fn unpack(places: &[PathBuf], into: &Path) -> Vec<PathBuf> {
+/// Windows brings a tool that reads zip, rar and 7z. `asked`: the user picked it, so it may be large and take longer.
+fn unpack(places: &[PathBuf], into: &Path, asked: bool) -> Vec<PathBuf> {
     use std::os::windows::process::CommandExt;
     const NO_WINDOW: u32 = 0x0800_0000;
     let Some(tool) = std::env::var_os("SystemRoot").map(|r| Path::new(&r).join("System32").join("tar.exe")).filter(|t| t.is_file()) else { return vec![] };
@@ -210,8 +210,8 @@ fn unpack(places: &[PathBuf], into: &Path) -> Vec<PathBuf> {
     for a in places.iter().flat_map(|p| if p.is_file() { vec![p.clone()] } else { list(p) }) {
         let kind = a.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
         let Ok(m) = std::fs::metadata(&a) else { continue };
-        // Text packs small; whole programs need not be searched.
-        if !crate::subtrack::ARCHIVES.contains(&kind.as_str()) || !m.is_file() || m.len() > 20_000_000 {
+        // Text packs small; whole programs need not be searched. With all their fonts subtitles get larger.
+        if !crate::subtrack::ARCHIVES.contains(&kind.as_str()) || !m.is_file() || (m.len() > 20_000_000 && !asked) {
             continue;
         }
         // By name and size, as the same download often lies on the desktop and in the downloads.
@@ -239,7 +239,7 @@ fn unpack(places: &[PathBuf], into: &Path) -> Vec<PathBuf> {
                     bomb = weight(&dir, 6) > MOST;
                     looked = std::time::Instant::now();
                 }
-                if bomb || began.elapsed().as_secs() > 15 {
+                if bomb || began.elapsed().as_secs() > if asked { 60 } else { 15 } {
                     let _ = run.kill();
                     let _ = run.wait();
                     break;
@@ -270,7 +270,7 @@ pub fn inside(archive: &Path, cache: &Path) -> Vec<PathBuf> {
         }
     }
     let mut out = vec![];
-    unpack(&[archive.to_path_buf()], cache).iter().for_each(|d| walk(d, 5, &mut out));
+    unpack(&[archive.to_path_buf()], cache, true).iter().for_each(|d| walk(d, 5, &mut out));
     out
 }
 
@@ -278,7 +278,7 @@ pub fn inside(archive: &Path, cache: &Path) -> Vec<PathBuf> {
 /// into `cache`.
 pub fn elsewhere(film: &Path, places: &[PathBuf], cache: Option<&Path>, extras: bool) -> Vec<PathBuf> {
     let Some(mut s) = Search::of(film).filter(|s| extras || matches!(s.wanted, Wanted::Episode(_))) else { return vec![] };
-    let archives = cache.map(|c| unpack(places, c)).unwrap_or_default();
+    let archives = cache.map(|c| unpack(places, c, false)).unwrap_or_default();
     let mut dirs: Vec<(bool, PathBuf)> = vec![];
     for (own, p) in places.iter().map(|p| (false, p)).chain(archives.iter().map(|p| (true, p))) {
         dirs.push((own, p.clone()));

@@ -134,6 +134,8 @@ pub struct Reader {
     fmt: *mut ff::AVFormatContext,
     dec: *mut ff::AVCodecContext,
     swr: *mut ff::SwrContext,
+    /// What `swr` was made for.
+    kind: Option<crate::audio::Kind>,
     pkt: *mut ff::AVPacket,
     frame: *mut ff::AVFrame,
     stream: i32,
@@ -159,7 +161,7 @@ impl Reader {
             let mut fmt = ff::avformat_alloc_context();
             (*fmt).interrupt_callback = ff::AVIOInterruptCB { callback: Some(stopped), opaque: Arc::as_ptr(stop) as *mut _ };
             crate::disc::open(&mut fmt, &path.to_string_lossy(), null_mut())?;
-            let mut r = Self { fmt, dec: null_mut(), swr: null_mut(), pkt: ff::av_packet_alloc(), frame: ff::av_frame_alloc(), stream: -1, base: 0.0 };
+            let mut r = Self { fmt, dec: null_mut(), swr: null_mut(), kind: None, pkt: ff::av_packet_alloc(), frame: ff::av_frame_alloc(), stream: -1, base: 0.0 };
             if crate::disc::streams(fmt) < 0 {
                 bail!("no streams");
             }
@@ -190,14 +192,25 @@ impl Reader {
     }
 
     /// Mono sound at RATE between two times, and the time it really starts at.
-    pub fn read(&mut self, from: f64, to: f64, stop: &AtomicBool) -> Result<(Vec<f32>, f64)> {
+    fn read(&mut self, from: f64, to: f64, stop: &AtomicBool) -> Result<(Vec<f32>, f64)> {
+        let (mut sound, mut start) = (vec![], from);
+        self.hear(from, to, stop, |x, t| {
+            sound.extend_from_slice(x);
+            start = t;
+        })?;
+        Ok((sound, start))
+    }
+
+    /// The same in pieces, each handed to `take` with the time at which the first one starts, so that a long film
+    /// need not be kept whole.
+    pub fn hear(&mut self, from: f64, to: f64, stop: &AtomicBool, mut take: impl FnMut(&[f32], f64)) -> Result<()> {
         unsafe {
             if from > 0.0 {
                 ff::av_seek_frame(self.fmt, -1, ((from + self.base) * 1e6) as i64, ff::AVSEEK_FLAG_BACKWARD as i32);
                 ff::avcodec_flush_buffers(self.dec);
             }
             let tb = (**(*self.fmt).streams.add(self.stream as usize)).time_base;
-            let mut sound: Vec<f32> = vec![];
+            let (mut piece, mut heard): (Vec<f32>, usize) = (vec![], 0);
             let mut first = None;
             loop {
                 if stop.load(SeqCst) {
@@ -216,36 +229,40 @@ impl Reader {
                         continue;
                     }
                     if t >= to {
-                        return Ok((sound, first.unwrap_or(from)));
+                        return Ok(());
                     }
                     let start = *first.get_or_insert(t);
-                    if self.swr.is_null() {
+                    // Recordings go from surround to stereo in the middle.
+                    let kind = crate::audio::kind(f);
+                    if self.kind != Some(kind) {
+                        self.kind = None;
+                        ff::swr_free(&mut self.swr);
                         let mut mono: ff::AVChannelLayout = std::mem::zeroed();
                         ff::av_channel_layout_default(&mut mono, 1);
-                        if (*f).ch_layout.order == ff::AVChannelOrder::AV_CHANNEL_ORDER_UNSPEC {
-                            let n = (*f).ch_layout.nb_channels;
-                            ff::av_channel_layout_default(&mut (*f).ch_layout, n);
-                        }
                         let fmt = std::mem::transmute::<i32, ff::AVSampleFormat>((*f).format);
                         ff::swr_alloc_set_opts2(&mut self.swr, &mono, ff::AVSampleFormat::AV_SAMPLE_FMT_FLT, RATE as i32, &(*f).ch_layout, fmt, (*f).sample_rate, 0, null_mut());
                         if self.swr.is_null() || ff::swr_init(self.swr) < 0 {
                             bail!("cannot convert the sound");
                         }
+                        self.kind = Some(kind);
                     }
                     // Gaps in the track would shift everything after them.
                     let due = ((t - start) * RATE as f64) as usize;
-                    if due > sound.len() + RATE / 2 && due < sound.len() + RATE * 60 {
-                        sound.resize(due, 0.0);
+                    piece.clear();
+                    if due > heard + RATE / 2 && due < heard + RATE * 60 {
+                        piece.resize(due - heard, 0.0);
                     }
                     let room = ff::swr_get_out_samples(self.swr, (*f).nb_samples).max(0) as usize;
-                    let at = sound.len();
-                    sound.resize(at + room, 0.0);
-                    let mut out = sound.as_mut_ptr().add(at) as *mut u8;
+                    let at = piece.len();
+                    piece.resize(at + room, 0.0);
+                    let mut out = piece.as_mut_ptr().add(at) as *mut u8;
                     let n = ff::swr_convert(self.swr, &mut out, room as i32, (*f).extended_data as *mut *const u8 as _, (*f).nb_samples);
-                    sound.truncate(at + n.max(0) as usize);
+                    piece.truncate(at + n.max(0) as usize);
+                    heard += piece.len();
+                    take(&piece, start);
                 }
                 if end {
-                    return Ok((sound, first.unwrap_or(from)));
+                    return Ok(());
                 }
             }
         }

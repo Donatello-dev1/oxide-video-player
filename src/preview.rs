@@ -205,6 +205,8 @@ struct Film {
     width: i32,
     /// Just opened, and nothing read yet.
     fresh: bool,
+    /// See `media::go_to`.
+    whole: bool,
 }
 
 impl Drop for Film {
@@ -230,7 +232,7 @@ impl Film {
             let mut fmt = ff::avformat_alloc_context();
             (*fmt).interrupt_callback = ff::AVIOInterruptCB { callback: Some(stopped), opaque: Arc::as_ptr(stop) as *mut _ };
             crate::disc::open(&mut fmt, &path.to_string_lossy(), null_mut())?;
-            let mut f = Self { fmt, dec: null_mut(), sws: ff::sws_alloc_context(), pkt: ff::av_packet_alloc(), frame: ff::av_frame_alloc(), small: ff::av_frame_alloc(), stream: -1, base: 0.0, width: WIDTH, fresh: true };
+            let mut f = Self { fmt, dec: null_mut(), sws: ff::sws_alloc_context(), pkt: ff::av_packet_alloc(), frame: ff::av_frame_alloc(), small: ff::av_frame_alloc(), stream: -1, base: 0.0, width: WIDTH, fresh: true, whole: true };
             if crate::disc::streams(fmt) < 0 {
                 bail!("no streams");
             }
@@ -330,8 +332,9 @@ impl Film {
     fn still(&mut self, to: f64, stale: impl Fn() -> bool, mut send: impl FnMut(bool, ColorImage)) -> Result<()> {
         unsafe {
             // A JPEG that was opened is read already, and gives nothing more after going back to its start.
+            let mut ahead = vec![].into_iter();
             if !std::mem::take(&mut self.fresh) || to > 0.0 {
-                ff::av_seek_frame(self.fmt, -1, ((to + self.base) * 1e6) as i64, ff::AVSEEK_FLAG_BACKWARD as i32);
+                ahead = crate::media::go_to(self.fmt, self.stream, to + self.base, &mut self.whole, &stale).unwrap_or_default().into_iter();
                 ff::avcodec_flush_buffers(self.dec);
             }
             let tb = (**(*self.fmt).streams.add(self.stream as usize)).time_base;
@@ -343,7 +346,13 @@ impl Film {
                 if stale() {
                     return Ok(());
                 }
-                let end = ff::av_read_frame(self.fmt, self.pkt) < 0;
+                let end = match ahead.next() {
+                    Some(p) => {
+                        ff::av_packet_move_ref(self.pkt, p.0);
+                        false
+                    }
+                    None => ff::av_read_frame(self.fmt, self.pkt) < 0,
+                };
                 let mine = !end && (*self.pkt).stream_index == self.stream;
                 if mine || end {
                     // On the way there only pictures that others are built from are needed.
@@ -377,12 +386,13 @@ impl Film {
 
     unsafe fn image(&mut self) -> Result<ColorImage> {
         let f = self.frame;
-        if (*self.small).data[0].is_null() {
-            let sar = (*f).sample_aspect_ratio;
-            let sar = if sar.num > 0 && sar.den > 0 { sar.num as f64 / sar.den as f64 } else { 1.0 };
-            let aspect = ((*f).width as f64 * sar / (*f).height.max(1) as f64).clamp(0.2, 5.0);
+        let sar = crate::media::pixel((**(*self.fmt).streams.add(self.stream as usize)).sample_aspect_ratio, (*f).sample_aspect_ratio);
+        let aspect = ((*f).width as f64 * sar / (*f).height.max(1) as f64).clamp(0.2, 5.0);
+        let high = (self.width as f64 / aspect).round() as i32;
+        if (*self.small).data[0].is_null() || (*self.small).height != high {
+            ff::av_frame_unref(self.small);
             (*self.small).width = self.width;
-            (*self.small).height = (self.width as f64 / aspect).round() as i32;
+            (*self.small).height = high;
             (*self.small).format = ff::AVPixelFormat::AV_PIX_FMT_RGBA as i32;
             if ff::av_frame_get_buffer(self.small, 0) < 0 {
                 bail!("no memory for the preview");

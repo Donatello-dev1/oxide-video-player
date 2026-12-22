@@ -30,30 +30,49 @@ const LEAD: f64 = 0.12;
 
 pub fn listen(path: &Path, track: Option<i32>, stop: &Arc<AtomicBool>) -> Result<Speech> {
     let mut r = Reader::open(path, track, stop)?;
-    let (sound, start) = r.read(0.0, f64::MAX, stop)?;
-    if sound.len() < 8000 * 20 {
+    let (mut l, mut heard) = (Levels::default(), 0);
+    r.hear(0.0, f64::MAX, stop, |sound, start| {
+        if heard == 0 {
+            l.level = vec![0.0; (start.clamp(0.0, 86400.0) / STEP) as usize];
+        }
+        heard += sound.len();
+        l.add(sound);
+    })?;
+    if heard < 8000 * 20 {
         bail!("too little sound");
     }
-    Ok(Speech { level: levels(&sound, start) })
+    Ok(Speech { level: l.level })
 }
 
-fn levels(sound: &[f32], start: f64) -> Vec<f32> {
-    // Two simple filters leave roughly 300 to 3000 Hz, where voices are and most music and effects are not.
-    let (low, high) = (1.0 - (-std::f32::consts::TAU * 3000.0 / 8000.0).exp(), 1.0 - (-std::f32::consts::TAU * 300.0 / 8000.0).exp());
-    let (mut a, mut b) = (0.0f32, 0.0f32);
-    let n = (STEP * 8000.0) as usize;
-    let mut out = vec![0.0; (start.max(0.0) / STEP) as usize];
-    for c in sound.chunks(n) {
-        let mut e = 0.0;
-        for x in c {
-            a += (x - a) * low;
-            b += (a - b) * high;
-            e += (a - b) * (a - b);
+/// Makes the curve from the sound as it comes, 8000 samples a second.
+#[derive(Default)]
+struct Levels {
+    level: Vec<f32>,
+    low: f32,
+    high: f32,
+    /// Loudness of the step that is not complete yet, and its samples.
+    sum: f32,
+    count: usize,
+}
+
+impl Levels {
+    fn add(&mut self, sound: &[f32]) {
+        // Two simple filters leave roughly 300 to 3000 Hz, where voices are and most music and effects are not.
+        let (low, high) = (1.0 - (-std::f32::consts::TAU * 3000.0 / 8000.0).exp(), 1.0 - (-std::f32::consts::TAU * 300.0 / 8000.0).exp());
+        const N: usize = (STEP * 8000.0) as usize;
+        for x in sound {
+            self.low += (x - self.low) * low;
+            self.high += (self.low - self.high) * high;
+            let voice = self.low - self.high;
+            self.sum += voice * voice;
+            self.count += 1;
+            if self.count == N {
+                // -60 dB to 0 dB becomes 0 to 1.
+                self.level.push(((10.0 * (self.sum / N as f32 + 1e-9).log10() + 60.0) / 60.0).clamp(0.0, 1.0));
+                (self.sum, self.count) = (0.0, 0);
+            }
         }
-        // -60 dB to 0 dB becomes 0 to 1.
-        out.push(((10.0 * (e / c.len() as f32 + 1e-9).log10() + 60.0) / 60.0).clamp(0.0, 1.0));
     }
-    out
 }
 
 /// Running sums, so that the total over any stretch is one subtraction.
@@ -158,6 +177,16 @@ mod tests {
             level[at(i.start)..at(i.end)].iter_mut().for_each(|v| *v += 0.2 * next() as f32 + 0.05);
         }
         (Speech { level }, items)
+    }
+
+    #[test]
+    fn the_curve_is_the_same_in_pieces() {
+        let sound: Vec<f32> = (0..8000 * 3).map(|i| (i as f32 * 0.7).sin() * if i / 4000 % 2 == 0 { 0.5 } else { 0.001 }).collect();
+        let (mut whole, mut parts) = (Levels::default(), Levels::default());
+        whole.add(&sound);
+        sound.chunks(333).for_each(|c| parts.add(c));
+        assert_eq!((whole.level.len(), &whole.level), (150, &parts.level));
+        assert!(whole.level[10] > 0.7 && whole.level[40] < 0.3, "{:?}", &whole.level[..50]);
     }
 
     #[test]

@@ -257,7 +257,6 @@ pub struct App {
     faults: Faults,
 }
 
-/// Errors while drawing. The menus are drawn whatever happens to the film's picture, and what keeps failing is set up anew.
 /// Something of the graphics driver's own that was in use when the device was lost.
 #[derive(Default)]
 struct Suspect {
@@ -366,7 +365,8 @@ impl Starter {
         settings.follow_start();
         let window = create_window(el, &settings, persist)?;
         mark("window");
-        let audio = Player::open_audio(settings.audio_device.as_deref());
+        let device = settings.audio_device.clone();
+        let audio = Player::open_audio(device.as_deref());
         let (egui, input) = interface(&window);
         mark("audio and interface");
         let g = self.graphics.take().expect("started once").join().map_err(|_| anyhow::anyhow!("graphics setup failed"))??;
@@ -380,7 +380,7 @@ impl Starter {
             pipe: g.pipe,
             player: {
                 crate::library::load_own(setup.history.clone());
-                Player::new(g.gpu.clone(), audio, History::load(setup.history))
+                Player::new(g.gpu.clone(), audio, device, History::load(setup.history))
             },
             gpu: g.gpu,
             saved: (settings.clone(), now),
@@ -1252,9 +1252,9 @@ impl App {
 
     /// Returns where the picture went, or the whole area when there is none.
     fn draw_video(&mut self, v: &View, area: Area, next: Option<(Arc<VideoFrame>, f32)>, eff: &Settings) -> Result<Area> {
-        let info = self.player.media.as_ref().and_then(|m| m.info.video.as_ref());
-        let (Some(cur), Some(vi)) = (self.player.cur.clone(), info) else { return Ok(area) };
-        let rect = self.player.subs.shape().place(area, vi.aspect as f32);
+        let turn = self.player.media.as_ref().and_then(|m| m.info.video.as_ref()).map(|v| v.rotation);
+        let (Some(cur), Some(turn), Some(aspect)) = (self.player.cur.clone(), turn, self.player.aspect()) else { return Ok(area) };
+        let rect = self.player.subs.shape().place(area, aspect as f32);
         if self.faults.pretend.0 > 0 {
             self.faults.pretend.0 -= 1;
             anyhow::bail!("made up for a test");
@@ -1265,7 +1265,7 @@ impl App {
         let next = next.as_ref().map(|(f, t)| (f, *t));
         self.showing = cur.pts + next.map_or(0.0, |(f, t)| (f.pts - cur.pts) * t as f64);
         let before = self.pipe.made;
-        let (pic, orig) = self.pipe.picture(&cur, next, vi.rotation, made, eff)?;
+        let (pic, orig) = self.pipe.picture(&cur, next, turn, made, eff)?;
         self.heavy |= self.pipe.heavy();
         self.pipe.present(&pic, &orig, v.screen.rtv.as_ref().unwrap(), rect, self.ui.split, &self.settings);
         self.last = Some((pic, orig));
@@ -1608,7 +1608,7 @@ impl App {
             w.set_decorations(false);
             w.set_window_level(WindowLevel::AlwaysOnTop);
             let k = w.scale_factor();
-            let film = self.player.media.as_ref().and_then(|m| m.info.video.as_ref()).map_or(16.0 / 9.0, |v| v.aspect);
+            let film = self.player.aspect().unwrap_or(16.0 / 9.0);
             let film = self.player.subs.shape().aspect.map_or(film, |(w, h)| w as f64 / h as f64);
             let width = (self.settings.mini as f64 * k).round();
             let size = PhysicalSize::new(width as u32, (width / film).round() as u32);

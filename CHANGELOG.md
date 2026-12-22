@@ -1,5 +1,34 @@
 # Changes
 
+## 0.2.5, 22 December 2026
+
+**Fixed**
+- Films whose file says how wide the picture is, as many copies of DVDs do, have the right shape. They looked squeezed
+  when the pictures in them did not say it as well.
+- After a jump in a recording (*TS*, *M2TS*, *VOB*) the picture is there at once. It stood still for up to ten seconds, in
+  some files for good. Clips cut from recordings and the pictures above the time bar begin at the right place, too.
+- Sound that begins later than the picture, or has a hole, no longer makes the film skip that part. A film whose sound
+  begins much later starts.
+- A film goes on where it stopped also when a sound device was picked in the preferences.
+- Recordings of television that change in the middle no longer close the player: from surround to stereo, or to a picture
+  of another size. A picture that changes from 4:3 to 16:9 keeps its shape. Clips can be cut from such recordings, and
+  they play on the TV.
+- Recordings that were joined play to their end with picture and sound.
+- Bare H.264 streams play at their speed.
+- A drive or a network folder that stops answering no longer freezes the window when its film is closed.
+- When the last episode of a series is damaged the player says so.
+- Winding with the controller and then taking the mouse no longer leaves the film paused at the old place. A controller
+  that is unplugged with a trigger held down no longer goes on winding.
+- A sign in the subtitles that stays for long is still there after many other lines.
+- *Match to speech* says when no subtitles are switched on, instead of working for ever.
+- Archives of subtitles larger than 20 MB can be added, as those with all their fonts are, and the window goes on
+  meanwhile.
+- A file whose name was cut off within an emoji no longer keeps the player from starting.
+- What one window saves is noticed by another also when the file was locked for a moment.
+
+**Improved**
+- Comparing subtitles with the speech takes a twentieth of the memory: 30 MB instead of 600 for a film of two hours.
+
 ## 0.2.4, 22 December 2026
 
 **Fixed**

@@ -28,6 +28,7 @@ pub enum Dir {
 /// Winding through the film: the picture waits until a place is chosen.
 #[derive(Clone, Debug)]
 struct Glide {
+    film: Option<String>,
     at: f64,
     playing: bool,
     /// Nothing was pushed since; after a moment the film goes there.
@@ -356,7 +357,15 @@ pub fn act(ctx: &egui::Context, p: &mut Player, s: &mut Settings, u: &mut UiStat
         u.last_move = now;
         u.touched = now;
     }
-    if !c.on {
+    // The mouse was taken up, or another film, before this one had gone where it was wound to.
+    let on = c.on;
+    if let Some(g) = c.glide.take_if(|g| !on || g.film.as_deref() != p.current()) {
+        if g.film.as_deref() == p.current() {
+            p.seek(g.at);
+            p.paused = !g.playing;
+        }
+    }
+    if !on {
         return vec![];
     }
     let step = c.step(now);
@@ -472,7 +481,7 @@ fn film(step: Option<Dir>, dt: f32, p: &mut Player, s: &mut Settings, u: &mut Ui
     }
     if duration > 0.0 && (speed != 0.0 || jump != 0.0) {
         let (t, playing) = (p.time(), p.playing());
-        let g = c.glide.get_or_insert(Glide { at: t, playing, still: Instant::now() });
+        let g = c.glide.get_or_insert_with(|| Glide { film: p.current().map(str::to_string), at: t, playing, still: Instant::now() });
         let old = g.at;
         g.at = (g.at + speed * dt as f64 + jump).clamp(0.0, (duration - 1.0).max(0.0));
         g.still = Instant::now();

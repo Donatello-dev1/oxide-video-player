@@ -12,19 +12,18 @@ pub fn now() -> u32 {
     if ok.is_ok() { (m.PrivateUsage >> 20) as u32 } else { 0 }
 }
 
-/// Hands back to Windows what the heaps hold but nobody uses any more, as after a burst of work. Returns the megabytes
+/// Hands back to Windows what the heap holds but nobody uses any more, as after a burst of work. Returns the megabytes
 /// given back. Takes a few milliseconds, so it is done at quiet moments only. `whole`: also what is in memory but not
 /// needed now, as while paused; it comes back by itself when it is used.
 pub fn give_back(whole: bool) -> u32 {
-    use windows::Win32::Foundation::HANDLE;
-    use windows::Win32::System::Memory::{GetProcessHeaps, HeapCompact, HEAP_FLAGS};
+    use windows::Win32::System::Memory::{GetProcessHeap, HeapCompact, HEAP_FLAGS};
     use windows::Win32::System::Threading::{GetCurrentProcess, SetProcessWorkingSetSize};
     let before = private_set();
     unsafe {
-        let mut all = [HANDLE::default(); 64];
-        let n = (GetProcessHeaps(&mut all) as usize).min(all.len());
-        for h in &all[..n] {
-            HeapCompact(*h, HEAP_FLAGS(0));
+        // The player's own, which FFmpeg shares. The heaps of drivers are theirs: they may go at any moment, or be
+        // used without a lock.
+        if let Ok(h) = GetProcessHeap() {
+            HeapCompact(h, HEAP_FLAGS(0));
         }
         if whole {
             let _ = SetProcessWorkingSetSize(GetCurrentProcess(), usize::MAX, usize::MAX);

@@ -646,6 +646,11 @@ impl Pipeline {
         let a = self.slots.iter().position(|x| x.frame.id == cur.id).unwrap();
         let b = self.slots.iter().position(|x| x.frame.id == n.id).unwrap();
         let orig = self.slots[a].rgb.clone();
+        // Another size, shape or kind of light: a new part of a recording begins, and nothing lies between the two.
+        let kind = |x: &Slot| (x.rgb.w, x.rgb.h, x.frame.aspect, x.frame.color.transfer);
+        if kind(&self.slots[a]) != kind(&self.slots[b]) {
+            return Ok((self.slots[a].up.clone(), orig));
+        }
         if s.framegen != FrameGen::Blend {
             self.estimate(a, b, s.framegen)?; // ready before it is needed, so the work is spread evenly
         } else {

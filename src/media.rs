@@ -37,6 +37,8 @@ pub struct VideoFrame {
     pub dur: f64,
     pub color: ColorInfo,
     pub interlaced: bool,
+    /// Width by height as it is to be seen, before any turning. Recordings change it in the middle.
+    pub aspect: f64,
     pool: Arc<Mutex<Vec<PoolTex>>>,
 }
 // D3D11 resources are free-threaded; the context is multithread-protected in Gpu::new.
@@ -69,7 +71,7 @@ impl Drop for VideoFrame {
     }
 }
 
-struct Packet(*mut ff::AVPacket);
+pub struct Packet(pub *mut ff::AVPacket);
 unsafe impl Send for Packet {}
 impl Drop for Packet {
     fn drop(&mut self) {
@@ -211,6 +213,8 @@ pub struct Shared {
     pub quit: Arc<AtomicBool>,
     pub video_eof: AtomicBool,
     pub audio_eof: AtomicBool,
+    /// As much was read ahead as is allowed, and nothing in it is for the sound: it need not be waited for.
+    pub sound_far: AtomicBool,
     pub hw_active: AtomicBool,
     pub subs: Mutex<Vec<SubItem>>,
     pub error: Mutex<Option<String>>,
@@ -306,6 +310,8 @@ struct Demux {
     sub_ctx: *mut ff::AVCodecContext,
     sub_styles: Option<subs::Styles>,
     start: f64,
+    /// See `go_to`.
+    whole: bool,
     /// Keeps the flag that FFmpeg's interrupt callback points at alive.
     _quit: Arc<AtomicBool>,
 }
@@ -322,8 +328,72 @@ impl Drop for Demux {
 struct SendPtr<T>(*mut T);
 unsafe impl<T> Send for SendPtr<T> {}
 
+/// How many packets and bytes are read in search of a whole picture.
+const SEARCH: (usize, usize) = (4000, 48 << 20);
+
+/// Goes to a place in a file, in seconds of its own time, so that pictures can be made from there on. Returns what was
+/// read on the way, which comes before anything that is read next, or FFmpeg's error.
+///
+/// Recordings of television and other files without an index are searched by time alone. What is found there begins in
+/// the middle of a scene, and the picture would stand still until the next whole one, ten seconds later in many films.
+/// So it is looked for a little earlier then. `whole`: cleared when a file turns out to have none anywhere near.
+pub unsafe fn go_to(fmt: *mut ff::AVFormatContext, video: i32, t: f64, whole: &mut bool, stop: impl Fn() -> bool) -> std::result::Result<Vec<Packet>, c_int> {
+    let go = |t: f64| {
+        let ts = (t * 1e6) as i64;
+        let r = ff::av_seek_frame(fmt, -1, ts, ff::AVSEEK_FLAG_BACKWARD as c_int);
+        if r < 0 { ff::avformat_seek_file(fmt, -1, i64::MIN, ts, i64::MAX, 0) } else { r }
+    };
+    let r = go(t);
+    if r < 0 {
+        return Err(r);
+    }
+    let start = if (*fmt).start_time == ff::AV_NOPTS_VALUE { 0.0 } else { (*fmt).start_time as f64 / 1e6 };
+    let st = if video < 0 { null_mut() } else { *(*fmt).streams.add(video as usize) };
+    if st.is_null() || !*whole || (*st).disposition & ff::AV_DISPOSITION_ATTACHED_PIC as c_int != 0 {
+        return Ok(vec![]);
+    }
+    for back in [0.0, 2.0, 10.0, 40.0] {
+        if back > 0.0 && go((t - back).max(start)) < 0 {
+            break;
+        }
+        let (mut ahead, mut bytes, mut parts, mut found) = (vec![], 0, false, None);
+        while ahead.len() < SEARCH.0 && bytes < SEARCH.1 && !stop() {
+            let p = Packet(ff::av_packet_alloc());
+            let r = ff::av_read_frame(fmt, p.0);
+            if r == ff::AVERROR(ff::EAGAIN) {
+                std::thread::sleep(Duration::from_millis(5));
+                continue;
+            }
+            if r < 0 {
+                break;
+            }
+            let (mine, key) = ((*p.0).stream_index == video, (*p.0).flags & ff::AV_PKT_FLAG_KEY as c_int != 0);
+            let ts = if (*p.0).pts == ff::AV_NOPTS_VALUE { (*p.0).dts } else { (*p.0).pts };
+            bytes += (*p.0).size.max(0) as usize;
+            ahead.push(p);
+            if mine && key {
+                found = Some(if ts == ff::AV_NOPTS_VALUE { t } else { ts as f64 * q2d((*st).time_base) });
+                break;
+            }
+            parts |= mine;
+        }
+        // It begins with a whole picture as it should, has no pictures here, or a whole one in time.
+        if !parts || found.is_some_and(|f| f <= t + 0.02) || t - back <= start || stop() {
+            return Ok(ahead);
+        }
+    }
+    *whole = false;
+    let r = go(t);
+    if r < 0 { Err(r) } else { Ok(vec![]) }
+}
+
 fn q2d(q: ff::AVRational) -> f64 {
     if q.den == 0 { 0.0 } else { q.num as f64 / q.den as f64 }
+}
+
+/// Width of a pixel by its height. What the file says comes before what the pictures in it say, as in other players.
+pub fn pixel(file: ff::AVRational, picture: ff::AVRational) -> f64 {
+    [file, picture].into_iter().find(|r| r.num > 0 && r.den > 0).map_or(1.0, q2d)
 }
 
 pub fn av_error(e: c_int) -> String {
@@ -379,7 +449,7 @@ impl Prepared {
             if let Err(e) = r {
                 bail!("{}", if disc { format!("{e}") } else { why_not(url) }); // the context is gone
             }
-            let mut d = Demux { fmt, video: -1, audio: -1, sub: -1, sub_ctx: null_mut(), sub_styles: None, start: 0.0, _quit: quit.clone() };
+            let mut d = Demux { fmt, video: -1, audio: -1, sub: -1, sub_ctx: null_mut(), sub_styles: None, start: 0.0, whole: true, _quit: quit.clone() };
             crate::mem::note("film: opened");
             let r = crate::disc::streams(fmt);
             if r < 0 {
@@ -425,6 +495,7 @@ impl Prepared {
                 quit,
                 video_eof: AtomicBool::new(d.video < 0),
                 audio_eof: AtomicBool::new(d.audio < 0),
+                sound_far: AtomicBool::new(false),
                 hw_active: AtomicBool::new(false),
                 subs: Default::default(),
                 error: Default::default(),
@@ -444,6 +515,7 @@ impl Prepared {
                         p
                     },
                     tb: q2d((*st).time_base),
+                    pixel: (*st).sample_aspect_ratio,
                     start: d.start,
                     fps: info.video.as_ref().map(|v| v.fps).unwrap_or(25.0),
                     shared: shared.clone(),
@@ -496,7 +568,19 @@ impl Drop for Media {
         self.shared.frames_cv.notify_all();
         self.shared.vq.cv.notify_all();
         self.shared.aq.cv.notify_all();
+        let since = std::time::Instant::now();
         for t in self.threads.drain(..) {
+            // A drive or a network folder that went away keeps a read waiting for as long as Windows likes. The thread
+            // that reads has all it needs for itself, so it may end when it can; the window goes on.
+            while t.thread().name() == Some("demux") && !t.is_finished() {
+                if since.elapsed() > Duration::from_millis(400) {
+                    self.shared.vq.drop_packets();
+                    self.shared.aq.drop_packets();
+                    self.shared.frames.lock().unwrap().clear();
+                    return;
+                }
+                std::thread::sleep(Duration::from_millis(1));
+            }
             let _ = t.join();
         }
     }
@@ -560,10 +644,7 @@ unsafe fn describe(fmt: *mut ff::AVFormatContext, best_video: i32) -> MediaInfo 
                         rot = ((-a / 90.0).round() as i32).rem_euclid(4) as u32;
                     }
                 }
-                let mut sar = q2d((*p).sample_aspect_ratio);
-                if sar <= 0.0 {
-                    sar = 1.0;
-                }
+                let sar = pixel((*st).sample_aspect_ratio, (*p).sample_aspect_ratio);
                 let (w, h) = ((*p).width as u32, (*p).height as u32);
                 let mut aspect = w as f64 * sar / h.max(1) as f64;
                 if rot % 2 == 1 {
@@ -632,14 +713,14 @@ impl Demux {
 
     fn seek(&mut self, s: &Shared, t: f64) {
         unsafe {
-            let ts = ((t + self.start) * 1e6) as i64;
-            let mut r = ff::av_seek_frame(self.fmt, -1, ts, ff::AVSEEK_FLAG_BACKWARD as c_int);
-            if r < 0 {
-                r = ff::avformat_seek_file(self.fmt, -1, i64::MIN, ts, i64::MAX, 0);
-            }
-            if r < 0 && t > 0.0 {
-                *s.error.lock().unwrap() = Some(format!("Seek failed: {}", av_error(r)));
-            }
+            // Another place that was asked for in the meantime makes this one worthless.
+            let stop = || s.quit.load(SeqCst) || matches!(s.cmds.lock().unwrap().front(), Some(Cmd::Seek(..)));
+            let ahead = go_to(self.fmt, self.video, t + self.start, &mut self.whole, stop).unwrap_or_else(|r| {
+                if t > 0.0 {
+                    *s.error.lock().unwrap() = Some(format!("Seek failed: {}", av_error(r)));
+                }
+                vec![]
+            });
             let n = s.serial.fetch_add(1, SeqCst) + 1;
             s.vq.drop_packets();
             s.aq.drop_packets();
@@ -651,6 +732,26 @@ impl Demux {
             s.aq.push(Msg::Flush(n, t));
             if !self.sub_ctx.is_null() {
                 ff::avcodec_flush_buffers(self.sub_ctx);
+            }
+            ahead.into_iter().for_each(|p| self.hand_on(s, p));
+        }
+    }
+
+    /// Gives a packet to whom it belongs.
+    unsafe fn hand_on(&mut self, s: &Shared, p: Packet) {
+        let i = (*p.0).stream_index;
+        if i == self.video {
+            s.vq.push(Msg::Packet(p));
+        } else if i == self.audio {
+            s.aq.push(Msg::Packet(p));
+        } else if i == self.sub && !self.sub_ctx.is_null() {
+            let tb = q2d((*self.stream(i)).time_base);
+            let items = subs::decode(self.sub_ctx, p.0, tb, self.start, self.sub_styles.as_ref());
+            let mut all = s.subs.lock().unwrap();
+            subs::insert(&mut all, items);
+            // A stream that is never read whole: what is long past goes.
+            if all.len() > 3000 {
+                all.drain(..1000);
             }
         }
     }
@@ -692,6 +793,7 @@ impl Demux {
             let full = v.1 + a.1 > 96 << 20
                 || ((self.video < 0 || v.0 > 100) && (self.audio < 0 || a.0 > 100))
                 || v.0.max(a.0) > 2000;
+            s.sound_far.store(full && a.0 == 0, SeqCst);
             if eof || full {
                 std::thread::sleep(Duration::from_millis(5));
                 continue;
@@ -712,21 +814,7 @@ impl Demux {
                     eof = true;
                     continue;
                 }
-                let i = (*p.0).stream_index;
-                if i == self.video {
-                    s.vq.push(Msg::Packet(p));
-                } else if i == self.audio {
-                    s.aq.push(Msg::Packet(p));
-                } else if i == self.sub && !self.sub_ctx.is_null() {
-                    let tb = q2d((*self.stream(i)).time_base);
-                    let items = subs::decode(self.sub_ctx, p.0, tb, self.start, self.sub_styles.as_ref());
-                    let mut all = s.subs.lock().unwrap();
-                    subs::insert(&mut all, items);
-                    // A stream that is never read whole: what is long past goes.
-                    if all.len() > 3000 {
-                        all.drain(..1000);
-                    }
-                }
+                self.hand_on(&s, p);
             }
         }
     }
@@ -821,6 +909,8 @@ struct VideoDecoder {
     ctx: SendPtr<ff::AVCodecContext>,
     par: Params,
     tb: f64,
+    /// Shape of a pixel as the file says it.
+    pixel: ff::AVRational,
     start: f64,
     fps: f64,
     shared: Arc<Shared>,
@@ -953,7 +1043,8 @@ impl VideoDecoder {
                     started = true;
                     let ts = (*frame).best_effort_timestamp;
                     let mut dur = (*frame).duration as f64 * self.tb;
-                    if dur <= 0.0 || dur > 1.0 {
+                    // Less than a millisecond is no length, but how bare streams say that they do not know it.
+                    if dur < 0.001 || dur > 1.0 {
                         dur = 1.0 / self.fps;
                     }
                     let pts = if ts == ff::AV_NOPTS_VALUE { self.last_pts + dur } else { ts as f64 * self.tb - self.start };
@@ -1085,6 +1176,7 @@ impl VideoDecoder {
             dur,
             color,
             interlaced: (*f).flags & ff::AV_FRAME_FLAG_INTERLACED as c_int != 0,
+            aspect: w as f64 * pixel(self.pixel, (*f).sample_aspect_ratio) / h.max(1) as f64,
             pool: self.pool.clone(),
         })
     }
@@ -1106,5 +1198,18 @@ unsafe fn color_info(f: *const ff::AVFrame, w: u32, h: u32) -> ColorInfo {
             _ => 0,
         },
         ten_bit: false,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_file_knows_the_shape_of_a_pixel_best() {
+        let r = |num, den| ff::AVRational { num, den };
+        let dvd = 64.0 / 45.0;
+        assert_eq!([pixel(r(64, 45), r(16, 15)), pixel(r(0, 1), r(64, 45)), pixel(r(64, 45), r(0, 0))], [dvd; 3]);
+        assert_eq!([pixel(r(0, 1), r(0, 1)), pixel(r(1, 0), r(-1, 1))], [1.0; 2], "square when nobody says");
     }
 }

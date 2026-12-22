@@ -45,9 +45,63 @@ pub fn waiting(hz: f64) -> u32 {
     if hz < 90.0 { 1 } else { 1 + (0.0125 * hz).round().min(2.0) as u32 }
 }
 
-/// Number of queued pictures whose time has come.
-pub fn due(pts: impl Iterator<Item = f64>, target: f64) -> usize {
-    pts.take_while(|p| *p <= target).count()
+/// Where recordings were joined their times begin anew. The sound goes over the join a little sooner or later than the
+/// pictures; until both have, the clock, which follows the sound, and the pictures count differently.
+#[derive(Clone, Copy, Default, Debug, PartialEq)]
+pub struct Joins {
+    /// How far the times of the pictures are ahead of the clock.
+    ahead: f64,
+    /// Joins only the sound has passed; below zero those only the pictures have.
+    sound: i32,
+}
+
+/// Times that go back by more than this begin anew. Less is disorder.
+const ANEW: f64 = 1.0;
+
+impl Joins {
+    fn pass(&mut self, by: f64, n: i32) {
+        self.ahead += by;
+        self.sound += n;
+        if self.sound == 0 {
+            self.ahead = 0.0;
+        }
+    }
+
+    /// The clock went back by this much with the sound.
+    pub fn heard(&mut self, by: f64) {
+        self.pass(by, 1);
+    }
+
+    /// What the clock says when a picture is due, and what the pictures say at a time of the clock.
+    pub fn on_clock(&self, pts: f64) -> f64 {
+        pts - self.ahead
+    }
+    pub fn in_film(&self, clock: f64) -> f64 {
+        clock + self.ahead
+    }
+
+    /// How it stands once the picture at `p` follows the one at `last` (time, length).
+    pub fn after(mut self, last: Option<(f64, f64)>, p: f64) -> Self {
+        if let Some((l, long)) = last.filter(|l| p < l.0 - ANEW) {
+            self.pass(p - l - long, -1);
+        }
+        self
+    }
+
+    /// Number of queued pictures (time, length) whose time has come. `last` is the one on the screen.
+    pub fn due(&mut self, mut last: Option<(f64, f64)>, queue: impl Iterator<Item = (f64, f64)>, target: f64) -> usize {
+        let mut n = 0;
+        for (p, length) in queue {
+            let then = self.after(last, p);
+            if then.on_clock(p) > target {
+                break;
+            }
+            *self = then;
+            last = Some((p, length));
+            n += 1;
+        }
+        n
+    }
 }
 
 /// Position between two source pictures (0 = first, 1 = second) at which to synthesise one, or `None` when
@@ -107,11 +161,34 @@ mod tests {
     #[test]
     fn pictures_are_released_on_time_and_late_ones_skipped() {
         let q = [1.0, 1.04, 1.08, 1.12];
-        let due_at = |t| due(q.iter().copied(), t);
+        let due_at = |t| Joins::default().due(None, q.iter().map(|p| (*p, 0.04)), t);
         assert_eq!(due_at(0.99), 0);
         assert_eq!(due_at(1.0), 1);
         assert_eq!(due_at(1.09), 3); // two are late, the third is shown
         assert_eq!(due_at(9.0), 4);
+    }
+
+    #[test]
+    fn joined_recordings_play_on() {
+        // Fourteen seconds, twice, at 25 pictures a second; the sound goes over the join sooner, later or never.
+        let all: Vec<(f64, f64)> = (0..700).map(|i| (i % 350) as f64 / 25.0).map(|p| (p, 0.04)).collect();
+        for sound in [Some(13.6), Some(14.3), None] {
+            let (mut j, mut shown, mut left, mut back) = (Joins::default(), 0, 0.0, false);
+            for frame in 0..1700 {
+                let real = frame as f64 / 60.0;
+                if sound.is_some_and(|s| real >= s && !back) {
+                    (back, left) = (true, 14.0);
+                    j.heard(14.0);
+                }
+                let last = (shown > 0).then(|| all[shown - 1]);
+                shown += j.due(last, all[shown..].iter().take(5).copied(), real - left);
+                // Every picture at its time, from the first to the last.
+                let wanted = ((real * 25.0 + 1e-6).floor() as usize + 1).min(700);
+                assert!(shown.abs_diff(wanted) <= 1, "{sound:?}: {shown} at {real:.2}, not {wanted}");
+            }
+            assert_eq!((shown, j == Joins::default()), (700, sound.is_some()), "{sound:?} {j:?}");
+        }
+        assert_eq!(Joins::default().due(Some((5.0, 0.04)), [(4.92, 0.04), (5.04, 0.04)].into_iter(), 5.05), 2, "a little disorder is no join");
     }
 
     /// Plays 24 fps on a 165 Hz screen and records every distinct picture position.

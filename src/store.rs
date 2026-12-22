@@ -99,8 +99,9 @@ impl Kept {
     /// What it holds, if another window has written it since.
     pub fn news<T: DeserializeOwned>(&mut self) -> Option<T> {
         let now = self.state().filter(|n| Some(*n) != self.left)?;
+        let bytes = std::fs::read(&self.file).ok()?; // locked just now: asked again next time
         self.left = Some(now);
-        serde_json::from_slice(&std::fs::read(&self.file).ok()?).ok()
+        serde_json::from_slice(bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(&bytes)).ok()
     }
 
     pub fn write<T: Serialize>(&mut self, x: &T) {
@@ -179,6 +180,12 @@ mod tests {
         assert_eq!(late.read::<Vec<u32>>(), None);
         drop(lock);
         assert_eq!(late.news(), Some(vec![1, 2]));
+        // The same while it runs, and by an editor that puts a mark before the text.
+        std::fs::write(&f, b"\xef\xbb\xbf[1, 2, 3, 4]").unwrap();
+        let lock = std::fs::OpenOptions::new().read(true).share_mode(0).open(&f).unwrap();
+        assert_eq!(late.news::<Vec<u32>>(), None, "locked");
+        drop(lock);
+        assert_eq!((late.news(), late.news::<Vec<u32>>()), (Some(vec![1, 2, 3, 4]), None));
         std::fs::write(&f, b"[1, 2, 3").unwrap();
         assert_eq!(a.news::<Vec<u32>>(), None, "damaged");
         std::fs::remove_dir_all(d).unwrap();

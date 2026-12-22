@@ -7,7 +7,7 @@ use crate::media::{Cmd, Media, Opening, Prepared, VideoFrame};
 use crate::settings::{FrameGen, Settings};
 use crate::subs::SubItem;
 use crate::subtrack::Subtitles;
-use crate::timing::{correction, due, phase, Clock};
+use crate::timing::{correction, phase, Clock, Joins};
 use std::sync::atomic::Ordering::SeqCst;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -61,6 +61,9 @@ pub struct Player {
     pub audio: Option<AudioOut>,
     audio_retry: Instant,
     clock: Clock,
+    /// Joins of recordings that sound or pictures have passed, and how far the sound had gone back when last asked.
+    joins: Joins,
+    back: f64,
     pub paused: bool,
     /// Waiting for data after opening or seeking.
     pub buffering: bool,
@@ -107,7 +110,8 @@ impl Player {
         }))
     }
 
-    pub fn new(gpu: Arc<Gpu>, audio: Option<AudioOut>, history: History) -> Self {
+    /// `device`: what `audio` was opened with.
+    pub fn new(gpu: Arc<Gpu>, audio: Option<AudioOut>, device: Option<String>, history: History) -> Self {
         Self {
             gpu,
             media: None,
@@ -126,6 +130,8 @@ impl Player {
             audio,
             audio_retry: Instant::now(),
             clock: Clock::new(),
+            joins: Joins::default(),
+            back: 0.0,
             paused: false,
             buffering: false,
             speed: 1.0,
@@ -136,7 +142,7 @@ impl Player {
             devices: vec![],
             devices_seen: None,
             devices_task: None,
-            device: None,
+            device,
             whole_series: false,
             failed: 0,
             way: 1,
@@ -175,6 +181,11 @@ impl Player {
     }
     pub fn playing(&self) -> bool {
         self.media.is_some() && !self.paused
+    }
+    /// Width of the picture by its height, as it is to be seen now.
+    pub fn aspect(&self) -> Option<f64> {
+        let v = self.media.as_ref()?.info.video.as_ref()?;
+        Some(self.cur.as_ref().map_or(v.aspect, |f| if v.rotation % 2 == 1 { 1.0 / f.aspect } else { f.aspect }))
     }
     fn has_moving_video(&self) -> bool {
         self.media.as_ref().and_then(|m| m.info.video.as_ref()).is_some_and(|v| !v.still)
@@ -263,6 +274,7 @@ impl Player {
         let Some(url) = self.playlist.get(i) else { return };
         let o = Opening::start(url, &self.gpu, s.hw_decode, self.audio.is_some());
         self.stop();
+        self.way = 1;
         self.index = i;
         self.opening = Some(o);
     }
@@ -281,6 +293,7 @@ impl Player {
             self.subs.add(&f);
         }
         self.stats.dropped = 0;
+        (self.joins, self.back) = (Joins::default(), 0.0);
         self.seek_no = 0;
         self.stay = false;
         let named = |l: &[crate::media::Track], n: &Option<String>| l.iter().find(|t| Some(&t.label) == n.as_ref()).map(|t| t.index);
@@ -426,6 +439,7 @@ impl Player {
         }
         let t = t.clamp(0.0, (m.info.duration - 0.05).max(0.0));
         self.stay = false;
+        (self.joins, self.back) = (Joins::default(), 0.0);
         self.seek_no += 1;
         m.send(Cmd::Seek(t, self.seek_no));
         self.clock.run(false);
@@ -437,6 +451,9 @@ impl Player {
     }
 
     pub fn jump(&mut self, d: f64) {
+        if self.media.is_none() {
+            return; // one that is opening goes on where it stopped
+        }
         let t = self.time() + d;
         self.seek(t);
         self.say(format!("{} / {}", clock_text(t.max(0.0)), clock_text(self.duration())));
@@ -475,7 +492,8 @@ impl Player {
         self.clock.run(false);
         let next = self.media.as_ref().and_then(|m| m.shared.frames.lock().unwrap().front().map(|f| f.pts));
         if let Some(t) = next {
-            self.clock.set(t + 1e-4);
+            let last = self.cur.as_ref().map(|c| (c.pts, c.dur));
+            self.clock.set(self.joins.after(last, t).on_clock(t) + 1e-4);
         }
     }
 
@@ -527,7 +545,6 @@ impl Player {
     }
 
     pub fn next(&mut self, d: i32, s: &Settings) {
-        self.way = if d < 0 { -1 } else { 1 };
         // At either end of the list, carry on with the series.
         let info = self.media.as_ref().map(|m| &m.info);
         if d > 0 && self.index + 1 >= self.playlist.len() {
@@ -547,6 +564,7 @@ impl Player {
         }
         if n > 0 {
             self.play((self.index as i32 + d).rem_euclid(n) as usize, s);
+            self.way = if d < 0 { -1 } else { 1 };
         }
     }
 
@@ -606,7 +624,9 @@ impl Player {
                 Err(e) => {
                     self.stop();
                     self.failed += 1;
-                    if self.playlist.len() > 1 && self.failed < self.playlist.len() {
+                    // Beyond the end of a series there is nothing to go on with.
+                    let more = !self.whole_series || (0..self.playlist.len() as i32).contains(&(self.index as i32 + self.way));
+                    if more && self.playlist.len() > 1 && self.failed < self.playlist.len() {
                         self.skipped = Some(e.to_string());
                         self.say(format!("{e}\nGoing on with the next file"));
                         self.next(self.way, s);
@@ -626,6 +646,9 @@ impl Player {
         let moving = self.has_moving_video();
         let shared = self.media.as_ref()?.shared.clone();
         let audio = self.audio.as_ref().map(|a| a.shared.clone());
+        if let Some(a) = &audio {
+            a.set_now(self.clock.now() - s.audio_delay as f64);
+        }
 
         if self.buffering {
             if shared.seek_done.load(SeqCst) < self.seek_no {
@@ -633,7 +656,7 @@ impl Player {
             }
             let frame = shared.frames.lock().unwrap().front().cloned();
             let video_ok = !moving || frame.is_some() || shared.video_eof.load(SeqCst);
-            let audio_ok = audio.as_ref().is_none_or(|a| a.buffered() > 0.08) || shared.audio_eof.load(SeqCst);
+            let audio_ok = audio.as_ref().is_none_or(|a| a.buffered() > 0.08) || shared.audio_eof.load(SeqCst) || shared.sound_far.load(SeqCst);
             if let Some(f) = frame {
                 self.cur = Some(f); // show the target picture at once while sound catches up
             }
@@ -648,7 +671,13 @@ impl Player {
         self.clock.run(run);
         if let Some(a) = &audio {
             a.playing.store(run, SeqCst);
-            if let Some(t) = a.time().filter(|_| run) {
+            if let Some((t, back)) = a.time().filter(|_| run) {
+                if back > self.back {
+                    self.joins.heard(back - self.back);
+                } else if back < self.back {
+                    self.joins = Joins::default(); // it was started anew
+                }
+                self.back = back;
                 let now = self.clock.now();
                 let d = t + s.audio_delay as f64 - now;
                 self.stats.drift_ms = d as f32 * 1000.0;
@@ -681,7 +710,8 @@ impl Player {
         if q.front().is_some_and(|f| self.cur.as_ref().is_some_and(|c| c.id == f.id)) {
             q.pop_front();
         }
-        let n = due(q.iter().map(|f| f.pts), target);
+        let last = self.cur.as_ref().map(|c| (c.pts, c.dur));
+        let n = self.joins.due(last, q.iter().map(|f| (f.pts, f.dur)), target);
         if let Some(f) = q.drain(..n).last() {
             self.stats.dropped += n as u64 - 1;
             self.cur = Some(f);
@@ -693,7 +723,7 @@ impl Player {
 
         let v_done = shared.video_eof.load(SeqCst) && empty;
         let a_done = shared.audio_eof.load(SeqCst) && audio.as_ref().is_none_or(|a| a.buffered() < 0.02);
-        let tail = self.cur.as_ref().filter(|_| moving).map_or(0.0, |c| c.pts + c.dur);
+        let tail = self.cur.as_ref().filter(|_| moving).map_or(0.0, |c| self.joins.on_clock(c.pts + c.dur));
         if run && (v_done || !moving) && a_done && target >= tail {
             self.finished(s);
             return None;
@@ -702,7 +732,7 @@ impl Player {
         self.count.1 += 1;
         let cur = self.cur.as_ref()?;
         let next = next.filter(|_| s.framegen != FrameGen::Off)?;
-        let t = phase(target, cur.pts, next.pts, self.speed, hz, s.fg_rate)?;
+        let t = phase(self.joins.in_film(target), cur.pts, next.pts, self.speed, hz, s.fg_rate)?;
         Some((next, t))
     }
 
@@ -756,8 +786,11 @@ impl Player {
             match AudioOut::new(Some(old.clone()), self.device.as_deref()) {
                 Ok(a) => {
                     self.audio = Some(a);
-                    let t = self.time();
-                    self.seek(t);
+                    // A film that is still opening goes on where it stopped, not at the beginning.
+                    if self.media.is_some() {
+                        let t = self.time();
+                        self.seek(t);
+                    }
                 }
                 // The film plays on without sound until a device is back.
                 Err(_) if lost => self.audio = Some(AudioOut::nowhere(Some(old))),

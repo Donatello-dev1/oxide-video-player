@@ -2,7 +2,7 @@
 //! colours, at most 1080 lines. Subtitles are drawn into it the way the player shows them.
 use crate::draw::{Canvas, Painter, SubtitleText};
 use crate::gpu::Gpu;
-use crate::media::av_error;
+use crate::media::{av_error, pixel};
 use crate::subs::SubItem;
 use crate::subtrack::{Style, Timing};
 use anyhow::{bail, Result};
@@ -285,7 +285,7 @@ impl<'a> Pen<'a> {
         let at = [0, 1].map(|i| self.lines.timing[i].in_file(t));
         let due = |i: usize| -> Vec<SubItem> {
             let v = &self.lines.items[i];
-            let mut v: Vec<SubItem> = v[..v.partition_point(|x| x.start <= at[i])].iter().rev().take(200).filter(|x| at[i] < x.end).cloned().collect();
+            let mut v: Vec<SubItem> = v[..v.partition_point(|x| x.start <= at[i])].iter().rev().take(crate::subtrack::BACK).filter(|x| at[i] < x.end).cloned().collect();
             v.reverse();
             v
         };
@@ -422,9 +422,7 @@ unsafe fn cut(o: &Order, part: &Path, stop: &AtomicBool, done: &AtomicU32) -> Re
     let sd = ff::av_packet_side_data_get((*par).coded_side_data, (*par).nb_coded_side_data, ff::AVPacketSideDataType::AV_PKT_DATA_DISPLAYMATRIX);
     let turn = if sd.is_null() { 0.0 } else { ff::av_display_rotation_get((*sd).data as *const i32) };
     let turn = if turn.is_finite() { ((-turn / 90.0).round() as i32).rem_euclid(4) } else { 0 };
-    let sar = (*par).sample_aspect_ratio;
-    let sar = if sar.num > 0 && sar.den > 0 { sar.num as f64 / sar.den as f64 } else { 1.0 };
-    let (mut wide, mut high) = ((*par).width as f64 * sar, (*par).height as f64);
+    let (mut wide, mut high) = ((*par).width as f64 * pixel((*vs).sample_aspect_ratio, (*par).sample_aspect_ratio), (*par).height as f64);
     if turn % 2 == 1 {
         (wide, high) = (high, wide);
     }
@@ -482,16 +480,20 @@ unsafe fn cut(o: &Order, part: &Path, stop: &AtomicBool, done: &AtomicU32) -> Re
         Some(l) => Some(Pen::new(l, &o.film, (size.0 as u32, size.1 as u32))?),
         None => None,
     };
-    let mut vin: Option<Chain> = None;
+    // Recordings change the size and shape of the picture and the channels of the sound in the middle: then what they
+    // go through first is made anew.
+    let mut vin = None;
+    let mut combed = false;
     let mut tone: Option<Tone> = None;
     let vout = Chain::new(&format!(
         "buffer@in=video_size={}x{}:pix_fmt=bgra:time_base=1/90000:pixel_aspect=1/1:colorspace=gbr:range=pc,scale=out_color_matrix=bt709:out_range=limited:flags=accurate_rnd+full_chroma_int,format={},buffersink@out",
         size.0, size.1, if planar { "yuv420p" } else { "nv12" }
     ))?;
-    let mut ain: Option<Chain> = None;
+    let mut ain = None;
+    let mut aout: Option<Chain> = None;
     let mut last = -1i64;
 
-    ff::av_seek_frame(w.input, -1, ((from + base) * 1e6) as i64, ff::AVSEEK_FLAG_BACKWARD as i32);
+    let mut ahead = crate::media::go_to(w.input, vi, from + base, &mut true, || stop.load(SeqCst)).unwrap_or_default().into_iter();
     let seconds = |ts: i64, tb: ff::AVRational| ts as f64 * tb.num as f64 / tb.den as f64 - base;
     let (mut v_over, mut a_over) = (false, adec.is_none());
     while !(v_over && a_over) {
@@ -502,7 +504,13 @@ unsafe fn cut(o: &Order, part: &Path, stop: &AtomicBool, done: &AtomicU32) -> Re
             std::thread::sleep(std::time::Duration::from_millis(40));
             continue;
         }
-        let end = ff::av_read_frame(w.input, pkt) < 0;
+        let end = match ahead.next() {
+            Some(p) => {
+                ff::av_packet_move_ref(pkt, p.0);
+                false
+            }
+            None => ff::av_read_frame(w.input, pkt) < 0,
+        };
         let of = if end { -1 } else { (*pkt).stream_index };
 
         if !v_over && (end || of == vi) {
@@ -516,23 +524,33 @@ unsafe fn cut(o: &Order, part: &Path, stop: &AtomicBool, done: &AtomicU32) -> Re
                 if t < from - 0.5 / (rate.num as f64 / rate.den as f64) {
                     continue;
                 }
-                if vin.is_none() {
-                    let trc = (*raw).color_trc;
+                combed |= (*raw).flags & ff::AV_FRAME_FLAG_INTERLACED as i32 != 0;
+                let trc = (*raw).color_trc;
+                let shape = (*raw).width as f64 * pixel((*vs).sample_aspect_ratio, (*raw).sample_aspect_ratio) / (*raw).height.max(1) as f64;
+                let kind = ((*raw).width, (*raw).height, (*raw).format, combed, trc as i32, shape);
+                (*raw).pts = (*raw).best_effort_timestamp;
+                (*raw).chroma_location = ff::AVChromaLocation::AVCHROMA_LOC_UNSPECIFIED; // said by some pictures only
+                let mut chains = vec![];
+                if vin.as_ref().is_none_or(|v: &(_, Chain)| v.0 != kind) {
+                    if let Some((_, old)) = vin.take() {
+                        old.put(null_mut())?; // what is still in there comes first
+                        chains.push((old, tone.take()));
+                    }
                     let hlg = trc == ff::AVColorTransferCharacteristic::AVCOL_TRC_ARIB_STD_B67;
                     if hlg || trc == ff::AVColorTransferCharacteristic::AVCOL_TRC_SMPTE2084 {
                         tone = Some(Tone::new(hlg));
                     }
-                    vin = Some(Chain::new(&incoming(raw, (*vs).time_base, turn, size, tone.is_some()))?);
+                    vin = Some((kind, Chain::new(&incoming(raw, (*vs).time_base, turn, size, shape, combed, tone.is_some()))?));
                 }
-                let chain = vin.as_ref().unwrap();
-                (*raw).pts = (*raw).best_effort_timestamp;
-                (*raw).chroma_location = ff::AVChromaLocation::AVCHROMA_LOC_UNSPECIFIED; // said by some pictures only
-                chain.put(raw)?;
-                while chain.get(pic) {
-                    let t = seconds((*pic).pts, ff::av_buffersink_get_time_base(chain.sink));
-                    finish_picture(pic, t, from, size, &tone, &mut pen, &vout, &mut last)?;
-                    encode(&w, &vout, venc, yuv, made)?;
-                    done.store((((t - from) / long).clamp(0.0, 1.0) * 990.0) as u32, SeqCst);
+                let now = &vin.as_ref().unwrap().1;
+                now.put(raw)?;
+                for (chain, tone) in chains.iter().map(|c| (&c.0, &c.1)).chain([(now, &tone)]) {
+                    while chain.get(pic) {
+                        let t = seconds((*pic).pts, ff::av_buffersink_get_time_base(chain.sink));
+                        finish_picture(pic, t, from, size, tone, &mut pen, &vout, &mut last)?;
+                        encode(&w, &vout, venc, yuv, made)?;
+                        done.store((((t - from) / long).clamp(0.0, 1.0) * 990.0) as u32, SeqCst);
+                    }
                 }
             }
             v_over |= end;
@@ -551,22 +569,36 @@ unsafe fn cut(o: &Order, part: &Path, stop: &AtomicBool, done: &AtomicU32) -> Re
                         a_over = true;
                         break;
                     }
-                    if ain.is_none() {
+                    if aout.is_none() {
                         if t.is_nan() || t + (*raw).nb_samples as f64 / ((*raw).sample_rate.max(1)) as f64 <= from {
                             continue;
                         }
-                        ain = Some(Chain::new(&incoming_sound(raw, from, to))?);
-                        ff::av_buffersink_set_frame_size(ain.as_ref().unwrap().sink, (*enc).frame_size as u32);
+                        let c = Chain::new(&outgoing_sound(from, to))?;
+                        ff::av_buffersink_set_frame_size(c.sink, (*enc).frame_size as u32);
+                        aout = Some(c);
+                    }
+                    let out = aout.as_ref().unwrap();
+                    let kind = crate::audio::kind(raw);
+                    if ain.as_ref().is_none_or(|a: &(_, Chain)| a.0 != kind) {
+                        if let Some((_, old)) = ain.take() {
+                            old.put(null_mut())?;
+                            pass(&old, out, snd)?;
+                        }
+                        ain = Some((kind, Chain::new(&incoming_sound(raw))?));
                     }
                     (*raw).pts = if t.is_nan() { ff::AV_NOPTS_VALUE } else { (t * (*raw).sample_rate as f64).round() as i64 };
-                    ain.as_ref().unwrap().put(raw)?;
-                    sound(&w, ain.as_ref().unwrap(), enc, snd, made)?;
+                    let now = &ain.as_ref().unwrap().1;
+                    now.put(raw)?;
+                    pass(now, out, snd)?;
+                    sound(&w, out, enc, snd, made)?;
                 }
                 a_over |= end;
                 if a_over {
-                    if let Some(c) = &ain {
+                    if let (Some((_, c)), Some(out)) = (&ain, &aout) {
                         c.put(null_mut())?;
-                        sound(&w, c, enc, snd, made)?;
+                        pass(c, out, snd)?;
+                        out.put(null_mut())?;
+                        sound(&w, out, enc, snd, made)?;
                     }
                     ff::avcodec_send_frame(enc, null());
                     w.store(enc, made, 1)?;
@@ -581,8 +613,9 @@ unsafe fn cut(o: &Order, part: &Path, stop: &AtomicBool, done: &AtomicU32) -> Re
     check(ff::av_write_trailer(w.out), "finishing the file")
 }
 
-/// From the film's pictures to upright ones of the right size in plain colours.
-unsafe fn incoming(f: *const ff::AVFrame, tb: ff::AVRational, turn: i32, size: (i32, i32), hdr: bool) -> String {
+/// From the film's pictures to upright ones of the right size in plain colours. `shape`: their width by their height
+/// before they are turned. A part of another shape than the clip stands between black bars.
+unsafe fn incoming(f: *const ff::AVFrame, tb: ff::AVRational, turn: i32, size: (i32, i32), shape: f64, combed: bool, hdr: bool) -> String {
     use ff::AVColorSpace::*;
     let sar = (*f).sample_aspect_ratio;
     let cs = (*f).colorspace;
@@ -598,28 +631,45 @@ unsafe fn incoming(f: *const ff::AVFrame, tb: ff::AVRational, turn: i32, size: (
         "buffer@in=video_size={}x{}:pix_fmt={}:time_base={}/{}:pixel_aspect={}/{}:colorspace={}:range={}",
         (*f).width, (*f).height, (*f).format, tb.num, tb.den, sar.num.max(0), sar.den.max(1), cs as i32, (*f).color_range as i32
     );
-    if (*f).flags & ff::AV_FRAME_FLAG_INTERLACED as i32 != 0 {
-        d += ",bwdif=mode=send_frame";
+    if combed {
+        d += ",bwdif=mode=send_frame:deint=interlaced";
     }
     d += ["", ",transpose=clock", ",hflip,vflip", ",transpose=cclock"][turn as usize];
-    d += &format!(",scale={}:{}:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix={matrix}:in_range={}:out_range=full", size.0, size.1, if full { "full" } else { "limited" });
+    let shape = if turn % 2 == 1 { 1.0 / shape } else { shape } / (size.0 as f64 / size.1 as f64);
+    let inner = if (shape - 1.0).abs() < 0.03 { size } else { (even(size.0 as f64 * shape.min(1.0)).min(size.0), even(size.1 as f64 / shape.max(1.0)).min(size.1)) };
+    d += &format!(",scale={}:{}:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix={matrix}:in_range={}:out_range=full", inner.0, inner.1, if full { "full" } else { "limited" });
+    if inner != size {
+        d += &format!(",pad={}:{}:(ow-iw)/2:(oh-ih)/2", size.0, size.1);
+    }
     d += if hdr { ",format=rgba64le,buffersink@out" } else { ",format=bgra,buffersink@out" };
     d
 }
 
-unsafe fn incoming_sound(f: *mut ff::AVFrame, from: f64, to: f64) -> String {
+/// From the film's sound to two channels.
+unsafe fn incoming_sound(f: *const ff::AVFrame) -> String {
     let mut name = [0 as std::ffi::c_char; 128];
-    if (*f).ch_layout.order == ff::AVChannelOrder::AV_CHANNEL_ORDER_UNSPEC {
-        let n = (*f).ch_layout.nb_channels;
-        ff::av_channel_layout_default(&mut (*f).ch_layout, n);
-    }
     ff::av_channel_layout_describe(&(*f).ch_layout, name.as_mut_ptr(), name.len());
     let layout = std::ffi::CStr::from_ptr(name.as_ptr()).to_string_lossy().into_owned();
     let r = (*f).sample_rate;
     format!(
-        "abuffer@in=sample_rate={r}:sample_fmt={}:channel_layout={layout}:time_base=1/{r},atrim=start={from:.6}:end={to:.6},asetpts=PTS-{from:.6}/TB,aresample={RATE}:async=1:first_pts=0,aformat=sample_fmts=fltp:sample_rates={RATE}:channel_layouts=stereo,abuffersink@out",
+        "abuffer@in=sample_rate={r}:sample_fmt={}:channel_layout={layout}:time_base=1/{r},aresample={RATE},aformat=sample_fmts=fltp:sample_rates={RATE}:channel_layouts=stereo,abuffersink@out",
         (*f).format
     )
+}
+
+/// The part that is wanted, without gaps and from the very beginning.
+fn outgoing_sound(from: f64, to: f64) -> String {
+    format!(
+        "abuffer@in=sample_rate={RATE}:sample_fmt=fltp:channel_layout=stereo:time_base=1/{RATE},atrim=start={from:.6}:end={to:.6},asetpts=PTS-{from:.6}/TB,aresample={RATE}:async=1:first_pts=0,aformat=sample_fmts=fltp:sample_rates={RATE}:channel_layouts=stereo,abuffersink@out"
+    )
+}
+
+/// Moves what has come through one chain on to the next.
+unsafe fn pass(from: &Chain, to: &Chain, f: *mut ff::AVFrame) -> Result<()> {
+    while from.get(f) {
+        to.put(f)?;
+    }
+    Ok(())
 }
 
 /// Colours and subtitles, then on to the encoder's kind of picture.
@@ -634,6 +684,9 @@ unsafe fn finish_picture(pic: *mut ff::AVFrame, t: f64, from: f64, size: (i32, i
         check(ff::av_frame_get_buffer(f, 0), "memory")?;
         let stride = (*f).linesize[0] as usize;
         let to = std::slice::from_raw_parts_mut((*f).data[0], stride * h);
+        if ((*pic).width, (*pic).height) != size || (*pic).linesize[0] < size.0 * if tone.is_some() { 8 } else { 4 } {
+            bail!("a picture of the wrong size");
+        }
         let wide = (*pic).linesize[0] as usize;
         match tone {
             Some(k) => {
