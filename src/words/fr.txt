@@ -1,0 +1,934 @@
+# The interface in French: English | French. {} stands for what changes; {0} {1} where the order differs.
+# Counted things: =what | one | other (Russian: one | few | many), {n} is the number.
+
+=episodes | {n} épisode | {n} épisodes
+=seasons | {n} saison | {n} saisons
+=extras | {n} bonus | {n} bonus
+=min left | {n} min restante | {n} min restantes
+=films and episodes | {n} film ou épisode | {n} films et épisodes
+
+Media | Média
+Playback | Lecture
+Audio | Audio
+Video | Vidéo
+Subtitles | Sous-titres
+Tools | Outils
+View | Affichage
+Help | Aide
+Open files... | Ouvrir des fichiers...
+Open folder... | Ouvrir un dossier...
+Open network address... | Ouvrir une adresse réseau...
+Open recent | Ouvrir un fichier récent
+Save playlist... | Enregistrer la playlist...
+Back to the start page | Retour à la page d'accueil
+Quit | Quitter
+Play | Lire
+Pause | Pause
+Stop | Arrêter
+Previous | Précédent
+Next | Suivant
+Jump forward | Avancer
+Jump back | Reculer
+From the beginning | Depuis le début
+Next frame | Image suivante
+Speed | Vitesse
+Faster | Plus rapide
+Slower | Plus lent
+Chapters | Chapitres
+Repeat | Répéter
+Nothing | Rien
+This file | Ce fichier
+The whole list | Toute la liste
+A part of the film begins here | Une partie du film commence ici
+The part ends here | La partie se termine ici
+No part | Aucune partie
+Repeat from {} | Répéter depuis {}
+Repeating this part | Répétition de cette partie
+Series | Séries
+Suggest the next episode | Proposer l'épisode suivant
+Start it by itself | Le lancer tout seul
+Offer to skip the intro | Proposer de passer le générique
+Skip it without asking | Le passer sans demander
+Sound track | Piste audio
+Play on | Lire sur
+What Windows uses | Ce qu'utilise Windows
+{} is not connected; it is used again when it is back | {} n'est pas connecté ; il sera réutilisé à son retour
+Louder | Plus fort
+Quieter | Moins fort
+Mute | Couper le son
+Volume levelling | Égalisation du volume
+Equaliser | Égaliseur
+Equaliser bands and delay... | Bandes de l'égaliseur et décalage...
+Full screen | Plein écran
+Leave full screen | Quitter le plein écran
+Small window on top | Petite fenêtre au premier plan
+Small window | Petite fenêtre
+Size and shape | Taille et forme
+Upscaling | Mise à l'échelle
+Frame generation | Génération d'images
+Compare with the original | Comparer avec l'original
+Automatic deinterlacing | Désentrelacement automatique
+Take a snapshot | Prendre une capture
+Use this moment as the library picture | Utiliser ce moment comme image de la bibliothèque
+Add subtitle file... | Ajouter un fichier de sous-titres...
+Second subtitles | Seconds sous-titres
+Off | Désactivé
+On | Activé
+Automatic subtitles | Sous-titres automatiques
+Automatic subtitles on | Sous-titres automatiques activés
+Automatic subtitles off | Sous-titres automatiques désactivés
+Size | Taille
+Larger | Plus grand
+Smaller | Plus petit
+Normal | Normale
+Match to speech | Caler sur la voix
+Adjust timing | Ajuster la synchronisation
+Files, look and lines | Fichiers, apparence et répliques
+Media information | Informations sur le média
+Technology panel | Panneau technique
+Statistics over the picture | Statistiques sur l'image
+Xbox controller | Manette Xbox
+Use a controller | Utiliser une manette
+Vibration | Vibrations
+Show what the buttons do | Montrer le rôle des boutons
+Open videos with a double click... | Ouvrir les vidéos d'un double clic...
+Surround sound | Son surround
+Headphones | Casque
+Films with 5.1 or 7.1. Automatic uses your speakers, or places the sound around your head in headphones. | Films en 5.1 ou 7.1. Automatique utilise vos enceintes, ou place le son autour de votre tête au casque.
+Active. The sound of this film is placed around your head. | Actif. Le son de ce film est placé autour de votre tête.
+Active on {} speakers | Actif sur {} enceintes
+This film has surround sound. It is mixed for two speakers. | Ce film a un son surround. Il est mixé pour deux enceintes.
+This film has stereo sound. It is played as it is. | Ce film a un son stéréo. Il est lu tel quel.
+Ready for headphones | Prêt pour le casque
+Ready for {} speakers | Prêt pour {} enceintes
+Your device has two speakers. Surround sound is mixed for them. | Votre appareil a deux enceintes. Le son surround est mixé pour elles.
+HDR | HDR
+HDR on HDR screens | HDR sur les écrans HDR
+HDR films keep their full brightness and colours when the screen shows HDR. | Les films HDR gardent toute leur luminosité et leurs couleurs quand l'écran affiche le HDR.
+Off. HDR films are converted to standard colours. | Désactivé. Les films HDR sont convertis en couleurs standard.
+Active. The screen goes up to {} nits. | Actif. L'écran monte jusqu'à {} nits.
+Ready. HDR is on in Windows. | Prêt. Le HDR est activé dans Windows.
+Your screen can show HDR, but it is off in Windows. | Votre écran peut afficher le HDR, mais il est désactivé dans Windows.
+Display settings... | Paramètres d'affichage...
+This screen does not show HDR. HDR films are converted to standard colours. | Cet écran n'affiche pas le HDR. Les films HDR sont convertis en couleurs standard.
+This film is HDR. Switch HDR on in Windows to see it in full. | Ce film est en HDR. Activez le HDR dans Windows pour le voir pleinement.
+Cut out a clip | Découper un extrait
+Cut out clips | Découper des extraits
+Saves a part of the film as a video to send to others | Enregistre une partie du film en vidéo à envoyer à d'autres
+Begins here | Commence ici
+Ends here | Finit ici
+The clip begins at the picture you see | L'extrait commence à l'image affichée
+The clip ends at the picture you see | L'extrait finit à l'image affichée
+Play this part | Lire cette partie
+Save clip | Enregistrer l'extrait
+Show in folder | Afficher dans le dossier
+Copy | Copier
+Then paste it into a chat or a folder | Puis collez-le dans une discussion ou un dossier
+The clip is copied. Paste it with Ctrl+V. | L'extrait est copié. Collez-le avec Ctrl+V.
+With subtitles | Avec sous-titres
+Clips can only be cut from files on this computer | On ne peut découper que des fichiers de cet ordinateur
+Clip saved: {} | Extrait enregistré : {}
+The clip could not be made: {} | L'extrait n'a pas pu être créé : {}
+Clips | Extraits
+Subtitles in clips | Sous-titres dans les extraits
+As you see them while watching | Tels que vous les voyez en regardant
+Folder of the clips | Dossier des extraits
+Sleep timer | Minuterie de mise en veille
+The film pauses by itself after a while, or ends with the episode | Le film se met en pause tout seul après un moment, ou à la fin de l'épisode
+Then let the computer sleep | Puis laisser l'ordinateur se mettre en veille
+After half a minute in which you can say no | Après une demi-minute pendant laquelle vous pouvez refuser
+Sleep timer off | Minuterie désactivée
+Sleep timer: {} min | Minuterie : {} min
+Sleep timer: until the end of this film | Minuterie : jusqu'à la fin de ce film
+Sleep timer: good night. Your place is remembered. | Minuterie : bonne nuit. Votre position est mémorisée.
+{} min | {} min
+Until the end | Jusqu'à la fin
+Until the end of this film | Jusqu'à la fin de ce film
+Pauses in {} | Pause dans {}
+The film pauses in {} s | Le film se met en pause dans {} s
+The computer goes to sleep in {} s | L'ordinateur se met en veille dans {} s
+15 more minutes | 15 minutes de plus
+Stay awake | Rester éveillé
+Features | Fonctions
+Features... | Fonctions...
+Every switch on one page | Tous les interrupteurs sur une page
+Every switch on one page. Changes take effect at once. | Tous les interrupteurs sur une page. Les changements s'appliquent aussitôt.
+Button for this box | Bouton pour cette fenêtre
+Beside the settings. Without it the box is in the Tools menu. | À côté des paramètres. Sans lui, la fenêtre est dans le menu Outils.
+Button for the box of features | Bouton pour la fenêtre des fonctions
+Also in the bar below the film. Without it the box is in the Tools menu. | Aussi dans la barre sous le film. Sans lui, la fenêtre est dans le menu Outils.
+Preferences... | Préférences...
+Playlist | Playlist
+Episodes | Épisodes
+Library on the start page | Bibliothèque sur la page d'accueil
+Moving previews on the start page | Aperçus animés sur la page d'accueil
+Pictures above the time bar | Images au-dessus de la barre de temps
+Chapter marks on the time bar | Repères de chapitres sur la barre de temps
+Title when paused | Titre pendant la pause
+Keys of the keyboard | Touches du clavier
+Buttons of the controller | Boutons de la manette
+About | À propos
+Play / pause | Lecture / pause
+Volume. Above 100% makes quiet films louder. | Volume. Au-delà de 100 % les films trop bas sont plus forts.
+Preferences | Préférences
+Technology | Technologie
+Upscaling and frame generation | Mise à l'échelle et génération d'images
+Files, look, lines and timing of subtitles | Fichiers, apparence, répliques et synchronisation des sous-titres
+All episodes of this series | Tous les épisodes de cette série
+Home | Accueil
+Back to the start page. Your place is remembered. | Retour à la page d'accueil. Votre position est mémorisée.
+Close | Fermer
+Close ({}) | Fermer ({})
+Close the film | Fermer le film
+Back to the large window | Retour à la grande fenêtre
+Original | Original
+Enhanced | Amélioré
+Opening {} | Ouverture de {}
+Skip intro | Passer le générique
+Enter | Entrer
+Up next | À suivre
+Starts in {} s | Commence dans {} s
+Play now | Lire maintenant
+Stay here | Rester ici
+Open or drop files to fill the list. | Ouvrez ou déposez des fichiers pour remplir la liste.
+watched | vu
+{} of {}, {} min left | {} sur {}, {} min restantes
+Season {n}, episode {n}: {} | Saison {}, épisode {} : {}
+Episode {n}: {} | Épisode {} : {}
+{}: {} | {} : {}
+Fill the screen | Remplir l'écran
+No black bars: what does not fit is cut off at the edges. | Sans bandes noires : ce qui dépasse est coupé sur les bords.
+Stretch to the screen | Étirer à l'écran
+Nothing is cut off, but people get wider. | Rien n'est coupé, mais les gens paraissent plus larges.
+Shape | Forme
+Back to the whole picture | Retour à l'image entière
+Remembered for {} | Mémorisé pour {}
+As the film is | Comme le film
+whole picture | image entière
+fills the screen | remplit l'écran
+stretched | étirée
+Picture: {} | Image : {}
+Restoration | Restauration
+Colour | Couleur
+Status | État
+GPU load | Charge du GPU
+Enhances the picture when it is enlarged. | Améliore l'image quand elle est agrandie.
+Off. The picture is only fitted to the window. | Désactivé. L'image est seulement ajustée à la fenêtre.
+AI-enhanced | Amélioré par IA
+Standard scaling | Mise à l'échelle standard
+AI model that reconstructs detail, sharpens edges and reduces compression artefacts. | Modèle d'IA qui reconstruit les détails, affine les contours et réduit les artefacts de compression.
+AI upscaling provided by the graphics driver. | Mise à l'échelle par IA fournie par le pilote graphique.
+Films and series | Films et séries
+NVIDIA's counterpart to DLSS for video. DLSS itself relies on motion and depth data that only games provide. | L'équivalent de DLSS chez NVIDIA pour la vidéo. DLSS lui-même s'appuie sur des données de mouvement et de profondeur que seuls les jeux fournissent.
+Convolutional neural network trained on anime. Restores crisp, clean line art. | Réseau de neurones convolutif entraîné sur l'anime. Restitue un trait net et propre.
+Anime and cartoons | Anime et dessins animés
+Edge-adaptive spatial upscaling with contrast-adaptive sharpening. | Mise à l'échelle spatiale adaptée aux contours avec netteté adaptée au contraste.
+All content | Tout contenu
+Directional scaling with adaptive sharpening for a more pronounced, crisper image. | Mise à l'échelle directionnelle avec netteté adaptative pour une image plus marquée et plus nette.
+Soft sources | Sources douces
+High-precision resampling that stays faithful to the source, with no added sharpening. | Rééchantillonnage de haute précision fidèle à la source, sans netteté ajoutée.
+Accurate to the source | Fidèle à la source
+Basic linear interpolation with minimal processing and a softer image. | Interpolation linéaire simple, avec un traitement minimal et une image plus douce.
+Maximum efficiency | Efficacité maximale
+Sharpness | Netteté
+The GPU cannot sustain this mode at the current size. AMD FSR 1 is in use. | Le GPU ne peut pas tenir ce mode à la taille actuelle. AMD FSR 1 est utilisé.
+The GPU cannot sustain this mode together with frame generation. AMD FSR 1 is in use. Lower the output rate or turn frame generation off. | Le GPU ne peut pas tenir ce mode avec la génération d'images. AMD FSR 1 est utilisé. Baissez la fréquence de sortie ou désactivez la génération d'images.
+Try again | Réessayer
+Original on the left, enhanced on the right. Drag the divider on the picture. | L'original à gauche, l'amélioré à droite. Faites glisser le séparateur sur l'image.
+Position | Position
+Plays the original frames at their original rate. | Lit les images d'origine à leur fréquence d'origine.
+Tracks motion on dedicated hardware in the GPU and generates new frames along it. | Suit le mouvement avec le matériel dédié du GPU et génère de nouvelles images le long de celui-ci.
+DLSS 3 Frame Generation uses the same optical-flow hardware in games. | DLSS 3 Frame Generation utilise le même matériel de flux optique dans les jeux.
+Motion Interpolation | Interpolation de mouvement
+Estimates motion with compute shaders and generates new frames along it. | Estime le mouvement avec des shaders de calcul et génère de nouvelles images le long de celui-ci.
+All GPUs | Tous les GPU
+Frame Blending | Fondu d'images
+Cross-fades between consecutive frames. Fast motion may show ghosting. | Fond les images successives l'une dans l'autre. Les mouvements rapides peuvent laisser des images fantômes.
+Output frame rate | Fréquence de sortie
+Match display | Comme l'écran
+{} fps source  →  {} fps on a {} Hz display | Source à {} i/s  →  {} i/s sur un écran à {} Hz
+The source already matches the display. No frames are generated. | La source correspond déjà à l'écran. Aucune image n'est générée.
+Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | En pause : le GPU ne peut pas tenir ces réglages. Choisissez une mise à l'échelle plus légère, une fréquence plus basse ou une fenêtre plus petite.
+Noise reduction | Réduction du bruit
+Reduces film grain and compression noise. | Réduit le grain et le bruit de compression.
+Debanding | Suppression des bandes
+Smooths visible steps in skies and dark gradients. | Adoucit les paliers visibles dans les ciels et les dégradés sombres.
+Sharpening | Netteté
+Enhances fine detail and edges. | Renforce les détails fins et les contours.
+Removes comb lines from interlaced TV and DVD recordings. | Supprime les lignes en peigne des enregistrements TV et DVD entrelacés.
+Light preset | Préréglage d'éclairage
+Reset | Réinitialiser
+Brightness | Luminosité
+Contrast | Contraste
+Saturation | Saturation
+Gamma | Gamma
+Hue | Teinte
+HDR tone mapping | Mappage de tons HDR
+Maps HDR video to the range of a standard display. | Adapte la vidéo HDR à la plage d'un écran standard.
+Peak brightness | Luminosité maximale
+Balances quiet dialogue and loud scenes. | Équilibre les dialogues faibles et les scènes fortes.
+Audio delay | Décalage audio
+Ten bands with presets. | Dix bandes avec préréglages.
+Flat | Plat
+Bass | Basses
+Voice | Voix
+Rock | Rock
+Night | Nuit
+Preamp | Préampli
+{n} kHz | {} kHz
+{n} Hz | {} Hz
+Show over the video | Afficher sur la vidéo
+Keeps these figures on the picture. | Garde ces chiffres sur l'image.
+Active | Actif
+Active  ·  motion field {} | Actif  ·  champ de mouvement {}
+Active  ·  {}  →  {} | Actif  ·  {}  →  {}
+{}  ·  {}  →  {} | {}  ·  {}  →  {}
+Not needed at this size  ·  {} shown at {} | Inutile à cette taille  ·  {} affiché à {}
+Used instead of the AI upscaler: {} | Utilisé à la place de la mise à l'échelle par IA : {}
+the graphics driver stopped responding | le pilote graphique a cessé de répondre
+this GPU does not support it | ce GPU ne le prend pas en charge
+HDR video is not supported | la vidéo HDR n'est pas prise en charge
+rotated video is not supported | la vidéo pivotée n'est pas prise en charge
+interlaced video is not supported | la vidéo entrelacée n'est pas prise en charge
+{} is not being applied by the driver. Turn on "RTX video enhancement > Super resolution" in the NVIDIA app. | Le pilote n'applique pas {}. Activez « Amélioration vidéo RTX > Super résolution » dans l'application NVIDIA.
+{}: checking... | {} : vérification...
+Motion Interpolation in use: NVIDIA Optical Flow is unavailable ({}) | Interpolation de mouvement utilisée : NVIDIA Optical Flow est indisponible ({})
+Driver super resolution (not available on this GPU) | Super résolution du pilote (indisponible sur ce GPU)
+Open network address | Ouvrir une adresse réseau
+The address of a video or a live stream | L'adresse d'une vidéo ou d'un direct
+Nothing is playing. | Rien n'est en lecture.
+Title | Titre
+Container | Conteneur
+Length | Durée
+Encoder | Encodeur
+Audio {n} | Audio {}
+Subtitle {n} | Sous-titre {}
+Chapter {n} | Chapitre {}
+Rust Video Player 0.1, written in Rust. | Rust Video Player 0.1, écrit en Rust.
+Decoding by FFmpeg (LGPL). | Décodage par FFmpeg (LGPL).
+Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | Inclut AMD FSR 1, NVIDIA Image Scaling et Anime4K (MIT).
+Interface | Interface
+How the player looks and what it shows | L'apparence du lecteur et ce qu'il affiche
+Going on, skipping and jumping | Continuer, passer et sauter
+Where the sound goes and how it is balanced | Où va le son et comment il est équilibré
+Upscaling, frame generation, restoration and colour | Mise à l'échelle, génération d'images, restauration et couleur
+Finding, timing and the usual look | Recherche, synchronisation et apparence habituelle
+Hotkeys | Raccourcis
+What every key does | Ce que fait chaque touche
+Controller | Manette
+Files | Fichiers
+Library, double click and what is kept | Bibliothèque, double clic et ce qui est conservé
+Save | Enregistrer
+Cancel | Annuler
+Undoes everything changed since this window was opened | Annule tout ce qui a changé depuis l'ouverture de cette fenêtre
+Reset interface | Réinitialiser l'interface
+Reset playback | Réinitialiser la lecture
+Reset audio | Réinitialiser l'audio
+Reset video | Réinitialiser la vidéo
+Reset subtitles | Réinitialiser les sous-titres
+Reset hotkeys | Réinitialiser les raccourcis
+Reset controller | Réinitialiser la manette
+Reset files | Réinitialiser les fichiers
+Really reset everything? | Vraiment tout réinitialiser ?
+Reset all | Tout réinitialiser
+Your library, names, pictures and watch history stay. | Votre bibliothèque, vos noms, vos images et votre historique restent.
+Search settings | Rechercher un réglage
+Search | Rechercher
+Settings with "{}" | Réglages contenant « {} »
+Nothing is called that. Try another word. | Rien ne s'appelle ainsi. Essayez un autre mot.
+{}  ›  {} | {}  ›  {}
+Look | Apparence
+Language | Langue
+Menus, texts and the direction they are read in | Menus, textes et le sens de lecture
+Automatic | Automatique
+Size of menus and text | Taille des menus et du texte
+Larger is easier to read from the couch | Plus grand se lit mieux depuis le canapé
+Shows a moment before you go there | Montre un moment avant d'y aller
+Small lines where chapters begin | De petits traits au début des chapitres
+Show the title when paused | Afficher le titre pendant la pause
+Series, episode and time left after a few seconds | Série, épisode et temps restant après quelques secondes
+Frame rate, decoding and skipped frames | Fréquence d'images, décodage et images sautées
+Start page | Page d'accueil
+Large scene of the last film | Grande scène du dernier film
+Where you stopped, with the button to go on | Là où vous vous êtes arrêté, avec le bouton pour continuer
+Library | Bibliothèque
+All series and films of your folders | Toutes les séries et films de vos dossiers
+Moving previews | Aperçus animés
+Cards grow and play scenes you have already seen | Les vignettes s'agrandissent et jouent des scènes déjà vues
+Window | Fenêtre
+Start films in full screen | Démarrer les films en plein écran
+Pause when minimised | Pause quand la fenêtre est réduite
+Goes on when the window is back | Reprend quand la fenêtre revient
+Open everything in this window | Tout ouvrir dans cette fenêtre
+Files opened from a folder go to the player that is already open | Les fichiers ouverts depuis un dossier vont au lecteur déjà ouvert
+Stay ready after closing | Rester prêt après fermeture
+The closed window opens again at once. Quit always ends the player. | La fenêtre fermée se rouvre aussitôt. Quitter arrête toujours le lecteur.
+Near the end of an episode | Vers la fin d'un épisode
+When this one ends, unless you say no | Quand celui-ci finit, sauf si vous refusez
+Suggest it before the end | Le proposer avant la fin
+Where the closing credits are not marked | Là où le générique de fin n'est pas marqué
+Found by comparing the sound of two episodes | Trouvé en comparant le son de deux épisodes
+Jumps | Sauts
+Jump | Saut
+Left and Right, and the cross of the controller | Gauche et Droite, et la croix de la manette
+Short jump | Saut court
+With Shift | Avec Maj
+Long jump | Saut long
+With Ctrl | Avec Ctrl
+When a film ends | Quand un film se termine
+No | Non
+Memory | Mémoire
+Remember what I watch | Retenir ce que je regarde
+To go on where you stopped. Kept only on this computer. | Pour reprendre là où vous vous êtes arrêté. Conservé uniquement sur cet ordinateur.
+Output | Sortie
+Device | Périphérique
+When it is unplugged, Windows' choice stands in | S'il est débranché, le choix de Windows le remplace
+Volume | Volume
+Above 100% makes quiet films louder | Au-delà de 100 % les films trop bas sont plus forts
+Balance | Équilibre
+Balances quiet dialogue and loud scenes | Équilibre les dialogues faibles et les scènes fortes
+Delay | Décalage
+When sound and picture do not fit | Quand le son et l'image ne correspondent pas
+Ten bands, with presets | Dix bandes, avec préréglages
+Bands | Bandes
+Picture quality | Qualité d'image
+Decoding | Décodage
+Decode on the graphics card | Décoder sur la carte graphique
+Off only when a file shows faults | À désactiver seulement si un fichier présente des défauts
+Width | Largeur
+Of the window above all others | De la fenêtre au-dessus de toutes les autres
+Snapshots | Captures
+Folder | Dossier
+Choose... | Choisir...
+Usual | Habituel
+Finding them | Les trouver
+From next to the film, inside it, the desktop and the downloads | À côté du film, dans le film, sur le bureau et dans les téléchargements
+First choice | Premier choix
+Others follow when there are none in it | Les autres suivent s'il n'y en a pas
+Look inside zip files | Chercher dans les fichiers zip
+Also rar and 7z | Aussi rar et 7z
+Films and special episodes | Films et épisodes spéciaux
+Not only numbered episodes | Pas seulement les épisodes numérotés
+Time them by the speech | Les caler sur la voix
+Every episode on its own | Chaque épisode séparément
+Usual look | Apparence habituelle
+{} has a look of its own | {} a sa propre apparence
+What you set here does not show there | Ce que vous réglez ici ne s'y affiche pas
+Use the usual look | Utiliser l'apparence habituelle
+Font | Police
+For everything without a look of its own | Pour tout ce qui n'a pas sa propre apparence
+Height | Hauteur
+0 at the bottom, 1 at the top | 0 en bas, 1 en haut
+Outline | Contour
+Shadow | Ombre
+Background | Fond
+A dark box behind the text | Un cadre sombre derrière le texte
+Colours | Couleurs
+Text and outline | Texte et contour
+Text | Texte
+Bold | Gras
+Anime and films for the deaf | Anime et films pour sourds
+Use the file's own styling | Utiliser le style du fichier
+Fonts and colours set by the subtitle itself | Polices et couleurs fixées par le sous-titre lui-même
+Signs and effects | Panneaux et effets
+Text that moves, turns, fades or is drawn | Texte qui bouge, tourne, s'efface ou se dessine
+Hide [sounds] and speaker names | Masquer les [sons] et les noms des personnages
+The key it had from the start | La touche d'origine
+Press a key... | Appuyez sur une touche...
+none | aucune
+Click, then press the new key. Esc: leave it. Delete: no key. | Cliquez, puis appuyez sur la nouvelle touche. Échap : la garder. Suppr : aucune touche.
+Ctrl with C, X or V is for copying. Choose another key. | Ctrl avec C, X ou V sert à copier. Choisissez une autre touche.
+"{}" has no key now | « {} » n'a plus de touche
+{} is now "{}". It no longer does "{}". | {} est maintenant « {} ». Il ne fait plus « {} ».
+{} is now "{}" | {} est maintenant « {} »
+{} is connected | {} est connectée
+None is connected. It is found by itself, by cable or wireless. | Aucune n'est connectée. Elle est détectée toute seule, par câble ou sans fil.
+Switched off | Éteinte
+Small ticks while moving and at chapters | Petites secousses pendant le déplacement et aux chapitres
+In the bar at the bottom | Dans la barre du bas
+All buttons | Tous les boutons
+A picture of the controller that lights up with every button | Une image de la manette qui s'allume à chaque bouton
+Show | Afficher
+Library folders | Dossiers de la bibliothèque
+Not connected | Non connecté
+Remove | Retirer
+The files stay where they are | Les fichiers restent où ils sont
+Add folders | Ajouter des dossiers
+Everything in them appears in the library | Tout ce qu'ils contiennent apparaît dans la bibliothèque
+Windows | Windows
+Open videos with a double click | Ouvrir les vidéos d'un double clic
+Known to Windows. Pick Rust Video Player there for every kind of file. | Connu de Windows. Choisissez Rust Video Player pour chaque type de fichier.
+Windows asks you to pick the player yourself, once | Windows vous demande de choisir le lecteur vous-même, une fois
+Choose again... | Choisir à nouveau...
+Set up... | Configurer...
+Take it back | Annuler ce choix
+Kept on this computer | Conservé sur cet ordinateur
+Watch history | Historique
+Really clear it? | Vraiment l'effacer ?
+Clear | Effacer
+Forgets where you stopped in every film. Cancel does not bring it back. | Oublie où vous vous êtes arrêté dans chaque film. Annuler ne le rétablit pas.
+Folder of the player | Dossier du lecteur
+Open | Ouvrir
+Sound | Son
+Picture | Image
+Player | Lecteur
+Play and pause | Lire et mettre en pause
+Previous episode or file | Épisode ou fichier précédent
+Next episode or file | Épisode ou fichier suivant
+Short jump back | Saut court en arrière
+Short jump forward | Saut court en avant
+Long jump back | Saut long en arrière
+Long jump forward | Saut long en avant
+Normal speed | Vitesse normale
+Repeat: off, file, list | Répéter : non, fichier, liste
+Show the time | Afficher l'heure
+Next sound track | Piste audio suivante
+Sound earlier | Son plus tôt
+Sound later | Son plus tard
+Shape of the picture | Forme de l'image
+Enlarge the picture | Agrandir l'image
+Next subtitles | Sous-titres suivants
+Subtitles earlier | Sous-titres plus tôt
+Subtitles later | Sous-titres plus tard
+Larger subtitles | Sous-titres plus grands
+Smaller subtitles | Sous-titres plus petits
+Normal size of subtitles | Taille normale des sous-titres
+Line before | Réplique précédente
+Line after | Réplique suivante
+Subtitle panel | Panneau des sous-titres
+Timing of subtitles | Synchronisation des sous-titres
+Open files | Ouvrir des fichiers
+Open a folder | Ouvrir un dossier
+Open a network address | Ouvrir une adresse réseau
+Appearance | Apparence
+Lines | Répliques
+Larger subtitles (Ctrl and +, or Ctrl and the wheel over the picture) | Sous-titres plus grands (Ctrl et +, ou Ctrl et la molette sur l'image)
+Back to the normal size (Ctrl+0) | Retour à la taille normale (Ctrl+0)
+Smaller subtitles (Ctrl and -) | Sous-titres plus petits (Ctrl et -)
+{} (in the film) | {} (dans le film)
+On: every film and next episode gets its subtitles by itself, from next to the film, inside it, the desktop or the downloads. | Activé : chaque film et l'épisode suivant reçoivent leurs sous-titres tout seuls, depuis à côté du film, l'intérieur, le bureau ou les téléchargements.
+Off: films start without subtitles and you choose them yourself. | Désactivé : les films démarrent sans sous-titres et vous les choisissez vous-même.
+Finds subtitles in zip, rar and 7z files on the desktop and in the downloads, without unpacking them yourself. | Trouve les sous-titres dans les fichiers zip, rar et 7z du bureau et des téléchargements, sans les décompresser vous-même.
+Also looks for subtitles of films, OVAs and specials among the downloads. | Cherche aussi les sous-titres des films, OVA et spéciaux parmi les téléchargements.
+Check the timing of each episode | Vérifier la synchronisation de chaque épisode
+Times the subtitles of every episode by the sound you hear, also those inside the film. What you set by hand is left alone. | Synchronise les sous-titres de chaque épisode sur le son entendu, y compris ceux du film. Ce que vous réglez à la main n'est pas modifié.
+Play something to choose its subtitles. | Lancez quelque chose pour choisir ses sous-titres.
+Second subtitles, at the top | Seconds sous-titres, en haut
+None were found inside the film, next to it, on the desktop or in the downloads. | Aucun n'a été trouvé dans le film, à côté, sur le bureau ou dans les téléchargements.
+Add a subtitle file... | Ajouter un fichier de sous-titres...
+Or drop it on the window. The same folder is searched for the other episodes too. | Ou déposez-le sur la fenêtre. Le même dossier est aussi fouillé pour les autres épisodes.
+Show the timing strip (Ctrl+D) | Afficher la bande de synchronisation (Ctrl+D)
+Text encoding | Encodage du texte
+Arabic (1256) | Arabe (1256)
+Western (1252) | Occidental (1252)
+Cyrillic (1251) | Cyrillique (1251)
+Turkish (1254) | Turc (1254)
+Save corrected file... | Enregistrer le fichier corrigé...
+Writes an .srt with the timing you set, for use elsewhere. | Écrit un .srt avec la synchronisation réglée, pour l'utiliser ailleurs.
+Remembered for every episode of {} | Mémorisé pour chaque épisode de {}
+Your font and colours now replace those of the file | Votre police et vos couleurs remplacent maintenant celles du fichier
+Fonts and colours set by the subtitle itself, as in anime. Signs keep their place either way. | Polices et couleurs fixées par le sous-titre lui-même, comme dans l'anime. Les panneaux gardent leur place dans tous les cas.
+Signs and effects of anime subtitles | Panneaux et effets des sous-titres d'anime
+Text that moves, turns, fades or is drawn, exactly as its makers meant it. It keeps its own size and font. | Texte qui bouge, tourne, s'efface ou se dessine, exactement comme ses auteurs l'ont voulu. Il garde sa taille et sa police.
+Use for everything | Utiliser pour tout
+Makes this the look of all films and series. | En fait l'apparence de tous les films et séries.
+Reading... | Lecture...
+Switch subtitles on to list their lines. | Activez les sous-titres pour lister leurs répliques.
+Search the dialogue | Chercher dans les dialogues
+Subtitle timing | Synchronisation des sous-titres
+Earlier | Plus tôt
+Later | Plus tard
+Minus: earlier. Plus: later. Drag, or click to type. | Moins : plus tôt. Plus : plus tard. Faites glisser, ou cliquez pour saisir.
+Line starts now | La réplique commence maintenant
+Press at the moment you hear the picked line, or the nearest one. | Appuyez au moment où vous entendez la réplique choisie, ou la plus proche.
+Finds the timing from the sound that is playing. After that every episode is timed by itself again. | Trouve la synchronisation à partir du son en cours. Ensuite chaque épisode est de nouveau synchronisé tout seul.
+Undo | Annuler
+Zero | Zéro
+Back 3 s | Reculer de 3 s
+Hear the last seconds again | Réentendre les dernières secondes
+Listening to the film... | Écoute du film...
+Reading the subtitles... | Lecture des sous-titres...
+Switch subtitles on first (Subtitles menu). | Activez d'abord les sous-titres (menu Sous-titres).
+fits here | correspond ici
+Timing: | Synchronisation :
+The player listens and times every episode by itself. | Le lecteur écoute et synchronise chaque épisode tout seul.
+Mine, all episodes | La mienne, tous les épisodes
+Mine | La mienne
+Mine, this episode | La mienne, cet épisode
+The timing you set. Every episode opens with it and nothing changes it. | La synchronisation que vous avez réglée. Chaque épisode s'ouvre avec elle et rien ne la change.
+For an episode that differs. What you change now leaves the other episodes alone. | Pour un épisode différent. Ce que vous changez maintenant ne touche pas les autres épisodes.
+saved | enregistré
+matched to the speech | calé sur la voix
+the speech is unclear here, please check | la voix est peu claire ici, vérifiez
+listening... | écoute...
+For subtitles that fit at the start but are seconds off by the end. Two steps correct everything in between. | Pour des sous-titres justes au début mais décalés de quelques secondes à la fin. Deux étapes corrigent tout l'entre-deux.
+Gets worse over time? Fix it... | Le décalage augmente ? Le corriger...
+speed {n} | vitesse {}
+The subtitles run at another speed than their file, to correct drift. Zero removes it. | Les sous-titres défilent à une autre vitesse que leur fichier, pour corriger la dérive. Zéro l'annule.
+drag the lines, scroll to zoom | faites glisser les lignes, défilez pour zoomer
+Step 1 of 2 | Étape 1 sur 2
+Step 2 of 2 | Étape 2 sur 2
+Near the start, drag the line until it fits the voice. | Près du début, faites glisser la ligne jusqu'à ce qu'elle corresponde à la voix.
+Go to the start | Aller au début
+It fits here | Ça correspond ici
+The start is fixed. Now go to a scene near the end. | Le début est fixé. Allez maintenant à une scène vers la fin.
+Go near the end | Aller vers la fin
+Drag the line until it fits the voice here too. | Faites glisser la ligne jusqu'à ce qu'elle corresponde aussi à la voix ici.
+Done | Terminé
+Corrected from start to end, and saved | Corrigé du début à la fin, et enregistré
+Nothing was changed | Rien n'a été modifié
+Returns to the timing from before | Revient à la synchronisation d'avant
+Add your series and films | Ajoutez vos séries et vos films
+Pick their folders. Everything in them appears here, with pictures, seasons and episodes. | Choisissez leurs dossiers. Tout ce qu'ils contiennent apparaît ici, avec images, saisons et épisodes.
+Drop a video here | Déposez une vidéo ici
+Or open one from a folder. | Ou ouvrez-en une depuis un dossier.
+Open one file | Ouvrir un fichier
+You can also drop a video anywhere in this window. | Vous pouvez aussi déposer une vidéo n'importe où dans cette fenêtre.
+Open file | Ouvrir le fichier
+{} was removed | {} a été retiré
+Bring it back | Le rétablir
+Continue watching | Reprendre la lecture
+Show fewer | Afficher moins
+Show all {} | Afficher les {}
+Or drop it anywhere on the window | Ou déposez-le n'importe où sur la fenêtre
+Next episode | Épisode suivant
+Continue | Continuer
+Remove from this page | Retirer de cette page
+Remove from this list | Retirer de cette liste
+Play an episode to see the rest of its series here. | Lancez un épisode pour voir ici le reste de sa série.
+No numbered episodes were found next to this file. | Aucun épisode numéroté n'a été trouvé à côté de ce fichier.
+Next: {} | Suivant : {}
+Season {n} | Saison {}
+season {n} | saison {}
+Episode {n} | Épisode {}
+episode {n} | épisode {}
+Finished | Terminé
+This film is not in the library. Add its folder on the start page first. | Ce film n'est pas dans la bibliothèque. Ajoutez d'abord son dossier sur la page d'accueil.
+This is now the picture of {} | C'est maintenant l'image de {}
+Films and extras | Films et bonus
+Other episodes | Autres épisodes
+Film | Film
+Film, watched | Film, vu
+Film {n} | Film {}
+Special | Spécial
+Special {n} | Spécial {}
+Recap | Résumé
+Recap {n} | Résumé {}
+film {n} | film {}
+special {n} | spécial {}
+Take this folder out of the library. The files stay where they are. | Retire ce dossier de la bibliothèque. Les fichiers restent où ils sont.
+(not connected) | (non connecté)
+Add folders... | Ajouter des dossiers...
+Look for new files now | Chercher les nouveaux fichiers maintenant
+Switch the library off | Désactiver la bibliothèque
+Back on again in the View menu. | Se réactive dans le menu Affichage.
+Folders | Dossiers
+Pick the folders that hold your series and films, once. All of them then appear here with pictures, seasons and episodes. | Choisissez une fois les dossiers qui contiennent vos séries et vos films. Ils apparaîtront tous ici avec images, saisons et épisodes.
+No series or films were found in these folders. | Aucune série ni aucun film n'a été trouvé dans ces dossiers.
+Nothing with that name. | Rien ne porte ce nom.
+Rename... | Renommer...
+Choose picture... | Choisir une image...
+Mark everything as watched | Tout marquer comme vu
+Mark everything as not watched | Tout marquer comme non vu
+Mark season as watched | Marquer la saison comme vue
+Mark season as not watched | Marquer la saison comme non vue
+Mark extras as watched | Marquer les bonus comme vus
+Mark extras as not watched | Marquer les bonus comme non vus
+Mark as watched | Marquer comme vu
+Mark as not watched | Marquer comme non vu
+Mark everything up to here as watched | Tout marquer comme vu jusqu'ici
+Marked as watched | Marqué comme vu
+Marked as not watched | Marqué comme non vu
+{} marked as watched | {} marqué comme vu
+{} marked as not watched | {} marqué comme non vu
+Name of the film | Nom du film
+Name of the series | Nom de la série
+Empty: the name from the files | Vide : le nom des fichiers
+Only the name shown in the player changes. The files keep theirs. | Seul le nom affiché dans le lecteur change. Les fichiers gardent le leur.
+Name from the files | Nom des fichiers
+Picture for {} | Image pour {}
+Episode before | Épisode précédent
+Other moments | Autres moments
+From a file... | Depuis un fichier...
+Back to the picture the player picks by itself. | Revenir à l'image choisie par le lecteur.
+Back to the library | Retour à la bibliothèque
+Choose picture | Choisir une image
+Pick a moment of any episode, or a picture file. | Choisissez un moment de n'importe quel épisode, ou un fichier image.
+Rename | Renommer
+Give the series the name you like, also in Arabic. | Donnez à la série le nom qui vous plaît, dans n'importe quelle langue.
+Play {} | Lire {}
+Continue {} | Continuer {}
+Play next: {} | À suivre : {}
+Watch again: {} | Revoir : {}
+{n} watched | {} vus
+For what you have seen elsewhere. Single episodes have a tick of their own under the mouse. | Pour ce que vous avez vu ailleurs. Chaque épisode a sa propre coche sous la souris.
+Muted | Son coupé
+Sound on | Son activé
+Original on the left, enhanced on the right. The right stick moves the line. | L'original à gauche, l'amélioré à droite. Le stick droit déplace la ligne.
+Comparison off | Comparaison désactivée
+Subtitles off | Sous-titres désactivés
+Subtitles: {} | Sous-titres : {}
+No subtitles found | Aucun sous-titre trouvé
+{} of {}, ends at {} | {} sur {}, fin à {}
+Subtitle size | Taille des sous-titres
+Subtitle timing | Synchronisation des sous-titres
+Automatic ({}) | Automatique ({})
+Picture size | Taille de l'image
+Skip intros by itself | Passer les génériques tout seul
+Go on to the next episode | Passer à l'épisode suivant
+More about subtitles | Plus sur les sous-titres
+More about the picture | Plus sur l'image
+All episodes | Tous les épisodes
+Button hints | Aide des boutons
+What the buttons do | Ce que font les boutons
+All preferences | Toutes les préférences
+Leave the film | Quitter le film
+Quit the player | Quitter le lecteur
+What is this | Qu'est-ce que c'est
+Go there | Y aller
+Never mind | Peu importe
+Leave | Quitter
+Menu | Menu
+Choose | Choisir
+Back | Retour
+Watched | Vu
+Options | Options
+Season | Saison
+Page | Page
+Quick menu | Menu rapide
+Change | Changer
+Try the buttons: they light up here. | Essayez les boutons : ils s'allument ici.
+Back to the series | Retour à la série
+Subtitles on and off | Sous-titres activés et désactivés
+Skip the intro, play the next episode | Passer le générique, lire l'épisode suivant
+Wind: the harder, the faster | Défiler : plus fort, plus vite
+Left stick | Stick gauche
+Right stick | Stick droit
+Wind gently | Défiler doucement
+Jump; up and down: volume | Sauter ; haut et bas : volume
+Next episode; LB: the one before | Épisode suivant ; LB : le précédent
+Compare with the original picture | Comparer avec l'image d'origine
+Move; the left stick too | Se déplacer ; le stick gauche aussi
+Options, or mark as watched | Options, ou marquer comme vu
+Continue where you stopped | Reprendre là où vous vous êtes arrêté
+Next season; LB: the one before | Saison suivante ; LB : la précédente
+Leaf through long lists | Feuilleter les longues listes
+Pointer, like a mouse; press to click | Pointeur, comme une souris ; appuyez pour cliquer
+Quick menu, everywhere | Menu rapide, partout
+Full screen, everywhere | Plein écran, partout
+While watching | Pendant la lecture
+In the library | Dans la bibliothèque
+Got it | Compris
+Got it, or click anywhere | Compris, ou cliquez n'importe où
+Connected | Connectée
+Connected, the battery is nearly empty | Connectée, la batterie est presque vide
+Connected, battery low | Connectée, batterie faible
+Connected, battery good | Connectée, batterie correcte
+Connected, battery full | Connectée, batterie pleine
+Controller disconnected | Manette déconnectée
+It is found again as soon as it is back. | Elle est retrouvée dès qu'elle revient.
+Controller battery | Batterie de la manette
+Nearly empty. Time for a cable or new batteries. | Presque vide. Il est temps de brancher un câble ou de changer les piles.
+Xbox Series controller | Manette Xbox Series
+Xbox Elite controller | Manette Xbox Elite
+Xbox One controller | Manette Xbox One
+Could not start: {} | Impossible de démarrer : {}
+Drawing error: {} | Erreur d'affichage : {}
+AI upscaling and frame generation together are too much, using FSR | Mise à l'échelle par IA et génération d'images ensemble, c'est trop : FSR est utilisé
+AI upscaling is too slow for this video on this GPU, using FSR | La mise à l'échelle par IA est trop lente pour cette vidéo sur ce GPU : FSR est utilisé
+Frame generation paused: the GPU cannot keep up | Génération d'images en pause : le GPU ne suit pas
+AI upscaling made the graphics driver stop, using FSR | La mise à l'échelle par IA a arrêté le pilote graphique : FSR est utilisé
+The graphics driver restarted | Le pilote graphique a redémarré
+Folders with your series and films | Dossiers de vos séries et films
+Where snapshots go | Où vont les captures
+This picture cannot be read: {} | Cette image ne peut pas être lue : {}
+Could not save: {} | Impossible d'enregistrer : {}
+Saved {} | Enregistré {}
+Now pick Rust Video Player in the window of Windows that opens | Choisissez maintenant Rust Video Player dans la fenêtre de Windows qui s'ouvre
+Windows did not accept it | Windows ne l'a pas accepté
+Windows no longer offers Rust Video Player for videos | Windows ne propose plus Rust Video Player pour les vidéos
+Snapshot failed: {} | La capture a échoué : {}
+nothing is playing | rien n'est en lecture
+Loop off | Répétition désactivée
+Loop one | Répéter un
+Loop all | Répéter tout
+Audio delay {} ms | Décalage audio {} ms
+Subtitle timing {} s | Synchronisation des sous-titres {} s
+Volume {}% | Volume {} %
+Continuing from {} (Home key: start over) | Reprise à {} (touche Début : recommencer)
+Speed {}x | Vitesse {}x
+This is the last episode | C'est le dernier épisode
+This is the first episode | C'est le premier épisode
+Audio: {} | Audio : {}
+Intro skipped | Générique passé
+The sound of this film could not be read | Le son de ce film n'a pas pu être lu
+No clear match with the speech was found. Nothing was changed. | Aucune correspondance claire avec la voix. Rien n'a été modifié.
+Matched to the speech: {} s | Calé sur la voix : {} s
+Subtitles of this episode moved by {} s to fit the speech | Les sous-titres de cet épisode ont été décalés de {} s pour correspondre à la voix
+Open a film first, then add its subtitles | Ouvrez d'abord un film, puis ajoutez ses sous-titres
+No subtitles for this film were found in it | Aucun sous-titre de ce film n'a été trouvé à l'intérieur
+That file is for {}, so the one for {} is used | Ce fichier est pour {}, donc celui de {} est utilisé
+Careful: this file seems to be for {} | Attention : ce fichier semble être pour {}
+Subtitles on: {} ({} lines, next line at {}) | Sous-titres activés : {} ({} répliques, prochaine à {})
+Subtitles on: {} ({} lines, none after this point) | Sous-titres activés : {} ({} répliques, aucune après ce point)
+Subtitles on: {} ({} lines) | Sous-titres activés : {} ({} répliques)
+Subtitle size {}% | Taille des sous-titres {} %
+{} (subtitles are off) | {} (les sous-titres sont désactivés)
+Opening the file failed unexpectedly | L'ouverture du fichier a échoué de façon inattendue
+Cannot open {}: {} | Impossible d'ouvrir {} : {}
+Cannot read streams: {} | Impossible de lire les flux : {}
+No playable video or audio was found in this file | Aucune vidéo ni aucun son lisible dans ce fichier
+Seek failed: {} | Le déplacement a échoué : {}
+Read error: {} | Erreur de lecture : {}
+This audio format is not supported | Ce format audio n'est pas pris en charge
+No decoder for {} | Aucun décodeur pour {}
+Track {n} [{}] | Piste {} [{}]
+Track {n}: {} | Piste {} : {}
+Track {n} | Piste {}
+{} h {} min left | {} h {} min restantes
+Arabic | Arabe
+English | Anglais
+French | Français
+Spanish | Espagnol
+German | Allemand
+Turkish | Turc
+Japanese | Japonais
+Italian | Italien
+Portuguese | Portugais
+Russian | Russe
+Korean | Coréen
+Chinese | Chinois
+Open Rust Video Player | Ouvrir Rust Video Player
+All files | Tous les fichiers
+Pictures | Images
+{n} s | {} s
+{n} nits | {} nits
+{n} ms | {} ms
+{}, season {n} | {}, saison {}
+{} ({}) | {} ({})
+Picture settings for each series | Réglages d'image pour chaque série
+Every series, and all films together, keep the settings made while they play. | Chaque série, et tous les films ensemble, gardent les réglages faits pendant leur lecture.
+Remembered for all films | Mémorisé pour tous les films
+What you change here is kept for {} | Ce que vous changez ici est conservé pour {}
+What you change here is kept for all films | Ce que vous changez ici est conservé pour tous les films
+Back to the usual | Revenir à l'habituel
+The settings of everything that has none of its own | Les réglages de tout ce qui n'a pas les siens
+Make it the usual | En faire l'habituel
+For everything that has no settings of its own | Pour tout ce qui n'a pas ses propres réglages
+Find subtitles online | Trouver des sous-titres en ligne
+Find subtitles online... | Trouver des sous-titres en ligne...
+A button that searches OpenSubtitles.com. It needs your own free account. | Un bouton qui cherche sur OpenSubtitles.com. Il faut votre propre compte gratuit.
+Searches OpenSubtitles.com for this episode or film. | Cherche cet épisode ou ce film sur OpenSubtitles.com.
+Subtitles come from OpenSubtitles.com, with your own free account. This is needed once. | Les sous-titres viennent d'OpenSubtitles.com, avec votre propre compte gratuit. C'est à faire une fois.
+Make a free account, or use the one you have. | Créez un compte gratuit, ou utilisez celui que vous avez.
+Signed in there, open API consumers in your profile and make a new one. It gives you a key. | Une fois connecté, ouvrez API consumers dans votre profil et créez-en un. Il vous donne une clé.
+Put the key, your name and your password here. | Saisissez ici la clé, votre nom d'utilisateur et votre mot de passe.
+Open the site | Ouvrir le site
+Open the page | Ouvrir la page
+Key | Clé
+User name | Nom d'utilisateur
+Password | Mot de passe
+They are kept on this computer, locked by Windows, and sent only to OpenSubtitles.com. | Ils sont conservés sur cet ordinateur, protégés par Windows, et envoyés uniquement à OpenSubtitles.com.
+Check and save | Vérifier et enregistrer
+Forget the account | Oublier le compte
+Name in English | Nom en anglais
+Searching... | Recherche...
+Nothing was found in this language. Try another language, or the English name of the series. | Rien n'a été trouvé dans cette langue. Essayez une autre langue, ou le nom anglais de la série.
+A search sends the name, the episode and a checksum of the file. | Une recherche envoie le nom, l'épisode et une somme de contrôle du fichier.
+Account... | Compte...
+Made for this file | Fait pour ce fichier
+{n} downloads | {} téléchargements
+With [sounds] | Avec [sons]
+Download | Télécharger
+It is on now, and kept for this film. | C'est activé, et conservé pour ce film.
+It is on now. Downloads left today: {n} | C'est activé. Téléchargements restants aujourd'hui : {}
+The account works, but it could not be saved. | Le compte fonctionne, mais il n'a pas pu être enregistré.
+Something went wrong. Please try again. | Un problème est survenu. Veuillez réessayer.
+The key has letters that do not belong in it. Please copy it again. | La clé contient des caractères qui n'y ont pas leur place. Copiez-la à nouveau.
+The file is too large for subtitles. | Le fichier est trop gros pour des sous-titres.
+OpenSubtitles sent the player to another site, so it stopped. | OpenSubtitles a envoyé le lecteur vers un autre site, il s'est donc arrêté.
+OpenSubtitles cannot be reached. Is the computer online? | OpenSubtitles est injoignable. L'ordinateur est-il en ligne ?
+OpenSubtitles is not answering properly right now. Try again later. | OpenSubtitles ne répond pas correctement pour le moment. Réessayez plus tard.
+OpenSubtitles does not know this name and password. | OpenSubtitles ne connaît pas ce nom et ce mot de passe.
+OpenSubtitles does not accept the account. Please check it. | OpenSubtitles n'accepte pas le compte. Veuillez le vérifier.
+OpenSubtitles does not accept the key. Please check it. | OpenSubtitles n'accepte pas la clé. Veuillez la vérifier.
+Your downloads for today are used up. More are possible tomorrow. | Vos téléchargements du jour sont épuisés. D'autres seront possibles demain.
+The download has expired. Please try again. | Le téléchargement a expiré. Veuillez réessayer.
+Too many requests in a short time. Try again in a minute. | Trop de demandes en peu de temps. Réessayez dans une minute.
+OpenSubtitles refused ({n}) {} | OpenSubtitles a refusé ({}) {}
+That file holds no subtitles. Please take another one. | Ce fichier ne contient pas de sous-titres. Prenez-en un autre.
+Extras | Bonus
+DVD and Blu-ray | DVD et Blu-ray
+Discs, their folders and ISO files. In the menu Tools > Extras. | Disques, leurs dossiers et fichiers ISO. Dans le menu Outils > Bonus.
+Record streams | Enregistrer des flux
+Keeps a stream from the network as a file. In the menu Tools > Extras. | Garde un flux réseau sous forme de fichier. Dans le menu Outils > Bonus.
+Play on the TV | Lire sur la TV
+For Chromecast and Google TV. In the menu Tools > Extras. | Pour Chromecast et Google TV. Dans le menu Outils > Bonus.
+Image of a disc | Image disque
+Play the disc in {} | Lire le disque dans {}
+Open a disc image (ISO)... | Ouvrir une image disque (ISO)...
+Open the folder of a disc... | Ouvrir le dossier d'un disque...
+Titles on this disc | Titres de ce disque
+Title {n} {} | Titre {} {}
+Record this stream | Enregistrer ce flux
+End the recording ({n} MB) | Arrêter l'enregistrement ({} Mo)
+Recording. Choose the same again to end it. | Enregistrement. Choisissez la même chose pour l'arrêter.
+Recording saved: {} | Enregistrement sauvegardé : {}
+The stream could not be recorded: {} | Le flux n'a pas pu être enregistré : {}
+Nothing came from the stream | Rien n'est arrivé du flux
+There is nothing in this stream that can be kept | Rien dans ce flux ne peut être conservé
+Play on the TV (Chromecast)... | Lire sur la TV (Chromecast)...
+For televisions with Chromecast or Google TV in the same network. The film is sent as you see it, with its subtitles. | Pour les téléviseurs avec Chromecast ou Google TV sur le même réseau. Le film est envoyé tel que vous le voyez, avec ses sous-titres.
+Play a film first. | Lancez d'abord un film.
+Looking for televisions... | Recherche de téléviseurs...
+No television was found. | Aucun téléviseur n'a été trouvé.
+Look again | Chercher à nouveau
+Or its address, such as 192.168.1.20 | Ou son adresse, par exemple 192.168.1.20
+Connect | Se connecter
+Windows may ask once whether Rust Video Player may use the network. The TV needs that to fetch the film. | Windows peut demander une fois si Rust Video Player peut utiliser le réseau. La TV en a besoin pour récupérer le film.
+Only films on this computer can be shown on the TV | Seuls les films de cet ordinateur peuvent être affichés sur la TV
+Connecting... | Connexion...
+Starting the player on the TV... | Démarrage du lecteur sur la TV...
+Preparing the film... | Préparation du film...
+Waiting for the TV... | En attente de la TV...
+Ending... | Arrêt...
+End | Arrêter
+Back 10 seconds | Reculer de 10 secondes
+Forward 10 seconds | Avancer de 10 secondes
+Closing this window leaves the film on the TV. Tools > Extras brings it back. | Fermer cette fenêtre laisse le film sur la TV. Outils > Bonus le rouvre.
+The TV does not answer | La TV ne répond pas
+The TV does not answer as expected ({}) | La TV ne répond pas comme prévu ({})
+The connection to the TV was lost | La connexion à la TV a été perdue
+The TV did not start its player | La TV n'a pas démarré son lecteur
+The TV did not take the film | La TV n'a pas pris le film
+The TV cannot play the film. Windows may be blocking it: allow Rust Video Player in the firewall. | La TV ne peut pas lire le film. Windows le bloque peut-être : autorisez Rust Video Player dans le pare-feu.
+The film could not be converted: {} | Le film n'a pas pu être converti : {}
+This disc is copy protected, so it cannot be played here | Ce disque est protégé contre la copie, il ne peut donc pas être lu ici
+The film is missing on this disc | Le film manque sur ce disque
+The disc ends too early | Le disque se termine trop tôt
+No DVD or Blu-ray film that can be played was found here. Copy protected discs do not work. | Aucun film de DVD ou Blu-ray lisible n'a été trouvé ici. Les disques protégés contre la copie ne fonctionnent pas.
+Interface colour | Couleur de l'interface
+Of buttons, progress and what is chosen. Orange is the player's own. | Des boutons, de la progression et de la sélection. L'orange est celle du lecteur.
+Your own colour | Votre propre couleur
+Orange | Orange
+Gold | Or
+Red | Rouge
+Pink | Rose
+Violet | Violet
+Blue | Bleu
+Teal | Bleu-vert
+Green | Vert
+One button for episodes and the playlist | Un bouton pour les épisodes et la playlist
+During a series it shows its episodes; otherwise the files you opened. | Pendant une série, il montre ses épisodes ; sinon, les fichiers ouverts.
+The files you opened | Les fichiers ouverts
+Could not reach {}. Check the address and the connection. | Impossible de joindre {}. Vérifiez l'adresse et la connexion.
+{} is no longer there. It may have been moved or deleted. | {} n'est plus là. Il a peut-être été déplacé ou supprimé.
+{} is empty. | {} est vide.
+{} is damaged or is not a video. | {} est endommagé ou n'est pas une vidéo.
+Going on with the next file | Passage au fichier suivant
+Remove from library | Retirer de la bibliothèque
+{} was taken out of the library. Its files stay. | {} a été retiré de la bibliothèque. Ses fichiers restent.
+Taken out of the library | Retirés de la bibliothèque
+Series and films you removed with a right click. Their files were never touched. | Séries et films retirés d'un clic droit. Leurs fichiers n'ont jamais été touchés.
+Bring back all ({}) | Tout rétablir ({})
+Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | Tout ici a été retiré de la bibliothèque. Préférences > Fichiers > Tout rétablir, ou choisissez de nouveau le dossier avec Dossiers > Ajouter des dossiers.

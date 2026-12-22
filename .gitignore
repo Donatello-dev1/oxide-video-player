@@ -1,0 +1,11 @@
+# What the build makes. The ready player at the top ("Rust Video Player.exe" with lib\) is kept on purpose, so that
+# whoever downloads the project finds something to double-click; build.ps1 -Share renews it.
+/target/
+/dist/
+*.exe
+*.dll
+*.pdb
+!/Rust Video Player.exe
+!/lib/
+!/lib/*.exe
+!/lib/*.dll

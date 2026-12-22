@@ -1,0 +1,604 @@
+//! All series and films in the folders the user picked, and pictures for them taken from the films themselves.
+use crate::episodes::{self, Kind};
+use crate::history::film_name;
+use egui::ColorImage;
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, HashMap};
+use std::path::{Path, PathBuf};
+use std::sync::mpsc::{channel, Receiver};
+use std::sync::{Arc, Condvar, Mutex};
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Entry {
+    pub path: String,
+    /// 0 when the files do not say. `EXTRA` for films, OVAs and specials of the series.
+    pub season: u32,
+    number: u32,
+    pub main: String,
+    pub title: String,
+}
+
+pub const EXTRA: u32 = u32::MAX;
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Title {
+    pub name: String,
+    /// What the files call it, when the user gave it another name.
+    pub original: String,
+    /// Every name under which its files are known elsewhere in the player.
+    pub keys: Vec<String>,
+    pub film: bool,
+    pub entries: Vec<Entry>,
+    /// A poster lying next to the files.
+    pub art: Option<PathBuf>,
+}
+
+impl Title {
+    pub fn seasons(&self) -> Vec<u32> {
+        let mut s: Vec<u32> = self.entries.iter().map(|e| e.season).collect();
+        s.dedup();
+        s
+    }
+
+    pub fn episodes(&self) -> usize {
+        self.entries.iter().filter(|e| e.season != EXTRA).count()
+    }
+}
+
+/// A video with its size.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Found {
+    root: PathBuf,
+    path: PathBuf,
+    size: u64,
+}
+
+/// Clips from chats, cameras and games are not films.
+const SMALL: u64 = 25_000_000;
+const SMALL_FILM: u64 = 100_000_000;
+/// Folders of programs, games and phones, where videos are something else.
+const SKIP: [&str; 17] = [
+    "android", "dcim", "whatsapp", "telegram", "windows", "program files", "program files (x86)", "programdata", "appdata", "steamlibrary", "steamapps", "$recycle.bin", "system volume information",
+    "node_modules", "target", "sample", "samples",
+];
+
+pub fn find(roots: &[PathBuf]) -> Vec<Found> {
+    fn walk(root: &Path, d: &Path, deep: u32, out: &mut Vec<Found>) {
+        let mut dirs = vec![];
+        for e in std::fs::read_dir(d).into_iter().flatten().flatten() {
+            // Links are not followed, so nothing is visited twice.
+            let Ok(t) = e.file_type() else { continue };
+            let p = e.path();
+            if t.is_dir() {
+                let n = e.file_name().to_string_lossy().to_lowercase();
+                if deep > 0 && !n.starts_with('.') && !SKIP.contains(&n.as_str()) {
+                    dirs.push(p);
+                }
+            } else if t.is_file() && out.len() < 20_000 && crate::player::is_media(&p) && !sound(&p) && !unfinished(&p) {
+                let size = e.metadata().map_or(0, |m| m.len());
+                if size >= SMALL {
+                    out.push(Found { root: root.into(), path: p, size });
+                }
+            }
+        }
+        dirs.iter().for_each(|d| walk(root, d, deep - 1, out));
+    }
+    let mut out = vec![];
+    for r in roots {
+        walk(r, r, 6, &mut out);
+    }
+    // One folder may lie in another.
+    let mut known = std::collections::HashSet::new();
+    out.retain(|f| known.insert(f.path.clone()));
+    out
+}
+
+fn sound(p: &Path) -> bool {
+    p.extension().is_some_and(|e| ["mp3", "flac", "m4a", "aac", "ogg", "opus", "wav", "wma", "mka"].contains(&e.to_string_lossy().to_lowercase().as_str()))
+}
+
+/// Left over by programs that convert or enlarge videos, such as "Show S01E01_chf3_temp.mov".
+fn unfinished(p: &Path) -> bool {
+    let s = p.file_stem().unwrap_or_default().to_string_lossy().to_lowercase();
+    ["_temp", ".temp", "_tmp", ".tmp", "-sample", ".sample"].iter().any(|e| s.ends_with(e))
+}
+
+/// The folder directly below the picked one. What lies in it belongs together.
+fn shelf(f: &Found) -> PathBuf {
+    let mut parts = f.path.strip_prefix(&f.root).map(|p| p.components().collect::<Vec<_>>()).unwrap_or_default();
+    parts.truncate(if parts.len() > 1 { 1 } else { 0 });
+    parts.iter().fold(f.root.clone(), |d, c| d.join(c))
+}
+
+/// `a` begins with the words of `b`.
+fn begins(a: &str, b: &str) -> bool {
+    !b.is_empty() && a.strip_prefix(b).is_some_and(|r| r.is_empty() || r.starts_with(' '))
+}
+
+fn without_tags(stem: &str) -> String {
+    let mut s = stem.trim();
+    while let Some((_, rest)) = s.strip_prefix('[').and_then(|r| r.split_once(']')) {
+        s = rest.trim();
+    }
+    film_name(if s.is_empty() { stem } else { s })
+}
+
+struct Group {
+    keys: Vec<String>,
+    words: String,
+    name: String,
+    shelves: Vec<PathBuf>,
+    files: Vec<(Found, Entry)>,
+}
+
+/// Sorts videos into series and films, leaving out those the user took out of the library.
+pub fn titles(found: &[Found]) -> Vec<Title> {
+    let mut out = every_title(found);
+    out.retain(|t| !is_hidden(t));
+    out
+}
+
+/// Brings back what was taken out of the library and lies in these folders, as they were added again.
+pub fn show_in(folders: &[PathBuf], found: &[Found]) {
+    if folders.is_empty() || hidden() == 0 {
+        return;
+    }
+    let back: Vec<Title> = every_title(found).into_iter().filter(|t| is_hidden(t) && t.entries.iter().any(|e| folders.iter().any(|f| Path::new(&e.path).starts_with(f)))).collect();
+    if !back.is_empty() {
+        change_own(|o| back.iter().flat_map(|t| &t.keys).for_each(|k| _ = o.hidden.remove(k)));
+    }
+}
+
+/// Folders the user picked again, as their contents should all be in the library.
+static AGAIN: std::sync::Mutex<Vec<PathBuf>> = std::sync::Mutex::new(Vec::new());
+
+/// A folder picked for the library, new or not.
+pub fn picked(folder: &str) {
+    AGAIN.lock().unwrap().push(PathBuf::from(folder));
+}
+
+pub fn take_picked() -> Vec<PathBuf> {
+    std::mem::take(&mut *AGAIN.lock().unwrap())
+}
+
+fn every_title(found: &[Found]) -> Vec<Title> {
+    let mut groups: BTreeMap<String, Group> = BTreeMap::new();
+    let mut extras = vec![];
+    let mut films: Vec<(&Found, String)> = vec![];
+    for f in found {
+        let stem = f.path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
+        if let Some(x) = episodes::extra(&stem) {
+            extras.push((f, x, stem));
+        } else if let (Some(e), Some((key, name))) = (episodes::of(&f.path), episodes::show(&f.path)) {
+            let n = episodes::name(&f.path);
+            let entry = Entry { path: f.path.to_string_lossy().into_owned(), season: e.season, number: e.number, main: n.main, title: n.title };
+            let words = if e.named() { e.series().to_string() } else { episodes::plain(&Path::new(&key).file_name().unwrap_or_default().to_string_lossy()) };
+            let g = groups.entry(key.clone()).or_insert_with(|| Group { keys: vec![key], words, name, shelves: vec![], files: vec![] });
+            g.shelves.push(shelf(f));
+            g.files.push((f.clone(), entry));
+        } else {
+            films.push((f, stem));
+        }
+    }
+    // "wall kingdom the final season" is a season of "wall kingdom" when both lie on one shelf.
+    let mut all: Vec<Group> = vec![];
+    let mut rest: Vec<Group> = groups.into_values().collect();
+    rest.sort_by_key(|g| g.words.len());
+    for g in rest {
+        match all.iter_mut().find(|a| begins(&g.words, &a.words) && a.shelves.iter().any(|s| g.shelves.contains(s))) {
+            Some(a) => {
+                a.keys.extend(g.keys);
+                a.shelves.extend(g.shelves);
+                a.files.extend(g.files);
+            }
+            None => all.push(g),
+        }
+    }
+    // "Toy Story 3" alone is a film, not the third episode of something.
+    all.retain(|g| {
+        let film = g.files.len() == 1 && g.files[0].1.season == 0;
+        if film {
+            if let Some(f) = found.iter().find(|f| f.path == g.files[0].0.path) {
+                films.push((f, f.path.file_stem().unwrap_or_default().to_string_lossy().into_owned()));
+            }
+        }
+        !film
+    });
+    for (f, x, stem) in extras {
+        let s = shelf(f);
+        let home = all.iter().position(|g| begins(&x.series, &g.words) && g.shelves.contains(&s));
+        let home = home.or_else(|| all.iter().position(|g| begins(&x.series, &g.words)));
+        // "OVA 1" without any name goes with its neighbours, if they are of one series.
+        let home = home.or_else(|| {
+            let mut near = (0..all.len()).filter(|i| x.series.is_empty() && all[*i].shelves.contains(&s) && s != f.root);
+            near.next().filter(|_| near.next().is_none())
+        });
+        let Some(i) = home else {
+            films.push((f, stem));
+            continue;
+        };
+        let (kind, order) = match x.kind {
+            Kind::Movie => ("Film", 0),
+            Kind::Oad => ("OVA", 1),
+            Kind::Special => ("Special", 2),
+            Kind::Recap => ("Recap", 3),
+        };
+        let parts: Vec<&str> = stem.split(" - ").map(str::trim).collect();
+        let at = parts.iter().position(|p| episodes::is_extra(p));
+        let title = at.map(|i| if i + 1 < parts.len() { parts[i + 1..].join(" - ") } else if i > 1 { parts[i - 1].to_string() } else { String::new() });
+        let title = title.or_else(|| parts.last().filter(|_| parts.len() > 2).map(|p| p.to_string())).unwrap_or_default();
+        let number = x.number.unwrap_or(0);
+        let main = if number > 0 { format!("{kind} {number}") } else { kind.to_string() };
+        let title = if title.is_empty() { title } else { film_name(&title) };
+        all[i].files.push((f.clone(), Entry { path: f.path.to_string_lossy().into_owned(), season: EXTRA, number: order * 10_000 + number, main, title }));
+    }
+    let mut out: Vec<Title> = all
+        .into_iter()
+        .map(|mut g| {
+            g.files.sort_by(|(f, a), (h, b)| (a.season, a.number, std::cmp::Reverse(f.size)).cmp(&(b.season, b.number, std::cmp::Reverse(h.size))));
+            g.files.dedup_by(|b, a| a.1.season != EXTRA && (a.1.season, a.1.number) == (b.1.season, b.1.number));
+            let art = own_picture(&g.keys[0]).or_else(|| poster(&g.files.iter().map(|f| &f.0).collect::<Vec<_>>()));
+            Title { name: g.name, original: g.words, keys: g.keys, film: false, entries: g.files.into_iter().map(|f| f.1).collect(), art }
+        })
+        .collect();
+    for (f, stem) in films.into_iter().filter(|f| f.0.size >= SMALL_FILM) {
+        let (original, path) = (without_tags(&stem), f.path.to_string_lossy().into_owned());
+        let name = own_name(&path).unwrap_or_else(|| original.clone());
+        let art = own_picture(&path).or_else(|| poster(&[f]));
+        let entry = Entry { path: path.clone(), season: 0, number: 0, main: name.clone(), title: String::new() };
+        out.push(Title { name, original, keys: vec![path], film: true, entries: vec![entry], art });
+    }
+    out.sort_by_key(|t| t.name.to_lowercase());
+    out
+}
+
+fn is_hidden(t: &Title) -> bool {
+    OWN.read().unwrap().as_ref().is_some_and(|o| t.keys.iter().any(|k| o.hidden.contains(k)))
+}
+
+/// Takes a series or film out of the library, or puts it back. Nothing happens to its files.
+pub fn hide(t: &Title, out: bool) {
+    change_own(|o| {
+        for k in &t.keys {
+            if out { o.hidden.insert(k.clone()) } else { o.hidden.remove(k) };
+        }
+    });
+}
+
+/// How many were taken out of the library.
+pub fn hidden() -> usize {
+    OWN.read().unwrap().as_ref().map_or(0, |o| o.hidden.len())
+}
+
+/// Every one taken out comes back.
+pub fn show_all() {
+    change_own(|o| o.hidden.clear());
+    SHOWN.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Counts the times everything was brought back from elsewhere, for the start page to sort its titles again.
+pub static SHOWN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// A picture that other programs, or the one who made the collection, left in its folder.
+fn poster(files: &[&Found]) -> Option<PathBuf> {
+    let first = files.first()?;
+    let mut dir = first.path.parent()?.to_path_buf();
+    while !files.iter().all(|f| f.path.starts_with(&dir)) {
+        dir = dir.parent()?.to_path_buf();
+    }
+    // In a folder of many films it would belong to none of them.
+    if dir == first.root && files.len() == 1 {
+        return None;
+    }
+    let names = ["poster", "folder", "cover", "fanart", "backdrop"];
+    let mut found: Vec<(usize, PathBuf)> = std::fs::read_dir(&dir)
+        .ok()?
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.extension().is_some_and(|e| ["jpg", "jpeg", "png", "webp"].contains(&e.to_string_lossy().to_lowercase().as_str())))
+        .filter_map(|p| Some((names.iter().position(|n| p.file_stem().is_some_and(|s| s.to_string_lossy().eq_ignore_ascii_case(n)))?, p)))
+        .collect();
+    found.sort();
+    found.into_iter().next().map(|f| f.1)
+}
+
+/// What was found last time, to show it at once on the next start.
+pub fn remembered(folder: Option<&Path>) -> Vec<Found> {
+    folder.and_then(|f| std::fs::read(f.join("library.json")).ok()).and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+}
+
+pub fn remember(folder: Option<&Path>, found: &[Found]) {
+    let Some(f) = folder else { return };
+    let temp = f.join("library.tmp");
+    let _ = std::fs::create_dir_all(f);
+    if serde_json::to_vec(found).is_ok_and(|b| std::fs::write(&temp, b).is_ok()) {
+        let _ = std::fs::rename(&temp, f.join("library.json"));
+    }
+}
+
+/// Names and pictures the user has given to series and films.
+#[derive(Default, Serialize, Deserialize)]
+#[serde(default)]
+struct Own {
+    names: HashMap<String, String>,
+    /// File names in the folder of the posters.
+    pictures: HashMap<String, String>,
+    /// Series and films taken out of the library, by their first key. Their files are left alone.
+    hidden: std::collections::BTreeSet<String>,
+    #[serde(skip)]
+    folder: Option<PathBuf>,
+}
+
+static OWN: std::sync::RwLock<Option<Own>> = std::sync::RwLock::new(None);
+
+pub fn load_own(folder: Option<PathBuf>) {
+    // A file saved again by another program may begin with the mark of UTF-8, which serde does not take.
+    let read = |b: Vec<u8>| serde_json::from_slice(b.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(&b)).ok();
+    let mut o: Own = folder.as_ref().and_then(|f| std::fs::read(f.join("titles.json")).ok()).and_then(read).unwrap_or_default();
+    o.folder = folder;
+    *OWN.write().unwrap() = Some(o);
+}
+
+pub fn own_name(key: &str) -> Option<String> {
+    OWN.read().unwrap().as_ref()?.names.get(key).cloned()
+}
+
+fn own_picture(key: &str) -> Option<PathBuf> {
+    let g = OWN.read().unwrap();
+    let o = g.as_ref()?;
+    Some(o.folder.as_ref()?.join("posters").join(o.pictures.get(key)?)).filter(|f| f.is_file())
+}
+
+fn change_own(f: impl FnOnce(&mut Own)) {
+    let mut g = OWN.write().unwrap();
+    let o = g.get_or_insert_default();
+    f(o);
+    if let Some(d) = &o.folder {
+        let temp = d.join("titles.tmp");
+        let _ = std::fs::create_dir_all(d);
+        if serde_json::to_vec_pretty(&*o).is_ok_and(|b| std::fs::write(&temp, b).is_ok()) {
+            let _ = std::fs::rename(&temp, d.join("titles.json"));
+        }
+    }
+}
+
+/// An empty name returns to what the files say.
+pub fn rename(t: &Title, name: &str) {
+    let name = name.trim();
+    change_own(|o| {
+        for k in &t.keys {
+            if name.is_empty() { o.names.remove(k) } else { o.names.insert(k.clone(), name.into()) };
+        }
+    });
+}
+
+/// `None` returns to the picture found by itself.
+pub fn set_picture(t: &Title, image: Option<&ColorImage>) {
+    change_own(|o| {
+        let Some(dir) = o.folder.as_ref().map(|f| f.join("posters")) else { return };
+        if let Some(old) = o.pictures.remove(&t.keys[0]) {
+            let _ = std::fs::remove_file(dir.join(old));
+        }
+        let Some(i) = image else { return };
+        // A name of its own each time, so that nothing keeps showing the one before.
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+        let name = format!("own-{now:x}.png");
+        let _ = std::fs::create_dir_all(&dir);
+        if write(&dir.join(&name), i) {
+            o.pictures.insert(t.keys[0].clone(), name);
+        }
+    });
+}
+
+fn write(f: &Path, i: &ColorImage) -> bool {
+    let px: Vec<u8> = i.pixels.iter().flat_map(|p| [p.r(), p.g(), p.b()]).collect();
+    crate::selftest::save_png(f, i.size[0] as u32, i.size[1] as u32, &px).is_ok()
+}
+
+/// A picture to be made or fetched.
+#[derive(Clone, PartialEq, Debug)]
+pub struct Job {
+    /// Name of the picture.
+    pub key: String,
+    pub film: PathBuf,
+    pub art: Option<PathBuf>,
+    /// Large, and picked from several places of the film.
+    pub large: bool,
+}
+
+#[derive(Default)]
+struct Wanted {
+    list: Vec<Job>,
+    now: Option<String>,
+    quit: bool,
+}
+
+/// Makes pictures one after another on a thread of its own, those on screen first.
+pub struct Artist {
+    wanted: Arc<(Mutex<Wanted>, Condvar)>,
+    done: Receiver<(String, Option<ColorImage>)>,
+}
+
+impl Drop for Artist {
+    fn drop(&mut self) {
+        self.wanted.0.lock().unwrap().quit = true;
+        self.wanted.1.notify_all();
+    }
+}
+
+impl Artist {
+    /// Finished pictures are kept in `folder`.
+    pub fn new(folder: Option<PathBuf>) -> Self {
+        let wanted: Arc<(Mutex<Wanted>, Condvar)> = Default::default();
+        let (tx, done) = channel();
+        let w = wanted.clone();
+        std::thread::spawn(move || {
+            unsafe {
+                use windows::Win32::System::Threading::*;
+                let _ = SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+            }
+            loop {
+                let job = {
+                    let mut g = w.1.wait_while(w.0.lock().unwrap(), |g| g.list.is_empty() && !g.quit).unwrap();
+                    if g.quit {
+                        return;
+                    }
+                    let j = g.list.remove(0);
+                    g.now = Some(j.key.clone());
+                    j
+                };
+                let image = paint(&job, folder.as_deref());
+                w.0.lock().unwrap().now = None;
+                if tx.send((job.key, image)).is_err() {
+                    return;
+                }
+            }
+        });
+        Self { wanted, done }
+    }
+
+    /// Replaces what is waiting, so that nothing is done for what has left the screen.
+    pub fn want(&self, mut list: Vec<Job>) {
+        let mut g = self.wanted.0.lock().unwrap();
+        list.retain(|j| Some(&j.key) != g.now.as_ref());
+        if g.list != list {
+            g.list = list;
+            self.wanted.1.notify_all();
+        }
+    }
+
+    pub fn busy(&self) -> bool {
+        let g = self.wanted.0.lock().unwrap();
+        g.now.is_some() || !g.list.is_empty()
+    }
+
+    pub fn take(&self) -> Option<(String, Option<ColorImage>)> {
+        self.done.try_recv().ok()
+    }
+}
+
+fn paint(j: &Job, folder: Option<&Path>) -> Option<ColorImage> {
+    let h = j.key.bytes().fold(0xcbf29ce484222325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3));
+    let file = folder.map(|f| f.join("posters").join(format!("{h:016x}.png")));
+    // A picture the user chose is kept already.
+    if let Some(i) = j.art.as_ref().filter(|a| file.as_ref().is_some_and(|f| a.parent() == f.parent())).and_then(|a| load(a)) {
+        return Some(i);
+    }
+    if let Some(i) = file.as_ref().and_then(|f| load(f)) {
+        return Some(i);
+    }
+    let width = if j.large { 720 } else { 320 };
+    let from_art = j.art.as_ref().and_then(|a| crate::preview::best_picture(a, width, &[0.0]).ok());
+    // Early in the film: it should look good without giving anything away.
+    let places: &[f64] = if j.large { &[0.1, 0.16, 0.22, 0.28, 0.34, 0.4] } else { &[0.12, 0.18] };
+    let image = from_art.or_else(|| crate::preview::best_picture(&j.film, width, places).map_err(|e| eprintln!("picture of {}: {e}", j.film.display())).ok())?;
+    if let Some(f) = file {
+        let _ = std::fs::create_dir_all(f.parent().unwrap());
+        write(&f, &image);
+    }
+    Some(image)
+}
+
+pub fn load(file: &Path) -> Option<ColorImage> {
+    let mut r = png::Decoder::new(std::io::BufReader::new(std::fs::File::open(file).ok()?)).read_info().ok()?;
+    let mut px = vec![0; r.output_buffer_size()];
+    let i = r.next_frame(&mut px).ok()?;
+    (i.color_type == png::ColorType::Rgb).then(|| ColorImage::from_rgb([i.width as usize, i.height as usize], &px[..i.buffer_size()]))
+}
+
+/// Where a title goes on: the entry to play, and whether it was begun.
+pub fn next_up(t: &Title, seen: &HashMap<String, crate::history::Seen>) -> (usize, Option<f32>) {
+    let last = t.entries.iter().enumerate().filter_map(|(i, e)| Some((i, seen.get(&e.path)?))).max_by_key(|x| x.1.at);
+    match last {
+        Some((i, s)) if !s.done() => (i, Some(s.fraction())),
+        // On to what is not watched yet; when everything is, it starts over.
+        Some((i, _)) => {
+            let n = t.entries.len();
+            let open = |j: &usize| !seen.get(&t.entries[*j].path).is_some_and(|s| s.done());
+            let j = (i + 1..n).chain(0..i).find(open).unwrap_or(0);
+            (j, seen.get(&t.entries[j].path).filter(|s| !s.done()).map(|s| s.fraction()))
+        }
+        None => (0, None),
+    }
+}
+
+/// `--library FOLDER...`: what would be shown. Changes nothing.
+pub fn report(folders: &[String]) {
+    let began = std::time::Instant::now();
+    let found = find(&folders.iter().map(PathBuf::from).collect::<Vec<_>>());
+    let took = began.elapsed();
+    let list = titles(&found);
+    println!("{} videos in {took:.1?}, sorted in {:.1?}", found.len(), began.elapsed() - took);
+    for t in &list {
+        println!("{} ({}), poster {:?}", t.name, if t.film { "film" } else { "series" }, t.art);
+        for s in t.seasons().into_iter().filter(|_| !t.film) {
+            let e: Vec<&Entry> = t.entries.iter().filter(|e| e.season == s).collect();
+            println!("   season {s}: {} from {} {:?} to {} {:?}", e.len(), e[0].main, e[0].title, e[e.len() - 1].main, e[e.len() - 1].title);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn found(p: &str) -> Found {
+        Found { root: "E:\\".into(), path: Path::new("E:\\").join(p), size: 300_000_000 }
+    }
+
+    #[test]
+    fn seasons_films_and_extras_come_together() {
+        let files = [
+            "Kuni\\Season 1\\Kuni Show - S01E02 - Two.mkv",
+            "Kuni\\Season 1\\Kuni Show - S01E01 - One.mkv",
+            "Kuni\\Season 4\\Kuni Show - The Final Season - S04E01 - Sea.mkv",
+            "Kuni\\OADs\\Kuni Show - OADE04 - No Return Part 1.mkv",
+            "Kuni\\Kuni Show - The Final Season - S04P03 - LAST CHAPTERS - Special 1.mkv",
+            "Hollow\\Movies\\[Grp] Hollow X Hollow - Movie 2 - The Final Errand.mkv",
+            "Hollow\\Episodes\\[Grp] Hollow x Hollow (2011) - S01E001.mkv",
+            "Films\\Inception.2010.1080p.BluRay.mkv",
+            "Films\\Toy Story 3.mkv",
+        ];
+        let t = titles(&files.map(found));
+        let names: Vec<(&str, bool, usize)> = t.iter().map(|t| (t.name.as_str(), t.film, t.entries.len())).collect();
+        assert_eq!(names, [("Hollow X Hollow", false, 2), ("Inception 2010", true, 1), ("Kuni Show", false, 5), ("Toy Story 3", true, 1)]);
+        let k = &t[2];
+        assert_eq!((k.seasons(), k.episodes()), (vec![1, 4, EXTRA], 3));
+        let list: Vec<(&str, &str)> = k.entries.iter().map(|e| (e.main.as_str(), e.title.as_str())).collect();
+        assert_eq!(list, [("Episode 1", "One"), ("Episode 2", "Two"), ("Episode 1", "Sea"), ("OVA 4", "No Return Part 1"), ("Special 1", "LAST CHAPTERS")]);
+        assert_eq!((t[0].entries[1].main.as_str(), t[0].entries[1].title.as_str()), ("Film 2", "The Final Errand"));
+    }
+
+    #[test]
+    fn own_names_are_used_everywhere() {
+        let files = ["Zed\\Zed Show - S01E01.mkv", "Zed\\Zed Show - Last Part - S02E01.mkv"].map(found);
+        let t = titles(&files).remove(0);
+        assert_eq!((t.name.as_str(), t.keys.len()), ("Zed Show", 2));
+        rename(&t, " \u{647}\u{62c}\u{648}\u{645} ");
+        let n = titles(&files).remove(0);
+        assert_eq!((n.name.as_str(), n.original.as_str()), ("\u{647}\u{62c}\u{648}\u{645}", "zed show"));
+        assert_eq!(crate::history::group(&files[1].path).1, "\u{647}\u{62c}\u{648}\u{645}", "also for the season with a longer name");
+        rename(&t, "");
+        assert_eq!(titles(&files)[0].name, "Zed Show");
+    }
+
+    #[test]
+    fn copies_and_leftovers_do_not_replace_an_episode() {
+        assert!(unfinished(Path::new("Kite - S01E01 (1080p)_chf3_temp.mov")) && !unfinished(Path::new("Contempt.mkv")));
+        let t = titles(&["S\\A - S01E01 - One.mkv", "S\\A - S01E01 - One.mp4", "S\\A - S01E13.5 - Since That Day.mkv"].map(found));
+        assert_eq!(t[0].entries.len(), 2);
+        assert_eq!((t[0].entries[1].main.as_str(), t[0].entries[1].title.as_str()), ("Recap", "Since That Day"));
+    }
+
+    #[test]
+    fn goes_on_where_it_was_left() {
+        let t = &titles(&["S\\A.S01E01.mkv", "S\\A.S01E02.mkv", "S\\A.S01E03.mkv"].map(found))[0];
+        let seen = |l: &[(usize, f64, u64)]| l.iter().map(|(i, time, at)| (t.entries[*i].path.clone(), crate::history::Seen { path: t.entries[*i].path.clone(), time: *time, duration: 1000.0, at: *at })).collect::<HashMap<_, _>>();
+        assert_eq!(next_up(t, &seen(&[])), (0, None));
+        assert_eq!(next_up(t, &seen(&[(0, 990.0, 1)])), (1, None));
+        assert_eq!(next_up(t, &seen(&[(0, 990.0, 1), (1, 500.0, 2)])), (1, Some(0.5)));
+        assert_eq!(next_up(t, &seen(&[(2, 990.0, 5)])), (0, None), "starts over");
+        assert_eq!(next_up(t, &seen(&[(0, 990.0, 5), (1, 990.0, 0)])), (2, None), "marked ones are passed over");
+        assert_eq!(next_up(t, &seen(&[(0, 990.0, 0), (1, 990.0, 0)])), (2, None));
+    }
+}

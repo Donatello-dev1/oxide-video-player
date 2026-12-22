@@ -1,0 +1,16 @@
+[build]
+target-dir = "target"
+
+[target.x86_64-pc-windows-gnullvm]
+linker = "x86_64-w64-mingw32-clang"
+rustflags = [
+  "-C", "target-feature=+crt-static",
+  # FFmpeg is about 150 MB. Load it when the first file is opened, not before the window can appear.
+  "-C", "link-arg=-Wl,--delayload=avcodec-63.dll",
+  "-C", "link-arg=-Wl,--delayload=avformat-63.dll",
+  "-C", "link-arg=-Wl,--delayload=avfilter-12.dll",
+  "-C", "link-arg=-Wl,--delayload=avutil-61.dll",
+  "-C", "link-arg=-Wl,--delayload=swscale-10.dll",
+  "-C", "link-arg=-Wl,--delayload=swresample-7.dll",
+  "-C", "link-arg=-ldelayimp",
+]

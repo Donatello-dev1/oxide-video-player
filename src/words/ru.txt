@@ -1,0 +1,934 @@
+# The interface in Russian: English | Russian. {} stands for what changes; {0} {1} where the order differs.
+# Counted things: =what | one | other (Russian: one | few | many), {n} is the number.
+
+=episodes | {n} серия | {n} серии | {n} серий
+=seasons | {n} сезон | {n} сезона | {n} сезонов
+=extras | {n} доп. материал | {n} доп. материала | {n} доп. материалов
+=min left | осталась {n} мин | осталось {n} мин | осталось {n} мин
+=films and episodes | {n} фильм или серия | {n} фильма и серии | {n} фильмов и серий
+
+Media | Медиа
+Playback | Воспроизведение
+Audio | Аудио
+Video | Видео
+Subtitles | Субтитры
+Tools | Инструменты
+View | Вид
+Help | Справка
+Open files... | Открыть файлы...
+Open folder... | Открыть папку...
+Open network address... | Открыть сетевой адрес...
+Open recent | Недавние
+Save playlist... | Сохранить плейлист...
+Back to the start page | Вернуться на начальную страницу
+Quit | Выход
+Play | Воспроизвести
+Pause | Пауза
+Stop | Стоп
+Previous | Предыдущий
+Next | Следующий
+Jump forward | Перемотать вперёд
+Jump back | Перемотать назад
+From the beginning | С начала
+Next frame | Следующий кадр
+Speed | Скорость
+Faster | Быстрее
+Slower | Медленнее
+Chapters | Главы
+Repeat | Повтор
+Nothing | Ничего
+This file | Этот файл
+The whole list | Весь список
+A part of the film begins here | Здесь начинается часть фильма
+The part ends here | Здесь часть заканчивается
+No part | Без части
+Repeat from {} | Повтор с {}
+Repeating this part | Повтор этой части
+Series | Сериалы
+Suggest the next episode | Предлагать следующую серию
+Start it by itself | Запускать её автоматически
+Offer to skip the intro | Предлагать пропустить заставку
+Skip it without asking | Пропускать без вопроса
+Sound track | Звуковая дорожка
+Play on | Воспроизводить на
+What Windows uses | Что использует Windows
+{} is not connected; it is used again when it is back | {} не подключено; оно будет снова использовано, когда вернётся
+Louder | Громче
+Quieter | Тише
+Mute | Без звука
+Volume levelling | Выравнивание громкости
+Equaliser | Эквалайзер
+Equaliser bands and delay... | Полосы эквалайзера и задержка...
+Full screen | Полный экран
+Leave full screen | Выйти из полного экрана
+Small window on top | Маленькое окно поверх всех
+Small window | Маленькое окно
+Size and shape | Размер и форма
+Upscaling | Масштабирование
+Frame generation | Генерация кадров
+Compare with the original | Сравнить с оригиналом
+Automatic deinterlacing | Автоматический деинтерлейсинг
+Take a snapshot | Сделать снимок
+Use this moment as the library picture | Сделать этот момент картинкой в библиотеке
+Add subtitle file... | Добавить файл субтитров...
+Second subtitles | Вторые субтитры
+Off | Выкл.
+On | Вкл.
+Automatic subtitles | Автоматические субтитры
+Automatic subtitles on | Автоматические субтитры включены
+Automatic subtitles off | Автоматические субтитры выключены
+Size | Размер
+Larger | Больше
+Smaller | Меньше
+Normal | Обычный
+Match to speech | Подогнать к речи
+Adjust timing | Настроить синхронизацию
+Files, look and lines | Файлы, вид и реплики
+Media information | Сведения о файле
+Technology panel | Технологическая панель
+Statistics over the picture | Статистика поверх изображения
+Xbox controller | Геймпад Xbox
+Use a controller | Использовать геймпад
+Vibration | Вибрация
+Show what the buttons do | Показать, что делают кнопки
+Open videos with a double click... | Открывать видео двойным щелчком...
+Surround sound | Объёмный звук
+Headphones | Наушники
+Films with 5.1 or 7.1. Automatic uses your speakers, or places the sound around your head in headphones. | Фильмы с 5.1 или 7.1. Автоматически используются ваши колонки, а в наушниках звук размещается вокруг головы.
+Active. The sound of this film is placed around your head. | Включено. Звук этого фильма размещается вокруг вашей головы.
+Active on {} speakers | Включено на {} колонках
+This film has surround sound. It is mixed for two speakers. | В этом фильме объёмный звук. Он сведён для двух колонок.
+This film has stereo sound. It is played as it is. | В этом фильме стереозвук. Он воспроизводится как есть.
+Ready for headphones | Готово для наушников
+Ready for {} speakers | Готово для {} колонок
+Your device has two speakers. Surround sound is mixed for them. | У вашего устройства две колонки. Объёмный звук сводится для них.
+HDR | HDR
+HDR on HDR screens | HDR на HDR-экранах
+HDR films keep their full brightness and colours when the screen shows HDR. | HDR-фильмы сохраняют всю яркость и цвета, когда экран показывает HDR.
+Off. HDR films are converted to standard colours. | Выкл. HDR-фильмы преобразуются в стандартные цвета.
+Active. The screen goes up to {} nits. | Включено. Экран достигает {} нит.
+Ready. HDR is on in Windows. | Готово. HDR включён в Windows.
+Your screen can show HDR, but it is off in Windows. | Ваш экран может показывать HDR, но в Windows он выключен.
+Display settings... | Параметры экрана...
+This screen does not show HDR. HDR films are converted to standard colours. | Этот экран не показывает HDR. HDR-фильмы преобразуются в стандартные цвета.
+This film is HDR. Switch HDR on in Windows to see it in full. | Этот фильм в HDR. Включите HDR в Windows, чтобы увидеть его полностью.
+Cut out a clip | Вырезать клип
+Cut out clips | Вырезать клипы
+Saves a part of the film as a video to send to others | Сохраняет часть фильма как видео, чтобы отправить другим
+Begins here | Начинается здесь
+Ends here | Заканчивается здесь
+The clip begins at the picture you see | Клип начинается с кадра, который вы видите
+The clip ends at the picture you see | Клип заканчивается на кадре, который вы видите
+Play this part | Воспроизвести эту часть
+Save clip | Сохранить клип
+Show in folder | Показать в папке
+Copy | Копировать
+Then paste it into a chat or a folder | Затем вставьте его в чат или папку
+The clip is copied. Paste it with Ctrl+V. | Клип скопирован. Вставьте его через Ctrl+V.
+With subtitles | С субтитрами
+Clips can only be cut from files on this computer | Клипы можно вырезать только из файлов на этом компьютере
+Clip saved: {} | Клип сохранён: {}
+The clip could not be made: {} | Не удалось создать клип: {}
+Clips | Клипы
+Subtitles in clips | Субтитры в клипах
+As you see them while watching | Так, как вы видите их при просмотре
+Folder of the clips | Папка клипов
+Sleep timer | Таймер сна
+The film pauses by itself after a while, or ends with the episode | Фильм сам встанет на паузу через некоторое время или в конце серии
+Then let the computer sleep | Затем перевести компьютер в сон
+After half a minute in which you can say no | Через полминуты, за которые можно отказаться
+Sleep timer off | Таймер сна выключен
+Sleep timer: {} min | Таймер сна: {} мин
+Sleep timer: until the end of this film | Таймер сна: до конца этого фильма
+Sleep timer: good night. Your place is remembered. | Таймер сна: спокойной ночи. Место просмотра запомнено.
+{} min | {} мин
+Until the end | До конца
+Until the end of this film | До конца этого фильма
+Pauses in {} | Пауза через {}
+The film pauses in {} s | Фильм встанет на паузу через {} с
+The computer goes to sleep in {} s | Компьютер уснёт через {} с
+15 more minutes | Ещё 15 минут
+Stay awake | Не засыпать
+Features | Функции
+Features... | Функции...
+Every switch on one page | Все переключатели на одной странице
+Every switch on one page. Changes take effect at once. | Все переключатели на одной странице. Изменения действуют сразу.
+Button for this box | Кнопка для этого окна
+Beside the settings. Without it the box is in the Tools menu. | Рядом с настройками. Без неё окно находится в меню Инструменты.
+Button for the box of features | Кнопка для окна функций
+Also in the bar below the film. Without it the box is in the Tools menu. | Также на панели под фильмом. Без неё окно находится в меню Инструменты.
+Preferences... | Настройки...
+Playlist | Плейлист
+Episodes | Серии
+Library on the start page | Библиотека на начальной странице
+Moving previews on the start page | Движущиеся превью на начальной странице
+Pictures above the time bar | Кадры над шкалой времени
+Chapter marks on the time bar | Метки глав на шкале времени
+Title when paused | Название на паузе
+Keys of the keyboard | Клавиши клавиатуры
+Buttons of the controller | Кнопки геймпада
+About | О программе
+Play / pause | Воспроизведение / пауза
+Volume. Above 100% makes quiet films louder. | Громкость. Выше 100% делает тихие фильмы громче.
+Preferences | Настройки
+Technology | Технологии
+Upscaling and frame generation | Масштабирование и генерация кадров
+Files, look, lines and timing of subtitles | Файлы, вид, реплики и синхронизация субтитров
+All episodes of this series | Все серии этого сериала
+Home | Главная
+Back to the start page. Your place is remembered. | Вернуться на начальную страницу. Место просмотра запомнено.
+Close | Закрыть
+Close ({}) | Закрыть ({})
+Close the film | Закрыть фильм
+Back to the large window | Вернуться к большому окну
+Original | Оригинал
+Enhanced | Улучшено
+Opening {} | Открывается {}
+Skip intro | Пропустить заставку
+Enter | Ввод
+Up next | Далее
+Starts in {} s | Начнётся через {} с
+Play now | Смотреть сейчас
+Stay here | Остаться здесь
+Open or drop files to fill the list. | Откройте или перетащите файлы, чтобы заполнить список.
+watched | просмотрено
+{} of {}, {} min left | {} из {}, осталось {} мин
+Season {n}, episode {n}: {} | Сезон {}, серия {}: {}
+Episode {n}: {} | Серия {}: {}
+{}: {} | {}: {}
+Fill the screen | Заполнить экран
+No black bars: what does not fit is cut off at the edges. | Без чёрных полос: всё лишнее обрезается по краям.
+Stretch to the screen | Растянуть на экран
+Nothing is cut off, but people get wider. | Ничего не обрезается, но люди становятся шире.
+Shape | Форма
+Back to the whole picture | Вернуться к целому изображению
+Remembered for {} | Запомнено для {}
+As the film is | Как в фильме
+whole picture | целое изображение
+fills the screen | заполняет экран
+stretched | растянуто
+Picture: {} | Изображение: {}
+Restoration | Восстановление
+Colour | Цвет
+Status | Состояние
+GPU load | Нагрузка на GPU
+Enhances the picture when it is enlarged. | Улучшает изображение при увеличении.
+Off. The picture is only fitted to the window. | Выкл. Изображение только вписывается в окно.
+AI-enhanced | Улучшено ИИ
+Standard scaling | Обычное масштабирование
+AI model that reconstructs detail, sharpens edges and reduces compression artefacts. | Модель ИИ, которая восстанавливает детали, повышает чёткость краёв и уменьшает артефакты сжатия.
+AI upscaling provided by the graphics driver. | Масштабирование ИИ от графического драйвера.
+Films and series | Фильмы и сериалы
+NVIDIA's counterpart to DLSS for video. DLSS itself relies on motion and depth data that only games provide. | Аналог DLSS от NVIDIA для видео. Сам DLSS опирается на данные о движении и глубине, которые есть только в играх.
+Convolutional neural network trained on anime. Restores crisp, clean line art. | Свёрточная нейросеть, обученная на аниме. Восстанавливает чёткие, чистые линии.
+Anime and cartoons | Аниме и мультфильмы
+Edge-adaptive spatial upscaling with contrast-adaptive sharpening. | Пространственное масштабирование с учётом краёв и адаптивной резкостью.
+All content | Любой контент
+Directional scaling with adaptive sharpening for a more pronounced, crisper image. | Направленное масштабирование с адаптивной резкостью для более выразительной и чёткой картинки.
+Soft sources | Мягкие источники
+High-precision resampling that stays faithful to the source, with no added sharpening. | Высокоточная передискретизация, верная источнику, без добавленной резкости.
+Accurate to the source | Точно по источнику
+Basic linear interpolation with minimal processing and a softer image. | Простая линейная интерполяция с минимальной обработкой и более мягкой картинкой.
+Maximum efficiency | Максимальная экономичность
+Sharpness | Резкость
+The GPU cannot sustain this mode at the current size. AMD FSR 1 is in use. | GPU не справляется с этим режимом при текущем размере. Используется AMD FSR 1.
+The GPU cannot sustain this mode together with frame generation. AMD FSR 1 is in use. Lower the output rate or turn frame generation off. | GPU не справляется с этим режимом вместе с генерацией кадров. Используется AMD FSR 1. Снизьте частоту вывода или выключите генерацию кадров.
+Try again | Повторить
+Original on the left, enhanced on the right. Drag the divider on the picture. | Оригинал слева, улучшенное справа. Перетащите разделитель на изображении.
+Position | Положение
+Plays the original frames at their original rate. | Воспроизводит исходные кадры с исходной частотой.
+Tracks motion on dedicated hardware in the GPU and generates new frames along it. | Отслеживает движение отдельным блоком GPU и создаёт по нему новые кадры.
+DLSS 3 Frame Generation uses the same optical-flow hardware in games. | DLSS 3 Frame Generation использует в играх тот же блок оптического потока.
+Motion Interpolation | Интерполяция движения
+Estimates motion with compute shaders and generates new frames along it. | Оценивает движение вычислительными шейдерами и создаёт по нему новые кадры.
+All GPUs | Все GPU
+Frame Blending | Смешивание кадров
+Cross-fades between consecutive frames. Fast motion may show ghosting. | Плавно смешивает соседние кадры. При быстром движении возможны двоения.
+Output frame rate | Частота вывода
+Match display | Как у экрана
+{} fps source  →  {} fps on a {} Hz display | Источник {} к/с  →  {} к/с на экране {} Гц
+The source already matches the display. No frames are generated. | Источник уже совпадает с экраном. Кадры не создаются.
+Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | Пауза: GPU не справляется с этими настройками. Выберите более лёгкое масштабирование, меньшую частоту вывода или меньшее окно.
+Noise reduction | Шумоподавление
+Reduces film grain and compression noise. | Уменьшает зерно плёнки и шум сжатия.
+Debanding | Устранение полос
+Smooths visible steps in skies and dark gradients. | Сглаживает видимые ступеньки на небе и в тёмных градиентах.
+Sharpening | Повышение резкости
+Enhances fine detail and edges. | Подчёркивает мелкие детали и края.
+Removes comb lines from interlaced TV and DVD recordings. | Убирает «гребёнку» в чересстрочных записях с ТВ и DVD.
+Light preset | Предустановка света
+Reset | Сбросить
+Brightness | Яркость
+Contrast | Контраст
+Saturation | Насыщенность
+Gamma | Гамма
+Hue | Оттенок
+HDR tone mapping | Тональное отображение HDR
+Maps HDR video to the range of a standard display. | Приводит HDR-видео к диапазону обычного экрана.
+Peak brightness | Пиковая яркость
+Balances quiet dialogue and loud scenes. | Уравновешивает тихие диалоги и громкие сцены.
+Audio delay | Задержка звука
+Ten bands with presets. | Десять полос с предустановками.
+Flat | Ровно
+Bass | Басы
+Voice | Голос
+Rock | Рок
+Night | Ночь
+Preamp | Предусилитель
+{n} kHz | {} кГц
+{n} Hz | {} Гц
+Show over the video | Показывать поверх видео
+Keeps these figures on the picture. | Оставляет эти цифры на изображении.
+Active | Включено
+Active  ·  motion field {} | Включено  ·  поле движения {}
+Active  ·  {}  →  {} | Включено  ·  {}  →  {}
+{}  ·  {}  →  {} | {}  ·  {}  →  {}
+Not needed at this size  ·  {} shown at {} | Не нужно при этом размере  ·  {} показано в {}
+Used instead of the AI upscaler: {} | Используется вместо масштабирования ИИ: {}
+the graphics driver stopped responding | графический драйвер перестал отвечать
+this GPU does not support it | этот GPU не поддерживает это
+HDR video is not supported | HDR-видео не поддерживается
+rotated video is not supported | повёрнутое видео не поддерживается
+interlaced video is not supported | чересстрочное видео не поддерживается
+{} is not being applied by the driver. Turn on "RTX video enhancement > Super resolution" in the NVIDIA app. | Драйвер не применяет {}. Включите «Улучшение видео RTX > Суперразрешение» в приложении NVIDIA.
+{}: checking... | {}: проверка...
+Motion Interpolation in use: NVIDIA Optical Flow is unavailable ({}) | Используется интерполяция движения: NVIDIA Optical Flow недоступен ({})
+Driver super resolution (not available on this GPU) | Суперразрешение драйвера (недоступно на этом GPU)
+Open network address | Открыть сетевой адрес
+The address of a video or a live stream | Адрес видео или прямой трансляции
+Nothing is playing. | Ничего не воспроизводится.
+Title | Название
+Container | Контейнер
+Length | Длительность
+Encoder | Кодировщик
+Audio {n} | Аудио {}
+Subtitle {n} | Субтитры {}
+Chapter {n} | Глава {}
+Rust Video Player 0.1, written in Rust. | Rust Video Player 0.1, написан на Rust.
+Decoding by FFmpeg (LGPL). | Декодирование: FFmpeg (LGPL).
+Includes AMD FSR 1, NVIDIA Image Scaling and Anime4K (MIT). | Включает AMD FSR 1, NVIDIA Image Scaling и Anime4K (MIT).
+Interface | Интерфейс
+How the player looks and what it shows | Как выглядит плеер и что он показывает
+Going on, skipping and jumping | Продолжение, пропуски и перемотка
+Where the sound goes and how it is balanced | Куда идёт звук и как он уравновешен
+Upscaling, frame generation, restoration and colour | Масштабирование, генерация кадров, восстановление и цвет
+Finding, timing and the usual look | Поиск, синхронизация и обычный вид
+Hotkeys | Горячие клавиши
+What every key does | Что делает каждая клавиша
+Controller | Геймпад
+Files | Файлы
+Library, double click and what is kept | Библиотека, двойной щелчок и что сохраняется
+Save | Сохранить
+Cancel | Отмена
+Undoes everything changed since this window was opened | Отменяет всё, что изменилось с открытия этого окна
+Reset interface | Сбросить интерфейс
+Reset playback | Сбросить воспроизведение
+Reset audio | Сбросить аудио
+Reset video | Сбросить видео
+Reset subtitles | Сбросить субтитры
+Reset hotkeys | Сбросить горячие клавиши
+Reset controller | Сбросить геймпад
+Reset files | Сбросить файлы
+Really reset everything? | Правда сбросить всё?
+Reset all | Сбросить всё
+Your library, names, pictures and watch history stay. | Ваша библиотека, названия, картинки и история просмотра останутся.
+Search settings | Поиск настроек
+Search | Поиск
+Settings with "{}" | Настройки со словом «{}»
+Nothing is called that. Try another word. | Ничего так не называется. Попробуйте другое слово.
+{}  ›  {} | {}  ›  {}
+Look | Вид
+Language | Язык
+Menus, texts and the direction they are read in | Меню, тексты и направление чтения
+Automatic | Автоматически
+Size of menus and text | Размер меню и текста
+Larger is easier to read from the couch | Крупнее легче читать с дивана
+Shows a moment before you go there | Показывает момент, прежде чем перейти к нему
+Small lines where chapters begin | Маленькие черточки в начале глав
+Show the title when paused | Показывать название на паузе
+Series, episode and time left after a few seconds | Сериал, серия и оставшееся время через несколько секунд
+Frame rate, decoding and skipped frames | Частота кадров, декодирование и пропущенные кадры
+Start page | Начальная страница
+Large scene of the last film | Большая сцена последнего фильма
+Where you stopped, with the button to go on | Где вы остановились, с кнопкой продолжить
+Library | Библиотека
+All series and films of your folders | Все сериалы и фильмы из ваших папок
+Moving previews | Движущиеся превью
+Cards grow and play scenes you have already seen | Карточки увеличиваются и показывают уже просмотренные сцены
+Window | Окно
+Start films in full screen | Запускать фильмы в полном экране
+Pause when minimised | Пауза при сворачивании
+Goes on when the window is back | Продолжается, когда окно возвращается
+Open everything in this window | Открывать всё в этом окне
+Files opened from a folder go to the player that is already open | Файлы из папки открываются в уже запущенном плеере
+Stay ready after closing | Оставаться готовым после закрытия
+The closed window opens again at once. Quit always ends the player. | Закрытое окно сразу открывается снова. Выход всегда завершает плеер.
+Near the end of an episode | Ближе к концу серии
+When this one ends, unless you say no | Когда эта закончится, если вы не откажетесь
+Suggest it before the end | Предлагать до конца
+Where the closing credits are not marked | Там, где финальные титры не отмечены
+Found by comparing the sound of two episodes | Определяется сравнением звука двух серий
+Jumps | Переходы
+Jump | Переход
+Left and Right, and the cross of the controller | Влево и Вправо, а также крестовина геймпада
+Short jump | Короткий переход
+With Shift | С Shift
+Long jump | Длинный переход
+With Ctrl | С Ctrl
+When a film ends | Когда фильм заканчивается
+No | Нет
+Memory | Память
+Remember what I watch | Запоминать, что я смотрю
+To go on where you stopped. Kept only on this computer. | Чтобы продолжить с места остановки. Хранится только на этом компьютере.
+Output | Вывод
+Device | Устройство
+When it is unplugged, Windows' choice stands in | Если его отключить, используется выбор Windows
+Volume | Громкость
+Above 100% makes quiet films louder | Выше 100% делает тихие фильмы громче
+Balance | Выравнивание
+Balances quiet dialogue and loud scenes | Уравновешивает тихие диалоги и громкие сцены
+Delay | Задержка
+When sound and picture do not fit | Когда звук и изображение не совпадают
+Ten bands, with presets | Десять полос, с предустановками
+Bands | Полосы
+Picture quality | Качество изображения
+Decoding | Декодирование
+Decode on the graphics card | Декодировать на видеокарте
+Off only when a file shows faults | Выключайте, только если в файле есть сбои
+Width | Ширина
+Of the window above all others | Окна поверх всех остальных
+Snapshots | Снимки
+Folder | Папка
+Choose... | Выбрать...
+Usual | Обычные
+Finding them | Поиск
+From next to the film, inside it, the desktop and the downloads | Рядом с фильмом, внутри него, на рабочем столе и в загрузках
+First choice | Первый выбор
+Others follow when there are none in it | Остальные идут следом, если в нём ничего нет
+Look inside zip files | Искать в zip-архивах
+Also rar and 7z | А также rar и 7z
+Films and special episodes | Фильмы и спецвыпуски
+Not only numbered episodes | Не только пронумерованные серии
+Time them by the speech | Подгонять под речь
+Every episode on its own | Каждую серию отдельно
+Usual look | Обычный вид
+{} has a look of its own | У {} свой вид
+What you set here does not show there | То, что вы настроите здесь, там не отобразится
+Use the usual look | Использовать обычный вид
+Font | Шрифт
+For everything without a look of its own | Для всего, у чего нет своего вида
+Height | Высота
+0 at the bottom, 1 at the top | 0 внизу, 1 вверху
+Outline | Контур
+Shadow | Тень
+Background | Фон
+A dark box behind the text | Тёмная подложка за текстом
+Colours | Цвета
+Text and outline | Текст и контур
+Text | Текст
+Bold | Жирный
+Anime and films for the deaf | Аниме и фильмы для глухих
+Use the file's own styling | Использовать оформление файла
+Fonts and colours set by the subtitle itself | Шрифты и цвета, заданные самими субтитрами
+Signs and effects | Надписи и эффекты
+Text that moves, turns, fades or is drawn | Текст, который движется, вращается, исчезает или рисуется
+Hide [sounds] and speaker names | Скрывать [звуки] и имена говорящих
+The key it had from the start | Клавиша, которая была изначально
+Press a key... | Нажмите клавишу...
+none | нет
+Click, then press the new key. Esc: leave it. Delete: no key. | Щёлкните и нажмите новую клавишу. Esc: оставить. Delete: без клавиши.
+Ctrl with C, X or V is for copying. Choose another key. | Ctrl с C, X или V служит для копирования. Выберите другую клавишу.
+"{}" has no key now | У «{}» теперь нет клавиши
+{} is now "{}". It no longer does "{}". | {} теперь «{}». Больше не делает «{}».
+{} is now "{}" | {} теперь «{}»
+{} is connected | {} подключён
+None is connected. It is found by itself, by cable or wireless. | Ничего не подключено. Геймпад находится сам, по кабелю или без проводов.
+Switched off | Выключено
+Small ticks while moving and at chapters | Лёгкие толчки при перемещении и на главах
+In the bar at the bottom | На нижней панели
+All buttons | Все кнопки
+A picture of the controller that lights up with every button | Изображение геймпада, которое подсвечивается при каждом нажатии
+Show | Показать
+Library folders | Папки библиотеки
+Not connected | Не подключено
+Remove | Убрать
+The files stay where they are | Файлы остаются на месте
+Add folders | Добавить папки
+Everything in them appears in the library | Всё, что в них есть, появится в библиотеке
+Windows | Windows
+Open videos with a double click | Открывать видео двойным щелчком
+Known to Windows. Pick Rust Video Player there for every kind of file. | Известно Windows. Выберите там Rust Video Player для каждого типа файлов.
+Windows asks you to pick the player yourself, once | Windows попросит вас один раз выбрать плеер самостоятельно
+Choose again... | Выбрать снова...
+Set up... | Настроить...
+Take it back | Отменить
+Kept on this computer | Хранится на этом компьютере
+Watch history | История просмотра
+Really clear it? | Правда очистить?
+Clear | Очистить
+Forgets where you stopped in every film. Cancel does not bring it back. | Забывает, где вы остановились в каждом фильме. Отмена её не вернёт.
+Folder of the player | Папка плеера
+Open | Открыть
+Sound | Звук
+Picture | Изображение
+Player | Плеер
+Play and pause | Воспроизведение и пауза
+Previous episode or file | Предыдущая серия или файл
+Next episode or file | Следующая серия или файл
+Short jump back | Короткий переход назад
+Short jump forward | Короткий переход вперёд
+Long jump back | Длинный переход назад
+Long jump forward | Длинный переход вперёд
+Normal speed | Обычная скорость
+Repeat: off, file, list | Повтор: нет, файл, список
+Show the time | Показать время
+Next sound track | Следующая звуковая дорожка
+Sound earlier | Звук раньше
+Sound later | Звук позже
+Shape of the picture | Форма изображения
+Enlarge the picture | Увеличить изображение
+Next subtitles | Следующие субтитры
+Subtitles earlier | Субтитры раньше
+Subtitles later | Субтитры позже
+Larger subtitles | Субтитры крупнее
+Smaller subtitles | Субтитры мельче
+Normal size of subtitles | Обычный размер субтитров
+Line before | Предыдущая реплика
+Line after | Следующая реплика
+Subtitle panel | Панель субтитров
+Timing of subtitles | Синхронизация субтитров
+Open files | Открыть файлы
+Open a folder | Открыть папку
+Open a network address | Открыть сетевой адрес
+Appearance | Оформление
+Lines | Реплики
+Larger subtitles (Ctrl and +, or Ctrl and the wheel over the picture) | Субтитры крупнее (Ctrl и +, или Ctrl и колёсико над изображением)
+Back to the normal size (Ctrl+0) | Вернуть обычный размер (Ctrl+0)
+Smaller subtitles (Ctrl and -) | Субтитры мельче (Ctrl и -)
+{} (in the film) | {} (в фильме)
+On: every film and next episode gets its subtitles by itself, from next to the film, inside it, the desktop or the downloads. | Вкл.: каждый фильм и следующая серия получают субтитры сами — рядом с фильмом, внутри него, с рабочего стола или из загрузок.
+Off: films start without subtitles and you choose them yourself. | Выкл.: фильмы начинаются без субтитров, и вы выбираете их сами.
+Finds subtitles in zip, rar and 7z files on the desktop and in the downloads, without unpacking them yourself. | Находит субтитры в архивах zip, rar и 7z на рабочем столе и в загрузках, распаковывать их не нужно.
+Also looks for subtitles of films, OVAs and specials among the downloads. | Также ищет в загрузках субтитры к фильмам, OVA и спецвыпускам.
+Check the timing of each episode | Проверять синхронизацию каждой серии
+Times the subtitles of every episode by the sound you hear, also those inside the film. What you set by hand is left alone. | Подгоняет субтитры каждой серии под слышимый звук, в том числе встроенные. То, что вы настроили вручную, не меняется.
+Play something to choose its subtitles. | Включите что-нибудь, чтобы выбрать субтитры.
+Second subtitles, at the top | Вторые субтитры, вверху
+None were found inside the film, next to it, on the desktop or in the downloads. | Ничего не найдено ни в фильме, ни рядом, ни на рабочем столе, ни в загрузках.
+Add a subtitle file... | Добавить файл субтитров...
+Or drop it on the window. The same folder is searched for the other episodes too. | Или перетащите его в окно. В той же папке ищутся и субтитры других серий.
+Show the timing strip (Ctrl+D) | Показать полосу синхронизации (Ctrl+D)
+Text encoding | Кодировка текста
+Arabic (1256) | Арабская (1256)
+Western (1252) | Западная (1252)
+Cyrillic (1251) | Кириллица (1251)
+Turkish (1254) | Турецкая (1254)
+Save corrected file... | Сохранить исправленный файл...
+Writes an .srt with the timing you set, for use elsewhere. | Записывает .srt с вашей синхронизацией, чтобы использовать его в другом месте.
+Remembered for every episode of {} | Запомнено для каждой серии {}
+Your font and colours now replace those of the file | Ваш шрифт и цвета теперь заменяют оформление файла
+Fonts and colours set by the subtitle itself, as in anime. Signs keep their place either way. | Шрифты и цвета, заданные самими субтитрами, как в аниме. Надписи в любом случае остаются на месте.
+Signs and effects of anime subtitles | Надписи и эффекты аниме-субтитров
+Text that moves, turns, fades or is drawn, exactly as its makers meant it. It keeps its own size and font. | Текст, который движется, вращается, исчезает или рисуется, — так, как задумали авторы. Сохраняет свой размер и шрифт.
+Use for everything | Использовать для всего
+Makes this the look of all films and series. | Делает это оформлением всех фильмов и сериалов.
+Reading... | Чтение...
+Switch subtitles on to list their lines. | Включите субтитры, чтобы увидеть список реплик.
+Search the dialogue | Поиск по диалогам
+Subtitle timing | Синхронизация субтитров
+Earlier | Раньше
+Later | Позже
+Minus: earlier. Plus: later. Drag, or click to type. | Минус: раньше. Плюс: позже. Перетащите или щёлкните, чтобы ввести.
+Line starts now | Реплика начинается сейчас
+Press at the moment you hear the picked line, or the nearest one. | Нажмите в момент, когда слышите выбранную реплику или ближайшую к ней.
+Finds the timing from the sound that is playing. After that every episode is timed by itself again. | Находит синхронизацию по звучащему звуку. После этого каждая серия снова подгоняется сама.
+Undo | Отменить
+Zero | Ноль
+Back 3 s | Назад 3 с
+Hear the last seconds again | Прослушать последние секунды ещё раз
+Listening to the film... | Прослушивание фильма...
+Reading the subtitles... | Чтение субтитров...
+Switch subtitles on first (Subtitles menu). | Сначала включите субтитры (меню Субтитры).
+fits here | совпадает здесь
+Timing: | Синхронизация:
+The player listens and times every episode by itself. | Плеер слушает и подгоняет каждую серию сам.
+Mine, all episodes | Моя, все серии
+Mine | Моя
+Mine, this episode | Моя, эта серия
+The timing you set. Every episode opens with it and nothing changes it. | Синхронизация, которую вы задали. Каждая серия открывается с ней, и ничто её не меняет.
+For an episode that differs. What you change now leaves the other episodes alone. | Для серии, которая отличается. Изменения сейчас не затронут другие серии.
+saved | сохранено
+matched to the speech | подогнано к речи
+the speech is unclear here, please check | здесь речь неразборчива, проверьте
+listening... | слушаю...
+For subtitles that fit at the start but are seconds off by the end. Two steps correct everything in between. | Для субтитров, которые совпадают в начале, но к концу расходятся на секунды. Два шага исправят всё между ними.
+Gets worse over time? Fix it... | Со временем хуже? Исправить...
+speed {n} | скорость {}
+The subtitles run at another speed than their file, to correct drift. Zero removes it. | Субтитры идут с другой скоростью, чем в файле, чтобы исправить расхождение. Ноль отменяет это.
+drag the lines, scroll to zoom | перетаскивайте строки, прокрутка для масштаба
+Step 1 of 2 | Шаг 1 из 2
+Step 2 of 2 | Шаг 2 из 2
+Near the start, drag the line until it fits the voice. | В начале перетащите линию, пока она не совпадёт с голосом.
+Go to the start | Перейти к началу
+It fits here | Здесь совпадает
+The start is fixed. Now go to a scene near the end. | Начало закреплено. Теперь перейдите к сцене ближе к концу.
+Go near the end | Перейти ближе к концу
+Drag the line until it fits the voice here too. | Перетащите линию, пока она не совпадёт с голосом и здесь.
+Done | Готово
+Corrected from start to end, and saved | Исправлено от начала до конца и сохранено
+Nothing was changed | Ничего не изменено
+Returns to the timing from before | Возвращает прежнюю синхронизацию
+Add your series and films | Добавьте свои сериалы и фильмы
+Pick their folders. Everything in them appears here, with pictures, seasons and episodes. | Выберите их папки. Всё, что в них есть, появится здесь с картинками, сезонами и сериями.
+Drop a video here | Перетащите видео сюда
+Or open one from a folder. | Или откройте его из папки.
+Open one file | Открыть файл
+You can also drop a video anywhere in this window. | Видео можно перетащить в любое место этого окна.
+Open file | Открыть файл
+{} was removed | {} удалено
+Bring it back | Вернуть
+Continue watching | Продолжить просмотр
+Show fewer | Показать меньше
+Show all {} | Показать все {}
+Or drop it anywhere on the window | Или перетащите его в любое место окна
+Next episode | Следующая серия
+Continue | Продолжить
+Remove from this page | Убрать с этой страницы
+Remove from this list | Убрать из этого списка
+Play an episode to see the rest of its series here. | Включите серию, чтобы увидеть здесь остальные серии сериала.
+No numbered episodes were found next to this file. | Рядом с этим файлом не найдено пронумерованных серий.
+Next: {} | Далее: {}
+Season {n} | Сезон {}
+season {n} | сезон {}
+Episode {n} | Серия {}
+episode {n} | серия {}
+Finished | Просмотрено
+This film is not in the library. Add its folder on the start page first. | Этого фильма нет в библиотеке. Сначала добавьте его папку на начальной странице.
+This is now the picture of {} | Теперь это картинка для {}
+Films and extras | Фильмы и доп. материалы
+Other episodes | Другие серии
+Film | Фильм
+Film, watched | Фильм, просмотрен
+Film {n} | Фильм {}
+Special | Спецвыпуск
+Special {n} | Спецвыпуск {}
+Recap | Пересказ
+Recap {n} | Пересказ {}
+film {n} | фильм {}
+special {n} | спецвыпуск {}
+Take this folder out of the library. The files stay where they are. | Убрать эту папку из библиотеки. Файлы останутся на месте.
+(not connected) | (не подключено)
+Add folders... | Добавить папки...
+Look for new files now | Искать новые файлы сейчас
+Switch the library off | Выключить библиотеку
+Back on again in the View menu. | Снова включается в меню Вид.
+Folders | Папки
+Pick the folders that hold your series and films, once. All of them then appear here with pictures, seasons and episodes. | Один раз выберите папки с сериалами и фильмами. Все они появятся здесь с картинками, сезонами и сериями.
+No series or films were found in these folders. | В этих папках не найдено сериалов или фильмов.
+Nothing with that name. | Ничего с таким названием.
+Rename... | Переименовать...
+Choose picture... | Выбрать картинку...
+Mark everything as watched | Отметить всё как просмотренное
+Mark everything as not watched | Отметить всё как непросмотренное
+Mark season as watched | Отметить сезон как просмотренный
+Mark season as not watched | Отметить сезон как непросмотренный
+Mark extras as watched | Отметить доп. материалы как просмотренные
+Mark extras as not watched | Отметить доп. материалы как непросмотренные
+Mark as watched | Отметить как просмотренное
+Mark as not watched | Отметить как непросмотренное
+Mark everything up to here as watched | Отметить всё до этого места как просмотренное
+Marked as watched | Отмечено как просмотренное
+Marked as not watched | Отмечено как непросмотренное
+{} marked as watched | {}: отмечено как просмотренное
+{} marked as not watched | {}: отмечено как непросмотренное
+Name of the film | Название фильма
+Name of the series | Название сериала
+Empty: the name from the files | Пусто: название из файлов
+Only the name shown in the player changes. The files keep theirs. | Меняется только название в плеере. У файлов остаются свои.
+Name from the files | Название из файлов
+Picture for {} | Картинка для {}
+Episode before | Предыдущая серия
+Other moments | Другие моменты
+From a file... | Из файла...
+Back to the picture the player picks by itself. | Вернуть картинку, которую плеер выбирает сам.
+Back to the library | Вернуться в библиотеку
+Choose picture | Выбрать картинку
+Pick a moment of any episode, or a picture file. | Выберите момент любой серии или файл изображения.
+Rename | Переименовать
+Give the series the name you like, also in Arabic. | Дайте сериалу любое название, на любом языке.
+Play {} | Смотреть {}
+Continue {} | Продолжить {}
+Play next: {} | Далее: {}
+Watch again: {} | Пересмотреть: {}
+{n} watched | Просмотрено: {}
+For what you have seen elsewhere. Single episodes have a tick of their own under the mouse. | Для того, что вы смотрели в другом месте. У отдельных серий своя отметка под курсором.
+Muted | Без звука
+Sound on | Звук включён
+Original on the left, enhanced on the right. The right stick moves the line. | Оригинал слева, улучшенное справа. Правый стик двигает линию.
+Comparison off | Сравнение выключено
+Subtitles off | Субтитры выключены
+Subtitles: {} | Субтитры: {}
+No subtitles found | Субтитры не найдены
+{} of {}, ends at {} | {} из {}, закончится в {}
+Subtitle size | Размер субтитров
+Subtitle timing | Синхронизация субтитров
+Automatic ({}) | Автоматически ({})
+Picture size | Размер изображения
+Skip intros by itself | Пропускать заставки самому
+Go on to the next episode | Переходить к следующей серии
+More about subtitles | Ещё о субтитрах
+More about the picture | Ещё об изображении
+All episodes | Все серии
+Button hints | Подсказки кнопок
+What the buttons do | Что делают кнопки
+All preferences | Все настройки
+Leave the film | Выйти из фильма
+Quit the player | Выйти из плеера
+What is this | Что это
+Go there | Перейти
+Never mind | Не важно
+Leave | Выйти
+Menu | Меню
+Choose | Выбрать
+Back | Назад
+Watched | Просмотрено
+Options | Параметры
+Season | Сезон
+Page | Страница
+Quick menu | Быстрое меню
+Change | Изменить
+Try the buttons: they light up here. | Нажимайте кнопки: они подсвечиваются здесь.
+Back to the series | Назад к сериалу
+Subtitles on and off | Включить и выключить субтитры
+Skip the intro, play the next episode | Пропустить заставку, включить следующую серию
+Wind: the harder, the faster | Перемотка: чем сильнее, тем быстрее
+Left stick | Левый стик
+Right stick | Правый стик
+Wind gently | Плавная перемотка
+Jump; up and down: volume | Переход; вверх и вниз: громкость
+Next episode; LB: the one before | Следующая серия; LB: предыдущая
+Compare with the original picture | Сравнить с исходным изображением
+Move; the left stick too | Перемещение; также левый стик
+Options, or mark as watched | Параметры или отметить как просмотренное
+Continue where you stopped | Продолжить с места остановки
+Next season; LB: the one before | Следующий сезон; LB: предыдущий
+Leaf through long lists | Листать длинные списки
+Pointer, like a mouse; press to click | Указатель, как мышь; нажмите для щелчка
+Quick menu, everywhere | Быстрое меню, везде
+Full screen, everywhere | Полный экран, везде
+While watching | Во время просмотра
+In the library | В библиотеке
+Got it | Понятно
+Got it, or click anywhere | Понятно, или щёлкните где угодно
+Connected | Подключён
+Connected, the battery is nearly empty | Подключён, батарея почти разряжена
+Connected, battery low | Подключён, заряд низкий
+Connected, battery good | Подключён, заряд хороший
+Connected, battery full | Подключён, батарея заряжена
+Controller disconnected | Геймпад отключён
+It is found again as soon as it is back. | Он найдётся снова, как только вернётся.
+Controller battery | Батарея геймпада
+Nearly empty. Time for a cable or new batteries. | Почти разряжена. Пора подключить кабель или поменять батарейки.
+Xbox Series controller | Геймпад Xbox Series
+Xbox Elite controller | Геймпад Xbox Elite
+Xbox One controller | Геймпад Xbox One
+Could not start: {} | Не удалось запустить: {}
+Drawing error: {} | Ошибка отрисовки: {}
+AI upscaling and frame generation together are too much, using FSR | Масштабирование ИИ и генерация кадров вместе — слишком много, используется FSR
+AI upscaling is too slow for this video on this GPU, using FSR | Масштабирование ИИ слишком медленное для этого видео на этом GPU, используется FSR
+Frame generation paused: the GPU cannot keep up | Генерация кадров на паузе: GPU не успевает
+AI upscaling made the graphics driver stop, using FSR | Масштабирование ИИ остановило графический драйвер, используется FSR
+The graphics driver restarted | Графический драйвер перезапущен
+Folders with your series and films | Папки с вашими сериалами и фильмами
+Where snapshots go | Куда сохранять снимки
+This picture cannot be read: {} | Не удаётся прочитать это изображение: {}
+Could not save: {} | Не удалось сохранить: {}
+Saved {} | Сохранено {}
+Now pick Rust Video Player in the window of Windows that opens | Теперь выберите Rust Video Player в открывшемся окне Windows
+Windows did not accept it | Windows не приняла это
+Windows no longer offers Rust Video Player for videos | Windows больше не предлагает Rust Video Player для видео
+Snapshot failed: {} | Не удалось сделать снимок: {}
+nothing is playing | ничего не воспроизводится
+Loop off | Повтор выключен
+Loop one | Повтор одного
+Loop all | Повтор всех
+Audio delay {} ms | Задержка звука {} мс
+Subtitle timing {} s | Синхронизация субтитров {} с
+Volume {}% | Громкость {}%
+Continuing from {} (Home key: start over) | Продолжение с {} (клавиша Home: сначала)
+Speed {}x | Скорость {}x
+This is the last episode | Это последняя серия
+This is the first episode | Это первая серия
+Audio: {} | Аудио: {}
+Intro skipped | Заставка пропущена
+The sound of this film could not be read | Не удалось прочитать звук этого фильма
+No clear match with the speech was found. Nothing was changed. | Явного совпадения с речью не найдено. Ничего не изменено.
+Matched to the speech: {} s | Подогнано к речи: {} с
+Subtitles of this episode moved by {} s to fit the speech | Субтитры этой серии сдвинуты на {} с, чтобы совпасть с речью
+Open a film first, then add its subtitles | Сначала откройте фильм, затем добавьте субтитры
+No subtitles for this film were found in it | В этом фильме субтитры не найдены
+That file is for {}, so the one for {} is used | Этот файл для {}, поэтому используется файл для {}
+Careful: this file seems to be for {} | Внимание: похоже, этот файл для {}
+Subtitles on: {} ({} lines, next line at {}) | Субтитры включены: {} ({} реплик, следующая в {})
+Subtitles on: {} ({} lines, none after this point) | Субтитры включены: {} ({} реплик, после этого места нет)
+Subtitles on: {} ({} lines) | Субтитры включены: {} ({} реплик)
+Subtitle size {}% | Размер субтитров {}%
+{} (subtitles are off) | {} (субтитры выключены)
+Opening the file failed unexpectedly | Не удалось открыть файл по непредвиденной причине
+Cannot open {}: {} | Не удаётся открыть {}: {}
+Cannot read streams: {} | Не удаётся прочитать потоки: {}
+No playable video or audio was found in this file | В этом файле не найдено воспроизводимого видео или звука
+Seek failed: {} | Не удалось перейти: {}
+Read error: {} | Ошибка чтения: {}
+This audio format is not supported | Этот аудиоформат не поддерживается
+No decoder for {} | Нет декодера для {}
+Track {n} [{}] | Дорожка {} [{}]
+Track {n}: {} | Дорожка {}: {}
+Track {n} | Дорожка {}
+{} h {} min left | осталось {} ч {} мин
+Arabic | Арабский
+English | Английский
+French | Французский
+Spanish | Испанский
+German | Немецкий
+Turkish | Турецкий
+Japanese | Японский
+Italian | Итальянский
+Portuguese | Португальский
+Russian | Русский
+Korean | Корейский
+Chinese | Китайский
+Open Rust Video Player | Открыть Rust Video Player
+All files | Все файлы
+Pictures | Изображения
+{n} s | {} с
+{n} nits | {} нит
+{n} ms | {} мс
+{}, season {n} | {}, сезон {}
+{} ({}) | {} ({})
+Picture settings for each series | Настройки изображения для каждого сериала
+Every series, and all films together, keep the settings made while they play. | Каждый сериал, и все фильмы вместе, сохраняют настройки, сделанные во время просмотра.
+Remembered for all films | Запомнено для всех фильмов
+What you change here is kept for {} | То, что вы измените здесь, сохранится для {}
+What you change here is kept for all films | То, что вы измените здесь, сохранится для всех фильмов
+Back to the usual | Вернуть обычные
+The settings of everything that has none of its own | Настройки всего, у чего нет своих
+Make it the usual | Сделать обычными
+For everything that has no settings of its own | Для всего, у чего нет своих настроек
+Find subtitles online | Найти субтитры в интернете
+Find subtitles online... | Найти субтитры в интернете...
+A button that searches OpenSubtitles.com. It needs your own free account. | Кнопка поиска на OpenSubtitles.com. Нужна ваша собственная бесплатная учётная запись.
+Searches OpenSubtitles.com for this episode or film. | Ищет эту серию или фильм на OpenSubtitles.com.
+Subtitles come from OpenSubtitles.com, with your own free account. This is needed once. | Субтитры берутся с OpenSubtitles.com через вашу бесплатную учётную запись. Это нужно сделать один раз.
+Make a free account, or use the one you have. | Создайте бесплатную учётную запись или используйте существующую.
+Signed in there, open API consumers in your profile and make a new one. It gives you a key. | Войдя там, откройте API consumers в профиле и создайте новый. Он выдаст ключ.
+Put the key, your name and your password here. | Введите сюда ключ, имя пользователя и пароль.
+Open the site | Открыть сайт
+Open the page | Открыть страницу
+Key | Ключ
+User name | Имя пользователя
+Password | Пароль
+They are kept on this computer, locked by Windows, and sent only to OpenSubtitles.com. | Они хранятся на этом компьютере под защитой Windows и отправляются только на OpenSubtitles.com.
+Check and save | Проверить и сохранить
+Forget the account | Забыть учётную запись
+Name in English | Название на английском
+Searching... | Поиск...
+Nothing was found in this language. Try another language, or the English name of the series. | На этом языке ничего не найдено. Попробуйте другой язык или английское название сериала.
+A search sends the name, the episode and a checksum of the file. | Поиск отправляет название, серию и контрольную сумму файла.
+Account... | Учётная запись...
+Made for this file | Сделано для этого файла
+{n} downloads | Загрузок: {}
+With [sounds] | С [звуками]
+Download | Скачать
+It is on now, and kept for this film. | Теперь включено и сохранено для этого фильма.
+It is on now. Downloads left today: {n} | Теперь включено. Осталось загрузок на сегодня: {}
+The account works, but it could not be saved. | Учётная запись работает, но сохранить её не удалось.
+Something went wrong. Please try again. | Что-то пошло не так. Попробуйте ещё раз.
+The key has letters that do not belong in it. Please copy it again. | В ключе есть лишние символы. Скопируйте его ещё раз.
+The file is too large for subtitles. | Файл слишком большой для субтитров.
+OpenSubtitles sent the player to another site, so it stopped. | OpenSubtitles перенаправил плеер на другой сайт, поэтому он остановился.
+OpenSubtitles cannot be reached. Is the computer online? | OpenSubtitles недоступен. Компьютер в сети?
+OpenSubtitles is not answering properly right now. Try again later. | OpenSubtitles сейчас отвечает неправильно. Попробуйте позже.
+OpenSubtitles does not know this name and password. | OpenSubtitles не знает такое имя и пароль.
+OpenSubtitles does not accept the account. Please check it. | OpenSubtitles не принимает учётную запись. Проверьте её.
+OpenSubtitles does not accept the key. Please check it. | OpenSubtitles не принимает ключ. Проверьте его.
+Your downloads for today are used up. More are possible tomorrow. | Загрузки на сегодня закончились. Завтра можно будет скачать ещё.
+The download has expired. Please try again. | Срок загрузки истёк. Попробуйте ещё раз.
+Too many requests in a short time. Try again in a minute. | Слишком много запросов за короткое время. Попробуйте через минуту.
+OpenSubtitles refused ({n}) {} | OpenSubtitles отказал ({}) {}
+That file holds no subtitles. Please take another one. | В этом файле нет субтитров. Выберите другой.
+Extras | Дополнительно
+DVD and Blu-ray | DVD и Blu-ray
+Discs, their folders and ISO files. In the menu Tools > Extras. | Диски, их папки и ISO-файлы. В меню Инструменты > Дополнительно.
+Record streams | Запись трансляций
+Keeps a stream from the network as a file. In the menu Tools > Extras. | Сохраняет трансляцию из сети в файл. В меню Инструменты > Дополнительно.
+Play on the TV | Смотреть на телевизоре
+For Chromecast and Google TV. In the menu Tools > Extras. | Для Chromecast и Google TV. В меню Инструменты > Дополнительно.
+Image of a disc | Образ диска
+Play the disc in {} | Воспроизвести диск в {}
+Open a disc image (ISO)... | Открыть образ диска (ISO)...
+Open the folder of a disc... | Открыть папку диска...
+Titles on this disc | Записи на этом диске
+Title {n} {} | Запись {} {}
+Record this stream | Записать эту трансляцию
+End the recording ({n} MB) | Остановить запись ({} МБ)
+Recording. Choose the same again to end it. | Идёт запись. Выберите то же ещё раз, чтобы остановить.
+Recording saved: {} | Запись сохранена: {}
+The stream could not be recorded: {} | Не удалось записать трансляцию: {}
+Nothing came from the stream | Из трансляции ничего не пришло
+There is nothing in this stream that can be kept | В этой трансляции нечего сохранить
+Play on the TV (Chromecast)... | Смотреть на телевизоре (Chromecast)...
+For televisions with Chromecast or Google TV in the same network. The film is sent as you see it, with its subtitles. | Для телевизоров с Chromecast или Google TV в той же сети. Фильм отправляется так, как вы его видите, с субтитрами.
+Play a film first. | Сначала включите фильм.
+Looking for televisions... | Поиск телевизоров...
+No television was found. | Телевизор не найден.
+Look again | Искать снова
+Or its address, such as 192.168.1.20 | Или его адрес, например 192.168.1.20
+Connect | Подключить
+Windows may ask once whether Rust Video Player may use the network. The TV needs that to fetch the film. | Windows может один раз спросить, можно ли Rust Video Player использовать сеть. Телевизору это нужно, чтобы получить фильм.
+Only films on this computer can be shown on the TV | На телевизоре можно показывать только фильмы с этого компьютера
+Connecting... | Подключение...
+Starting the player on the TV... | Запуск плеера на телевизоре...
+Preparing the film... | Подготовка фильма...
+Waiting for the TV... | Ожидание телевизора...
+Ending... | Завершение...
+End | Завершить
+Back 10 seconds | Назад на 10 секунд
+Forward 10 seconds | Вперёд на 10 секунд
+Closing this window leaves the film on the TV. Tools > Extras brings it back. | Если закрыть это окно, фильм останется на телевизоре. Инструменты > Дополнительно вернут его.
+The TV does not answer | Телевизор не отвечает
+The TV does not answer as expected ({}) | Телевизор отвечает не так, как ожидалось ({})
+The connection to the TV was lost | Связь с телевизором потеряна
+The TV did not start its player | Телевизор не запустил свой плеер
+The TV did not take the film | Телевизор не принял фильм
+The TV cannot play the film. Windows may be blocking it: allow Rust Video Player in the firewall. | Телевизор не может воспроизвести фильм. Возможно, Windows блокирует его: разрешите Rust Video Player в брандмауэре.
+The film could not be converted: {} | Не удалось преобразовать фильм: {}
+This disc is copy protected, so it cannot be played here | Этот диск защищён от копирования, поэтому его нельзя воспроизвести здесь
+The film is missing on this disc | На этом диске нет фильма
+The disc ends too early | Диск заканчивается слишком рано
+No DVD or Blu-ray film that can be played was found here. Copy protected discs do not work. | Здесь не найдено воспроизводимого фильма DVD или Blu-ray. Диски с защитой от копирования не работают.
+Interface colour | Цвет интерфейса
+Of buttons, progress and what is chosen. Orange is the player's own. | Кнопок, прогресса и выбранного. Оранжевый — собственный цвет плеера.
+Your own colour | Свой цвет
+Orange | Оранжевый
+Gold | Золотой
+Red | Красный
+Pink | Розовый
+Violet | Фиолетовый
+Blue | Синий
+Teal | Бирюзовый
+Green | Зелёный
+One button for episodes and the playlist | Одна кнопка для серий и плейлиста
+During a series it shows its episodes; otherwise the files you opened. | Во время сериала показывает его серии, иначе — открытые файлы.
+The files you opened | Открытые файлы
+Could not reach {}. Check the address and the connection. | Не удаётся подключиться к {}. Проверьте адрес и соединение.
+{} is no longer there. It may have been moved or deleted. | {} больше нет на месте. Возможно, его переместили или удалили.
+{} is empty. | {} пуст.
+{} is damaged or is not a video. | {} повреждён или не является видео.
+Going on with the next file | Переход к следующему файлу
+Remove from library | Убрать из библиотеки
+{} was taken out of the library. Its files stay. | {} убрано из библиотеки. Файлы остались.
+Taken out of the library | Убрано из библиотеки
+Series and films you removed with a right click. Their files were never touched. | Сериалы и фильмы, убранные правым щелчком. Их файлы никто не трогал.
+Bring back all ({}) | Вернуть все ({})
+Everything here was taken out of the library. Preferences > Files > Bring back all, or pick the folder again with Folders > Add folders. | Всё здесь убрано из библиотеки. Настройки > Файлы > Вернуть все, или снова выберите папку через Папки > Добавить папки.

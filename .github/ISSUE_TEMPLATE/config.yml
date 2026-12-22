@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: User guide
+    url: https://github.com/Donatello-dev1/rust-video-player/blob/main/docs/GUIDE.md
+    about: Every feature explained, with shortcuts and settings.
