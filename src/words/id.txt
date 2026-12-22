@@ -246,6 +246,8 @@ Frame Blending | Pembauran bingkai
 Cross-fades between consecutive frames. Fast motion may show ghosting. | Memudarkan antara bingkai berurutan. Gerakan cepat bisa menampilkan bayangan.
 Output frame rate | Laju bingkai keluaran
 Match display | Sesuai layar
+{n} fps | {n} fps
+The source has this rate already. No frames are generated. | Sumber sudah memiliki laju ini. Tidak ada frame yang dibuat.
 {} fps source  →  {} fps on a {} Hz display | Sumber {} fps  →  {} fps di layar {} Hz
 The source already matches the display. No frames are generated. | Sumber sudah sesuai dengan layar. Tidak ada bingkai yang dibuat.
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | Dijeda: GPU tidak sanggup dengan pengaturan ini. Pilih peningkatan skala yang lebih ringan, laju keluaran lebih rendah, atau jendela lebih kecil.

@@ -246,6 +246,8 @@ Frame Blending | フレームブレンド
 Cross-fades between consecutive frames. Fast motion may show ghosting. | 連続するフレームをクロスフェードします。速い動きでは残像が出ることがあります。
 Output frame rate | 出力フレームレート
 Match display | 画面に合わせる
+{n} fps | {n} fps
+The source has this rate already. No frames are generated. | ソースはすでにこのレートです。フレームは生成されません。
 {} fps source  →  {} fps on a {} Hz display | {} fps のソース  →  {} Hz の画面で {} fps
 The source already matches the display. No frames are generated. | ソースはすでに画面と一致しています。フレームは生成されません。
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | 一時停止中: GPU がこの設定を維持できません。より軽いアップスケーリング、低い出力レート、または小さいウィンドウを選んでください。

@@ -246,6 +246,8 @@ Frame Blending | Смешивание кадров
 Cross-fades between consecutive frames. Fast motion may show ghosting. | Плавно смешивает соседние кадры. При быстром движении возможны двоения.
 Output frame rate | Частота вывода
 Match display | Как у экрана
+{n} fps | {n} кадр/с
+The source has this rate already. No frames are generated. | Источник уже имеет эту частоту. Кадры не создаются.
 {} fps source  →  {} fps on a {} Hz display | Источник {} к/с  →  {} к/с на экране {} Гц
 The source already matches the display. No frames are generated. | Источник уже совпадает с экраном. Кадры не создаются.
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | Пауза: GPU не справляется с этими настройками. Выберите более лёгкое масштабирование, меньшую частоту вывода или меньшее окно.

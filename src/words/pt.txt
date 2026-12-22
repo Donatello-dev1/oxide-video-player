@@ -246,6 +246,8 @@ Frame Blending | Mesclagem de quadros
 Cross-fades between consecutive frames. Fast motion may show ghosting. | Funde quadros consecutivos. Movimentos rápidos podem mostrar fantasmas.
 Output frame rate | Taxa de quadros de saída
 Match display | Igual à tela
+{n} fps | {n} fps
+The source has this rate already. No frames are generated. | A fonte já tem esta taxa. Nenhum quadro é gerado.
 {} fps source  →  {} fps on a {} Hz display | Fonte de {} fps  →  {} fps em uma tela de {} Hz
 The source already matches the display. No frames are generated. | A fonte já combina com a tela. Nenhum quadro é gerado.
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | Em pausa: a GPU não aguenta estas configurações. Escolha um upscaling mais leve, uma taxa de saída menor ou uma janela menor.

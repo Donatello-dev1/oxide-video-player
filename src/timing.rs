@@ -104,6 +104,13 @@ impl Joins {
     }
 }
 
+/// The last moment, in film time, at which a picture of a fixed rate is due: `rate` of them in every real second. The
+/// pictures of the film are taken by it as well, or those that fall between two such moments would come out of step.
+pub fn tick(target: f64, rate: f64, speed: f64) -> f64 {
+    let step = speed / rate;
+    (target / step + 1e-6).floor() * step
+}
+
 /// Position between two source pictures (0 = first, 1 = second) at which to synthesise one, or `None` when
 /// nothing should be generated.
 pub fn phase(target: f64, cur: f64, next: f64, speed: f64, hz: f64, rate: FgRate) -> Option<f32> {
@@ -118,7 +125,7 @@ pub fn phase(target: f64, cur: f64, next: f64, speed: f64, hz: f64, rate: FgRate
         FgRate::X2 => step(2.0),
         FgRate::X3 => step(3.0),
         FgRate::X4 => step(4.0),
-        FgRate::Display => t,
+        _ => t, // by the screen, or `target` is a tick already
     };
     Some(t.min(0.998))
 }
@@ -189,6 +196,29 @@ mod tests {
             assert_eq!((shown, j == Joins::default()), (700, sound.is_some()), "{sound:?} {j:?}");
         }
         assert_eq!(Joins::default().due(Some((5.0, 0.04)), [(4.92, 0.04), (5.04, 0.04)].into_iter(), 5.05), 2, "a little disorder is no join");
+    }
+
+    #[test]
+    fn fixed_rates_give_as_many_pictures_evenly() {
+        for (fps, rate, speed, hz) in [(24.0, 60.0, 1.0, 165.0), (24000.0 / 1001.0, 30.0, 1.0, 165.0), (24000.0 / 1001.0, 120.0, 1.0, 144.0), (25.0, 60.0, 1.0, 60.0), (24.0, 60.0, 1.5, 165.0), (30.0, 60.0, 0.5, 120.0)] {
+            let queue: Vec<(f64, f64)> = (0..2000).map(|i| (i as f64 / fps, 1.0 / fps)).collect();
+            let (mut j, mut shown, mut seen) = (Joins::default(), 0, vec![]);
+            for i in 0..(hz * 10.0) as usize {
+                let real = i as f64 / hz + 0.001;
+                let target = tick(real * speed, rate, speed);
+                let last = (shown > 0).then(|| queue[shown - 1]);
+                shown += j.due(last, queue[shown..].iter().take(5).copied(), target);
+                let (cur, next) = (queue[shown - 1].0, queue[shown].0);
+                let pos = cur + phase(target, cur, next, speed, hz, FgRate::Fps60).unwrap() as f64 * (next - cur);
+                if seen.last().is_none_or(|l: &f64| (l - pos).abs() > 2e-4) {
+                    seen.push(pos);
+                }
+            }
+            assert!((seen.len() as f64 / 10.0 - rate).abs() <= 0.3, "{fps} to {rate}: {}", seen.len());
+            assert!(seen.windows(2).all(|w| (w[1] - w[0] - speed / rate).abs() < 4e-4), "{fps} to {rate} at {speed}: all the same way apart");
+        }
+        assert!(FgRate::Fps30.reached(29.97) && FgRate::Fps60.reached(60.0) && !FgRate::Fps30.reached(25.0) && !FgRate::X2.reached(500.0));
+        assert_eq!((FgRate::Fps60.out(24.0, 165.0), FgRate::Fps30.out(60.0, 165.0), FgRate::X3.out(24.0, 165.0)), (60.0, 60.0, 72.0));
     }
 
     /// Plays 24 fps on a 165 Hz screen and records every distinct picture position.

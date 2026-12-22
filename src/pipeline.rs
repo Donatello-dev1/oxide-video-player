@@ -688,8 +688,8 @@ impl Pipeline {
         let other = self.temp_as("vectors", 0, grid, RGBA16F)?;
         let cb = Cb::default().f(&[w, h, out.0 as f32, out.1 as f32, grid.0 as f32, grid.1 as f32, t]).u(&[1]);
         g.run(&self.sh.project, &[&pa, &pb, &fa, &fb], &vec, &cb.0, grid, G8);
-        g.run(&self.sh.refine, &[&pa, &pb, &vec], &other, &cb.0, grid, G8);
-        g.run(&self.sh.refine, &[&pa, &pb, &other], &vec, &cb.0, grid, G8);
+        g.run(&self.sh.refine, &[&pa, &pb, &vec, &fa, &fb], &other, &cb.0, grid, G8);
+        g.run(&self.sh.refine, &[&pa, &pb, &other, &fa, &fb], &vec, &cb.0, grid, G8);
         g.run(&self.sh.warp, &[&ua, &ub, &vec, &fa, &fb, &cut], &dst, &cb.0, out, G8);
         Ok((dst, orig))
     }

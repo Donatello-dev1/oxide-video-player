@@ -246,6 +246,8 @@ Frame Blending | 帧混合
 Cross-fades between consecutive frames. Fast motion may show ghosting. | 在相邻帧之间淡入淡出。快速运动可能出现重影。
 Output frame rate | 输出帧率
 Match display | 匹配显示器
+{n} fps | {n} fps
+The source has this rate already. No frames are generated. | 源已达到此帧率，不生成新帧。
 {} fps source  →  {} fps on a {} Hz display | {} fps 片源  →  {} Hz 显示器上 {} fps
 The source already matches the display. No frames are generated. | 片源已与显示器匹配，不生成新帧。
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | 已暂停：GPU 无法维持这些设置。请选择更轻的超分辨率、更低的输出帧率或更小的窗口。

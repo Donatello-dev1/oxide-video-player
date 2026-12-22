@@ -28,7 +28,38 @@ pub enum FgRate {
     X2,
     X3,
     X4,
+    Fps30,
+    Fps60,
+    Fps120,
     Display,
+}
+
+impl FgRate {
+    /// A rate that is the same for every film.
+    pub fn fixed(self) -> Option<f64> {
+        match self {
+            FgRate::Fps30 => Some(30.0),
+            FgRate::Fps60 => Some(60.0),
+            FgRate::Fps120 => Some(120.0),
+            _ => None,
+        }
+    }
+
+    /// Pictures per second that come out for a film of `fps` on a screen of `hz`. None are ever left out.
+    pub fn out(self, fps: f64, hz: f64) -> f64 {
+        match self {
+            FgRate::X2 => fps * 2.0,
+            FgRate::X3 => fps * 3.0,
+            FgRate::X4 => fps * 4.0,
+            FgRate::Display => hz,
+            _ => self.fixed().unwrap_or(hz).max(fps),
+        }
+    }
+
+    /// The film has as many pictures as this rate already.
+    pub fn reached(self, fps: f64) -> bool {
+        self.fixed().is_some_and(|f| fps > f * 0.99)
+    }
 }
 
 /// How the picture is improved, which one series may want otherwise than another.

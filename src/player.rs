@@ -7,7 +7,7 @@ use crate::media::{Cmd, Media, Opening, Prepared, VideoFrame};
 use crate::settings::{FrameGen, Settings};
 use crate::subs::SubItem;
 use crate::subtrack::Subtitles;
-use crate::timing::{correction, phase, Clock, Joins};
+use crate::timing::{correction, phase, tick, Clock, Joins};
 use std::sync::atomic::Ordering::SeqCst;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -704,7 +704,14 @@ impl Player {
 
         // Aim for the moment this picture reaches the screen.
         self.lead = if run { waiting as f64 * self.speed / hz } else { 0.0 };
-        let target = self.clock.now() + self.lead;
+        let exact = self.clock.now() + self.lead;
+        // Only while it runs: in a pause every picture can be reached one by one.
+        let fps = self.media.as_ref().and_then(|m| m.info.video.as_ref()).map_or(0.0, |v| v.fps) * self.speed;
+        let generating = s.framegen != FrameGen::Off && moving && !s.fg_rate.reached(fps);
+        let target = match s.fg_rate.fixed() {
+            Some(r) if run && generating => tick(exact, r, self.speed),
+            _ => exact,
+        };
         let mut q = shared.frames.lock().unwrap();
         // The picture shown while buffering is still at the head of the queue.
         if q.front().is_some_and(|f| self.cur.as_ref().is_some_and(|c| c.id == f.id)) {
@@ -724,14 +731,14 @@ impl Player {
         let v_done = shared.video_eof.load(SeqCst) && empty;
         let a_done = shared.audio_eof.load(SeqCst) && audio.as_ref().is_none_or(|a| a.buffered() < 0.02);
         let tail = self.cur.as_ref().filter(|_| moving).map_or(0.0, |c| self.joins.on_clock(c.pts + c.dur));
-        if run && (v_done || !moving) && a_done && target >= tail {
+        if run && (v_done || !moving) && a_done && exact >= tail {
             self.finished(s);
             return None;
         }
 
         self.count.1 += 1;
         let cur = self.cur.as_ref()?;
-        let next = next.filter(|_| s.framegen != FrameGen::Off)?;
+        let next = next.filter(|_| generating)?;
         let t = phase(self.joins.in_film(target), cur.pts, next.pts, self.speed, hz, s.fg_rate)?;
         Some((next, t))
     }

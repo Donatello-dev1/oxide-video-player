@@ -100,7 +100,7 @@ Every side panel closes with its cross, its shortcut, or by dragging its inner e
 | Tab | What it offers |
 |---|---|
 | Upscaling | NVIDIA RTX Video Super Resolution (or Intel's equivalent), Anime4K, AMD FSR 1, NVIDIA Image Scaling, Lanczos, bilinear, a switch to turn it off (it comes back with the same method), and a before/after divider |
-| Frame generation | NVIDIA optical flow, shader motion compensation, blending; 2x, 3x, 4x or match the screen |
+| Frame generation | NVIDIA optical flow, shader motion compensation, blending; 2x, 3x, 4x, 30, 60 or 120 a second, or match the screen |
 | Restoration | Noise reduction, debanding, sharpening, deinterlacing |
 | Colour | Brightness, contrast, saturation, gamma, hue, HDR film peak |
 | Audio | Loudness levelling, delay, 10-band equaliser |

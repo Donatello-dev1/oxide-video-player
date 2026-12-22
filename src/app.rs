@@ -10,7 +10,7 @@ use crate::media::VideoFrame;
 use crate::pipeline::Pipeline;
 use crate::player::{clock_text, Player, MEDIA_EXT};
 use crate::selftest::save_png;
-use crate::settings::{FgRate, FrameGen, Settings, Upscaler};
+use crate::settings::{FrameGen, Settings, Upscaler};
 use crate::tray::{self, Tray};
 use crate::subui::SubtitleUi;
 use crate::ui;
@@ -1343,12 +1343,7 @@ impl App {
             generating,
             heavy,
             fps,
-            wanted: match s.fg_rate {
-                FgRate::X2 => fps * 2.0,
-                FgRate::X3 => fps * 3.0,
-                FgRate::X4 => fps * 4.0,
-                FgRate::Display => hz,
-            },
+            wanted: s.fg_rate.out(fps, hz),
             rate: video.map_or(0.0, |v| v.w as f64 * v.h as f64) * fps,
             hz,
             steady: self.player.playing() && !self.player.buffering && fps > 0.0,

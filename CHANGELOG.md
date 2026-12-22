@@ -1,5 +1,15 @@
 # Changes
 
+## 0.2.6, 22 December 2026
+
+**Added**
+- Frame generation can make a fixed 30, 60 or 120 pictures a second, whatever the rate of the film.
+
+**Fixed**
+- Frame generation no longer makes torn pictures where a drawing is replaced by quite another one, as in quick scenes of
+  anime. Such parts now fade from one picture to the next. Holds for NVIDIA Optical Flow and Motion Interpolation.
+- What is picked in the Technology panel has the colour of the interface instead of always orange.
+
 ## 0.2.5, 22 December 2026
 
 **Fixed**

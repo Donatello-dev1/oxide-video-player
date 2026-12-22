@@ -246,6 +246,8 @@ Frame Blending | Fusione di fotogrammi
 Cross-fades between consecutive frames. Fast motion may show ghosting. | Dissolve tra fotogrammi consecutivi. I movimenti rapidi possono mostrare immagini fantasma.
 Output frame rate | Frequenza di uscita
 Match display | Come lo schermo
+{n} fps | {n} fps
+The source has this rate already. No frames are generated. | La sorgente ha già questa frequenza. Nessun fotogramma viene generato.
 {} fps source  →  {} fps on a {} Hz display | Sorgente a {} fps  →  {} fps su uno schermo a {} Hz
 The source already matches the display. No frames are generated. | La sorgente corrisponde già allo schermo. Non vengono generati fotogrammi.
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | In pausa: la GPU non regge queste impostazioni. Scegli un upscaling più leggero, una frequenza più bassa o una finestra più piccola.

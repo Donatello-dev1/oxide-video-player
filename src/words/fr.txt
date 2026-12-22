@@ -246,6 +246,8 @@ Frame Blending | Fondu d'images
 Cross-fades between consecutive frames. Fast motion may show ghosting. | Fond les images successives l'une dans l'autre. Les mouvements rapides peuvent laisser des images fantômes.
 Output frame rate | Fréquence de sortie
 Match display | Comme l'écran
+{n} fps | {n} fps
+The source has this rate already. No frames are generated. | La source a déjà cette cadence. Aucune image n’est générée.
 {} fps source  →  {} fps on a {} Hz display | Source à {} i/s  →  {} i/s sur un écran à {} Hz
 The source already matches the display. No frames are generated. | La source correspond déjà à l'écran. Aucune image n'est générée.
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | En pause : le GPU ne peut pas tenir ces réglages. Choisissez une mise à l'échelle plus légère, une fréquence plus basse ou une fenêtre plus petite.

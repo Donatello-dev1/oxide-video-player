@@ -246,6 +246,8 @@ Frame Blending | Bildüberblendung
 Cross-fades between consecutive frames. Fast motion may show ghosting. | Blendet aufeinanderfolgende Bilder ineinander. Schnelle Bewegung kann Geisterbilder zeigen.
 Output frame rate | Ausgabe-Bildrate
 Match display | Wie der Bildschirm
+{n} fps | {n} fps
+The source has this rate already. No frames are generated. | Die Quelle hat diese Bildrate bereits. Es werden keine Bilder erzeugt.
 {} fps source  →  {} fps on a {} Hz display | Quelle {} fps  →  {} fps auf einem {}-Hz-Bildschirm
 The source already matches the display. No frames are generated. | Die Quelle passt bereits zum Bildschirm. Es werden keine Bilder erzeugt.
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | Pausiert: Die GPU schafft diese Einstellungen nicht. Wähle eine leichtere Skalierung, eine niedrigere Ausgaberate oder ein kleineres Fenster.

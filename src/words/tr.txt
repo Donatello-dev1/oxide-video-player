@@ -246,6 +246,8 @@ Frame Blending | Kare harmanlama
 Cross-fades between consecutive frames. Fast motion may show ghosting. | Ardışık kareler arasında geçiş yapar. Hızlı harekette hayalet görüntü olabilir.
 Output frame rate | Çıkış kare hızı
 Match display | Ekrana uy
+{n} fps | {n} fps
+The source has this rate already. No frames are generated. | Kaynak zaten bu hızda. Kare üretilmiyor.
 {} fps source  →  {} fps on a {} Hz display | {} fps kaynak  →  {} Hz ekranda {} fps
 The source already matches the display. No frames are generated. | Kaynak zaten ekranla uyumlu. Kare üretilmiyor.
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | Duraklatıldı: GPU bu ayarları sürdüremiyor. Daha hafif bir ölçekleme, daha düşük çıkış hızı veya daha küçük bir pencere seçin.

@@ -243,6 +243,8 @@ Frame Blending | مزج الإطارات
 Cross-fades between consecutive frames. Fast motion may show ghosting. | يمزج الإطارات المتتالية. قد يظهر أثر شبحي في الحركة السريعة.
 Output frame rate | معدل الإطارات الناتج
 Match display | مطابقة الشاشة
+{n} fps | {n} إطارًا
+The source has this rate already. No frames are generated. | المصدر بهذا المعدل أصلًا. لا تُولَّد إطارات.
 {} fps source  →  {} fps on a {} Hz display | المصدر {} إطارًا  ←  {} إطارًا على شاشة {} هرتز
 The source already matches the display. No frames are generated. | المصدر مطابق للشاشة أصلًا، فلا تُولَّد إطارات.
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | متوقف: لا يتحمل كرت الشاشة هذه الإعدادات. اختر تحسينًا أخف أو معدلًا أقل أو نافذة أصغر.

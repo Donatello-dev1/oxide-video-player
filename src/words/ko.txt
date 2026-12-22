@@ -246,6 +246,8 @@ Frame Blending | 프레임 블렌딩
 Cross-fades between consecutive frames. Fast motion may show ghosting. | 연속된 프레임을 크로스페이드합니다. 빠른 움직임에서는 잔상이 보일 수 있습니다.
 Output frame rate | 출력 프레임 빈도
 Match display | 화면에 맞춤
+{n} fps | {n} fps
+The source has this rate already. No frames are generated. | 원본이 이미 이 속도입니다. 프레임을 생성하지 않습니다.
 {} fps source  →  {} fps on a {} Hz display | 원본 {} fps  →  {} Hz 화면에서 {} fps
 The source already matches the display. No frames are generated. | 원본이 이미 화면과 일치합니다. 프레임을 생성하지 않습니다.
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | 일시 정지됨: GPU가 이 설정을 유지할 수 없습니다. 더 가벼운 업스케일링, 더 낮은 출력 빈도, 더 작은 창을 선택하세요.

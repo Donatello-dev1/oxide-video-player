@@ -3,6 +3,9 @@ SamplerState Lin : register(s0);
 #ifndef SMOOTH
 #define SMOOTH 0.006
 #endif
+#ifndef GUESS
+#define GUESS 1.5
+#endif
 cbuffer C : register(b0) { float2 FDim; float2 ODim; float2 Grid; float T; uint Mode; };   // Mode 0 blend, 1 motion
 
 #if defined(PASS_PROJECT) || defined(PASS_REFINE)
@@ -53,8 +56,11 @@ void main(uint3 id : SV_DispatchThreadID) {
 
 #elif defined(PASS_REFINE)
 // Neighbouring cells usually belong to the same object: take over a neighbour's vector when it explains this cell
-// nearly as well and fits in better.
+// nearly as well and fits in better. Also tells how far the vector is from what was found: something covered or revealed
+// is seen by one direction, but a vector that neither confirms is a guess. So is one whose neighbours all go elsewhere.
 Texture2D<float4> V : register(t2);
+Texture2D<float2> FA : register(t3);
+Texture2D<float2> FB : register(t4);
 [numthreads(8, 8, 1)]
 void main(uint3 id : SV_DispatchThreadID) {
     if (any(id.xy >= uint2(Grid))) return;
@@ -65,15 +71,19 @@ void main(uint3 id : SV_DispatchThreadID) {
         n[i] = V.Load(int3(clamp(int2(id.xy) + int2(i % 3, i / 3) - 1, 0, int2(Grid) - 1), 0)).xy;
         n[9] += n[i] / 9;
     }
-    float2 best = n[4]; float cost = 1e9, fit = 0;
+    float2 best = n[4]; float cost = 1e9, fit = 0, loose = 0;
     [unroll] for (int k = 0; k < 10; k++) {
         float2 v = n[k];
         float apart = 0;
         [unroll] for (int m = 0; m < 9; m++) apart += min(length(v - n[m]), 8);
         float e = mismatch(v), c = e + SMOOTH * apart / 9;
-        if (c < cost) { cost = c; best = v; fit = e; }
+        if (c < cost) { cost = c; best = v; fit = e; loose = apart / 9; }
     }
-    O[id.xy] = float4(best, fit, 1);
+    float2 uv = Ctr / FDim, b = best / FDim;
+    float da = length(FA.SampleLevel(Lin, uv - T * b, 0) - best), db = length(-FB.SampleLevel(Lin, uv + (1 - T) * b, 0) - best);
+    float far = length(best);
+    float guess = smoothstep(GUESS + 0.05 * far, 3 * GUESS + 0.15 * far, min(da, db));
+    O[id.xy] = float4(best, max(fit, 0.12 * guess), max(guess, smoothstep(0.7, 2.5, loose)));
 }
 
 #else
@@ -128,12 +138,17 @@ void main(uint3 id : SV_DispatchThreadID) {
     float3 col = lerp(ca, cb, wb / (wa + wb));
     // Some motion cannot be followed (flapping wings, flashes, shimmering texture). Bent into place it looks torn, so
     // such areas fade from one picture to the other instead.
-    float bad = 0;
-    [unroll] for (int k = 0; k < 9; k++)
+    // So do those where the vectors are guesses, as when a drawing is replaced by quite another one. Along the edge of a
+    // thing that moves they are disordered as well, but only in a thin line, not over an area.
+    float bad = 0, guess = 0, area = 0;
+    [unroll] for (int k = 0; k < 9; k++) {
         bad += smoothstep(0.05, 0.12, V.SampleLevel(Lin, uv + (float2(k % 3, k / 3) - 1) * 12.0 / FDim, 0).z);
+        guess += V.SampleLevel(Lin, uv + (float2(k % 3, k / 3) - 1) * 20.0 / FDim, 0).w;
+        area += V.SampleLevel(Lin, uv + (float2(k % 3, k / 3) - 1) * 70.0 / FDim, 0).w;
+    }
     float3 d = abs(ca - cb);
     float miss = smoothstep(0.15, 0.5, max(d.r, max(d.g, d.b)));
-    col = lerp(col, lerp(a(uv), b(uv), T), max(smoothstep(0.05, 0.4, bad / 9), 0.8 * miss));
+    col = lerp(col, lerp(a(uv), b(uv), T), max(max(smoothstep(0.05, 0.4, bad / 9), smoothstep(0.1, 0.4, guess / 9) * smoothstep(0.2, 0.4, area / 9)), 0.8 * miss));
     O[id.xy] = float4(col, 1);
 }
 #endif

@@ -1269,7 +1269,7 @@ fn choice<T: PartialEq + Copy>(ui: &mut Ui, cur: &mut T, v: T, t: Tech, enabled:
     let on = *cur == v;
     let dim = |c: u8| Color32::from_gray(if enabled { c } else { c / 2 + 20 });
     let f = Frame::new()
-        .fill(if on { Color32::from_rgb(50, 34, 15) } else { Color32::from_gray(33) })
+        .fill(if on { look::current() } else { Color32::from_gray(33) })
         .stroke(Stroke::new(1.0_f32, if on { accent() } else { Color32::from_gray(50) }))
         .corner_radius(8.0)
         .inner_margin(Margin::symmetric(12, 9));
@@ -1286,7 +1286,7 @@ fn choice<T: PartialEq + Copy>(ui: &mut Ui, cur: &mut T, v: T, t: Tech, enabled:
                 let y = line.center().y + 2.0;
                 let g = draw.layout_no_wrap(t.suits.into(), FontId::proportional(11.0), dim(200));
                 let chip = Rect::from_min_size(egui::pos2(line.min.x, y - 8.5), egui::vec2(g.size().x + 14.0, 17.0));
-                draw.rect_filled(chip, 8.5, if on { Color32::from_rgb(84, 55, 20) } else { Color32::from_gray(52) });
+                draw.rect_filled(chip, 8.5, if on { look::SURFACE.lerp_to_gamma(accent(), 0.32) } else { Color32::from_gray(52) });
                 draw.galley(egui::pos2(chip.min.x + 7.0, y - g.size().y / 2.0), g, Color32::WHITE);
                 if let Some(c) = t.cost {
                     for i in 0..3 {
@@ -1512,25 +1512,23 @@ pub fn tech_tab(ui: &mut Ui, tab: usize, p: &mut Player, s: &mut Settings, u: &m
             choice(ui, &mut s.framegen, FrameGen::Blend, t, true);
             heading(ui, "Output frame rate");
             ui.add_enabled_ui(s.framegen != FrameGen::Off, |ui| {
-                ui.horizontal(|ui| {
-                    for (r, t) in [(FgRate::X2, "2x"), (FgRate::X3, "3x"), (FgRate::X4, "4x"), (FgRate::Display, "Match display")] {
-                        ui.selectable_value(&mut s.fg_rate, r, t);
-                    }
-                });
+                for row in [&[(FgRate::X2, "2x"), (FgRate::X3, "3x"), (FgRate::X4, "4x"), (FgRate::Display, "Match display")][..], &[(FgRate::Fps30, "30 fps"), (FgRate::Fps60, "60 fps"), (FgRate::Fps120, "120 fps")]] {
+                    ui.horizontal(|ui| {
+                        for (r, t) in row {
+                            ui.selectable_value(&mut s.fg_rate, *r, *t);
+                        }
+                    });
+                }
             });
             if let Some(v) = p.media.as_ref().and_then(|m| m.info.video.as_ref()) {
                 let src = v.fps * p.speed;
-                let out = match (s.framegen, s.fg_rate) {
-                    (FrameGen::Off, _) => src,
-                    (_, FgRate::X2) => src * 2.0,
-                    (_, FgRate::X3) => src * 3.0,
-                    (_, FgRate::X4) => src * 4.0,
-                    _ => hz,
-                };
+                let out = if s.framegen == FrameGen::Off { src } else { s.fg_rate.out(src, hz) };
                 ui.label(format!("{src:.2} fps source  \u{2192}  {:.0} fps on a {hz:.0} Hz display", out.min(hz.max(src))));
                 if s.framegen != FrameGen::Off {
                     if src * 1.05 >= hz {
                         status(ui, "The source already matches the display. No frames are generated.", false);
+                    } else if s.fg_rate.reached(src) {
+                        status(ui, "The source has this rate already. No frames are generated.", false);
                     } else if u.fg_paused {
                         status(ui, "Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window.", false);
                     } else {

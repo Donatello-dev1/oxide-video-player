@@ -246,6 +246,8 @@ Frame Blending | Hòa trộn khung hình
 Cross-fades between consecutive frames. Fast motion may show ghosting. | Chuyển mờ giữa các khung hình liên tiếp. Chuyển động nhanh có thể bị bóng ma.
 Output frame rate | Tốc độ khung hình đầu ra
 Match display | Theo màn hình
+{n} fps | {n} fps
+The source has this rate already. No frames are generated. | Nguồn đã có tốc độ này. Không tạo thêm khung hình.
 {} fps source  →  {} fps on a {} Hz display | Nguồn {} fps  →  {} fps trên màn hình {} Hz
 The source already matches the display. No frames are generated. | Nguồn đã khớp với màn hình. Không tạo khung hình nào.
 Paused: the GPU cannot sustain these settings. Choose a lighter upscaler, a lower output rate or a smaller window. | Tạm dừng: GPU không gánh nổi các cài đặt này. Hãy chọn cách nâng nhẹ hơn, tốc độ đầu ra thấp hơn hoặc cửa sổ nhỏ hơn.
