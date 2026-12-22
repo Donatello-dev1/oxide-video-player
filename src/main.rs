@@ -55,6 +55,8 @@ mod subtrack;
 mod subui;
 mod surround;
 mod timing;
+#[cfg(test)]
+mod torture;
 mod tray;
 mod ui;
 mod update;

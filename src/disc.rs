@@ -712,4 +712,150 @@ mod tests {
         assert_eq!(name(Path::new(&p)), "a");
         assert!(!stream(r"C:\a.mkv") && stream("http://x/y"));
     }
+
+    fn put(b: &mut Vec<u8>, at: usize, v: &[u8]) {
+        if b.len() < at + v.len() {
+            b.resize(at + v.len(), 0);
+        }
+        b[at..at + v.len()].copy_from_slice(v);
+    }
+
+    /// The table of a DVD with one title of two minutes in two cells.
+    fn table() -> Vec<u8> {
+        let mut b = b"DVDVIDEO-VTS".to_vec();
+        put(&mut b, 0xcc, &1u32.to_be_bytes());
+        put(&mut b, 0x200, &[0x40]);
+        put(&mut b, 0x202, &1u16.to_be_bytes());
+        put(&mut b, 0x204, &[0, 0, b'e', b'n']);
+        put(&mut b, 0x254, &1u16.to_be_bytes());
+        put(&mut b, 0x258, b"ar");
+        put(&mut b, 2048, &1u16.to_be_bytes());
+        put(&mut b, 2048 + 12, &16u32.to_be_bytes());
+        let g = 2048 + 16;
+        put(&mut b, g + 2, &[2, 2]);
+        put(&mut b, g + 0xc, &[0x80]);
+        put(&mut b, g + 0x1c, &[0x80, 0, 0, 0]);
+        put(&mut b, g + 0xe6, &0xecu16.to_be_bytes());
+        put(&mut b, g + 0xe8, &0xf0u16.to_be_bytes());
+        put(&mut b, g + 0xec, &[1, 2, 0, 0]);
+        for (i, (from, to)) in [(0u32, 3u32), (4, 7)].iter().enumerate() {
+            let c = g + 0xf0 + i * 24;
+            put(&mut b, c + 4, &[0, 1, 0, 0x40]);
+            put(&mut b, c + 8, &from.to_be_bytes());
+            put(&mut b, c + 16, &from.to_be_bytes());
+            put(&mut b, c + 20, &to.to_be_bytes());
+        }
+        put(&mut b, 4095, &[0]);
+        b
+    }
+
+    fn sectors() -> Vec<u8> {
+        let mut v = vec![];
+        for k in 0..8u32 {
+            let mut s = vec![0xff; 2048];
+            s[..14].copy_from_slice(&[0, 0, 1, 0xba, 0x44, 0, 4, 0, 4, 1, 1, 0x89, 0xc3, 0xf8]);
+            s[14..24].copy_from_slice(&[0, 0, 1, 0xe0, 7, 0xec, 0x80, 0xc0, 10, 0x31]);
+            set_clock(&mut s[23..28], k as i64 * 9000);
+            s[28] = 0x11;
+            set_clock(&mut s[28..33], k as i64 * 9000);
+            s[33..45].copy_from_slice(&[0, 0, 1, 0xb3, 0x2d, 0x02, 0x40, 0x23, 0xff, 0xff, 0xe0, 0x18]);
+            v.extend(s);
+        }
+        v
+    }
+
+    fn entry(name: &[u8], dir: bool, at: u32, size: u32) -> Vec<u8> {
+        let mut r = vec![0; 33 + name.len() + (name.len() + 1) % 2];
+        r[0] = r.len() as u8;
+        r[2..6].copy_from_slice(&at.to_le_bytes());
+        r[10..14].copy_from_slice(&size.to_le_bytes());
+        r[25] = if dir { 2 } else { 0 };
+        r[32] = name.len() as u8;
+        r[33..33 + name.len()].copy_from_slice(name);
+        r
+    }
+
+    fn image() -> Vec<u8> {
+        let mut b = vec![0; 16 * 2048];
+        put(&mut b, 16 * 2048, b"\x01CD001");
+        put(&mut b, 16 * 2048 + 156, &entry(&[0], true, 17, 2048));
+        put(&mut b, 17 * 2048, &entry(b"VIDEO_TS", true, 18, 2048));
+        put(&mut b, 18 * 2048, &[entry(b"VTS_01_0.IFO;1", false, 19, 4096), entry(b"VTS_01_1.VOB;1", false, 21, 8 * 2048)].concat());
+        put(&mut b, 19 * 2048, &table());
+        put(&mut b, 21 * 2048, &sectors());
+        b
+    }
+
+    fn read_all(p: &Path) -> bool {
+        let (mut fmt, mut any) = (null_mut(), false);
+        unsafe {
+            if open(&mut fmt, &p.to_string_lossy(), null_mut()).is_ok() {
+                any = true;
+                let mut pkt = ff::av_packet_alloc();
+                for to in [-1, 60_000_000, 0, i64::MAX / 2] {
+                    if to >= 0 {
+                        ff::av_seek_frame(fmt, -1, to, ff::AVSEEK_FLAG_BACKWARD as c_int);
+                    }
+                    for _ in 0..30 {
+                        if ff::av_read_frame(fmt, pkt) < 0 {
+                            break;
+                        }
+                        ff::av_packet_unref(pkt);
+                    }
+                }
+                ff::av_packet_free(&mut pkt);
+                close(&mut fmt);
+            }
+        }
+        let _ = chapters();
+        any
+    }
+
+    #[test]
+    fn damaged_dvds() {
+        crate::torture::run("dvd tables", &[table()], &[], 60_000, |b| drop(titles_of(b, 1)));
+        crate::torture::run("dvd sectors", &[sectors()[..2048].to_vec()], &[], 60_000, |b| {
+            shift(&mut b.to_vec(), 12345);
+            shift(&mut b.to_vec(), -(1 << 40));
+            span(b);
+        });
+        let p = std::env::temp_dir().join(format!("rust-video-player-torture-{}.iso", std::process::id()));
+        std::fs::write(&p, image()).unwrap();
+        assert_eq!((titles(&p).0.len(), read_all(&p)), (1, true), "the undamaged one plays");
+        // Damage to the empty beginning would change nothing.
+        let (head, rest) = (vec![0; 16 * 2048], image()[16 * 2048..].to_vec());
+        let mut opened = 0;
+        crate::torture::run("dvd images", &[rest], &["VIDEO_TS", "VTS_01_1.VOB"], 300, |b| {
+            std::fs::write(&p, [&head[..], b].concat()).unwrap();
+            opened += read_all(&p) as u32;
+        });
+        println!("dvd images: {opened} opened");
+        let _ = std::fs::remove_file(p);
+    }
+
+    #[test]
+    fn damaged_blurays() {
+        let mut b = b"MPLS0200".to_vec();
+        put(&mut b, 8, &40u32.to_be_bytes());
+        put(&mut b, 46, &2u16.to_be_bytes());
+        for i in 0..2 {
+            let at = 50 + i * 22;
+            put(&mut b, at, &20u16.to_be_bytes());
+            put(&mut b, at + 2, b"00001");
+            put(&mut b, at + 14, &0u32.to_be_bytes());
+            put(&mut b, at + 18, &(45000u32 * 100).to_be_bytes());
+        }
+        let d = std::env::temp_dir().join(format!("rust-video-player-torture-bd-{}", std::process::id()));
+        for x in ["PLAYLIST", "STREAM"] {
+            std::fs::create_dir_all(d.join("BDMV").join(x)).unwrap();
+        }
+        std::fs::write(d.join("BDMV/STREAM/00001.m2ts"), sectors()).unwrap();
+        std::fs::write(d.join("BDMV/PLAYLIST/00001.mpls"), &b).unwrap();
+        assert_eq!(bluray(&d.join("BDMV")).len(), 1);
+        crate::torture::run("bluray", &[b], &[], 1500, |b| {
+            std::fs::write(d.join("BDMV/PLAYLIST/00001.mpls"), b).unwrap();
+            drop(titles(&d));
+        });
+        let _ = std::fs::remove_dir_all(d);
+    }
 }

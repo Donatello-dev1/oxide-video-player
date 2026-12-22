@@ -391,7 +391,8 @@ fn time(s: &str) -> Option<f64> {
 }
 
 fn sorted(mut v: Vec<SubItem>) -> Vec<SubItem> {
-    v.retain(|i| !i.text.is_empty() || !i.images.is_empty() || i.sign.is_some());
+    // Rust reads "nan" and "inf" as numbers too. An end of NaN is still to be found, see `close_open_ends`.
+    v.retain(|i| i.start.is_finite() && !i.end.is_infinite() && (!i.text.is_empty() || !i.images.is_empty() || i.sign.is_some()));
     crate::signs::sort_out(&mut v);
     v.sort_by(|a, b| a.start.total_cmp(&b.start));
     v
@@ -601,7 +602,8 @@ fn page_text(s: &str) -> String {
         let t = rest[i + 1..i + j].trim().trim_end_matches('/').trim().to_lowercase();
         let t = t.strip_prefix("tt:").unwrap_or(&t);
         if t == "br" || t.starts_with("br ") {
-            out = out.trim_end().to_string() + "\n";
+            out.truncate(out.trim_end().len());
+            out.push('\n');
         } else if ["i", "/i", "b", "/b", "u", "/u", "/font"].contains(&t) || t.starts_with("font ") {
             out += &rest[i..i + j + 1];
         }
@@ -660,8 +662,8 @@ fn parse_sami(text: &str) -> Vec<SubItem> {
 fn parse_ttml(text: &str, fps: f64) -> Vec<SubItem> {
     let low = text.to_ascii_lowercase();
     let number = |n: &str| attribute(&text[..low.find("<body").or(low.find("<tt:body")).unwrap_or(0)], n).and_then(|v| v.parse::<f64>().ok());
-    let rate = number("ttp:framerate").unwrap_or(if fps > 1.0 { fps } else { 30.0 });
-    let ticks = number("ttp:tickrate").unwrap_or(rate);
+    let rate = number("ttp:framerate").filter(|r| *r > 0.0).unwrap_or(if fps > 1.0 { fps } else { 30.0 });
+    let ticks = number("ttp:tickrate").filter(|r| *r > 0.0).unwrap_or(rate);
     let moment = |s: &str| -> Option<f64> {
         for (unit, f) in [("ms", 0.001), ("s", 1.0), ("t", 1.0 / ticks), ("f", 1.0 / rate), ("m", 60.0), ("h", 3600.0)] {
             if let Some(v) = s.strip_suffix(unit) {
@@ -676,9 +678,12 @@ fn parse_ttml(text: &str, fps: f64) -> Vec<SubItem> {
     };
     let mut out = vec![];
     for name in ["<p", "<tt:p"] {
-        for i in tags(&low, name) {
-            let Some((head, rest)) = text[i..].split_once('>') else { continue };
-            let end = rest.to_ascii_lowercase().find(&format!("</{}", &name[1..])).unwrap_or(0);
+        let at: Vec<usize> = tags(&low, name).collect();
+        for (n, i) in at.iter().enumerate() {
+            // A line ends before the next one begins, so only so far is looked for its end.
+            let part = *i..at.get(n + 1).copied().unwrap_or(text.len());
+            let Some((head, rest)) = text[part.clone()].split_once('>') else { continue };
+            let end = low[part.start + head.len() + 1..part.end].find(&format!("</{}", &name[1..])).unwrap_or(0);
             let Some(a) = attribute(head, "begin").and_then(moment) else { continue };
             let b = attribute(head, "end").and_then(moment).or_else(|| Some(a + attribute(head, "dur").and_then(moment)?)).unwrap_or(f64::NAN);
             out.push(SubItem::new(a, b, tagged(&page_text(&rest[..end]))));
@@ -792,9 +797,8 @@ fn mend_punctuation(mut items: Vec<SubItem>) -> Vec<SubItem> {
             out.extend(middle);
             out.extend(first.iter().map(|x| (x.0, to)));
         }
-        for (n, r) in look.runs.iter_mut().enumerate() {
-            r.text = out.iter().filter(|x| x.1 == n).map(|x| x.0).collect();
-        }
+        look.runs.iter_mut().for_each(|r| r.text.clear());
+        out.iter().for_each(|(c, n)| look.runs[*n].text.push(*c));
         i.text = look.runs.iter().map(|r| r.text.as_str()).collect::<String>().trim().to_string();
         i.look = Some(Arc::new(look));
     }
@@ -1150,5 +1154,71 @@ mod tests {
         assert_eq!(clean("[door]\n<i>We're #1</i>"), "We're #1");
         assert_eq!(clean("At 10:30 we leave"), "At 10:30 we leave");
         assert_eq!(clean("- TOV: Hi.\n- Hello."), "- Hi.\n- Hello.");
+    }
+
+    fn samples() -> Vec<Vec<u8>> {
+        [
+            "1\r\n00:00:01,000 --> 00:00:02,500\r\n<i>Hello</i> <font color=\"#ff0000\">you</font>\r\n\r\n2\n00:00:03,000 --> 00:00:04,000\n{\\an8}- .\u{645}\u{631}\u{62d}\u{628}\u{627}\n- NAME: [door] text &amp; more\n",
+            "WEBVTT\n\n00:01.000 --> 00:02.000 line:0 align:start\n<c.yellow>One</c> <00:00:01.500>two\n",
+            "[Script Info]\nPlayResX: 640\nPlayResY: 360\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, Bold, Italic, Underline, Alignment\nStyle: Default,Arial,20,&H00FFFFFF,&H00000000,-1,0,0,2\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,{\\pos(10,20)\\fad(200,300)\\fs30\\c&H0000FF&\\b1}Text\\Nmore{\\r}{\\p1}m 0 0 l 10 0{\\p0}\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,{\\move(1,2,3,4)\\t(0,100,\\frz20)\\k20}Song\n",
+            "{1}{1}25.000\n{25}{50}{Y:i}One|{c:$0000FF}two\n{75}{}Open\n",
+            "[10][20]/One|two\n[30][]three\n",
+            "[INFORMATION]\n00:00:02.00,00:00:04.00\nOne[br]two\n\n",
+            "00:00:02:One|two\n00:00:05=Three\n",
+            "<SAMI><BODY><SYNC Start=1000><P Class=ENCC>One<br>two<SYNC Start=2000><P Class=ENCC>&nbsp;<SYNC Start='3000ms'><P Class=ARCC><i>x</i></BODY></SAMI>",
+            "<?xml version=\"1.0\"?><tt xmlns=\"x\" ttp:frameRate=\"25\" ttp:tickRate=\"10000\"><body><div><p begin=\"00:00:01.000\" end=\"2s\">One<br/>two</p><p begin=\"30000t\" dur=\"500ms\"><i>x</i></p><tt:p begin=\"00:00:04:12\">y</tt:p></div></body></tt>",
+        ]
+        .iter()
+        .flat_map(|s| [s.as_bytes().to_vec(), s.encode_utf16().flat_map(u16::to_le_bytes).collect()])
+        .collect()
+    }
+
+    #[test]
+    fn damaged_subtitles() {
+        let words = ["\\pos(", "\\fs", "\\t(", "\\p1", "\\an8", "Dialogue: ", "Format: ", "Style: ", "<SYNC Start=", "<p begin=\"", "</p>", "<tt ", "<sami", "[Events]", "<body", "\u{643}\u{644}.", ".\u{643}", "&amp;", "|", "[br]", "00:00:01,000 --> 00:00:02,000\n"];
+        crate::torture::run("subtitles", &samples(), &words, 20_000, |b| {
+            for page in [0, 1256] {
+                let t = decode_text(b, page);
+                let Some(v) = parse(&t, 0.0).map(mend_punctuation) else { continue };
+                let _ = to_srt(&v, -0.5, 1.04);
+                for i in &v {
+                    assert!(i.start.is_finite() && i.end.is_finite());
+                    let _ = (i.seen(1.2), for_search(&i.text), i.look.as_ref().map(|l| without_sounds(l)));
+                }
+                let mut list = vec![];
+                insert(&mut list, v);
+            }
+        });
+    }
+
+    /// The most a subtitle file may hold, in the ways that make the most work.
+    #[test]
+    fn huge_subtitles_are_read_in_good_time() {
+        let big = |head: &str, line: &str, tail: &str| format!("{head}{}{tail}", line.repeat(4_000_000 / line.len()));
+        let ar = "\u{643}\u{644}\u{645}\u{629}";
+        let mut late = false;
+        for (n, t) in [
+            ("srt", big("", "00:00:01,000 --> 00:00:02,000\nx\n\n", "")),
+            ("srt, one line", big("00:00:01,000 --> 00:00:02,000\n", "<i>x</i>{\\an8}", "")),
+            ("srt, one arabic line", big("00:00:01,000 --> 00:00:02,000\n\u{61f}", &format!("<i>{ar}</i>"), "")),
+            ("srt, open tags", big("00:00:01,000 --> 00:00:02,000\n", "<", "")),
+            ("ass", big("[Events]\n", "Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,{\\pos(1,2)}x\n", "")),
+            ("ass, one line", big("[Events]\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,", "{\\b1}x", "")),
+            ("ass, columns", big("[Events]\nFormat: ", "a,", "\nDialogue: 0,0:00:01.00\n")),
+            ("ttml", big("<tt ><body>", "<p begin=\"1s\" end=\"2s\">x</p>", "</body></tt>")),
+            ("ttml, never closed", big("<tt ><body>", "<p begin=\"1s\">", "")),
+            ("ttml, breaks", big("<tt ><body><p begin=\"1s\" end=\"2s\">", "x<br/>", "</p></body></tt>")),
+            ("sami", big("<sami><body>", "<SYNC Start=1><P Class=a>x", "")),
+            ("counted", big("", "{1}{2}x|y\n", "")),
+            ("counted, one line", big("{1}{2}", "{y:i}x|", "")),
+            ("clocked", big("", "00:00:01:x\n", "")),
+        ] {
+            let at = std::time::Instant::now();
+            let v = parse(&t, 0.0).map(mend_punctuation).unwrap_or_default();
+            let took = at.elapsed();
+            println!("{n}: {} lines in {took:.1?}", v.len());
+            late |= took.as_secs() >= 5;
+        }
+        assert!(!late);
     }
 }

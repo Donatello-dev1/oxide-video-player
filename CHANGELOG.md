@@ -1,5 +1,13 @@
 # Changes
 
+## 0.2.4, 22 December 2026
+
+**Fixed**
+- A subtitle file with an endless line, or a very large one in TTML, no longer keeps the player from showing subtitles for
+  minutes.
+- An archive among the downloads that swells to many gigabytes when it is unpacked can no longer fill the disk.
+- Subtitle files with impossible times are read as far as they make sense.
+
 ## 0.2.3, 22 December 2026
 
 **Fixed**

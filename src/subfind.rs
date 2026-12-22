@@ -187,6 +187,19 @@ impl Pack {
     }
 }
 
+/// Bytes the subtitles of one archive may take. Whole series stay far below.
+const MOST: u64 = 300 << 20;
+
+/// Bytes in a folder. Files still being written are asked themselves, as the folder does not know their size yet.
+fn weight(d: &Path, deep: u32) -> u64 {
+    let of = |p: PathBuf| match std::fs::metadata(&p) {
+        Ok(m) if m.is_dir() && deep > 0 => weight(&p, deep - 1),
+        Ok(m) if m.is_file() => m.len(),
+        _ => 0,
+    };
+    std::fs::read_dir(d).into_iter().flatten().flatten().map(|e| of(e.path())).sum()
+}
+
 /// Takes the subtitles out of the archives lying in `places`, once for each archive, and returns where they are.
 /// Windows brings a tool that reads zip, rar and 7z.
 fn unpack(places: &[PathBuf], into: &Path) -> Vec<PathBuf> {
@@ -218,14 +231,23 @@ fn unpack(places: &[PathBuf], into: &Path) -> Vec<PathBuf> {
                 c.arg("--include").arg(format!("*.{t}")).arg("--include").arg(format!("*.{}", t.to_uppercase()));
             }
             let Ok(mut run) = c.spawn() else { continue };
-            let began = std::time::Instant::now();
+            let (began, mut looked) = (std::time::Instant::now(), std::time::Instant::now());
             while run.try_wait().ok().flatten().is_none() {
-                if began.elapsed().as_secs() > 15 {
+                // A small archive can hold any amount of the same letter over and over, enough to fill the disk.
+                let mut bomb = false;
+                if looked.elapsed().as_millis() > 100 {
+                    bomb = weight(&dir, 6) > MOST;
+                    looked = std::time::Instant::now();
+                }
+                if bomb || began.elapsed().as_secs() > 15 {
                     let _ = run.kill();
                     let _ = run.wait();
                     break;
                 }
                 std::thread::sleep(std::time::Duration::from_millis(5));
+            }
+            if weight(&dir, 6) > MOST {
+                let _ = std::fs::remove_dir_all(&dir);
             }
             let _ = std::fs::write(home.join("done"), b"");
         }
@@ -387,6 +409,20 @@ mod tests {
         assert!(d.names(&film).is_empty());
         d.put("desk/b/Ronin Kite (2001) - S02E01 - XIV.ass");
         assert_eq!(d.names(&film), ["Ronin Kite (2001) - S02E01 - XIV.ass"]);
+    }
+
+    /// `TORTURE_ARCHIVES=FOLDER` says where such archives lie; they are made with tools this program does not have.
+    #[test]
+    #[ignore]
+    fn archives_that_swell() {
+        let from = PathBuf::from(std::env::var("TORTURE_ARCHIVES").expect("TORTURE_ARCHIVES"));
+        let d = Temp::new("swell");
+        for a in list(&from) {
+            let t = std::time::Instant::now();
+            let n = inside(&a, &d.0).len();
+            println!("{:?}: {n} subtitles, {} MB left behind, {:.1?}", a.file_name().unwrap(), weight(&d.0, 6) >> 20, t.elapsed());
+            assert!(weight(&d.0, 6) <= MOST);
+        }
     }
 
     #[test]

@@ -602,4 +602,22 @@ mod tests {
         assert!((100..160).contains(&a) && r.abs_diff(a) < 6, "colour goes with opacity: {r} {a}");
         assert!(e.draw(0.2).unwrap().is_none(), "going back works too");
     }
+
+    #[test]
+    fn damaged_signs() {
+        let v = ["{\\pos(320,180)\\an5\\fad(500,0)\\p1\\c&H0000FF&\\bord2\\blur3}m 0 0 l 100 0 100 50 b 1 2 3 4 5 6", "{\\move(1,2,300,200)\\t(0,500,\\frx40\\fscx200)\\k20}Song{\\kf30} two", "{\\clip(1,m 0 0 l 9 9)\\org(5,5)\\shad4\\fsp3}\u{645}\u{631}"].map(|s| s.as_bytes().to_vec());
+        let words = ["\\fs9999", "\\bord999", "\\blur999", "\\fscx99999", "\\frx", "\\p20", "\\t(", "\\clip(", "\\iclip(", "\\fn", "\\be99", " b 1 1 2 2 3 3", " s 1 1 2 2 3 3 c", "\\pos(1e9,-1e9)"];
+        crate::torture::run("signs", &v, &words, 150, |b| {
+            let t = String::from_utf8_lossy(b).replace(['\n', '\r'], " ");
+            let v = items(&[(1.0, 3.0, &t), (1.0, 3.0, "Plain"), (1.0, 3.0, "Plain too")]);
+            if v[0].sign.is_none() {
+                return;
+            }
+            let (file, _) = prepare(&v, None, folder().join(format!("torture-{}.ass", std::process::id()))).unwrap();
+            if let Ok(mut e) = Engine::new(&file, None, (640, 360)) {
+                let _ = (e.draw(1.2), e.draw(2.0));
+            }
+            let _ = std::fs::remove_file(file);
+        });
+    }
 }

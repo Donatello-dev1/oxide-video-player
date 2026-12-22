@@ -56,4 +56,17 @@ mod tests {
         assert!(is_list(Path::new("x.M3U")) && !is_list(Path::new("x.mkv")));
         std::fs::remove_dir_all(d).unwrap();
     }
+
+    #[test]
+    fn damaged_lists() {
+        let f = std::env::temp_dir().join(format!("rust-video-player-torture-{}.m3u", std::process::id()));
+        let v = ["#EXTM3U\r\n#EXTINF:-1,x\r\nE:\\a.mkv\r\nfile:///C:/b.mkv\n", "[playlist]\nFile1=film.mkv\nTitle1=x\nNumberOfEntries=1\n"].map(|s| s.as_bytes().to_vec());
+        crate::torture::run("lists", &v, &["File=", "://", "file:///", "[playlist]", "\""], 2000, |b| {
+            std::fs::write(&f, b).unwrap();
+            for x in read(&f).unwrap_or_default() {
+                let _ = (crate::disc::stream(&x), crate::disc::is(Path::new(&x)), crate::disc::name(Path::new(&x)), crate::episodes::name(Path::new(&x)));
+            }
+        });
+        let _ = std::fs::remove_file(f);
+    }
 }

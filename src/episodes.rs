@@ -469,4 +469,15 @@ mod tests {
         assert_eq!(next(&s1), Some(s2));
         std::fs::remove_dir_all(&root).unwrap();
     }
+
+    #[test]
+    fn strange_names() {
+        let v = ["[Grp] Hollow x Hollow (2011) - S01E054 - Title [1080p]", "Kabe no Kuni - OADE02 - No Return Part 1", "Show 3x07", "Season 2 Episode 12", "\u{627}\u{644}\u{645}\u{648}\u{633}\u{645} 2 \u{627}\u{644}\u{62d}\u{644}\u{642}\u{629} 5", "Movie 1 - Name (1999)"].map(|s| s.as_bytes().to_vec());
+        crate::torture::run("names", &v, &["S01E", "E99999999999", "Season ", "Movie ", "OVA", "x264", " - ", "(", "[", "\u{665}"], 60_000, |b| {
+            let s = String::from_utf8_lossy(b);
+            let p = PathBuf::from(format!("X:\\none\\{s}.mkv"));
+            let _ = (parse(&s).map(|e| e.label()), extra(&s), plain(&s), is_extra(&s), name(&p), show(&p), of(&p));
+            let _ = (crate::history::film_name(&s), crate::subfind::year(&s));
+        });
+    }
 }
