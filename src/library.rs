@@ -103,18 +103,57 @@ pub fn find(roots: &[PathBuf]) -> Vec<Found> {
     out
 }
 
-/// Which of these folders can be reached.
-pub fn reach(roots: &[PathBuf]) -> Vec<bool> {
-    roots.iter().map(|r| r.is_dir()).collect()
+/// How it stands with a folder of the library.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Reach {
+    Here,
+    /// Its drive or network share is not connected.
+    Away,
+    /// The drive is there and the folder is not: renamed, moved or deleted.
+    Gone,
+}
+
+fn reach_one(r: &Path) -> Reach {
+    if r.is_dir() {
+        return Reach::Here;
+    }
+    // The drive ("E:\\") or share ("\\\\server\\share\\") it lies on.
+    if r.ancestors().last().is_some_and(|d| d != r && d.is_dir()) { Reach::Gone } else { Reach::Away }
+}
+
+pub fn reach(roots: &[PathBuf]) -> Vec<Reach> {
+    roots.iter().map(|r| reach_one(r)).collect()
+}
+
+/// The answer of `f`, unless it takes too long, as a network drive that is off may.
+pub fn within<T: Send + 'static>(limit: std::time::Duration, f: impl FnOnce() -> T + Send + 'static) -> Option<T> {
+    let (tx, rx) = channel();
+    std::thread::spawn(move || _ = tx.send(f()));
+    rx.recv_timeout(limit).ok()
+}
+
+/// Marks what is out of reach in last time's list. A drive that does not answer at once counts as away until it does.
+pub fn mark_away(known: &mut [Found], roots: &[PathBuf]) {
+    let end = std::time::Instant::now() + std::time::Duration::from_millis(300);
+    let asked: Vec<_> = roots
+        .iter()
+        .map(|r| {
+            let ((tx, rx), one) = (channel(), r.clone());
+            std::thread::spawn(move || _ = tx.send(reach_one(&one)));
+            (r, rx)
+        })
+        .collect();
+    let away: Vec<&PathBuf> = asked.iter().filter(|(_, rx)| rx.recv_timeout(end.saturating_duration_since(std::time::Instant::now())).unwrap_or(Reach::Away) == Reach::Away).map(|a| a.0).collect();
+    known.iter_mut().for_each(|f| f.away = away.iter().any(|a| f.path.starts_with(a)));
 }
 
 /// Looks through the folders; what was known of those that cannot be reached now stays, marked as away.
-/// Returns which could be reached, too.
-pub fn look(roots: &[PathBuf], known: &[Found]) -> (Vec<Found>, Vec<bool>) {
+/// Returns how it stands with each folder, too.
+pub fn look(roots: &[PathBuf], known: &[Found]) -> (Vec<Found>, Vec<Reach>) {
     let mut out = find(roots);
     // Asked afterwards, as a drive may be pulled out in the middle.
     let here = reach(roots);
-    let away: Vec<&PathBuf> = roots.iter().zip(&here).filter(|r| !r.1).map(|r| r.0).collect();
+    let away: Vec<&PathBuf> = roots.iter().zip(&here).filter(|r| *r.1 == Reach::Away).map(|r| r.0).collect();
     if !away.is_empty() {
         let have: std::collections::HashSet<PathBuf> = out.iter().map(|f| f.path.clone()).collect();
         out.iter_mut().filter(|f| away.contains(&&f.root)).for_each(|f| f.away = true);
@@ -265,7 +304,8 @@ fn every_title(found: &[Found]) -> Vec<Title> {
     let mut out: Vec<Title> = all
         .into_iter()
         .map(|mut g| {
-            g.files.sort_by(|(f, a), (h, b)| (a.season, a.number, std::cmp::Reverse(f.size)).cmp(&(b.season, b.number, std::cmp::Reverse(h.size))));
+            // Of two copies of an episode the larger one is shown, but one that can be played comes first.
+            g.files.sort_by(|(f, a), (h, b)| (a.season, a.number, f.away, std::cmp::Reverse(f.size)).cmp(&(b.season, b.number, h.away, std::cmp::Reverse(h.size))));
             g.files.dedup_by(|b, a| a.1.season != EXTRA && (a.1.season, a.1.number) == (b.1.season, b.1.number));
             let art = own_picture(&g.keys[0]).or_else(|| poster(&g.files.iter().map(|f| &f.0).collect::<Vec<_>>()));
             Title { name: g.name, original: g.words, keys: g.keys, film: false, entries: g.files.into_iter().map(|f| f.1).collect(), art }
@@ -311,6 +351,8 @@ pub static SHOWN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::n
 
 /// A picture that other programs, or the one who made the collection, left in its folder.
 fn poster(files: &[&Found]) -> Option<PathBuf> {
+    // Asking a network drive that is off could take very long.
+    let files: Vec<&Found> = files.iter().copied().filter(|f| !f.away).collect();
     let first = files.first()?;
     let mut dir = first.path.parent()?.to_path_buf();
     while !files.iter().all(|f| f.path.starts_with(&dir)) {
@@ -612,24 +654,51 @@ mod tests {
             std::fs::create_dir_all(f.parent().unwrap()).unwrap();
             std::fs::File::create(f).unwrap().set_len(120_000_000).unwrap();
         }
-        let roots = [a.clone(), b.clone()];
-        let (all, here) = look(&roots, &[]);
-        assert_eq!((all.len(), here, titles(&all).len()), (3, vec![true, true], 2));
-        // As it is kept in the file.
-        let kept: Vec<Found> = serde_json::from_slice(&serde_json::to_vec(&all).unwrap()).unwrap();
-        let gone = d.join("gone");
-        std::fs::rename(&b, &gone).unwrap();
+        let (all, here) = look(&[a.clone(), b.clone()], &[]);
+        assert_eq!((all.len(), here, titles(&all).len()), (3, vec![Reach::Here; 2], 2));
+        // As it is kept in the file, and as if the second folder were on a drive that is not there.
+        let mut kept: Vec<Found> = serde_json::from_slice(&serde_json::to_vec(&all).unwrap()).unwrap();
+        let off = ('D'..='Z').rev().map(|c| PathBuf::from(format!("{c}:\\"))).find(|p| !p.exists()).unwrap().join("b");
+        for f in kept.iter_mut().filter(|f| f.root == b) {
+            (f.path, f.root) = (off.join(f.path.file_name().unwrap()), off.clone());
+        }
+        let roots = [a.clone(), off.clone()];
+        let mut marked = kept.clone();
+        mark_away(&mut marked, &roots);
+        assert_eq!(marked.iter().map(|f| f.away).collect::<Vec<_>>(), [false, true, true]);
         let (now, here) = look(&roots, &kept);
-        assert_eq!((now.len(), here), (3, vec![true, false]));
+        assert_eq!((now.len(), here), (3, vec![Reach::Here, Reach::Away]));
         let t = titles(&now);
         assert_eq!(t.iter().map(|t| (t.name.as_str(), t.away())).collect::<Vec<_>>(), [("Alma", false), ("Kite", true)]);
         assert_eq!(look(&roots, &now).0, now, "nothing piles up");
         assert_eq!(look(&roots[..1], &now).0.len(), 1, "a folder the user took out is gone");
-        std::fs::rename(&gone, &b).unwrap();
         std::fs::remove_file(b.join("Kite.S01E02.mkv")).unwrap();
-        let (back, _) = look(&roots, &now);
+        let (back, _) = look(&[a.clone(), b.clone()], &all);
         assert!(back.len() == 2 && back.iter().all(|f| !f.away), "what was deleted meanwhile is gone");
+        // A folder that was renamed is not on a drive that is away.
+        std::fs::rename(&b, d.join("c")).unwrap();
+        let (left, here) = look(&[a.clone(), b.clone()], &back);
+        assert_eq!((left.len(), here), (1, vec![Reach::Here, Reach::Gone]));
         std::fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn a_copy_that_can_be_played_comes_first() {
+        let large = Found { size: 2_000_000_000, away: true, ..found("a\\Kite.S01E01.mkv") };
+        let files = [large.clone(), found("b\\Kite.S01E01.mkv"), found("b\\Kite.S01E02.mkv")];
+        let t = titles(&files);
+        assert!(t.len() == 1 && t[0].entries.len() == 2 && t[0].entries.iter().all(|e| !e.away), "{t:?}");
+        let t = titles(&[Found { away: false, ..large }, files[1].clone(), files[2].clone()]);
+        assert!(t[0].entries[0].path.contains("\\a\\"), "the larger one otherwise");
+    }
+
+    #[test]
+    fn a_slow_drive_does_not_hold_up_the_window() {
+        let limit = std::time::Duration::from_millis(50);
+        assert_eq!(within(limit, || 1), Some(1));
+        let began = std::time::Instant::now();
+        assert_eq!(within(limit, || std::thread::sleep(std::time::Duration::from_secs(3))), None);
+        assert!(began.elapsed().as_secs_f32() < 1.0);
     }
 
     #[test]

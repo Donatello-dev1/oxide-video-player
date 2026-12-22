@@ -2,14 +2,14 @@
 use crate::app::{Action, UiState};
 use crate::arabic::shown;
 use crate::history::Seen;
-use crate::library::{self, Artist, Entry, Found, Job, Title, EXTRA};
+use crate::library::{self, Artist, Entry, Found, Job, Reach, Title, EXTRA};
 use crate::player::Player;
 use crate::settings::Settings;
 use crate::look::{self, icon};
 use crate::ui::{accent, GOOD};
 use egui::{Align, Align2, Color32, FontId, Layout, Rect, RichText, Sense, Stroke, TextureHandle, Ui};
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
 use std::sync::mpsc::{channel, Receiver, TryRecvError};
 use std::sync::Arc;
@@ -19,7 +19,7 @@ const DIM: Color32 = look::DIM;
 const GAP: f32 = 18.0;
 
 /// What was found in the folders, sorted, and which of them could be reached.
-type Look = (Vec<Found>, Vec<Title>, Vec<bool>);
+type Look = (Vec<Found>, Vec<Title>, Vec<Reach>);
 
 #[derive(Default)]
 pub struct Shelf {
@@ -53,8 +53,8 @@ pub struct Shelf {
     /// Taken out of the library a moment ago, which can still be brought back from the bar at the bottom.
     removed: Option<(Title, Instant)>,
     /// Which of the folders could be reached, and the thread that looks whether that has changed.
-    here: Vec<bool>,
-    drives: Option<Receiver<Vec<bool>>>,
+    here: Vec<Reach>,
+    drives: Option<Receiver<Vec<Reach>>>,
     drives_seen: Option<Instant>,
     /// library::SHOWN when the titles were last sorted.
     shown: u64,
@@ -228,13 +228,14 @@ impl Shelf {
             self.renew();
         }
         let store = p.history.folder();
+        let roots: Vec<PathBuf> = s.library.iter().map(PathBuf::from).collect();
         if self.looked.is_none() && !s.library.is_empty() {
             // Last time's list at once, then the folders themselves.
             self.known = library::remembered(store.as_deref());
+            library::mark_away(&mut self.known, &roots);
             self.titles = library::titles(&self.known);
         }
         // A drive that comes or goes is noticed within seconds. On a thread, as a network drive may take long to answer.
-        let roots: Vec<PathBuf> = s.library.iter().map(PathBuf::from).collect();
         let mut moved = false;
         if let Some(r) = self.drives.as_ref().and_then(|d| d.try_recv().ok()) {
             self.drives = None;
@@ -374,7 +375,9 @@ fn folders(ui: &mut Ui, s: &mut Settings, u: &mut UiState) {
             if ui.button(look::ic(icon::CLOSE, 12.0)).on_hover_text("Take this folder out of the library. The files stay where they are.").clicked() {
                 gone = Some(i);
             }
-            let there = std::path::Path::new(f).is_dir();
+            // As last looked, since asking a network drive that is off would hold up the window.
+            let shelf = &u.home.shelf;
+            let there = shelf.folders.iter().position(|x| x == f).and_then(|i| shelf.here.get(i)).is_none_or(|r| *r == Reach::Here);
             ui.label(crate::lang::literal(f));
             if !there {
                 ui.weak("(not connected)");
@@ -485,8 +488,9 @@ pub fn library(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
 
 /// Plays a film or episode, or says why not.
 fn start(p: &mut Player, s: &Settings, e: &Entry) {
-    // The drive may have come back this very moment.
-    if e.away && !Path::new(&e.path).is_file() {
+    // The drive may have come back this very moment. One on the network that is off would take long to say no.
+    let file = PathBuf::from(&e.path);
+    if e.away && library::within(Duration::from_millis(200), move || file.is_file()) != Some(true) {
         p.say("This is on a drive that is not connected");
     } else {
         p.open_files(vec![e.path.clone()], s);

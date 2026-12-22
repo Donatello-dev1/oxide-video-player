@@ -101,6 +101,16 @@ impl History {
         self.seen = kept;
         self.seen.truncate(LIMIT);
         self.save();
+        if !watched {
+            self.renew_copy();
+        }
+    }
+
+    /// What was taken off the list should not live on in its copy.
+    fn renew_copy(&self) {
+        if let Some(f) = &self.folder {
+            crate::store::renew_copy(&f.join("history.json"));
+        }
     }
 
     /// Where to continue, when there is something left to see.
@@ -116,6 +126,7 @@ impl History {
         let name = gone.first().map(|s| group(Path::new(&s.path)).1).unwrap_or_default();
         self.gone = Some((gone, name, std::time::Instant::now()));
         self.save();
+        self.renew_copy();
     }
 
     /// The name of what was taken off the list a moment ago.
@@ -284,6 +295,11 @@ mod tests {
         // Half a list, as after the power went: the one from the last start stands in.
         std::fs::write(d.join("history.json"), b"[{\"path\": \"a.m").unwrap();
         assert_eq!(History::load(Some(d.clone())).seen().len(), 2);
+        h.forget(&group(Path::new("a.mkv")).0);
+        let copy = std::fs::read_to_string(d.join("history.bak")).unwrap();
+        assert!(!copy.contains("a.mkv") && copy.contains("b.mkv"), "what was taken off is not in the copy either");
+        h.bring_back();
+        assert!(h.get("a.mkv").is_some());
         h.clear();
         assert!(History::load(Some(d.clone())).seen().is_empty());
         std::fs::write(d.join("history.json"), b"").unwrap();

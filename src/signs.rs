@@ -173,7 +173,7 @@ impl Signs {
 /// Keeps a few frames ahead of what is shown.
 fn work(want: &(Mutex<Want>, Condvar), send: impl Fn(Result<Shot>) -> bool) {
     let mut engine: Option<(u64, (u32, u32), Engine)> = None;
-    let mut prepared: Option<(u64, PathBuf, Option<PathBuf>, Vec<(f64, f64, bool)>)> = None;
+    let mut prepared: Option<(u64, PathBuf, Option<Fonts>, Vec<(f64, f64, bool)>)> = None;
     let mut done: Vec<(i64, i64)> = vec![];
     let mut state = (0u64, (0, 0), 0.0f64);
     loop {
@@ -229,7 +229,7 @@ fn work(want: &(Mutex<Want>, Condvar), send: impl Fn(Result<Shot>) -> bool) {
         } else {
             if engine.as_ref().is_none_or(|e| (e.0, e.1) != (job, size)) {
                 engine = None;
-                match Engine::new(file, fonts.as_deref(), size) {
+                match Engine::new(file, fonts.as_ref().map(|f| f.dir.as_path()), size) {
                     Ok(e) => engine = Some((job, size, e)),
                     Err(e) => {
                         want.0.lock().unwrap().items = None;
@@ -283,9 +283,9 @@ fn tidy_in(folder: &Path, now: std::time::SystemTime) {
             let Some(a) = age(&p.join("done")).or_else(|| age(&p)) else { continue };
             let size: u64 = std::fs::read_dir(&p).into_iter().flatten().flatten().filter_map(|f| Some(f.metadata().ok()?.len())).sum();
             fonts.push((a, size, p));
-        } else if kind.is_dir() && name.starts_with("tv-") && age(&p).is_some_and(|a| a > day) {
+        } else if kind.is_dir() && name.starts_with("tv-") && age(&p).is_some_and(|a| a > day) && !owner_runs(&name) {
             let _ = std::fs::remove_dir_all(&p);
-        } else if kind.is_file() && name.ends_with(".ass") && (name.starts_with("signs-") || name.starts_with("clip-")) && age(&p).is_some_and(|a| a > day) {
+        } else if kind.is_file() && name.ends_with(".ass") && (name.starts_with("signs-") || name.starts_with("clip-")) && age(&p).is_some_and(|a| a > day) && !owner_runs(&name) {
             let _ = std::fs::remove_file(&p);
         }
     }
@@ -295,10 +295,40 @@ fn tidy_in(folder: &Path, now: std::time::SystemTime) {
         all += size;
         // What was used within the hour may be in use now.
         if a > KEEP || all > ROOM && a > Duration::from_secs(3600) {
-            // Without this mark a folder that is only half gone is filled again.
+            // Without this mark a folder that is only half gone is filled again. It cannot go while a film uses it.
             let _ = std::fs::remove_file(p.join("done"));
-            let _ = std::fs::remove_dir_all(&p);
+            if !p.join("done").exists() {
+                let _ = std::fs::remove_dir_all(&p);
+            }
         }
+    }
+}
+
+/// Whether the player that made this file, such as "signs-1234.ass" or "tv-1234-1", still runs.
+fn owner_runs(name: &str) -> bool {
+    use windows::Win32::Foundation::{CloseHandle, WAIT_TIMEOUT};
+    use windows::Win32::System::Threading::{OpenProcess, WaitForSingleObject, PROCESS_SYNCHRONIZE};
+    let Some(id) = name.split(['-', '.']).nth(1).and_then(|n| n.parse().ok()) else { return false };
+    unsafe {
+        let Ok(p) = OpenProcess(PROCESS_SYNCHRONIZE, false, id) else { return false };
+        let runs = WaitForSingleObject(p, 0) == WAIT_TIMEOUT;
+        let _ = CloseHandle(p);
+        runs
+    }
+}
+
+/// The fonts of a film. As long as this is held no player can clear them out.
+struct Fonts {
+    dir: PathBuf,
+    _held: Option<std::fs::File>,
+}
+
+impl Fonts {
+    fn hold(dir: PathBuf) -> Self {
+        use std::os::windows::fs::OpenOptionsExt;
+        // Others may read and write the mark, but not delete it.
+        let _held = std::fs::OpenOptions::new().read(true).share_mode(1 | 2).open(dir.join("done")).ok();
+        Self { dir, _held }
     }
 }
 
@@ -308,11 +338,11 @@ fn script_file() -> PathBuf {
 }
 
 /// Writes the signs as a file of their own and gathers the fonts that came with the film.
-fn prepare(items: &[SubItem], film: Option<&Path>, file: PathBuf) -> Result<(PathBuf, Option<PathBuf>)> {
+fn prepare(items: &[SubItem], film: Option<&Path>, file: PathBuf) -> Result<(PathBuf, Option<Fonts>)> {
     let Some(text) = script(items) else { bail!("no signs") };
     std::fs::create_dir_all(folder())?;
     std::fs::write(&file, text)?;
-    Ok((file, film.and_then(|f| fonts(f).ok().flatten())))
+    Ok((file, film.and_then(|f| fonts(f).ok().flatten()).map(Fonts::hold)))
 }
 
 /// Fonts attached to a film, written to a folder, as libass reads them only from files.
@@ -360,6 +390,7 @@ fn fonts(film: &Path) -> Result<Option<PathBuf>> {
 /// Signs drawn one after another for a file, without looking ahead.
 pub struct Direct {
     engine: Engine,
+    _fonts: Option<Fonts>,
     file: PathBuf,
     times: Vec<(f64, f64)>,
 }
@@ -380,7 +411,7 @@ impl Direct {
         }
         let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let (file, fonts) = prepare(items, Some(film), folder().join(format!("clip-{}-{n}.ass", std::process::id())))?;
-        Ok(Some(Self { engine: Engine::new(&file, fonts.as_deref(), size)?, file, times }))
+        Ok(Some(Self { engine: Engine::new(&file, fonts.as_ref().map(|f| f.dir.as_path()), size)?, _fonts: fonts, file, times }))
     }
 
     pub fn draw(&mut self, t: f64) -> Result<Option<Picture>> {
@@ -514,6 +545,10 @@ mod tests {
             put(&format!("{n}/0.ttf"), 30.0, size);
             put(&format!("{n}/done"), days, 0);
         }
+        put("fonts-held/done", 40.0, 0);
+        let held = Fonts::hold(d.join("fonts-held"));
+        let mine = format!("signs-{}.ass", std::process::id());
+        put(&mine, 3.0, 5);
         put("signs-1.ass", 2.0, 5);
         put("signs-2.ass", 0.1, 5);
         put("downloaded/x/film.srt", 90.0, 5);
@@ -521,7 +556,12 @@ mod tests {
         tidy_in(&d, now);
         let mut left: Vec<String> = std::fs::read_dir(&d).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
         left.sort();
-        assert_eq!(left, ["downloaded", "fonts-new", "fonts-now", "notes.ass", "signs-2.ass"]);
+        assert!(left.contains(&mine), "a film that is open keeps its files");
+        left.retain(|n| *n != mine);
+        assert_eq!(left, ["downloaded", "fonts-held", "fonts-new", "fonts-now", "notes.ass", "signs-2.ass"]);
+        drop(held);
+        tidy_in(&d, now);
+        assert!(!d.join("fonts-held").exists());
         std::fs::remove_dir_all(d).unwrap();
     }
 

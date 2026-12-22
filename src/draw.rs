@@ -119,7 +119,12 @@ impl Screen {
             self.hdr = white;
             return Ok(());
         }
-        self.hdr = white;
+        let before = std::mem::replace(&mut self.hdr, white);
+        // Tried again with the next frame if it fails.
+        self.switch(gpu, white).inspect_err(|_| self.hdr = before)
+    }
+
+    fn switch(&mut self, gpu: &Gpu, white: Option<f32>) -> Result<()> {
         let (format, space) = if white.is_some() { (RGBA16F, DXGI_COLOR_SPACE_RGB_FULL_G10_NONE_P709) } else { (DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P709) };
         self.rebuild(gpu, self.size, format)?;
         unsafe { self.swap.cast::<IDXGISwapChain3>()?.SetColorSpace1(space)? };
@@ -142,6 +147,16 @@ impl Screen {
             return Ok(());
         }
         self.rebuild(gpu, size, DXGI_FORMAT_UNKNOWN)
+    }
+
+    /// Makes what is drawn on once more if switching to HDR or another size failed half way.
+    pub fn ready(&mut self, gpu: &Gpu) -> Result<()> {
+        if self.rtv.is_none() { self.view(gpu) } else { Ok(()) }
+    }
+
+    /// For tests: as after such a failure.
+    pub fn lose(&mut self) {
+        (self.rtv, self.back, self.scene) = (None, None, None);
     }
 
     pub fn capture(&self, gpu: &Gpu) -> Result<(u32, u32, Vec<u8>)> {

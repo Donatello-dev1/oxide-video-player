@@ -267,8 +267,8 @@ struct Faults {
     /// How often in this run, as what does not help is tried less and less.
     tries: u32,
     said: Option<Instant>,
-    /// For tests: frames whose picture, or whose whole drawing, is made to fail.
-    pretend: (u32, u32),
+    /// For tests: frames whose picture, or whose whole drawing, is made to fail, or that have nothing to be drawn on.
+    pretend: (u32, u32, u32),
 }
 
 /// So many failed frames in a row are more than a hiccup.
@@ -865,7 +865,18 @@ impl App {
         v.screen.set_waiting(&self.gpu, waiting);
         let next = self.player.update(&eff, hz, waiting);
         self.follow_media(&v.window);
+        self.ui.update.take_in(&mut self.settings);
         let mut fault = self.follow_light(v).err();
+        if self.faults.pretend.2 > 0 {
+            self.faults.pretend.2 -= 1;
+            v.screen.lose();
+            fault = Some(anyhow::anyhow!("made up for a test"));
+        }
+        // Without anything to draw on there is no going on: the caller sets up a lost device anew.
+        if self.gpu.lost() {
+            return Err(fault.unwrap_or_else(|| anyhow::anyhow!("the graphics device is lost")));
+        }
+        v.screen.ready(&self.gpu)?;
         self.idle |= self.player.media.is_none() && self.player.opening.is_none();
 
         // Interface first: it decides how much room the video gets.
@@ -1080,8 +1091,10 @@ impl App {
                 self.light_forced = a.parse().ok().zip(b.parse().ok()).filter(|x: &(f32, f32)| x.0 > 0.0);
                 continue;
             }
-            if let Some((a, b)) = c.strip_prefix("faults=").and_then(|v| v.split_once('/')) {
-                self.faults.pretend = (a.parse().unwrap_or(0), b.parse().unwrap_or(0));
+            if let Some(v) = c.strip_prefix("faults=") {
+                let mut n = v.split('/').map(|x| x.parse().unwrap_or(0));
+                let mut next = || n.next().unwrap_or(0);
+                self.faults.pretend = (next(), next(), next());
                 continue;
             }
             if c == "missing" {

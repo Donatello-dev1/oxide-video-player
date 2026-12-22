@@ -1,5 +1,16 @@
 # Changes
 
+## 0.2.1, 22 December 2026
+
+**Fixed**
+- An episode that lies on two drives plays from the one that is connected.
+- A network drive that is switched off no longer holds up the window, at the start or when a title on it is clicked.
+- Titles of a folder that was renamed or deleted leave the library instead of staying as *not connected*.
+- A film that is paused lets the graphics card rest, also when news of a version came in while it was open.
+- If switching to or from HDR fails, the player sets the graphics up anew instead of closing.
+- What is taken off *Continue watching* leaves the copy of the history as well.
+- Clearing out old passing files leaves alone what another open player still uses.
+
 ## 0.2.0, 22 December 2026
 
 **Added**

@@ -37,6 +37,14 @@ fn put(p: &Path, ending: &str, b: &[u8]) {
     }
 }
 
+/// For what the user took out of the file: the copy holds the same as the file from now on.
+pub fn renew_copy(p: &Path) {
+    match std::fs::read(p) {
+        Ok(b) => put(&p.with_extension("bak"), "bak-tmp", &b),
+        Err(_) => forget_copy(p),
+    }
+}
+
 /// For what the user wants forgotten.
 pub fn forget_copy(p: &Path) {
     let _ = std::fs::remove_file(p.with_extension("bak"));

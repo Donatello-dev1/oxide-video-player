@@ -46,23 +46,30 @@ fn ask() -> Answer {
     number(v["tag_name"].as_str()?).map(|n| format!("{}.{}.{}", n[0], n[1], n[2]))
 }
 
+fn now() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs())
+}
+
 impl Update {
     /// An answer has come in that nobody has seen yet.
     pub fn ready(&self) -> bool {
         self.asking.as_ref().is_some_and(|a| a.lock().unwrap().is_some())
     }
 
-    fn step(&mut self, s: &mut Settings, may_ask: bool) {
-        let now = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs());
+    /// Takes in the answer. Called with every frame, whatever is on screen, or the window would never come to rest.
+    pub fn take_in(&mut self, s: &mut Settings) {
         let answer = self.asking.as_ref().and_then(|a| a.lock().unwrap().take());
         if let Some(a) = answer {
             self.asking = None;
             if let Some(v) = a {
-                (s.update_newest, s.update_asked) = (v, now);
+                (s.update_newest, s.update_asked) = (v, now());
             }
         }
+    }
+
+    fn step(&mut self, s: &mut Settings, may_ask: bool) {
         // A clock that was set back must not silence it for years. After a failure it waits an hour.
-        let due = now.abs_diff(s.update_asked) >= DAY && self.tried.is_none_or(|t| t.elapsed() > Duration::from_secs(3600));
+        let due = now().abs_diff(s.update_asked) >= DAY && self.tried.is_none_or(|t| t.elapsed() > Duration::from_secs(3600));
         if s.updates && may_ask && due && self.asking.is_none() {
             self.tried = Some(Instant::now());
             let a: Arc<Mutex<Option<Answer>>> = Default::default();
@@ -130,6 +137,18 @@ mod tests {
     #[ignore]
     fn github_answers() {
         assert!(number(&ask().expect("an answer")).is_some());
+    }
+
+    #[test]
+    fn an_answer_is_taken_in_during_a_film() {
+        let (mut u, mut s) = (Update::default(), Settings::default());
+        u.asking = Some(Arc::new(Mutex::new(Some(Some("99.0.0".into())))));
+        assert!(u.ready());
+        u.take_in(&mut s);
+        assert!(!u.ready() && s.update_newest == "99.0.0" && s.update_asked > 0);
+        u.asking = Some(Arc::new(Mutex::new(Some(None))));
+        u.take_in(&mut s);
+        assert!(!u.ready() && s.update_newest == "99.0.0", "no answer changes nothing");
     }
 
     #[test]
