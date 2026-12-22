@@ -234,10 +234,9 @@ pub struct App {
     _tray: Option<Tray>,
     /// Closed by the user but kept loaded.
     resident: bool,
-    /// When the graphics device was last lost with the driver's scaler in use.
-    scaler_fault: Option<Instant>,
-    /// It happened again soon after, so the scaler is left alone.
-    scaler_blocked: bool,
+    /// Losses of the graphics device with the driver's scaler in use, and with its motion engine.
+    scaler: Suspect,
+    motion: Suspect,
     signs: crate::signs::Signs,
     /// Asks what the screen can show, now and then.
     light_task: Option<std::sync::mpsc::Receiver<crate::light::Light>>,
@@ -259,6 +258,22 @@ pub struct App {
 }
 
 /// Errors while drawing. The menus are drawn whatever happens to the film's picture, and what keeps failing is set up anew.
+/// Something of the graphics driver's own that was in use when the device was lost.
+#[derive(Default)]
+struct Suspect {
+    last: Option<Instant>,
+    /// It is left alone from now on.
+    blocked: bool,
+}
+
+impl Suspect {
+    /// Once may be a driver update. Twice in a row is the thing itself.
+    fn note(&mut self, now: Instant) {
+        self.blocked |= self.last.is_some_and(|t| now.duration_since(t) < Duration::from_secs(30));
+        self.last = Some(now);
+    }
+}
+
 #[derive(Default)]
 struct Faults {
     /// Frames in a row in which something failed, and when setting up anew was last tried.
@@ -439,8 +454,8 @@ impl Starter {
             listener: self.listener.clone(),
             _tray: None,
             resident: false,
-            scaler_fault: None,
-            scaler_blocked: false,
+            scaler: Suspect::default(),
+            motion: Suspect::default(),
             signs: crate::signs::Signs::new(),
             light_task: None,
             light_seen: now,
@@ -1396,11 +1411,13 @@ impl App {
     fn recover(&mut self, el: &ActiveEventLoop) {
         let Some(v) = self.view.take() else { return };
         let window = v.window.clone();
-        eprintln!("[{:.2}s] graphics device lost, AI scaler in use: {}", self.started.elapsed().as_secs_f64(), self.pipe.driver_busy());
-        if self.pipe.driver_busy() {
-            // Once may be a driver update. Twice in a row is the scaler itself.
-            self.scaler_blocked |= self.scaler_fault.is_some_and(|t| t.elapsed() < Duration::from_secs(30));
-            self.scaler_fault = Some(Instant::now());
+        let (scaler, motion) = (self.pipe.driver_busy(), self.pipe.nvof_busy());
+        eprintln!("[{:.2}s] graphics device lost, AI scaler in use: {scaler}, motion engine: {motion}", self.started.elapsed().as_secs_f64());
+        if scaler {
+            self.scaler.note(Instant::now());
+        }
+        if motion {
+            self.motion.note(Instant::now());
         }
         let resume = self.player.suspend();
         self.ui.home.forget_all_pictures();
@@ -1415,7 +1432,13 @@ impl App {
         }
         if self.rebuild_patiently(&window, el) {
             self.player.restore(resume, &self.settings);
-            self.player.say(if self.scaler_blocked { "AI upscaling made the graphics driver stop, using FSR" } else { "The graphics driver restarted" });
+            self.player.say(if scaler && self.scaler.blocked {
+                "AI upscaling made the graphics driver stop, using FSR"
+            } else if motion && self.motion.blocked {
+                "NVIDIA Optical Flow made the graphics driver stop, using Motion Interpolation"
+            } else {
+                "The graphics driver restarted"
+            });
             window.request_redraw();
         }
     }
@@ -1440,8 +1463,11 @@ impl App {
         let (egui, input) = interface(&window);
         self.view = Some(View::new(&g.gpu, g.painter, window, egui, input)?);
         self.pipe = g.pipe;
-        if self.scaler_blocked {
+        if self.scaler.blocked {
             self.pipe.block_driver();
+        }
+        if self.motion.blocked {
+            self.pipe.block_nvof();
         }
         self.player.set_gpu(g.gpu.clone());
         self.gpu = g.gpu;
@@ -1706,6 +1732,7 @@ fn script(c: &str, p: &mut Player, s: &mut Settings, u: &mut UiState) {
         "online-pretend" => u.online.pretend(),
         "online-first" => u.online.take_first(p),
         "crash" => crate::driver_ai::PROVOKE.store(true, std::sync::atomic::Ordering::Relaxed),
+        "lose" => crate::gpu::LOSE.store(true, std::sync::atomic::Ordering::Relaxed),
         "subs" => u.subs.open = true,
         "step" => p.step_frame(),
         "next" => p.next(1, s),
@@ -1897,6 +1924,19 @@ pub fn volume(p: &mut Player, s: &mut Settings, d: f32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn what_brings_the_device_down_twice_is_left_alone() {
+        let (mut s, now) = (Suspect::default(), Instant::now());
+        s.note(now);
+        assert!(!s.blocked);
+        s.note(now + Duration::from_secs(60));
+        assert!(!s.blocked); // long after
+        s.note(now + Duration::from_secs(70));
+        assert!(s.blocked);
+        s.note(now + Duration::from_secs(700));
+        assert!(s.blocked);
+    }
 
     #[test]
     fn a_screen_that_does_not_know_its_rate() {

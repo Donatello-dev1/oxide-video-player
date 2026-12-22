@@ -738,6 +738,7 @@ AI upscaling and frame generation together are too much, using FSR | Nâng độ
 AI upscaling is too slow for this video on this GPU, using FSR | Nâng độ phân giải bằng AI quá chậm cho video này trên GPU này, đang dùng FSR
 Frame generation paused: the GPU cannot keep up | Tạm dừng tạo khung hình: GPU không theo kịp
 AI upscaling made the graphics driver stop, using FSR | Nâng độ phân giải bằng AI làm trình điều khiển đồ họa dừng, đang dùng FSR
+NVIDIA Optical Flow made the graphics driver stop, using Motion Interpolation | NVIDIA Optical Flow làm trình điều khiển đồ họa dừng, đang dùng nội suy chuyển động
 The graphics driver restarted | Trình điều khiển đồ họa đã khởi động lại
 Folders with your series and films | Thư mục chứa phim bộ và phim lẻ của bạn
 Where snapshots go | Nơi lưu ảnh chụp

@@ -738,6 +738,7 @@ AI upscaling and frame generation together are too much, using FSR | Peningkatan
 AI upscaling is too slow for this video on this GPU, using FSR | Peningkatan skala AI terlalu lambat untuk video ini di GPU ini, memakai FSR
 Frame generation paused: the GPU cannot keep up | Pembuatan bingkai dijeda: GPU tidak mampu mengikuti
 AI upscaling made the graphics driver stop, using FSR | Peningkatan skala AI membuat driver grafis berhenti, memakai FSR
+NVIDIA Optical Flow made the graphics driver stop, using Motion Interpolation | NVIDIA Optical Flow membuat driver grafis berhenti, memakai interpolasi gerakan
 The graphics driver restarted | Driver grafis dimulai ulang
 Folders with your series and films | Folder berisi serial dan film Anda
 Where snapshots go | Tempat cuplikan layar disimpan

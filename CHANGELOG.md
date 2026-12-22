@@ -1,5 +1,12 @@
 # Changes
 
+## 0.2.3, 22 December 2026
+
+**Fixed**
+- Videos and pictures stored in grey only, or with a palette, show true black and white. They looked washed out.
+- When NVIDIA Optical Flow makes the graphics driver stop twice in a row, the player goes on with Motion Interpolation
+  instead of trying it again and again.
+
 ## 0.2.2, 22 December 2026
 
 **Fixed**

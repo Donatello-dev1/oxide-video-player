@@ -72,6 +72,7 @@ pub struct Pipeline {
     driver_error: Option<String>,
     /// Unlike an error, this outlives the film.
     driver_blocked: bool,
+    nvof_blocked: bool,
     pub ai_state: AiState,
     ai_checks: u32,
     nvof: Option<NvOf>,
@@ -160,6 +161,7 @@ impl Pipeline {
             driver: None,
             driver_error: None,
             driver_blocked: false,
+            nvof_blocked: false,
             ai_state: AiState::Unknown,
             ai_checks: 0,
             nvof: None,
@@ -471,6 +473,17 @@ impl Pipeline {
         self.driver_blocked = true;
     }
 
+    /// The driver's motion engine is in use, so it may be what brought the device down.
+    pub fn nvof_busy(&self) -> bool {
+        self.nvof.is_some()
+    }
+
+    /// Gives up on the driver's motion engine until the player is started again.
+    pub fn block_nvof(&mut self) {
+        self.nvof = None;
+        self.nvof_blocked = true;
+    }
+
     /// Anime4K is loaded on first use.
     pub fn load_anime(&mut self) -> Result<()> {
         if self.anime.is_empty() {
@@ -536,6 +549,9 @@ impl Pipeline {
         let (pa, pb) = (self.slots[a].pyr.clone(), self.slots[b].pyr.clone());
         let (w, h) = (pa[0].w, pa[0].h);
         let mut used = mode;
+        if self.nvof_blocked && self.nvof_error.is_none() {
+            self.nvof_error = Some("the graphics driver stopped responding".into());
+        }
         if mode == FrameGen::NvFlow && self.nvof_error.is_none() && !self.nvof.as_ref().is_some_and(|n| (n.w, n.h, n.fast) == (w, h, self.fast_flow)) {
             self.nvof = None;
             match NvOf::new(&self.gpu, w, h, self.fast_flow) {

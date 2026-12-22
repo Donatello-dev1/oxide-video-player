@@ -46,8 +46,12 @@ pub static AmdPowerXpressRequestHighPerformance: u32 = 1;
 // Programs export nothing by themselves.
 std::arch::global_asm!(".section .drectve,\"yn\"", ".ascii \" -export:NvOptimusEnablement,data -export:AmdPowerXpressRequestHighPerformance,data\"", ".text");
 
+/// For tests: the device counts as lost until there is a new one.
+pub static LOSE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 impl Gpu {
     pub fn new() -> Result<Self> {
+        LOSE.store(false, std::sync::atomic::Ordering::Relaxed);
         unsafe {
             let (mut dev, mut ctx) = (None, None);
             D3D11CreateDevice(
@@ -101,7 +105,7 @@ impl Gpu {
 
     /// True after the driver was updated, crashed or was reset; every object on this device is then dead.
     pub fn lost(&self) -> bool {
-        unsafe { self.dev.GetDeviceRemovedReason().is_err() }
+        LOSE.load(std::sync::atomic::Ordering::Relaxed) || unsafe { self.dev.GetDeviceRemovedReason().is_err() }
     }
 
     pub fn texture(&self, w: u32, h: u32, format: DXGI_FORMAT, bind: D3D11_BIND_FLAG) -> Result<Tex> {

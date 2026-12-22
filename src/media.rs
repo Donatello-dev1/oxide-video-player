@@ -1038,7 +1038,8 @@ impl VideoDecoder {
                 bail!("unknown pixel format");
             }
             color.ten_bit = (*desc).comp[0].depth > 8;
-            if (*desc).flags & ff::AV_PIX_FMT_FLAG_RGB as u64 != 0 {
+            // The colours of a palette are RGB.
+            if (*desc).flags & (ff::AV_PIX_FMT_FLAG_RGB | ff::AV_PIX_FMT_FLAG_PAL) as u64 != 0 {
                 // swscale turns RGB into limited-range BT.601.
                 color = ColorInfo { bt601: true, ten_bit: color.ten_bit, ..Default::default() };
             }
@@ -1053,6 +1054,12 @@ impl VideoDecoder {
             );
             if self.sws.0.is_null() {
                 bail!("cannot convert pixel format {name}");
+            }
+            if name.starts_with("gray") || name.starts_with("ya") {
+                // swscale takes grey pictures for full range whatever they say, and would narrow them. Left as they are,
+                // `color` is right about them.
+                let k = ff::sws_getCoefficients(ff::SWS_CS_DEFAULT as c_int);
+                ff::sws_setColorspaceDetails(self.sws.0, k, 0, k, 0, 0, 1 << 16, 1 << 16);
             }
             let bpp = if color.ten_bit { 2 } else { 1 };
             let pitch = (tw as usize * bpp).next_multiple_of(64);

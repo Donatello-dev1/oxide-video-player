@@ -738,6 +738,7 @@ AI upscaling and frame generation together are too much, using FSR | AI 업스�
 AI upscaling is too slow for this video on this GPU, using FSR | 이 GPU에서는 이 동영상의 AI 업스케일링이 너무 느려 FSR을 사용합니다
 Frame generation paused: the GPU cannot keep up | 프레임 생성 일시 정지: GPU가 따라가지 못합니다
 AI upscaling made the graphics driver stop, using FSR | AI 업스케일링으로 그래픽 드라이버가 멈춰 FSR을 사용합니다
+NVIDIA Optical Flow made the graphics driver stop, using Motion Interpolation | NVIDIA Optical Flow로 그래픽 드라이버가 멈춰 모션 보간을 사용합니다
 The graphics driver restarted | 그래픽 드라이버가 다시 시작되었습니다
 Folders with your series and films | 시리즈와 영화가 있는 폴더
 Where snapshots go | 스냅샷 저장 위치

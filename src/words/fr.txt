@@ -738,6 +738,7 @@ AI upscaling and frame generation together are too much, using FSR | Mise à l'�
 AI upscaling is too slow for this video on this GPU, using FSR | La mise à l'échelle par IA est trop lente pour cette vidéo sur ce GPU : FSR est utilisé
 Frame generation paused: the GPU cannot keep up | Génération d'images en pause : le GPU ne suit pas
 AI upscaling made the graphics driver stop, using FSR | La mise à l'échelle par IA a arrêté le pilote graphique : FSR est utilisé
+NVIDIA Optical Flow made the graphics driver stop, using Motion Interpolation | NVIDIA Optical Flow a arrêté le pilote graphique : l'interpolation de mouvement est utilisée
 The graphics driver restarted | Le pilote graphique a redémarré
 Folders with your series and films | Dossiers de vos séries et films
 Where snapshots go | Où vont les captures

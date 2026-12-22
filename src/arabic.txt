@@ -743,6 +743,7 @@ AI upscaling and frame generation together are too much, using FSR | التحس�
 AI upscaling is too slow for this video on this GPU, using FSR | التحسين بالذكاء الاصطناعي بطيء لهذا الفيديو على هذا الكرت، فاستُخدم FSR
 Frame generation paused: the GPU cannot keep up | توقف توليد الإطارات: كرت الشاشة لا يلحق
 AI upscaling made the graphics driver stop, using FSR | أوقف التحسين بالذكاء الاصطناعي تعريفَ الكرت، فاستُخدم FSR
+NVIDIA Optical Flow made the graphics driver stop, using Motion Interpolation | أوقف NVIDIA Optical Flow تعريفَ الكرت، فاستُخدم استيفاء الحركة
 The graphics driver restarted | أُعيد تشغيل تعريف كرت الشاشة
 Folders with your series and films | مجلدات مسلسلاتك وأفلامك
 Where snapshots go | مكان حفظ الصور الملتقطة

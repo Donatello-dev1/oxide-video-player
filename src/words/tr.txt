@@ -738,6 +738,7 @@ AI upscaling and frame generation together are too much, using FSR | Yapay zekâ
 AI upscaling is too slow for this video on this GPU, using FSR | Yapay zekâ ölçekleme bu GPU'da bu video için çok yavaş, FSR kullanılıyor
 Frame generation paused: the GPU cannot keep up | Kare üretme duraklatıldı: GPU yetişemiyor
 AI upscaling made the graphics driver stop, using FSR | Yapay zekâ ölçekleme grafik sürücüsünü durdurdu, FSR kullanılıyor
+NVIDIA Optical Flow made the graphics driver stop, using Motion Interpolation | NVIDIA Optical Flow grafik sürücüsünü durdurdu, hareket enterpolasyonu kullanılıyor
 The graphics driver restarted | Grafik sürücüsü yeniden başlatıldı
 Folders with your series and films | Dizilerinizin ve filmlerinizin klasörleri
 Where snapshots go | Ekran görüntülerinin kaydedileceği yer
