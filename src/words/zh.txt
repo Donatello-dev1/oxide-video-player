@@ -962,3 +962,10 @@ Opens the page of the player in your browser | 在浏览器中打开播放器的
 Not now | 以后再说
 Tell me about new versions | 有新版本时告诉我
 Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | 每天向 GitHub 询问一次最新版本。不会自动下载任何内容。
+Colour correction for 10-bit films | 10 位影片色彩校正
+Keeps the colours true to the film. When off, they come out slightly darker and greener. Films the driver cannot handle are always corrected. | 保持影片原本的色彩。关闭后画面会略微偏暗、偏绿。驱动程序无法处理的影片始终会校正。
+Medium | 中
+Large | 大
+Very large | 特大
+Ultra | 极致
+A larger network stays closer to the original drawing and loads the GPU more. If it cannot keep up, AMD FSR 1 takes over. | 网络越大，越接近原画，显卡负担也越重。显卡跟不上时会改用 AMD FSR 1。

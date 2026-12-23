@@ -962,3 +962,10 @@ Opens the page of the player in your browser | 브라우저에서 플레이어 �
 Not now | 나중에
 Tell me about new versions | 새 버전 알림
 Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | 하루에 한 번 GitHub에 최신 버전을 확인합니다. 저절로 다운로드되는 것은 없습니다.
+Colour correction for 10-bit films | 10비트 영상 색상 보정
+Keeps the colours true to the film. When off, they come out slightly darker and greener. Films the driver cannot handle are always corrected. | 영상의 색을 원본 그대로 유지합니다. 끄면 약간 더 어둡고 초록빛을 띱니다. 드라이버가 처리하지 못하는 영상은 항상 보정됩니다.
+Medium | 보통
+Large | 크게
+Very large | 매우 크게
+Ultra | 최대
+A larger network stays closer to the original drawing and loads the GPU more. If it cannot keep up, AMD FSR 1 takes over. | 네트워크가 클수록 원본 그림에 더 가까워지고 GPU 부하가 커집니다. GPU가 따라가지 못하면 AMD FSR 1로 바뀝니다.

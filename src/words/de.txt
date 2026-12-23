@@ -962,3 +962,10 @@ Opens the page of the player in your browser | Öffnet die Seite des Players im 
 Not now | Nicht jetzt
 Tell me about new versions | Neue Versionen melden
 Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | Fragt GitHub einmal am Tag nach der neuesten Version. Nichts wird von selbst heruntergeladen.
+Colour correction for 10-bit films | Farbkorrektur für 10-Bit-Filme
+Keeps the colours true to the film. When off, they come out slightly darker and greener. Films the driver cannot handle are always corrected. | Hält die Farben originalgetreu. Ausgeschaltet wirken sie etwas dunkler und grünlicher. Filme, mit denen der Treiber nicht zurechtkommt, werden immer korrigiert.
+Medium | Mittel
+Large | Groß
+Very large | Sehr groß
+Ultra | Ultra
+A larger network stays closer to the original drawing and loads the GPU more. If it cannot keep up, AMD FSR 1 takes over. | Ein größeres Netz bleibt näher an der Originalzeichnung und belastet die Grafikkarte stärker. Kommt sie nicht nach, übernimmt AMD FSR 1.

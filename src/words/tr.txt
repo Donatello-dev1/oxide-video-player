@@ -962,3 +962,10 @@ Opens the page of the player in your browser | Oynatıcının sayfasını taray�
 Not now | Şimdi değil
 Tell me about new versions | Yeni sürümleri bildir
 Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | Günde bir kez GitHub'a en yeni sürümü sorar. Hiçbir şey kendiliğinden indirilmez.
+Colour correction for 10-bit films | 10 bit filmler için renk düzeltme
+Keeps the colours true to the film. When off, they come out slightly darker and greener. Films the driver cannot handle are always corrected. | Renkleri filmdeki gibi korur. Kapalıyken biraz daha koyu ve yeşilimsi görünür. Sürücünün işleyemediği filmler her zaman düzeltilir.
+Medium | Orta
+Large | Büyük
+Very large | Çok büyük
+Ultra | Ultra
+A larger network stays closer to the original drawing and loads the GPU more. If it cannot keep up, AMD FSR 1 takes over. | Daha büyük bir ağ özgün çizime daha sadık kalır ve GPU'yu daha çok yorar. GPU yetişemezse AMD FSR 1 devreye girer.

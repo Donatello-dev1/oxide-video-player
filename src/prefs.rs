@@ -682,7 +682,7 @@ fn reset(page: usize, p: &mut Player, s: &mut Settings) {
         2 => back!(audio_device, normalize, surround, audio_delay, eq_on, eq_preamp, eq),
         3 => {
             let old = s.hw_decode;
-            back!(own_picture, upscaler, upscaler_kept, upscale_sharpness, framegen, fg_rate, denoise, deband, sharpen, deinterlace, hdr_peak, hdr_out, brightness, contrast, saturation, hue, gamma, hw_decode, mini, clips, clip_subs, snapshots);
+            back!(own_picture, upscaler, upscaler_kept, upscale_sharpness, anime_size, true_colors, framegen, fg_rate, denoise, deband, sharpen, deinterlace, hdr_peak, hdr_out, brightness, contrast, saturation, hue, gamma, hw_decode, mini, clips, clip_subs, snapshots);
             if old != s.hw_decode && p.media.is_some() {
                 p.reopen(s);
             }

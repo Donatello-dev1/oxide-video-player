@@ -962,3 +962,10 @@ Opens the page of the player in your browser | Mở trang của trình phát tro
 Not now | Để sau
 Tell me about new versions | Báo cho tôi khi có phiên bản mới
 Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | Hỏi GitHub mỗi ngày một lần về phiên bản mới nhất. Không tự tải gì về.
+Colour correction for 10-bit films | Hiệu chỉnh màu cho phim 10 bit
+Keeps the colours true to the film. When off, they come out slightly darker and greener. Films the driver cannot handle are always corrected. | Giữ màu đúng với phim. Khi tắt, màu hơi tối và ngả xanh lục. Phim mà trình điều khiển không xử lý được luôn được hiệu chỉnh.
+Medium | Vừa
+Large | Lớn
+Very large | Rất lớn
+Ultra | Tối đa
+A larger network stays closer to the original drawing and loads the GPU more. If it cannot keep up, AMD FSR 1 takes over. | Mạng lớn hơn giữ sát nét vẽ gốc hơn và khiến GPU nặng hơn. Nếu GPU không theo kịp, AMD FSR 1 sẽ thay thế.

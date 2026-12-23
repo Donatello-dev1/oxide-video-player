@@ -10,7 +10,7 @@ use crate::media::VideoFrame;
 use crate::pipeline::Pipeline;
 use crate::player::{clock_text, Player, MEDIA_EXT};
 use crate::selftest::save_png;
-use crate::settings::{FrameGen, Settings, Upscaler};
+use crate::settings::{AnimeSize, FrameGen, Settings, Upscaler};
 use crate::tray::{self, Tray};
 use crate::subui::SubtitleUi;
 use crate::ui;
@@ -220,7 +220,7 @@ pub struct App {
     last_present: Instant,
     load: Load,
     /// The upscaler last seen in the settings, to notice a new choice.
-    chosen: Option<Upscaler>,
+    chosen: Option<(Upscaler, AnimeSize)>,
     /// When to give unused memory back, and whether all that is not needed now may go too.
     calm: Option<(Instant, bool)>,
     /// What was seen last, to notice a pause, a new film or the start page.
@@ -1348,7 +1348,7 @@ impl App {
         let generating = s.framegen != FrameGen::Off;
         let heavy = matches!(s.upscaler, Upscaler::DriverAi | Upscaler::Anime4k);
         let work = Work {
-            key: format!("{}{size:?}{:?}{:?}{:?}{}{fps}", self.media_key, s.framegen, s.fg_rate, s.upscaler, s.denoise > 0.0),
+            key: format!("{}{size:?}{:?}{:?}{:?}{:?}{}{fps}", self.media_key, s.framegen, s.fg_rate, s.upscaler, s.anime_size, s.denoise > 0.0),
             generating,
             heavy,
             fps,
@@ -1357,8 +1357,8 @@ impl App {
             hz,
             steady: self.player.playing() && !self.player.buffering && fps > 0.0,
         };
-        if self.chosen != Some(s.upscaler) || std::mem::take(&mut self.ui.retry) {
-            self.chosen = Some(s.upscaler);
+        if self.chosen != Some((s.upscaler, s.anime_size)) || std::mem::take(&mut self.ui.retry) {
+            self.chosen = Some((s.upscaler, s.anime_size));
             self.load.forget();
         }
         let change = self.load.step(&work, Instant::now());
@@ -1727,6 +1727,8 @@ fn script(c: &str, p: &mut Player, s: &mut Settings, u: &mut UiState) {
         "window" => u.actions.push(Action::Maximize(n > 0.0)),
         "fg" => s.framegen = [FrameGen::Off, FrameGen::Blend, FrameGen::Motion, FrameGen::NvFlow][n as usize % 4],
         "upscale" => s.upscaling(n != 0.0),
+        "truecolors" => s.true_colors = n != 0.0,
+        "animesize" => s.anime_size = AnimeSize::ALL[n as usize % 4].0,
         "ownpicture" => s.own_picture = n != 0.0,
         "usual" => if n != 0.0 { s.make_usual() } else { s.back_to_usual() },
         "picture" => println!("picture {:?} {:?}, own {:?}, usual {:?}", s.upscaler, s.framegen, s.pictures.keys().collect::<Vec<_>>(), s.usual.as_ref().map(|u| format!("{u:?}"))),

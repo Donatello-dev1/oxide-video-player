@@ -132,7 +132,7 @@ impl Gpu {
             if bind.contains(D3D11_BIND_SHADER_RESOURCE) && format != DXGI_FORMAT_NV12 && format != DXGI_FORMAT_P010 {
                 self.dev.CreateShaderResourceView(&tex, None, Some(&mut srv))?;
             }
-            if bind.contains(D3D11_BIND_UNORDERED_ACCESS) {
+            if bind.contains(D3D11_BIND_UNORDERED_ACCESS) && format != DXGI_FORMAT_NV12 {
                 self.dev.CreateUnorderedAccessView(&tex, None, Some(&mut uav))?;
             }
             Ok(Tex { tex, srv, uav, w, h, format })
@@ -160,6 +160,18 @@ impl Gpu {
         }
     }
 
+    /// The two planes of a new NV12 texture for compute shaders to write to. Not every card can do that.
+    pub fn planes(&self, w: u32, h: u32) -> Result<[Tex; 2]> {
+        let t = self.texture(w, h, DXGI_FORMAT_NV12, D3D11_BIND_UNORDERED_ACCESS | D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET)?;
+        let plane = |format, w, h| unsafe {
+            let desc = D3D11_UNORDERED_ACCESS_VIEW_DESC { Format: format, ViewDimension: D3D11_UAV_DIMENSION_TEXTURE2D, Anonymous: D3D11_UNORDERED_ACCESS_VIEW_DESC_0 { Texture2D: D3D11_TEX2D_UAV { MipSlice: 0 } } };
+            let mut v = None;
+            self.dev.CreateUnorderedAccessView(&t.tex, Some(&desc), Some(&mut v))?;
+            Ok::<_, anyhow::Error>(Tex { tex: t.tex.clone(), srv: None, uav: v, w, h, format })
+        };
+        Ok([plane(DXGI_FORMAT_R8_UNORM, w, h)?, plane(DXGI_FORMAT_R8G8_UNORM, w / 2, h / 2)?])
+    }
+
     pub fn set_constants(&self, data: &[u8]) {
         let mut buf = [0u8; 256];
         buf[..data.len()].copy_from_slice(data);
@@ -185,6 +197,19 @@ impl Gpu {
         size: (u32, u32),
         group: (u32, u32),
     ) {
+        self.run_all(cs, srvs, &[out], cb, size, group)
+    }
+
+    /// With several textures to write to.
+    pub fn run_all(
+        &self,
+        cs: &ID3D11ComputeShader,
+        srvs: &[Option<ID3D11ShaderResourceView>],
+        outs: &[&Tex],
+        cb: &[u8],
+        size: (u32, u32),
+        group: (u32, u32),
+    ) {
         unsafe {
             self.set_constants(cb);
             let c = &self.ctx;
@@ -192,11 +217,11 @@ impl Gpu {
             c.CSSetConstantBuffers(0, Some(&[Some(self.cb.clone())]));
             c.CSSetSamplers(0, Some(&[Some(self.sampler.clone())]));
             c.CSSetShaderResources(0, Some(srvs));
-            let uav = [out.uav.clone()];
-            c.CSSetUnorderedAccessViews(0, 1, Some(uav.as_ptr()), None);
+            let uavs: Vec<_> = outs.iter().map(|t| t.uav.clone()).collect();
+            c.CSSetUnorderedAccessViews(0, uavs.len() as u32, Some(uavs.as_ptr()), None);
             c.Dispatch(size.0.div_ceil(group.0), size.1.div_ceil(group.1), 1);
-            let none: [Option<ID3D11UnorderedAccessView>; 1] = [None];
-            c.CSSetUnorderedAccessViews(0, 1, Some(none.as_ptr()), None);
+            let none: Vec<Option<ID3D11UnorderedAccessView>> = vec![None; uavs.len()];
+            c.CSSetUnorderedAccessViews(0, none.len() as u32, Some(none.as_ptr()), None);
             let empty: Vec<Option<ID3D11ShaderResourceView>> = vec![None; srvs.len()];
             c.CSSetShaderResources(0, Some(&empty));
         }

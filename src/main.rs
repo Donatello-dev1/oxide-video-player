@@ -147,7 +147,8 @@ fn start() -> anyhow::Result<()> {
                 let code = gpu::record_shaders(|| {
                     let g = std::sync::Arc::new(gpu::Gpu::new()?);
                     draw::Painter::new(&g)?;
-                    pipeline::Pipeline::new(g)?.load_anime()
+                    let mut p = pipeline::Pipeline::new(g)?;
+                    settings::AnimeSize::ALL.iter().try_for_each(|(n, _)| p.load_anime(*n))
                 })?;
                 return Ok(std::fs::write(out, code)?);
             }

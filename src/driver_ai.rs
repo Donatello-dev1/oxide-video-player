@@ -35,12 +35,20 @@ pub fn label(vendor: u32) -> &'static str {
 pub static PROVOKE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// NVIDIA driver 621.01 loses the device when asked to enhance 10-bit video below about 900 pixels across (measured:
-/// 848x480 and 800x600 fail, 960x720 and larger work). Such video is handed over in 8 bits, which is also what comes back.
+/// 848x480 and 800x600 fail, 960x720 and larger work), and about every other time with the colours of BT.601 at any size.
+/// With the colours of BT.2020 it gets 10-bit video wrong by up to half the range.
+/// Such video is handed over in 8 bits, which is also what comes back.
 fn needs_eight_bits(color: &ColorInfo, size: (u32, u32)) -> bool {
-    color.ten_bit && !PROVOKE.load(std::sync::atomic::Ordering::Relaxed) && (size.0 < 960 || size.1 < 720)
+    color.ten_bit && !PROVOKE.load(std::sync::atomic::Ordering::Relaxed) && (color.bt601 || color.bt2020 || size.0 < 960 || size.1 < 720)
 }
 
-/// Rewrites a 10-bit picture in 8 bits at the same size, without the vendor's extension.
+/// Whether video is corrected on its way to the driver: all of 10 bits if that is wanted, else what is not safe without.
+fn wants_planes(color: &ColorInfo, size: (u32, u32), correct: bool) -> bool {
+    needs_eight_bits(color, size) || correct && color.ten_bit && !PROVOKE.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// Rewrites a 10-bit picture in 8 bits at the same size, without the vendor's extension. Only for cards whose shaders
+/// cannot do it, see `DriverScaler::fixed`.
 struct Narrow {
     en: ID3D11VideoProcessorEnumerator,
     vp: ID3D11VideoProcessor,
@@ -57,20 +65,29 @@ pub struct DriverScaler {
     out_view: ID3D11VideoProcessorOutputView,
     key: (u32, u32, u32, u32),
     narrow: Option<Narrow>,
+    /// 10-bit video is first written into these planes of 8 bits, as the driver gets the numbers of 10-bit video wrong
+    /// (see narrow.hlsl) and is not safe with every kind of it. Films come out closest to the original this way.
+    pub fixed: Option<[Tex; 2]>,
+    correct: bool,
 }
 
 impl DriverScaler {
-    pub fn new(gpu: &Gpu, src: (u32, u32), dst: (u32, u32), color: &ColorInfo) -> Result<Self> {
+    pub fn new(gpu: &Gpu, src: (u32, u32), dst: (u32, u32), color: &ColorInfo, correct: bool) -> Result<Self> {
         let vdev: ID3D11VideoDevice = gpu.dev.cast()?;
         let vctx: ID3D11VideoContext1 = gpu.ctx.cast()?;
         let (en, vp, out, out_view) = Self::processor(gpu, &vdev, src, dst, DXGI_FORMAT_B8G8R8A8_UNORM)?;
-        let narrow = if needs_eight_bits(color, src) {
+        let fixed = if wants_planes(color, src, correct) {
+            gpu.planes(src.0.next_multiple_of(2), src.1.next_multiple_of(2)).map_err(|e| eprintln!("10-bit planes: {e:#}")).ok()
+        } else {
+            None
+        };
+        let narrow = if fixed.is_none() && needs_eight_bits(color, src) {
             let (en, vp, tex, view) = Self::processor(gpu, &vdev, src, src, DXGI_FORMAT_NV12)?;
             Some(Narrow { en, vp, tex, view })
         } else {
             None
         };
-        Ok(Self { vdev, vctx, en, vp, out, out_view, key: (src.0, src.1, dst.0, dst.1), narrow })
+        Ok(Self { vdev, vctx, en, vp, out, out_view, key: (src.0, src.1, dst.0, dst.1), narrow, fixed, correct })
     }
 
     #[allow(clippy::type_complexity)]
@@ -103,8 +120,8 @@ impl DriverScaler {
         }
     }
 
-    pub fn matches(&self, src: (u32, u32), dst: (u32, u32), color: &ColorInfo) -> bool {
-        self.key == (src.0, src.1, dst.0, dst.1) && self.narrow.is_some() == needs_eight_bits(color, src)
+    pub fn matches(&self, src: (u32, u32), dst: (u32, u32), color: &ColorInfo, correct: bool) -> bool {
+        self.key == (src.0, src.1, dst.0, dst.1) && self.correct == correct && if self.fixed.is_some() { wants_planes(color, src, correct) } else { self.narrow.is_some() == needs_eight_bits(color, src) }
     }
 
     /// Scales an NV12 / P010 texture into `self.out`, with the vendor's AI model on or off.
@@ -146,6 +163,8 @@ impl DriverScaler {
             c.VideoProcessorSetStreamDestRect(vp, 0, true, Some(&d));
             c.VideoProcessorSetOutputTargetRect(vp, true, Some(&d));
             let cs = match (color.bt601, color.full_range) {
+                _ if color.bt2020 && color.full_range => DXGI_COLOR_SPACE_YCBCR_FULL_G22_LEFT_P2020,
+                _ if color.bt2020 => DXGI_COLOR_SPACE_YCBCR_STUDIO_G22_LEFT_P2020,
                 (true, false) => DXGI_COLOR_SPACE_YCBCR_STUDIO_G22_LEFT_P601,
                 (true, true) => DXGI_COLOR_SPACE_YCBCR_FULL_G22_LEFT_P601,
                 (false, false) => DXGI_COLOR_SPACE_YCBCR_STUDIO_G22_LEFT_P709,

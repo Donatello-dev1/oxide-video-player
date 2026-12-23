@@ -9,7 +9,7 @@ use crate::look::{self, icon};
 use crate::prefs;
 use crate::pipeline::{AiState, Pipeline};
 use crate::player::{clock_text, Player};
-use crate::settings::{FgRate, FrameGen, Settings, Upscaler};
+use crate::settings::{AnimeSize, FgRate, FrameGen, Settings, Upscaler};
 use crate::subtrack::Source;
 use crate::subui;
 use egui::{Align, Align2, Color32, FontId, Frame, Layout, Margin, Rect, RichText, Sense, Slider, Stroke, Ui};
@@ -1452,8 +1452,17 @@ pub fn tech_tab(ui: &mut Ui, tab: usize, p: &mut Player, s: &mut Settings, u: &m
                 more: if nvidia { "NVIDIA's counterpart to DLSS for video. DLSS itself relies on motion and depth data that only games provide." } else { "" },
             };
             choice(ui, &mut s.upscaler, Upscaler::DriverAi, driver, ai);
-            let t = Tech { title: "Anime4K", about: "Convolutional neural network trained on anime. Restores crisp, clean line art.", suits: "Anime and cartoons", cost: Some(Cost::Medium), more: "" };
+            let t = Tech { title: "Anime4K", about: "Convolutional neural network trained on anime. Restores crisp, clean line art.", suits: "Anime and cartoons", cost: Some(if s.anime_size == AnimeSize::M { Cost::Medium } else { Cost::High }), more: "" };
             choice(ui, &mut s.upscaler, Upscaler::Anime4k, t, true);
+            if s.upscaler == Upscaler::Anime4k {
+                ui.horizontal(|ui| {
+                    for (n, t) in AnimeSize::ALL {
+                        ui.selectable_value(&mut s.anime_size, n, t);
+                    }
+                });
+                ui.add(egui::Label::new(RichText::new("A larger network stays closer to the original drawing and loads the GPU more. If it cannot keep up, AMD FSR 1 takes over.").small().color(look::DIM)).wrap());
+                ui.add_space(4.0);
+            }
             heading(ui, "Standard scaling");
             let t = Tech { title: "AMD FSR 1", about: "Edge-adaptive spatial upscaling with contrast-adaptive sharpening.", suits: "All content", cost: Some(Cost::Low), more: "" };
             choice(ui, &mut s.upscaler, Upscaler::Fsr, t, true);
@@ -1465,6 +1474,9 @@ pub fn tech_tab(ui: &mut Ui, tab: usize, p: &mut Player, s: &mut Settings, u: &m
             choice(ui, &mut s.upscaler, Upscaler::Bilinear, t, true);
             if matches!(s.upscaler, Upscaler::Fsr | Upscaler::Nis) {
                 ui.add(Slider::new(&mut s.upscale_sharpness, 0.0..=1.0).text("Sharpness"));
+            }
+            if s.upscaler == Upscaler::DriverAi {
+                toggle(ui, &mut s.true_colors, "Colour correction for 10-bit films", "Keeps the colours true to the film. When off, they come out slightly darker and greener. Films the driver cannot handle are always corrected.");
             }
             if p.media.is_some() && s.upscaler != Upscaler::Off {
                 ui.add_space(4.0);

@@ -962,3 +962,10 @@ Opens the page of the player in your browser | Открывает страниц
 Not now | Не сейчас
 Tell me about new versions | Сообщать о новых версиях
 Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | Раз в день спрашивает у GitHub о последней версии. Само ничего не загружается.
+Colour correction for 10-bit films | Коррекция цвета для 10-битных фильмов
+Keeps the colours true to the film. When off, they come out slightly darker and greener. Films the driver cannot handle are always corrected. | Сохраняет цвета такими, как в фильме. Если выключить, они станут чуть темнее и зеленее. Фильмы, с которыми драйвер не справляется, корректируются всегда.
+Medium | Средняя
+Large | Большая
+Very large | Очень большая
+Ultra | Ультра
+A larger network stays closer to the original drawing and loads the GPU more. If it cannot keep up, AMD FSR 1 takes over. | Более крупная сеть точнее передаёт исходный рисунок и сильнее нагружает видеокарту. Если она не успевает, включается AMD FSR 1.

@@ -4,11 +4,17 @@
 
 **Added**
 - Frame generation can make a fixed 30, 60 or 120 pictures a second, whatever the rate of the film.
+- Anime4K comes in four sizes. The larger networks stay closer to the original drawing and need a stronger graphics
+  card; Medium is the one there was before.
 
 **Fixed**
 - Frame generation no longer makes torn pictures where a drawing is replaced by quite another one, as in quick scenes of
   anime. Such parts now fade from one picture to the next. Holds for NVIDIA Optical Flow and Motion Interpolation.
 - What is picked in the Technology panel has the colour of the interface instead of always orange.
+- RTX Video Super Resolution keeps the colours of 10-bit films. They came out a little darker and greener, as the driver
+  reads such films on a slightly wrong scale. A switch below the upscalers turns this off. Films with the colours of
+  BT.2020 have the right ones with it as well.
+- 10-bit films with the colours of BT.601 (many DVDs) no longer make the graphics card start over with it.
 
 **Improved**
 - *Technology > Status* tells how many different pictures reach the screen and how many should, how evenly they come, and

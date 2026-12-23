@@ -13,6 +13,19 @@ pub enum Upscaler {
     DriverAi,
 }
 
+/// The networks of Anime4K, by the names their maker gave them.
+#[derive(Clone, Copy, PartialEq, Debug, Serialize, Deserialize)]
+pub enum AnimeSize {
+    M,
+    L,
+    VL,
+    UL,
+}
+
+impl AnimeSize {
+    pub const ALL: [(AnimeSize, &str); 4] = [(AnimeSize::M, "Medium"), (AnimeSize::L, "Large"), (AnimeSize::VL, "Very large"), (AnimeSize::UL, "Ultra")];
+}
+
 #[derive(Clone, Copy, PartialEq, Debug, Serialize, Deserialize)]
 pub enum FrameGen {
     /// "Cinema" was a mode of earlier versions. Without the alias its users would lose all their settings.
@@ -69,6 +82,7 @@ pub struct Picture {
     upscaler: Upscaler,
     upscaler_kept: Upscaler,
     upscale_sharpness: f32,
+    anime_size: AnimeSize,
     framegen: FrameGen,
     fg_rate: FgRate,
     denoise: f32,
@@ -99,6 +113,9 @@ pub struct Settings {
     /// The last one in use, which the switch turns on again.
     pub upscaler_kept: Upscaler,
     pub upscale_sharpness: f32,
+    pub anime_size: AnimeSize,
+    /// 10-bit films are corrected before the AI model of the graphics driver gets them, see narrow.hlsl.
+    pub true_colors: bool,
     pub framegen: FrameGen,
     pub fg_rate: FgRate,
     pub denoise: f32,
@@ -219,6 +236,8 @@ impl Default for Settings {
             upscaler: Upscaler::DriverAi,
             upscaler_kept: Upscaler::DriverAi,
             upscale_sharpness: 0.5,
+            anime_size: AnimeSize::M,
+            true_colors: true,
             framegen: FrameGen::Off,
             fg_rate: FgRate::X2,
             denoise: 0.0,
@@ -337,13 +356,13 @@ fn path() -> Option<PathBuf> {
 
 impl Settings {
     pub fn picture(&self) -> Picture {
-        let Settings { upscaler, upscaler_kept, upscale_sharpness, framegen, fg_rate, denoise, deband, sharpen, brightness, contrast, saturation, hue, gamma, .. } = *self;
-        Picture { upscaler, upscaler_kept, upscale_sharpness, framegen, fg_rate, denoise, deband, sharpen, brightness, contrast, saturation, hue, gamma }
+        let Settings { upscaler, upscaler_kept, upscale_sharpness, anime_size, framegen, fg_rate, denoise, deband, sharpen, brightness, contrast, saturation, hue, gamma, .. } = *self;
+        Picture { upscaler, upscaler_kept, upscale_sharpness, anime_size, framegen, fg_rate, denoise, deband, sharpen, brightness, contrast, saturation, hue, gamma }
     }
 
     fn set_picture(&mut self, p: &Picture) {
-        let Picture { upscaler, upscaler_kept, upscale_sharpness, framegen, fg_rate, denoise, deband, sharpen, brightness, contrast, saturation, hue, gamma } = *p;
-        *self = Settings { upscaler, upscaler_kept, upscale_sharpness, framegen, fg_rate, denoise, deband, sharpen, brightness, contrast, saturation, hue, gamma, ..std::mem::take(self) };
+        let Picture { upscaler, upscaler_kept, upscale_sharpness, anime_size, framegen, fg_rate, denoise, deband, sharpen, brightness, contrast, saturation, hue, gamma } = *p;
+        *self = Settings { upscaler, upscaler_kept, upscale_sharpness, anime_size, framegen, fg_rate, denoise, deband, sharpen, brightness, contrast, saturation, hue, gamma, ..std::mem::take(self) };
     }
 
     /// Puts the settings of what plays in place and keeps what was changed since. `now` is the series that plays, `last`

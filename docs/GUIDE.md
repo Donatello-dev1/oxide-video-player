@@ -99,7 +99,7 @@ Every side panel closes with its cross, its shortcut, or by dragging its inner e
 
 | Tab | What it offers |
 |---|---|
-| Upscaling | NVIDIA RTX Video Super Resolution (or Intel's equivalent), Anime4K, AMD FSR 1, NVIDIA Image Scaling, Lanczos, bilinear, a switch to turn it off (it comes back with the same method), and a before/after divider |
+| Upscaling | NVIDIA RTX Video Super Resolution (or Intel's equivalent), Anime4K in four sizes, AMD FSR 1, NVIDIA Image Scaling, Lanczos, bilinear, a switch to turn it off (it comes back with the same method), colour correction of 10-bit films for the driver's AI model (can be turned off), and a before/after divider |
 | Frame generation | NVIDIA optical flow, shader motion compensation, blending; 2x, 3x, 4x, 30, 60 or 120 a second, or match the screen |
 | Restoration | Noise reduction, debanding, sharpening, deinterlacing |
 | Colour | Brightness, contrast, saturation, gamma, hue, HDR film peak |
@@ -162,8 +162,9 @@ compared with the original (100%); the last column is the time per frame for 144
 | NIS | 35.4 dB | 0.982 | 113% | 2.8 ms |
 | RTX Video | 34.7 dB | 0.972 | 132% | 12.3 ms |
 
-RTX Video redraws edges and shifts colours by up to 3 of 255, so it scores low here while looking sharpest. NVIDIA driver 621.01
-loses the device on 10-bit video below about 900 pixels across; such video is handed to it in 8 bits. If the device is
+RTX Video redraws edges and shifts colours by up to 3 of 255, so it scores low here while looking sharpest. The larger networks of Anime4K come up to 0.8 dB closer to the original than Medium and take 6 to 12 ms. NVIDIA driver 621.01
+loses the device on 10-bit video below about 900 pixels across or with the colours of BT.601. 10-bit video is handed to it in
+8 bits (`shaders/narrow.hlsl`); with the correction switched off only those kinds and BT.2020 are. If the device is
 still lost twice within 30 seconds, the player stays with FSR. Repeat with `rust-video-player --uptest OUTDIR FULL SMALL ...`
 
 ### Harder frame-generation test

@@ -962,3 +962,10 @@ Opens the page of the player in your browser | プレーヤーのページをブ
 Not now | 今はしない
 Tell me about new versions | 新しいバージョンを知らせる
 Asks GitHub once a day for the newest version. Nothing is downloaded by itself. | 1 日 1 回、GitHub に最新バージョンを問い合わせます。自動でダウンロードされるものはありません。
+Colour correction for 10-bit films | 10ビット映像の色補正
+Keeps the colours true to the film. When off, they come out slightly darker and greener. Films the driver cannot handle are always corrected. | 映像本来の色を保ちます。オフにすると、わずかに暗く緑がかった色になります。ドライバーが扱えない映像は常に補正されます。
+Medium | 中
+Large | 大
+Very large | 特大
+Ultra | 最大
+A larger network stays closer to the original drawing and loads the GPU more. If it cannot keep up, AMD FSR 1 takes over. | 大きなネットワークほど元の絵に忠実になり、GPUの負荷も増えます。処理が追いつかない場合はAMD FSR 1に切り替わります。

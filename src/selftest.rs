@@ -3,7 +3,7 @@
 use crate::gpu::Gpu;
 use crate::media::{Media, Prepared, VideoFrame};
 use crate::pipeline::Pipeline;
-use crate::settings::{FrameGen, Settings, Upscaler};
+use crate::settings::{AnimeSize, FrameGen, Settings, Upscaler};
 use anyhow::{bail, Result};
 use std::sync::atomic::Ordering::SeqCst;
 use std::sync::Arc;
@@ -217,7 +217,17 @@ pub fn frame_generation(step: usize, shaders: &str, files: Vec<String>) -> Resul
     Ok(())
 }
 
-const UPSCALERS: [Upscaler; 6] = [Upscaler::Bilinear, Upscaler::Lanczos, Upscaler::Fsr, Upscaler::Nis, Upscaler::Anime4k, Upscaler::DriverAi];
+const UPSCALERS: [(&str, Upscaler, AnimeSize); 9] = [
+    ("Bilinear", Upscaler::Bilinear, AnimeSize::M),
+    ("Lanczos", Upscaler::Lanczos, AnimeSize::M),
+    ("Fsr", Upscaler::Fsr, AnimeSize::M),
+    ("Nis", Upscaler::Nis, AnimeSize::M),
+    ("Anime4k", Upscaler::Anime4k, AnimeSize::M),
+    ("DriverAi", Upscaler::DriverAi, AnimeSize::M),
+    ("Anime4kL", Upscaler::Anime4k, AnimeSize::L),
+    ("Anime4kVL", Upscaler::Anime4k, AnimeSize::VL),
+    ("Anime4kUL", Upscaler::Anime4k, AnimeSize::UL),
+];
 
 fn luma(rgb: &[u8]) -> Vec<f32> {
     rgb.chunks_exact(3).map(|c| 0.2126 * c[0] as f32 + 0.7152 * c[1] as f32 + 0.0722 * c[2] as f32).collect()
@@ -295,9 +305,9 @@ pub fn upscalers(dir: &str, files: Vec<String>) -> Result<()> {
         }
         save_png(&dir.join(format!("{n}_0_truth.png")), size.0, size.1, &truth[truth.len() / 2].0)?;
         let mut base: Vec<Vec<u8>> = vec![];
-        for (m, u) in UPSCALERS.iter().enumerate() {
+        for (m, (u, up, net)) in UPSCALERS.iter().enumerate() {
             p.reset();
-            let s = Settings { upscaler: *u, ..Default::default() };
+            let s = Settings { upscaler: *up, anime_size: *net, ..Default::default() };
             for f in &small {
                 p.picture(f, None, 0, size, &s)?;
             }
@@ -314,25 +324,25 @@ pub fn upscalers(dir: &str, files: Vec<String>) -> Result<()> {
                 let one = [psnr(&img, t), 10.0 * (65025.0 * c / e).log10(), ssim(&y, ty, w), (edges(&y, w).iter().sum::<f32>() / sharp) as f64 * 100.0, moved];
                 r.iter_mut().zip(one).for_each(|(a, b)| *a += b / picks.len() as f64);
                 if k == truth.len() / 2 {
-                    save_png(&dir.join(format!("{n}_{}_{u:?}.png", m + 1)), size.0, size.1, &img)?;
+                    save_png(&dir.join(format!("{n}_{}_{u}.png", m + 1)), size.0, size.1, &img)?;
                 }
             }
             total[m].iter_mut().zip(r).for_each(|(a, b)| *a += b / pairs.len() as f64);
-            println!("  {:<10}{:>9.2}{:>9.2}{:>9.4}{:>10.0}%{:>12.2}   [{}]", format!("{u:?}"), r[0], r[1], r[2], r[3], r[4], p.upscale_status);
+            println!("  {:<10}{:>9.2}{:>9.2}{:>9.4}{:>10.0}%{:>12.2}   [{}]", format!("{u}"), r[0], r[1], r[2], r[3], r[4], p.upscale_status);
         }
     }
     println!("\naverage\n  {:<10}{:>9}{:>9}{:>9}{:>11}{:>12}", "", "PSNR", "edges", "SSIM", "sharpness", "vs bilinear");
-    for (u, r) in UPSCALERS.iter().zip(&total) {
-        println!("  {:<10}{:>9.2}{:>9.2}{:>9.4}{:>10.0}%{:>12.2}", format!("{u:?}"), r[0], r[1], r[2], r[3], r[4]);
+    for ((u, ..), r) in UPSCALERS.iter().zip(&total) {
+        println!("  {:<10}{:>9.2}{:>9.2}{:>9.4}{:>10.0}%{:>12.2}", format!("{u}"), r[0], r[1], r[2], r[3], r[4]);
     }
 
     let full = read(&pairs[0][0])?;
     let out = ((1440 * full[0].w / full[0].h) & !1, 1440);
     println!("\nAs watched in full screen: {}x{} to {}x{}", full[0].w, full[0].h, out.0, out.1);
     let mut base: Option<(Vec<u8>, f32)> = None;
-    for (m, u) in UPSCALERS.iter().enumerate() {
+    for (m, (u, up, net)) in UPSCALERS.iter().enumerate() {
         p.reset();
-        let s = Settings { upscaler: *u, ..Default::default() };
+        let s = Settings { upscaler: *up, anime_size: *net, ..Default::default() };
         for f in &full {
             p.picture(f, None, 0, out, &s)?;
         }
@@ -347,8 +357,8 @@ pub fn upscalers(dir: &str, files: Vec<String>) -> Result<()> {
         }
         gpu.read_rgb8(&last.unwrap().tex)?;
         let ms = t.elapsed().as_secs_f64() * 1000.0 / full.len() as f64;
-        println!("  {:<10} sharpness {:>4.0}% of bilinear, changed by {moved:.2} of 255, {ms:.2} ms   [{}]", format!("{u:?}"), sharp / *bs * 100.0, p.upscale_status);
-        save_png(&dir.join(format!("screen_{}_{u:?}.png", m + 1)), out.0, out.1, &img)?;
+        println!("  {:<10} sharpness {:>4.0}% of bilinear, changed by {moved:.2} of 255, {ms:.2} ms   [{}]", format!("{u}"), sharp / *bs * 100.0, p.upscale_status);
+        save_png(&dir.join(format!("screen_{}_{u}.png", m + 1)), out.0, out.1, &img)?;
     }
     Ok(())
 }

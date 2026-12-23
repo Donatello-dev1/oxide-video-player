@@ -4,7 +4,7 @@ use crate::gpu::{compile, Cb, Gpu, Tex, PICTURE, R8, RG16F, RGBA16F};
 use crate::media::VideoFrame;
 use crate::nis_coef::{COEF_SCALE, COEF_USM};
 use crate::nvof::NvOf;
-use crate::settings::{FrameGen, Settings, Upscaler};
+use crate::settings::{AnimeSize, FrameGen, Settings, Upscaler};
 use anyhow::Result;
 use std::sync::Arc;
 use windows::Win32::Graphics::Direct3D::*;
@@ -14,8 +14,31 @@ use windows::Win32::Graphics::Dxgi::Common::*;
 type Cs = ID3D11ComputeShader;
 type Size = (u32, u32);
 
+/// The shape of one of the networks of Anime4K.
+struct Net {
+    code: &'static str,
+    /// Textures in a layer.
+    wide: usize,
+    layers: usize,
+    /// The last pass reads the layers from this one on.
+    first: usize,
+    outs: usize,
+}
+
+impl Net {
+    fn of(size: AnimeSize) -> Net {
+        match size {
+            AnimeSize::M => Net { code: include_str!("../shaders/anime4k/m.hlsl"), wide: 1, layers: 7, first: 0, outs: 1 },
+            AnimeSize::L => Net { code: include_str!("../shaders/anime4k/l.hlsl"), wide: 2, layers: 3, first: 2, outs: 3 },
+            AnimeSize::VL => Net { code: include_str!("../shaders/anime4k/vl.hlsl"), wide: 2, layers: 7, first: 0, outs: 3 },
+            AnimeSize::UL => Net { code: include_str!("../shaders/anime4k/ul.hlsl"), wide: 3, layers: 7, first: 2, outs: 3 },
+        }
+    }
+}
+
 struct Shaders {
     convert: Cs,
+    narrow: Cs,
     tone: Cs,
     clean: Cs,
     scale: Cs,
@@ -63,7 +86,7 @@ pub enum AiState {
 pub struct Pipeline {
     pub gpu: Arc<Gpu>,
     sh: Shaders,
-    anime: Vec<Cs>,
+    anime: (Option<AnimeSize>, Vec<Cs>),
     anime_tex: Vec<Tex>,
     coef: [Tex; 2],
     slots: Vec<Slot>,
@@ -132,6 +155,7 @@ impl Pipeline {
         }
         let sh = Shaders {
             convert: g.compute("convert", &lit(include_str!("../shaders/convert.hlsl")), &[])?,
+            narrow: g.compute("narrow", include_str!("../shaders/narrow.hlsl"), &[])?,
             tone: g.compute("tone", &lit(include_str!("../shaders/tone.hlsl")), &[])?,
             clean: g.compute("clean", include_str!("../shaders/clean.hlsl"), &[])?,
             scale: g.compute("scale", include_str!("../shaders/scale.hlsl"), &[])?,
@@ -153,7 +177,7 @@ impl Pipeline {
         let coef = [coef_tex(g, &COEF_SCALE)?, coef_tex(g, &COEF_USM)?];
         Ok(Self {
             sh,
-            anime: vec![],
+            anime: (None, vec![]),
             anime_tex: vec![],
             coef,
             slots: vec![],
@@ -263,8 +287,8 @@ impl Pipeline {
     /// Processes a frame unless it is already cached for these settings. Returns its slot id.
     fn slot(&mut self, f: &Arc<VideoFrame>, rot: u32, out: Size, s: &Settings, keep: &[u64]) -> Result<usize> {
         let key = format!(
-            "{out:?}{:?}{}{}{}{}{}{rot}{}{}{}",
-            s.upscaler, s.upscale_sharpness, s.denoise, s.deband, s.deinterlace, s.hdr_peak, s.framegen != FrameGen::Off, self.fast_flow, self.hdr.is_some()
+            "{out:?}{:?}{:?}{}{}{}{}{}{}{rot}{}{}{}",
+            s.upscaler, s.anime_size, s.upscale_sharpness, s.true_colors, s.denoise, s.deband, s.deinterlace, s.hdr_peak, s.framegen != FrameGen::Off, self.fast_flow, self.hdr.is_some()
         );
         let motion = s.framegen != FrameGen::Off && s.framegen != FrameGen::Blend;
         if let Some(i) = self.slots.iter().position(|x| x.frame.id == f.id && x.key == key) {
@@ -403,7 +427,7 @@ impl Pipeline {
                 "NVIDIA Image Scaling"
             }
             Upscaler::Anime4k => {
-                let t = self.anime4k(&base, src)?;
+                let t = self.anime4k(&base, src, s.anime_size)?;
                 self.scale(&t, up, true);
                 "Anime4K"
             }
@@ -419,9 +443,9 @@ impl Pipeline {
             anyhow::bail!("{e}");
         }
         let size = (f.w, f.h);
-        if !self.driver.as_ref().is_some_and(|d| d.matches(size, out, &f.color)) {
+        if !self.driver.as_ref().is_some_and(|d| d.matches(size, out, &f.color, s.true_colors)) {
             self.driver = None;
-            match DriverScaler::new(&self.gpu, size, out, &f.color) {
+            match DriverScaler::new(&self.gpu, size, out, &f.color, s.true_colors) {
                 Ok(d) => self.driver = Some(d),
                 Err(e) => {
                     self.driver_error = Some(e.to_string());
@@ -431,11 +455,23 @@ impl Pipeline {
         }
         let g = self.gpu.clone();
         let d = self.driver.as_ref().unwrap();
+        let mut color = f.color;
+        let input = match &d.fixed {
+            Some(planes) => {
+                color.ten_bit = false;
+                for (from, to) in [&f.y, &f.c].into_iter().zip(planes) {
+                    let cb = Cb::default().f(&[to.w as f32, to.h as f32]);
+                    g.run_views(&self.sh.narrow, &[Some(from.clone())], to, &cb.0, (to.w, to.h), G8);
+                }
+                &planes[0].tex
+            }
+            None => &f.tex,
+        };
         // The driver accepts the request even when the feature is switched off, so measure whether it did anything.
         if self.ai_state == AiState::Unknown && f.id % 8 == 1 {
-            d.run(&g, &f.tex, &f.color, false)?;
+            d.run(&g, input, &color, false)?;
             let off = g.read_rgb8(&d.out.tex)?.2;
-            d.run(&g, &f.tex, &f.color, true)?;
+            d.run(&g, input, &color, true)?;
             let on = g.read_rgb8(&d.out.tex)?.2;
             let diff: u64 = off.iter().zip(&on).map(|(a, b)| a.abs_diff(*b) as u64).sum();
             self.ai_checks += 1;
@@ -444,7 +480,7 @@ impl Pipeline {
             } else if self.ai_checks >= 6 {
                 self.ai_state = AiState::NoEffect;
             }
-        } else if let Err(e) = d.run(&g, &f.tex, &f.color, true) {
+        } else if let Err(e) = d.run(&g, input, &color, true) {
             self.driver_error = Some(e.to_string());
             return Err(e);
         }
@@ -484,40 +520,51 @@ impl Pipeline {
         self.nvof_blocked = true;
     }
 
-    /// Anime4K is loaded on first use.
-    pub fn load_anime(&mut self) -> Result<()> {
-        if self.anime.is_empty() {
-            macro_rules! p {
-                ($($n:literal),*) => { vec![$((concat!("anime", $n), include_str!(concat!("../shaders/anime4k/", $n, ".hlsl")))),*] };
+    /// A network of Anime4K is loaded on first use.
+    pub fn load_anime(&mut self, size: AnimeSize) -> Result<()> {
+        if self.anime.0 != Some(size) {
+            let net = Net::of(size);
+            let mut all = vec![];
+            for i in 0..=net.layers {
+                all.push(self.gpu.compute("anime4k", net.code, &[("PASS", &i.to_string())])?);
             }
-            for (n, s) in p!("pass0", "pass1", "pass2", "pass3", "pass4", "pass5", "pass6", "pass7", "d2s") {
-                let c = self.gpu.compute(n, s, &[])?;
-                self.anime.push(c);
-            }
+            all.push(self.gpu.compute("anime4k d2s", include_str!("../shaders/anime4k/d2s.hlsl"), &[("RGB", if net.outs == 3 { "1" } else { "0" })])?);
+            self.anime = (Some(size), all);
+            self.anime_tex.clear();
         }
         Ok(())
     }
 
-    fn anime4k(&mut self, input: &Tex, src: Size) -> Result<Tex> {
-        self.load_anime()?;
+    fn anime4k(&mut self, input: &Tex, src: Size, size: AnimeSize) -> Result<Tex> {
+        self.load_anime(size)?;
+        let net = Net::of(size);
+        // The textures of the layers, then those of the last pass, then the picture.
+        let places = net.first.max(net.layers - net.first) * net.wide;
         if self.anime_tex.first().is_none_or(|t| (t.w, t.h) != src) {
             self.anime_tex.clear();
-            for _ in 0..8 {
+            for _ in 0..places + net.outs {
                 let t = self.gpu.storage(src.0, src.1, RGBA16F)?;
                 self.anime_tex.push(t);
             }
             let t = self.gpu.storage(src.0 * 2, src.1 * 2, RGBA16F)?;
             self.anime_tex.push(t);
         }
-        let (g, t, c) = (&self.gpu, &self.anime_tex, &self.anime);
-        g.run(&c[0], &[input], &t[0], &[], src, G8);
-        for i in 1..7 {
-            g.run(&c[i], &[&t[i - 1]], &t[i], &[], src, G8);
+        let (g, t, c) = (&self.gpu, &self.anime_tex, &self.anime.1);
+        let layer = |i: usize| {
+            // What the last pass does not read makes room for later layers.
+            let at = if i < net.first { i } else { i - net.first } * net.wide;
+            &t[at..at + net.wide]
+        };
+        let views = |l: &mut dyn Iterator<Item = &Tex>| l.map(|t| t.srv.clone()).collect::<Vec<_>>();
+        for i in 0..net.layers {
+            let from = if i == 0 { views(&mut std::iter::once(input)) } else { views(&mut layer(i - 1).iter()) };
+            g.run_all(&c[i], &from, &layer(i).iter().collect::<Vec<_>>(), &[], src, G8);
         }
-        let all: Vec<&Tex> = t[..7].iter().collect();
-        g.run(&c[7], &all, &t[7], &[], src, G8);
-        g.run(&c[8], &[&t[7], input], &t[8], &[], (src.0 * 2, src.1 * 2), G8);
-        Ok(t[8].clone())
+        let last = &t[places..places + net.outs];
+        g.run_all(&c[net.layers], &views(&mut (net.first..net.layers).flat_map(layer)), &last.iter().collect::<Vec<_>>(), &[], src, G8);
+        let picture = &t[places + net.outs];
+        g.run_views(&c[net.layers + 1], &views(&mut [&last[0], input].into_iter().chain(&last[1..])), picture, &[], (src.0 * 2, src.1 * 2), G8);
+        Ok(picture.clone())
     }
 
     fn pyramid(&self, rgb: &Tex, pyr: &mut Vec<Tex>, src: Size) -> Result<()> {
