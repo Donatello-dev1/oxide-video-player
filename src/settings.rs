@@ -289,7 +289,7 @@ impl Default for Settings {
             sleep_pc: false,
             sub_effects: true,
             keys: Default::default(),
-            language: String::new(),
+            language: "en".into(),
             ui_scale: 1.0,
             accent: [255, 136, 0],
             one_list: true,
