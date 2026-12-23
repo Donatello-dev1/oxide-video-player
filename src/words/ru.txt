@@ -280,6 +280,24 @@ Preamp | Предусилитель
 {n} kHz | {} кГц
 {n} Hz | {} Гц
 Show over the video | Показывать поверх видео
+Pictures per second | Кадров в секунду
+Generated per second | Создано в секунду
+Late in the last 10 s | Опоздало за последние 10 с
+Skipped film frames | Пропущено кадров фильма
+Sound offset | Сдвиг звука
+No sound | Нет звука
+Paused | Пауза
+Graphics card | Видеокарта
+Processor | Процессор
+Screen | Экран
+Computer | Компьютер
+Load of the graphics card | Загрузка видеокарты
+Its video decoder | Её видеодекодер
+Video memory | Видеопамять
+Evenness of the last pictures | Равномерность последних кадров
+Every bar is a picture on its way to the screen. Bars of the same height are even; tall ones came late. | Каждый столбик — кадр на пути к экрану. Одинаковые по высоте идут равномерно, высокие опоздали.
+Copy the figures | Копировать данные
+As text, to send along when something is wrong | Текстом, чтобы отправить, если что-то не так
 Keeps these figures on the picture. | Оставляет эти цифры на изображении.
 Active | Включено
 Active  ·  motion field {} | Включено  ·  поле движения {}

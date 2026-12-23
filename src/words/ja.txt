@@ -280,6 +280,24 @@ Preamp | プリアンプ
 {n} kHz | {} kHz
 {n} Hz | {} Hz
 Show over the video | 映像の上に表示
+Pictures per second | 1秒あたりの画像
+Generated per second | 1秒あたりの生成数
+Late in the last 10 s | 直近10秒の遅れ
+Skipped film frames | 飛ばした映像フレーム
+Sound offset | 音声のずれ
+No sound | 音声なし
+Paused | 一時停止中
+Graphics card | グラフィックカード
+Processor | プロセッサ
+Screen | 画面
+Computer | コンピューター
+Load of the graphics card | グラフィックカードの負荷
+Its video decoder | ビデオデコーダー
+Video memory | ビデオメモリ
+Evenness of the last pictures | 直近の画像の均一さ
+Every bar is a picture on its way to the screen. Bars of the same height are even; tall ones came late. | 棒は画面へ送られる画像です。同じ高さなら均一で、高い棒は遅れたものです。
+Copy the figures | 数値をコピー
+As text, to send along when something is wrong | 問題があるときに送るためのテキスト
 Keeps these figures on the picture. | これらの数値を映像の上に表示し続けます。
 Active | 有効
 Active  ·  motion field {} | 有効  ·  動きのフィールド {}

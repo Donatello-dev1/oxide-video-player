@@ -49,6 +49,7 @@ features = [
   "Win32_System_Memory",
   "Win32_System_Variant",
   "Win32_UI_Shell_PropertiesSystem",
+  "Win32_System_Performance",
   "Win32_System_Power",
   "Win32_System_ProcessStatus",
   "Win32_System_Registry",

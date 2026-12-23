@@ -280,6 +280,24 @@ Preamp | Vorverstärker
 {n} kHz | {} kHz
 {n} Hz | {} Hz
 Show over the video | Über dem Video zeigen
+Pictures per second | Bilder pro Sekunde
+Generated per second | Davon erzeugt pro Sekunde
+Late in the last 10 s | Verspätet in den letzten 10 s
+Skipped film frames | Übersprungene Filmbilder
+Sound offset | Tonversatz
+No sound | Kein Ton
+Paused | Pausiert
+Graphics card | Grafikkarte
+Processor | Prozessor
+Screen | Bildschirm
+Computer | Computer
+Load of the graphics card | Auslastung der Grafikkarte
+Its video decoder | Ihr Videodecoder
+Video memory | Grafikspeicher
+Evenness of the last pictures | Gleichmäßigkeit der letzten Bilder
+Every bar is a picture on its way to the screen. Bars of the same height are even; tall ones came late. | Jeder Balken ist ein Bild auf dem Weg zum Bildschirm. Gleich hohe Balken sind gleichmäßig, hohe kamen zu spät.
+Copy the figures | Werte kopieren
+As text, to send along when something is wrong | Als Text, zum Mitschicken, wenn etwas nicht stimmt
 Keeps these figures on the picture. | Behält diese Werte auf dem Bild.
 Active | Aktiv
 Active  ·  motion field {} | Aktiv  ·  Bewegungsfeld {}

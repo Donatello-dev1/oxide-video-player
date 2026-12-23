@@ -15,6 +15,8 @@ pub struct Gpu {
     pub ctx: ID3D11DeviceContext,
     pub vendor: u32,
     pub name: String,
+    /// The number Windows gives this card.
+    pub card: windows::Win32::Foundation::LUID,
     pub sampler: ID3D11SamplerState,
     cb: ID3D11Buffer,
 }
@@ -99,7 +101,7 @@ impl Gpu {
                 None,
                 Some(&mut cb),
             )?;
-            Ok(Self { dev, ctx, vendor: desc.VendorId, name, sampler: sampler.unwrap(), cb: cb.unwrap() })
+            Ok(Self { dev, ctx, vendor: desc.VendorId, name, card: desc.AdapterLuid, sampler: sampler.unwrap(), cb: cb.unwrap() })
         }
     }
 

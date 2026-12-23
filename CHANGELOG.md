@@ -10,6 +10,11 @@
   anime. Such parts now fade from one picture to the next. Holds for NVIDIA Optical Flow and Motion Interpolation.
 - What is picked in the Technology panel has the colour of the interface instead of always orange.
 
+**Improved**
+- *Technology > Status* tells how many different pictures reach the screen and how many should, how evenly they come, and
+  what the film costs the graphics card and the processor. The same figures over the video say when something is wrong by
+  their colour, and can be copied to send along. In a pause they say so instead of counting on.
+
 ## 0.2.5, 22 December 2026
 
 **Fixed**

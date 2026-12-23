@@ -59,6 +59,8 @@ pub enum Action {
 }
 
 pub struct UiState {
+    /// The figures of the Status page.
+    pub meter: crate::stats::Meter,
     pub tech_open: bool,
     pub tab: usize,
     pub playlist_open: bool,
@@ -386,6 +388,7 @@ impl Starter {
             saved: (settings.clone(), now),
             settings,
             ui: UiState {
+                meter: Default::default(),
                 tech_open: setup.tab.is_some(),
                 tab: setup.tab.unwrap_or(0),
                 playlist_open: false,
@@ -650,6 +653,9 @@ impl App {
             v.window.request_redraw();
             el.set_control_flow(ControlFlow::Poll);
         } else {
+            if self.ui.meter.watched() && self.last_present.elapsed() > Duration::from_secs(1) {
+                v.window.request_redraw(); // the figures of the computer go on in a pause
+            }
             el.set_control_flow(ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(500)));
         }
     }
@@ -985,7 +991,7 @@ impl App {
         if !v.screen.present()? {
             std::thread::sleep(Duration::from_millis(15));
         }
-        self.after_present();
+        self.after_present(hz);
         match fault {
             None => self.faults.row = 0,
             Some(e) => {
@@ -1306,11 +1312,14 @@ impl App {
     }
 
     /// Bookkeeping once a frame is on its way to the screen.
-    fn after_present(&mut self) {
+    fn after_present(&mut self, hz: f64) {
         if self.probe.is_some() && self.player.playing() && self.began.elapsed().as_secs_f64() > 2.0 {
             self.frame_times.push(self.last_present.elapsed().as_secs_f32() * 1000.0);
         }
         self.last_present = Instant::now();
+        let moving = self.player.playing() && !self.player.buffering && self.player.cur.is_some();
+        self.ui.meter.shot(self.last_present, moving.then_some(self.showing), hz);
+        self.ui.meter.leave();
         if self.marks.last().is_some_and(|m| m.0 == "graphics") {
             self.marks.push(("first picture", self.started.elapsed().as_millis()));
             crate::mem::note("first picture");
@@ -1693,6 +1702,7 @@ impl App {
         );
         println!("frame interval ms: median {:.2}, 95% {:.2}, 99% {:.2}, worst {:.2}", at(0.5), at(0.95), at(0.99), at(1.0));
         self.report_pace(hz);
+        println!("figures: {:.1?} pictures/s, late {}, {:?}", self.ui.meter.rate(), self.ui.meter.late(), self.ui.meter.costs(self.gpu.card));
         println!("upscale: {}\nframe generation: {}", self.pipe.upscale_status, if self.settings.framegen == FrameGen::Off { "off" } else { &self.pipe.fg_status });
     }
 }

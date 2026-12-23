@@ -277,6 +277,24 @@ Preamp | التضخيم الأولي
 {n} kHz | {} كيلوهرتز
 {n} Hz | {} هرتز
 Show over the video | إظهارها فوق الفيديو
+Pictures per second | الصور في الثانية
+Generated per second | المولّدة في الثانية
+Late in the last 10 s | المتأخرة في آخر 10 ثوانٍ
+Skipped film frames | إطارات الفيلم المتروكة
+Sound offset | فرق الصوت
+No sound | بلا صوت
+Paused | متوقف مؤقتًا
+Graphics card | كرت الشاشة
+Processor | المعالج
+Screen | الشاشة
+Computer | الجهاز
+Load of the graphics card | حمل كرت الشاشة
+Its video decoder | مفكك الفيديو فيه
+Video memory | ذاكرة الكرت
+Evenness of the last pictures | انتظام آخر الصور
+Every bar is a picture on its way to the screen. Bars of the same height are even; tall ones came late. | كل عمود صورة في طريقها إلى الشاشة. الأعمدة المتساوية منتظمة، والطويلة تأخرت.
+Copy the figures | نسخ الأرقام
+As text, to send along when something is wrong | كنص، لترسله إذا حدث خلل
 Keeps these figures on the picture. | تبقى هذه الأرقام ظاهرة على الصورة.
 Active | مفعّل
 Active  ·  motion field {} | مفعّل  ·  حقل الحركة {}

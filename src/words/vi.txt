@@ -280,6 +280,24 @@ Preamp | Tiền khuếch đại
 {n} kHz | {} kHz
 {n} Hz | {} Hz
 Show over the video | Hiện trên video
+Pictures per second | Số hình mỗi giây
+Generated per second | Tạo thêm mỗi giây
+Late in the last 10 s | Trễ trong 10 giây qua
+Skipped film frames | Khung hình phim bị bỏ
+Sound offset | Độ lệch âm thanh
+No sound | Không có âm thanh
+Paused | Đã tạm dừng
+Graphics card | Card đồ họa
+Processor | Bộ xử lý
+Screen | Màn hình
+Computer | Máy tính
+Load of the graphics card | Tải của card đồ họa
+Its video decoder | Bộ giải mã video
+Video memory | Bộ nhớ video
+Evenness of the last pictures | Độ đều của các hình vừa qua
+Every bar is a picture on its way to the screen. Bars of the same height are even; tall ones came late. | Mỗi cột là một hình đang ra màn hình. Các cột cao bằng nhau là đều; cột cao là bị trễ.
+Copy the figures | Sao chép số liệu
+As text, to send along when something is wrong | Dạng văn bản, để gửi kèm khi có lỗi
 Keeps these figures on the picture. | Giữ các số liệu này trên hình.
 Active | Đang bật
 Active  ·  motion field {} | Đang bật  ·  trường chuyển động {}

@@ -280,6 +280,24 @@ Preamp | 프리앰프
 {n} kHz | {} kHz
 {n} Hz | {} Hz
 Show over the video | 동영상 위에 표시
+Pictures per second | 초당 화면 수
+Generated per second | 초당 생성 수
+Late in the last 10 s | 최근 10초간 지연
+Skipped film frames | 건너뛴 영상 프레임
+Sound offset | 소리 차이
+No sound | 소리 없음
+Paused | 일시정지됨
+Graphics card | 그래픽 카드
+Processor | 프로세서
+Screen | 화면
+Computer | 컴퓨터
+Load of the graphics card | 그래픽 카드 부하
+Its video decoder | 비디오 디코더
+Video memory | 비디오 메모리
+Evenness of the last pictures | 최근 화면의 균일함
+Every bar is a picture on its way to the screen. Bars of the same height are even; tall ones came late. | 막대 하나가 화면으로 가는 그림 한 장입니다. 높이가 같으면 균일하고, 높은 막대는 늦은 것입니다.
+Copy the figures | 수치 복사
+As text, to send along when something is wrong | 문제가 있을 때 보낼 텍스트로
 Keeps these figures on the picture. | 이 수치를 화면 위에 계속 표시합니다.
 Active | 사용 중
 Active  ·  motion field {} | 사용 중  ·  움직임 필드 {}

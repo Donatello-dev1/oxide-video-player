@@ -280,6 +280,24 @@ Preamp | Preamp
 {n} kHz | {} kHz
 {n} Hz | {} Hz
 Show over the video | Tampilkan di atas video
+Pictures per second | Gambar per detik
+Generated per second | Dibuat per detik
+Late in the last 10 s | Terlambat dalam 10 dtk terakhir
+Skipped film frames | Bingkai film dilewati
+Sound offset | Selisih suara
+No sound | Tanpa suara
+Paused | Dijeda
+Graphics card | Kartu grafis
+Processor | Prosesor
+Screen | Layar
+Computer | Komputer
+Load of the graphics card | Beban kartu grafis
+Its video decoder | Dekoder videonya
+Video memory | Memori video
+Evenness of the last pictures | Kerataan gambar terakhir
+Every bar is a picture on its way to the screen. Bars of the same height are even; tall ones came late. | Setiap batang adalah gambar menuju layar. Batang yang sama tinggi berarti rata; yang tinggi terlambat.
+Copy the figures | Salin angka
+As text, to send along when something is wrong | Sebagai teks, untuk dikirim saat ada masalah
 Keeps these figures on the picture. | Menjaga angka-angka ini di atas gambar.
 Active | Aktif
 Active  ·  motion field {} | Aktif  ·  medan gerak {}

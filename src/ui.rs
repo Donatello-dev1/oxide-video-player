@@ -199,11 +199,8 @@ pub fn build(ctx: &egui::Context, p: &mut Player, s: &mut Settings, u: &mut UiSt
             }
         }
         if s.show_stats && p.media.is_some() {
-            let t = stats_text(p, pipe, s, hz);
-            let g = c.layout_no_wrap(t, FontId::monospace(13.0), Color32::from_rgb(170, 255, 170));
-            let pos = area.left_top() + egui::vec2(16.0, 16.0);
-            c.rect_filled(Rect::from_min_size(pos, g.size()).expand(8.0), 4.0, Color32::from_black_alpha(170));
-            c.galley(pos, g, Color32::WHITE);
+            let list = figures(p, pipe, s, u, hz);
+            figures_over(c, area.left_top() + egui::vec2(24.0, 22.0), &list, u, hz);
         }
     });
     if !u.prefs.up() {
@@ -1607,7 +1604,7 @@ pub fn tech_tab(ui: &mut Ui, tab: usize, p: &mut Player, s: &mut Settings, u: &m
         }
         _ => {
             toggle(ui, &mut s.show_stats, "Show over the video", "Keeps these figures on the picture.");
-            ui.label(RichText::new(stats_text(p, pipe, s, hz)).monospace().size(12.5));
+            figures_page(ui, p, pipe, s, u, hz);
         }
     }
 }
@@ -1650,19 +1647,166 @@ pub fn surround_note(ui: &mut Ui, p: &Player, s: &Settings) {
     }
 }
 
-fn stats_text(p: &Player, pipe: &Pipeline, s: &Settings, hz: f64) -> String {
-    let st = &p.stats;
-    let mut t = format!("GPU        {}\nScreen     {hz:.0} Hz, {:.0} updates/s\n", pipe.gpu.name, st.fps);
-    if let Some(m) = &p.media {
-        if let Some(v) = &m.info.video {
-            let hw = m.shared.hw_active.load(std::sync::atomic::Ordering::SeqCst);
-            t += &format!("Video      {} {}x{} {:.2} fps\nDecoding   {}\n", v.codec, v.w, v.h, v.fps, if hw { "GPU (D3D11)" } else { "CPU" });
+/// How a figure stands: as it should, not quite, or neither.
+#[derive(Clone, Copy, PartialEq)]
+enum Tone {
+    Good,
+    Poor,
+    Plain,
+}
+
+impl Tone {
+    fn colour(self) -> Color32 {
+        match self {
+            Tone::Good => GOOD,
+            Tone::Poor => WARN,
+            Tone::Plain => look::TEXT,
         }
-        t += &format!("Skipped    {} frames\n", st.dropped);
-        t += &format!("Generated  {}\n", if s.framegen == FrameGen::Off { "off".into() } else { format!("{:.0} frames/s", st.gen_fps) });
-        t += &format!("A/V drift  {:+.0} ms", st.drift_ms);
     }
-    t
+}
+
+struct Figure {
+    name: &'static str,
+    value: String,
+    tone: Tone,
+    /// Also shown over the video, where there is room for the most telling ones only.
+    short: bool,
+}
+
+/// Everything the Status page tells, in groups.
+fn figures(p: &Player, pipe: &Pipeline, s: &Settings, u: &mut UiState, hz: f64) -> Vec<(&'static str, Vec<Figure>)> {
+    use crate::lang::literal as raw;
+    let plain = |name, value: String| Figure { name, value, tone: Tone::Plain, short: false };
+    let mut out = vec![];
+    if let Some(m) = &p.media {
+        let mut v = vec![];
+        let film = m.info.video.as_ref().filter(|v| !v.still);
+        let making = s.framegen != FrameGen::Off && !u.fg_paused;
+        if let Some(f) = film {
+            let fps = f.fps * p.speed;
+            let making = making && fps * 1.05 < hz && !s.fg_rate.reached(fps);
+            let wanted = if making { s.fg_rate.out(fps, hz) } else { fps }.min(hz);
+            v.push(match u.meter.rate() {
+                Some(r) => Figure { name: "Pictures per second", value: raw(&format!("{r:.0} / {wanted:.0}")), tone: if r > wanted * 0.95 - 0.5 { Tone::Good } else { Tone::Poor }, short: true },
+                None => Figure { name: "Pictures per second", value: if p.paused { "Paused".into() } else { raw("\u{2026}") }, tone: Tone::Plain, short: true },
+            });
+            let made = match making {
+                false => "Off".into(),
+                true if p.paused => "Paused".into(),
+                true => raw(&format!("{:.0}", p.stats.gen_fps)),
+            };
+            v.push(Figure { short: true, ..plain("Generated per second", made) });
+            let late = u.meter.late();
+            v.push(Figure { name: "Late in the last 10 s", value: raw(&late.to_string()), tone: if late > 3 { Tone::Poor } else { Tone::Good }, short: true });
+            v.push(Figure { tone: if p.stats.dropped > 20 { Tone::Poor } else { Tone::Plain }, ..plain("Skipped film frames", raw(&p.stats.dropped.to_string())) });
+        }
+        let sound = match p.audio_track {
+            Some(_) => Figure { name: "Sound offset", value: raw(&format!("{:+.0} ms", if p.stats.drift_ms.abs() < 0.5 { 0.0 } else { p.stats.drift_ms })), tone: if p.stats.drift_ms.abs() < 40.0 { Tone::Good } else { Tone::Poor }, short: true },
+            None => plain("Sound offset", "No sound".into()),
+        };
+        v.push(sound);
+        out.push(("Playback", v));
+        if let Some(f) = film {
+            let mut v = vec![];
+            let light = p.cur.as_ref().map(|c| (c.color.ten_bit, c.color.transfer)).unwrap_or_default();
+            v.push(plain("Film", raw(&format!("{} {} \u{d7} {}, {:.2} fps", f.codec.to_uppercase(), f.w, f.h, f.fps))));
+            v.push(plain("Colours", raw(&format!("{}, {}", if light.0 { "10 bit" } else { "8 bit" }, ["SDR", "HDR (PQ)", "HDR (HLG)"][light.1.min(2) as usize]))));
+            v.push(plain("Decoding", if m.shared.hw_active.load(std::sync::atomic::Ordering::SeqCst) { "Graphics card" } else { "Processor" }.into()));
+            let using = if u.upscale_paused { Upscaler::Fsr } else { s.upscaler };
+            v.push(plain("Upscaling", crate::couch::UPSCALERS.iter().find(|x| x.0 == using).map_or(String::new(), |x| x.1.into())));
+            v.push(plain("Frame generation", if making { crate::couch::MOTIONS.iter().find(|x| x.0 == s.framegen).map_or(String::new(), |x| x.1.into()) } else { "Off".into() }));
+            v.push(plain("Screen", raw(&format!("{hz:.0} Hz"))));
+            out.push(("Picture", v));
+        }
+    }
+    let c = u.meter.costs(pipe.gpu.card);
+    let unknown = || raw("\u{2026}");
+    let size = |mb: u64| if mb >= 1000 { format!("{:.1} GB", mb as f64 / 1024.0) } else { format!("{mb} MB") };
+    out.push((
+        "Computer",
+        vec![
+            plain("Graphics card", raw(&pipe.gpu.name)),
+            Figure { name: "Load of the graphics card", value: c.gpu.map_or_else(unknown, |g| raw(&format!("{:.0}%", g.0))), tone: if c.gpu.is_some_and(|g| g.0 > 92.0) { Tone::Poor } else { Tone::Plain }, short: true },
+            plain("Its video decoder", c.gpu.map_or_else(unknown, |g| raw(&format!("{:.0}%", g.1)))),
+            Figure { short: true, ..plain("Video memory", c.video.map_or_else(unknown, |v| raw(&format!("{} / {}", size(v.0), size(v.1))))) },
+            Figure { short: true, ..plain("Processor", c.cpu.map_or_else(unknown, |v| raw(&format!("{v:.0}%")))) },
+            plain("Memory", c.cpu.map_or_else(unknown, |_| raw(&size(c.memory as u64)))),
+        ],
+    ));
+    out
+}
+
+/// The time each of the last pictures took, as bars: all the same height when everything is even.
+fn pace(draw: &egui::Painter, r: Rect, u: &UiState, hz: f64) {
+    draw.rect_filled(r, 4.0, Color32::from_black_alpha(90));
+    let one = 1000.0 / hz.max(1.0) as f32;
+    let n = (r.width() / 2.0) as usize;
+    let all: Vec<f32> = u.meter.times(n).collect();
+    // A refresh fills a third; three and more reach the top.
+    let y = |ms: f32| r.max.y - (ms / one / 3.0).min(1.0) * r.height();
+    for (i, ms) in all.iter().enumerate() {
+        let x = r.max.x - (all.len() - i) as f32 * 2.0;
+        draw.rect_filled(Rect::from_min_max(egui::pos2(x, y(*ms)), egui::pos2(x + 1.4, r.max.y)), 0.0, if *ms > one * 1.5 { WARN } else { GOOD.gamma_multiply(0.75) });
+    }
+}
+
+/// The most telling figures over a corner of the film.
+fn figures_over(draw: &egui::Painter, at: egui::Pos2, list: &[(&'static str, Vec<Figure>)], u: &UiState, hz: f64) {
+    let rows: Vec<_> = list
+        .iter()
+        .flat_map(|g| &g.1)
+        .filter(|f| f.short)
+        .map(|f| (draw.layout_no_wrap(f.name.into(), FontId::proportional(13.0), Color32::from_gray(185)), draw.layout_no_wrap(f.value.clone(), look::semi(13.5), f.tone.colour())))
+        .collect();
+    let widest = |f: &dyn Fn(&(std::sync::Arc<egui::Galley>, std::sync::Arc<egui::Galley>)) -> f32| rows.iter().map(f).fold(0.0, f32::max);
+    let (high, gap) = (20.0, 20.0);
+    let wide = (widest(&|r| r.0.size().x) + gap + widest(&|r| r.1.size().x).max(90.0)).max(220.0);
+    let graph = if u.meter.times(1).next().is_some() { 38.0 } else { 0.0 };
+    let r = Rect::from_min_size(at, egui::vec2(wide, rows.len() as f32 * high + graph));
+    draw.rect_filled(r.expand2(egui::vec2(13.0, 10.0)), 10.0, Color32::from_black_alpha(185));
+    for (i, (name, value)) in rows.into_iter().enumerate() {
+        let y = r.min.y + i as f32 * high;
+        let x = r.max.x - value.size().x;
+        draw.galley(egui::pos2(r.min.x, y + 1.0), name, Color32::WHITE);
+        draw.galley(egui::pos2(x, y), value, Color32::WHITE);
+    }
+    if graph > 0.0 {
+        pace(draw, Rect::from_min_max(egui::pos2(r.min.x, r.max.y - 30.0), r.max), u, hz);
+    }
+}
+
+/// The Status page.
+fn figures_page(ui: &mut Ui, p: &Player, pipe: &Pipeline, s: &Settings, u: &mut UiState, hz: f64) {
+    let list = figures(p, pipe, s, u, hz);
+    if p.media.as_ref().is_some_and(|m| m.info.video.as_ref().is_some_and(|v| !v.still)) {
+        heading(ui, "Evenness of the last pictures");
+        let (r, resp) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 46.0), Sense::hover());
+        pace(ui.painter(), r, u, hz);
+        resp.on_hover_text("Every bar is a picture on its way to the screen. Bars of the same height are even; tall ones came late.");
+    }
+    for (name, rows) in &list {
+        heading(ui, name);
+        Frame::new().fill(Color32::from_gray(33)).corner_radius(8.0).inner_margin(egui::Margin::symmetric(12, 8)).show(ui, |ui| {
+            ui.spacing_mut().item_spacing.y = 5.0;
+            for f in rows {
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new(f.name).size(13.0).color(Color32::from_gray(165)));
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.add(egui::Label::new(RichText::new(&f.value).font(look::semi(13.5)).color(f.tone.colour())).truncate());
+                    });
+                });
+            }
+        });
+    }
+    ui.add_space(4.0);
+    if ui.button("Copy the figures").on_hover_text("As text, to send along when something is wrong").clicked() {
+        let mut t = format!("{} {}\n", crate::name::NAME, env!("CARGO_PKG_VERSION"));
+        for (name, rows) in &list {
+            t += &format!("\n{name}\n");
+            rows.iter().for_each(|f| t += &format!("  {}: {}\n", f.name, f.value.trim_start_matches('\u{2060}')));
+        }
+        ui.ctx().copy_text(t);
+    }
 }
 
 fn windows(ctx: &egui::Context, p: &mut Player, s: &Settings, u: &mut UiState) {

@@ -280,6 +280,24 @@ Preamp | Ön yükseltici
 {n} kHz | {} kHz
 {n} Hz | {} Hz
 Show over the video | Videonun üzerinde göster
+Pictures per second | Saniyedeki görüntü
+Generated per second | Saniyede üretilen
+Late in the last 10 s | Son 10 sn içinde geciken
+Skipped film frames | Atlanan film kareleri
+Sound offset | Ses kayması
+No sound | Ses yok
+Paused | Duraklatıldı
+Graphics card | Ekran kartı
+Processor | İşlemci
+Screen | Ekran
+Computer | Bilgisayar
+Load of the graphics card | Ekran kartının yükü
+Its video decoder | Video çözücüsü
+Video memory | Video belleği
+Evenness of the last pictures | Son görüntülerin düzgünlüğü
+Every bar is a picture on its way to the screen. Bars of the same height are even; tall ones came late. | Her çubuk ekrana giden bir görüntüdür. Aynı yükseklikteki çubuklar düzgündür; uzun olanlar gecikmiştir.
+Copy the figures | Değerleri kopyala
+As text, to send along when something is wrong | Metin olarak, bir sorun olduğunda göndermek için
 Keeps these figures on the picture. | Bu değerleri görüntüde tutar.
 Active | Etkin
 Active  ·  motion field {} | Etkin  ·  hareket alanı {}

@@ -25,6 +25,7 @@ mod shape;
 mod signs;
 mod store;
 mod sleep;
+mod stats;
 mod home;
 mod hotkeys;
 mod instance;

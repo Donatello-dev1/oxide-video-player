@@ -280,6 +280,24 @@ Preamp | 前置放大
 {n} kHz | {} kHz
 {n} Hz | {} Hz
 Show over the video | 在视频上显示
+Pictures per second | 每秒画面数
+Generated per second | 每秒生成数
+Late in the last 10 s | 最近 10 秒内延迟
+Skipped film frames | 跳过的影片帧
+Sound offset | 声音偏差
+No sound | 无声音
+Paused | 已暂停
+Graphics card | 显卡
+Processor | 处理器
+Screen | 屏幕
+Computer | 电脑
+Load of the graphics card | 显卡负载
+Its video decoder | 视频解码器
+Video memory | 显存
+Evenness of the last pictures | 最近画面的均匀度
+Every bar is a picture on its way to the screen. Bars of the same height are even; tall ones came late. | 每个条形是一幅送往屏幕的画面。高度相同表示均匀，较高的表示迟到。
+Copy the figures | 复制数据
+As text, to send along when something is wrong | 以文本形式，出问题时可一并发送
 Keeps these figures on the picture. | 把这些数据保留在画面上。
 Active | 已启用
 Active  ·  motion field {} | 已启用  ·  运动场 {}
