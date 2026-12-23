@@ -74,6 +74,8 @@ struct Flow {
     vec: Tex,
     ids: (u64, u64),
     used: FrameGen,
+    /// Of the pictures it was found in; its numbers are in their pixels.
+    size: Size,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -88,6 +90,8 @@ pub struct Pipeline {
     sh: Shaders,
     anime: (Option<AnimeSize>, Vec<Cs>),
     anime_tex: Vec<Tex>,
+    /// Why this size of it cannot be used for the film that plays.
+    anime_error: Option<(AnimeSize, String)>,
     coef: [Tex; 2],
     slots: Vec<Slot>,
     spare: Vec<(Tex, Tex, Vec<Tex>)>,
@@ -179,6 +183,7 @@ impl Pipeline {
             sh,
             anime: (None, vec![]),
             anime_tex: vec![],
+            anime_error: None,
             coef,
             slots: vec![],
             spare: vec![],
@@ -226,7 +231,7 @@ impl Pipeline {
         self.flow = None;
         self.synth_key.clear();
         self.temps.clear();
-        self.anime_tex.clear();
+        (self.anime_tex, self.anime_error) = (vec![], None);
         self.synth = None;
         self.driver = None;
         self.driver_error = None;
@@ -241,9 +246,9 @@ impl Pipeline {
     /// Lets go of what a technology that was switched off was holding, at once rather than with the next film.
     fn trim(&mut self, s: &Settings) {
         let mut gone = false;
-        if s.upscaler != Upscaler::Anime4k && !self.anime_tex.is_empty() {
-            self.anime_tex.clear();
-            gone = true;
+        if s.upscaler != Upscaler::Anime4k {
+            gone |= !self.anime_tex.is_empty();
+            (self.anime_tex, self.anime_error) = (vec![], None);
         }
         if s.upscaler != Upscaler::DriverAi && self.driver.is_some() {
             self.driver = None;
@@ -389,6 +394,22 @@ impl Pipeline {
         } else {
             rgb.clone()
         };
+        let mut drawn = None;
+        if mode == Upscaler::Anime4k {
+            let made = match &self.anime_error {
+                Some((size, e)) if *size == s.anime_size => Err(anyhow::anyhow!("{e}")),
+                _ => self.anime4k(&base, src, s.anime_size),
+            };
+            match made {
+                Ok(t) => drawn = Some(t),
+                Err(e) if self.gpu.lost() => return Err(e),
+                // Its many pictures found no room on the graphics card. Something smaller does the work.
+                Err(e) => {
+                    note = format!("\nUsed instead of the AI upscaler: {e}");
+                    (self.anime_error, mode) = (Some((s.anime_size, e.to_string())), Upscaler::Fsr);
+                }
+            }
+        }
         let g = self.gpu.clone();
         let dims = [src.0 as f32, src.1 as f32, out.0 as f32, out.1 as f32];
         let name = match mode {
@@ -427,8 +448,7 @@ impl Pipeline {
                 "NVIDIA Image Scaling"
             }
             Upscaler::Anime4k => {
-                let t = self.anime4k(&base, src, s.anime_size)?;
-                self.scale(&t, up, true);
+                self.scale(drawn.as_ref().unwrap_or(&base), up, true);
                 "Anime4K"
             }
         };
@@ -542,12 +562,10 @@ impl Pipeline {
         let places = net.first.max(net.layers - net.first) * net.wide;
         if self.anime_tex.first().is_none_or(|t| (t.w, t.h) != src) {
             self.anime_tex.clear();
-            for _ in 0..places + net.outs {
-                let t = self.gpu.storage(src.0, src.1, RGBA16F)?;
-                self.anime_tex.push(t);
-            }
-            let t = self.gpu.storage(src.0 * 2, src.1 * 2, RGBA16F)?;
-            self.anime_tex.push(t);
+            // All of them or none: the next picture would look for the rest.
+            let mut all = (0..places + net.outs).map(|_| self.gpu.storage(src.0, src.1, RGBA16F)).collect::<Result<Vec<_>>>()?;
+            all.push(self.gpu.storage(src.0 * 2, src.1 * 2, RGBA16F)?);
+            self.anime_tex = all;
         }
         let (g, t, c) = (&self.gpu, &self.anime_tex, &self.anime.1);
         let layer = |i: usize| {
@@ -609,7 +627,7 @@ impl Pipeline {
         if mode == FrameGen::NvFlow && self.nvof_error.is_some() {
             used = FrameGen::Motion;
         }
-        if self.flow.as_ref().is_some_and(|f| f.ids == ids && f.used == used) {
+        if self.flow.as_ref().is_some_and(|f| (f.ids, f.used, f.size) == (ids, used, (w, h))) {
             return Ok(());
         }
         let g = self.gpu.clone();
@@ -623,6 +641,7 @@ impl Pipeline {
                 vec: g.storage(w.div_ceil(VECTOR_CELL), h.div_ceil(VECTOR_CELL), RGBA16F)?,
                 ids: (0, 0),
                 used,
+                size: (w, h),
             });
         }
         let gf = [grid.0 as f32, grid.1 as f32];
@@ -653,8 +672,7 @@ impl Pipeline {
             g.run(&self.sh.median, &[r], d, &cb.0, grid, G8);
         }
         g.run(&self.sh.cut, &[&pa[0], &pb[0], &fl.fa], &fl.cut, &Cb::default().f(&[w as f32, h as f32, gf[0], gf[1]]).0, (1, 1), (1, 1));
-        fl.ids = ids;
-        fl.used = used;
+        (fl.ids, fl.used, fl.size) = (ids, used, (w, h));
         self.fg_status = match (mode, used, &self.nvof_error) {
             (_, FrameGen::NvFlow, _) => format!("Active  \u{b7}  motion field {w} \u{d7} {h}"),
             (FrameGen::NvFlow, _, Some(e)) => format!("Motion Interpolation in use: NVIDIA Optical Flow is unavailable ({e})"),

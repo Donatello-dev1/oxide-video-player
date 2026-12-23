@@ -100,11 +100,27 @@ pub fn strip(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
     let before = (c.from, c.to);
     let (mut shut, mut go) = (false, false);
     ui.spacing_mut().interact_size.y = 30.0;
+    let play = if c.playing { ("\u{e71a}", "Stop") } else { ("\u{e8ee}", "Play this part") };
+    // In a narrow window there is no room for everything. What is needed least is asked for last.
+    let quiet = |icon: &str, text: &str| look::quiet_width(ui, icon, text, 32.0) + 8.0;
+    let name = look::width(ui, "Cut out a clip", look::semi(15.5)) + 16.0;
+    let label = look::width(ui, "With subtitles", FontId::proportional(14.0)) + 8.0;
+    let making = if u.clip_job.is_some() { quiet("", "Cancel") + 180.0 } else { look::primary_width(ui, "Save clip", 34.0) + 70.0 };
+    let kept = u.clip_job.is_none() && c.saved.is_some();
+    let mut left = ui.available_width() - 25.0 - quiet("", "Begins here") - quiet("", "Ends here") - 60.0 - 40.0 - making - 40.0 - if kept { 80.0 } else { 0.0 };
+    let mut fits = |w: f32| {
+        left -= w;
+        left >= 0.0
+    };
+    let (name, words, label) = (fits(name), fits(quiet(play.0, play.1) - 40.0), fits(label));
+    let told = kept && fits(quiet("\u{e838}", "Show in folder") + quiet("\u{e8c8}", "Copy") - 80.0);
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 8.0;
         ui.label(look::ic(SIGN, 17.0).color(accent()));
-        ui.label(RichText::new("Cut out a clip").font(look::semi(15.5)).color(look::TEXT));
-        ui.add_space(8.0);
+        if name {
+            ui.label(RichText::new("Cut out a clip").font(look::semi(15.5)).color(look::TEXT));
+            ui.add_space(8.0);
+        }
         if look::quiet(ui, "", "Begins here", 32.0).on_hover_text("The clip begins at the picture you see").clicked() {
             c.from = now.min(duration - SHORTEST);
             if c.to < c.from + SHORTEST {
@@ -120,8 +136,8 @@ pub fn strip(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
             c.look(duration);
         }
         ui.label(RichText::new(format!("{:.1} s", c.to - c.from)).font(look::title(16.0)).color(look::TEXT));
-        let text = if c.playing { "Stop" } else { "Play this part" };
-        if look::quiet(ui, if c.playing { "\u{e71a}" } else { "\u{e8ee}" }, text, 32.0).clicked() {
+        let b = look::quiet(ui, play.0, if words { play.1 } else { "" }, 32.0);
+        if (if words { b } else { b.on_hover_text(play.1) }).clicked() {
             c.playing = !c.playing;
             p.ab = if c.playing { (Some(c.from), Some(c.to)) } else { (None, None) };
             if c.playing {
@@ -142,16 +158,22 @@ pub fn strip(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
             } else {
                 go = look::primary(ui, "\u{e74e}", "Save clip", 34.0).clicked();
                 if let Some(f) = &c.saved {
-                    if look::quiet(ui, "\u{e838}", "Show in folder", 32.0).clicked() {
+                    let text = |t: &'static str| if told { t } else { "" };
+                    let b = look::quiet(ui, "\u{e838}", text("Show in folder"), 32.0);
+                    if (if told { b } else { b.on_hover_text("Show in folder") }).clicked() {
                         crate::assoc::show_file(f);
                     }
-                    if look::quiet(ui, "\u{e8c8}", "Copy", 32.0).on_hover_text("Then paste it into a chat or a folder").clicked() {
+                    if look::quiet(ui, "\u{e8c8}", text("Copy"), 32.0).on_hover_text("Then paste it into a chat or a folder").clicked() {
                         p.say(if clip::copy(f) { "The clip is copied. Paste it with Ctrl+V." } else { "Windows did not accept it" });
                     }
                 }
                 ui.add_space(4.0);
-                crate::prefs::switch(ui, &mut s.clip_subs);
-                ui.label(RichText::new("With subtitles").size(14.0).color(look::DIM));
+                let b = crate::prefs::switch(ui, &mut s.clip_subs);
+                if label {
+                    ui.label(RichText::new("With subtitles").size(14.0).color(look::DIM));
+                } else {
+                    b.on_hover_text("With subtitles");
+                }
             }
         });
     });

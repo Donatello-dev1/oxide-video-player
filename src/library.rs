@@ -154,7 +154,10 @@ pub fn within<T: Send + 'static>(limit: Duration, f: impl FnOnce() -> T + Send +
 pub fn remote(p: &Path) -> bool {
     use std::path::{Component, Prefix::*};
     const DRIVE_REMOTE: u32 = 4;
-    let Some(Component::Prefix(x)) = p.components().next() else { return false };
+    let Some(Component::Prefix(x)) = p.components().next() else {
+        // The name of a computer without anything of it is looked for all the same.
+        return p.as_os_str().as_encoded_bytes().starts_with(br"\\");
+    };
     match x.kind() {
         UNC(..) | VerbatimUNC(..) => true,
         Disk(d) | VerbatimDisk(d) => unsafe { windows::Win32::Storage::FileSystem::GetDriveTypeW(&windows::core::HSTRING::from(format!("{}:\\", d as char))) == DRIVE_REMOTE },

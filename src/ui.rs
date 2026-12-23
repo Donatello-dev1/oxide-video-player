@@ -712,11 +712,11 @@ fn menus(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
             }
             ui.separator();
             let t = p.time();
-            if entry(ui, "A", "A part of the film begins here", "", film) {
+            if entry(ui, "A", "A part of the film begins here", "", p.seekable()) {
                 p.ab = (Some(t), None);
                 p.say(format!("Repeat from {}", clock_text(t)));
             }
-            if entry(ui, "B", "The part ends here", "", film && p.ab.0.is_some_and(|a| a < t)) {
+            if entry(ui, "B", "The part ends here", "", p.seekable() && p.ab.0.is_some_and(|a| a < t)) {
                 p.ab.1 = Some(t);
                 p.say("Repeating this part");
             }
@@ -976,6 +976,22 @@ pub fn go_home(p: &mut Player, u: &mut UiState) {
     (u.subs.open, u.subs.timing, u.episodes_open, u.playlist_open) = (false, false, false, false);
 }
 
+/// Where the parts of the time bar meet, from one end to the other. Chapters too close together to tell apart, as when
+/// there are hundreds, share one.
+fn parts(from: f32, to: f32, chapters: impl Iterator<Item = f32>) -> Vec<f32> {
+    const LEAST: f32 = 8.0;
+    let mut all: Vec<f32> = chapters.filter(|x| *x < to - LEAST).collect();
+    all.sort_by(f32::total_cmp);
+    let mut edges = vec![from];
+    for x in all {
+        if x >= edges[edges.len() - 1] + LEAST {
+            edges.push(x);
+        }
+    }
+    edges.push(to);
+    edges
+}
+
 /// The time bar: a part for every chapter, filled up to where the film is.
 fn timeline(ui: &mut Ui, p: &mut Player, s: &Settings, u: &mut UiState) {
     let dur = p.duration();
@@ -1008,9 +1024,8 @@ fn timeline(ui: &mut Ui, p: &mut Player, s: &Settings, u: &mut UiState) {
     }
     let place = |t: f64| r.min.x + (t / dur).clamp(0.0, 1.0) as f32 * r.width();
     let now = place(u.scrub.or(u.pad.glide_at()).unwrap_or(p.time()));
-    let mut edges: Vec<f32> = p.media.iter().flat_map(|m| m.info.chapters.iter()).filter(|c| s.chapter_marks && c.0 > 0.5 && c.0 < dur - 0.5).map(|c| place(c.0)).collect();
-    edges.insert(0, r.min.x - 1.5);
-    edges.push(r.max.x + 1.5);
+    let chapters = p.media.iter().flat_map(|m| m.info.chapters.iter()).filter(|c| s.chapter_marks && c.0 > 0.5 && c.0 < dur - 0.5).map(|c| place(c.0));
+    let edges = parts(r.min.x - 1.5, r.max.x + 1.5, chapters);
     let mouse = resp.hover_pos().map(|m| m.x);
     for w in edges.windows(2) {
         let (a, b) = (w[0] + 1.5, w[1] - 1.5);
@@ -1039,7 +1054,27 @@ fn controls(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
     use look::{icon, tool, TEXT};
     timeline(ui, p, s, u);
     let full = ui.available_width();
-    let named = full > 1180.0;
+    let now = u.scrub.or(u.pad.glide_at()).unwrap_or(p.time());
+    let clock = clock_text(now);
+    let whole = if p.duration() > 0.0 { format!("/  {}", clock_text(p.duration())) } else { String::new() };
+    // In a narrow window, or with long names, there is no room for everything. What is needed least is asked for last.
+    let wide = |t: &str, font: FontId| ui.painter().layout_no_wrap(t.into(), font, TEXT).size().x + 4.0;
+    let name = |t: &str| wide(t, FontId::proportional(13.5));
+    let series = one_series(ui.ctx(), p);
+    let always = 180.0 + if s.one_list { 6.0 } else { 7.0 } * 42.0 + wide(&clock, look::title(16.0)) + if (p.speed - 1.0).abs() > 0.001 { 40.0 } else { 0.0 };
+    let mut left = full - always;
+    let mut fits = |w: f32| {
+        left -= w;
+        left >= 0.0
+    };
+    let (slider, length, small, percent) = (fits(64.0), fits(wide(&whole, look::title(16.0))), fits(42.0), fits(40.0));
+    let clip = s.clips && p.media.is_some() && full > 900.0 && fits(42.0);
+    let sleeping = u.sleep.when != crate::sleep::When::Off;
+    let timer = s.sleep_timer && full > 900.0 && fits(if sleeping { name(&u.sleep.short()) } else { 0.0 } + 42.0);
+    let features = s.box_button && full > 900.0 && fits(42.0);
+    let long = full > 800.0 && fits(40.0);
+    let lists = if !s.one_list { name("Playlist") + name("Episodes") } else { name(if series { "Episodes" } else { "Playlist" }) };
+    let named = full > 1180.0 && fits(name("Home") + name("Subtitles") + name("Technology") + lists);
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 4.0;
         if tool(ui, icon::PREVIOUS, "Previous", false, &hotkeys::tip(s, "Previous", Cmd::Previous), false, TEXT).clicked() {
@@ -1065,17 +1100,22 @@ fn controls(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
         }
         ui.spacing_mut().interact_size.y = 17.0; // a small knob
         let mut v = if s.muted { 0.0 } else { s.volume * 100.0 };
-        ui.spacing_mut().slider_width = if full > 800.0 { 100.0 } else { 60.0 };
-        let slide = ui.add(Slider::new(&mut v, 0.0..=150.0).show_value(false));
-        if slide.changed() {
-            (s.volume, s.muted) = (v / 100.0, false);
+        if slider {
+            ui.spacing_mut().slider_width = if long { 100.0 } else { 60.0 };
+            let slide = ui.add(Slider::new(&mut v, 0.0..=150.0).show_value(false));
+            if slide.changed() {
+                (s.volume, s.muted) = (v / 100.0, false);
+            }
+            look::hint(slide, "Volume. Above 100% makes quiet films louder.");
         }
-        look::hint(slide, "Volume. Above 100% makes quiet films louder.");
-        ui.label(RichText::new(format!("{v:.0}%")).font(look::title(13.0)).color(look::DIM));
+        if percent {
+            ui.label(RichText::new(format!("{v:.0}%")).font(look::title(13.0)).color(look::DIM));
+        }
         ui.add_space(12.0);
-        let now = u.scrub.or(u.pad.glide_at()).unwrap_or(p.time());
-        ui.label(RichText::new(clock_text(now)).font(look::title(16.0)).color(TEXT));
-        ui.label(RichText::new(format!("/  {}", clock_text(p.duration()))).font(look::title(16.0)).color(look::DIM));
+        ui.label(RichText::new(clock).font(look::title(16.0)).color(TEXT));
+        if length && !whole.is_empty() {
+            ui.label(RichText::new(whole).font(look::title(16.0)).color(look::DIM));
+        }
         if (p.speed - 1.0).abs() > 0.001 {
             ui.label(RichText::new(format!("{:.2}x", p.speed)).font(look::title(14.0)).color(accent()));
         }
@@ -1086,16 +1126,15 @@ fn controls(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
             if tool(ui, i, t, false, &hotkeys::tip(s, t, Cmd::Fullscreen), false, TEXT).clicked() {
                 u.actions.push(Action::Fullscreen);
             }
-            if p.media.is_some() && tool(ui, icon::SMALL, "Small window", false, &hotkeys::tip(s, "Small window on top", Cmd::Mini), false, TEXT).clicked() {
+            if p.media.is_some() && small && tool(ui, icon::SMALL, "Small window", false, &hotkeys::tip(s, "Small window on top", Cmd::Mini), false, TEXT).clicked() {
                 u.actions.push(Action::Mini);
             }
-            if s.clips && p.media.is_some() && full > 900.0 && tool(ui, crate::clipui::SIGN, "Cut out a clip", false, &hotkeys::tip(s, "Cut out a clip", Cmd::Clip), u.clip.is_some(), TEXT).clicked() {
+            if clip && tool(ui, crate::clipui::SIGN, "Cut out a clip", false, &hotkeys::tip(s, "Cut out a clip", Cmd::Clip), u.clip.is_some(), TEXT).clicked() {
                 crate::clipui::toggle(p, u);
             }
-            if s.sleep_timer && full > 900.0 {
-                let on = u.sleep.when != crate::sleep::When::Off;
-                let text = if on { u.sleep.short() } else { "Sleep timer".into() };
-                let b = tool(ui, MOON, &text, on, "Sleep timer", false, if on { accent() } else { TEXT });
+            if timer {
+                let text = if sleeping { u.sleep.short() } else { "Sleep timer".into() };
+                let b = tool(ui, MOON, &text, sleeping, "Sleep timer", false, if sleeping { accent() } else { TEXT });
                 // The bar is not turned over in Arabic, but what opens above it is, so its place is given turned.
                 egui::Popup::menu(&b).anchor(egui::PopupAnchor::ParentRect(crate::mirror::rect(b.rect))).show(|ui| {
                     ui.set_min_width(230.0);
@@ -1105,7 +1144,7 @@ fn controls(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
             if tool(ui, icon::SETTINGS, "Preferences", false, &hotkeys::tip(s, "Preferences", Cmd::Preferences), u.prefs.open, TEXT).clicked() {
                 u.prefs.show(None, p, s);
             }
-            if s.box_button && full > 900.0 && tool(ui, crate::features::SIGN, "Features", false, &hotkeys::tip(s, "Features", Cmd::Features), u.prefs.features, TEXT).clicked() {
+            if features && tool(ui, crate::features::SIGN, "Features", false, &hotkeys::tip(s, "Features", Cmd::Features), u.prefs.features, TEXT).clicked() {
                 u.prefs.features = true;
             }
             // With one button for both, it stands where Episodes stands.
@@ -1120,7 +1159,7 @@ fn controls(ui: &mut Ui, p: &mut Player, s: &mut Settings, u: &mut UiState) {
                 u.subs.open = !u.subs.open;
                 u.subs.timing = u.subs.open;
             }
-            if one && !one_series(ui.ctx(), p) {
+            if one && !series {
                 // Files of their own, not one series: the button is the playlist.
                 if tool(ui, icon::LIST, "Playlist", named, &hotkeys::tip(s, "The files you opened", Cmd::Playlist), u.playlist_open, TEXT).clicked() {
                     u.playlist_open = !u.playlist_open;
@@ -1480,7 +1519,7 @@ pub fn tech_tab(ui: &mut Ui, tab: usize, p: &mut Player, s: &mut Settings, u: &m
             }
             if p.media.is_some() && s.upscaler != Upscaler::Off {
                 ui.add_space(4.0);
-                let bad = s.upscaler == Upscaler::DriverAi && (pipe.ai_state == AiState::NoEffect || pipe.upscale_status.contains("instead"));
+                let bad = pipe.upscale_status.contains("instead") || s.upscaler == Upscaler::DriverAi && pipe.ai_state == AiState::NoEffect;
                 status(ui, &pipe.upscale_status, !bad && !u.upscale_paused);
                 if u.upscale_paused {
                     let why = if s.framegen == FrameGen::Off {
@@ -1853,7 +1892,8 @@ fn windows(ctx: &egui::Context, p: &mut Player, s: &Settings, u: &mut UiState) {
                 let mut row = |k: &str, v: &str| {
                     let name: String = k.chars().take(1).flat_map(char::to_uppercase).chain(k.chars().skip(1)).collect();
                     ui.label(RichText::new(name).color(look::DIM));
-                    ui.add(egui::Label::new(RichText::new(shown(v)).color(look::TEXT)).wrap());
+                    let v: String = v.chars().take(300).collect(); // some files hold a whole text there
+                    ui.add(egui::Label::new(RichText::new(shown(&v)).color(look::TEXT)).wrap());
                     ui.end_row();
                 };
                 row("Title", &m.info.title);
@@ -1871,5 +1911,19 @@ fn windows(ctx: &egui::Context, p: &mut Player, s: &Settings, u: &mut UiState) {
             }
         });
         u.about_open = !(close || escape);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_time_bar_is_whole_however_many_chapters_there_are() {
+        assert_eq!(parts(0.0, 100.0, [].into_iter()), [0.0, 100.0]);
+        assert_eq!(parts(0.0, 100.0, [60.0, 20.0].into_iter()), [0.0, 20.0, 60.0, 100.0]);
+        assert_eq!(parts(0.0, 100.0, [3.0, 20.0, 24.0, 97.0].into_iter()), [0.0, 20.0, 100.0]);
+        let many = parts(0.0, 1000.0, (0..900).map(|i| i as f32 * 1000.0 / 900.0));
+        assert!(many.windows(2).all(|w| w[1] - w[0] >= 8.0) && many.len() > 90);
     }
 }

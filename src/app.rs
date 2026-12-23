@@ -202,7 +202,7 @@ pub struct App {
     saved: (Settings, Instant),
     ui: UiState,
     view: Option<View>,
-    media_key: usize,
+    media_key: u64,
     media_path: Option<String>,
     saving: Vec<std::thread::JoinHandle<()>>,
     last: Option<(Tex, Tex)>,
@@ -224,7 +224,7 @@ pub struct App {
     /// When to give unused memory back, and whether all that is not needed now may go too.
     calm: Option<(Instant, bool)>,
     /// What was seen last, to notice a pause, a new film or the start page.
-    was: (usize, bool),
+    was: (u64, bool),
     used: (Upscaler, FrameGen),
     /// The driver's own scaler or motion search was used on this device, and when a new device would give its memory back.
     heavy: bool,
@@ -1197,7 +1197,7 @@ impl App {
     /// A different file invalidates every cached picture.
     fn follow_media(&mut self, window: &Window) {
         let media = self.player.media.as_ref();
-        let key = media.map_or(0, |m| Arc::as_ptr(&m.shared) as usize);
+        let key = media.map_or(0, |m| m.shared.no);
         if key != self.media_key {
             let title = media.map_or(crate::name::NAME.into(), |m| format!("{} - {}", m.info.title, crate::name::SHORT));
             self.keep_picture();
@@ -1835,7 +1835,7 @@ pub fn perform(c: Cmd, p: &mut Player, s: &mut Settings, u: &mut UiState) {
             s.loop_mode = (s.loop_mode + 1) % 3;
             p.say(["Loop off", "Loop one", "Loop all"][s.loop_mode as usize]);
         }
-        Cmd::TellTime => p.say(format!("{} / {}", clock_text(p.time()), clock_text(p.duration()))),
+        Cmd::TellTime => p.say(p.place(p.time())),
         Cmd::VolumeUp => volume(p, s, 0.05),
         Cmd::VolumeDown => volume(p, s, -0.05),
         Cmd::Mute => {

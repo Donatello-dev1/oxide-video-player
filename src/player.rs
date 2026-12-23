@@ -193,16 +193,20 @@ impl Player {
 
     pub fn open_files(&mut self, files: Vec<String>, s: &Settings) {
         let (mut list, mut subs) = (vec![], vec![]);
-        let files: Vec<String> = files
+        let files: Vec<(String, bool)> = files
             .into_iter()
+            .map(|f| crate::lists::local(&f).unwrap_or(f))
             .flat_map(|f| {
                 let p = std::path::Path::new(&f);
-                if crate::lists::is_list(p) { crate::lists::read(p).unwrap_or_else(|| vec![f.clone()]) } else { vec![f] }
+                let read = if crate::lists::is_list(p) { crate::lists::read(p) } else { None };
+                read.map_or_else(|| vec![(f, false)], |v| v.into_iter().map(|x| (x, true)).collect())
             })
             .collect();
-        for f in files {
+        for (f, listed) in files {
             let p = std::path::Path::new(&f);
-            if crate::disc::is(p) {
+            if listed && is_media(p) {
+                list.push(f); // in a list the name says enough, and its drive may take long to answer
+            } else if crate::disc::is(p) {
                 list.push(f);
             } else if p.is_dir() {
                 let mut v: Vec<String> = std::fs::read_dir(p)
@@ -456,7 +460,18 @@ impl Player {
         }
         let t = self.time() + d;
         self.seek(t);
-        self.say(format!("{} / {}", clock_text(t.max(0.0)), clock_text(self.duration())));
+        // Nobody can jump in what has no length, such as a live stream.
+        let there = if self.seekable() { t.max(0.0) } else { self.time() };
+        self.say(self.place(there));
+    }
+
+    pub fn seekable(&self) -> bool {
+        self.media.as_ref().is_some_and(|m| m.info.seekable)
+    }
+
+    /// A time of the film and how long it is, as far as that is known.
+    pub fn place(&self, t: f64) -> String {
+        if self.duration() > 0.0 { format!("{} / {}", clock_text(t), clock_text(self.duration())) } else { clock_text(t) }
     }
 
     pub fn toggle_pause(&mut self, s: &Settings) {
@@ -685,7 +700,7 @@ impl Player {
             }
         }
 
-        if let (Some(a), Some(b)) = self.ab {
+        if let (Some(a), Some(b), true) = (self.ab.0, self.ab.1, self.seekable()) {
             if b > a && self.clock.now() >= b {
                 self.seek(a);
                 return None;
@@ -749,7 +764,8 @@ impl Player {
                 self.ended = true;
                 self.stop();
             }
-            1 => self.seek(0.0),
+            1 if self.seekable() => self.seek(0.0),
+            1 => self.play(self.index, s),
             _ if self.stay => self.stop(),
             2 if !self.playlist.is_empty() => self.play((self.index + 1) % self.playlist.len(), s),
             _ if !self.whole_series && self.index + 1 < self.playlist.len() => self.advance(s),

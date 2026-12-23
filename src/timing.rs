@@ -56,7 +56,7 @@ pub struct Joins {
 }
 
 /// Times that go back by more than this begin anew. Less is disorder.
-const ANEW: f64 = 1.0;
+pub const ANEW: f64 = 1.0;
 
 impl Joins {
     fn pass(&mut self, by: f64, n: i32) {

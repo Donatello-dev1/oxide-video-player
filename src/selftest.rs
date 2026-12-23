@@ -337,6 +337,9 @@ pub fn upscalers(dir: &str, files: Vec<String>) -> Result<()> {
     }
 
     let full = read(&pairs[0][0])?;
+    if full.is_empty() {
+        bail!("no pictures in {}", pairs[0][0]);
+    }
     let out = ((1440 * full[0].w / full[0].h) & !1, 1440);
     println!("\nAs watched in full screen: {}x{} to {}x{}", full[0].w, full[0].h, out.0, out.1);
     let mut base: Option<(Vec<u8>, f32)> = None;
@@ -346,7 +349,7 @@ pub fn upscalers(dir: &str, files: Vec<String>) -> Result<()> {
         for f in &full {
             p.picture(f, None, 0, out, &s)?;
         }
-        let img = gpu.read_rgb8(&p.picture(&full[16], None, 0, out, &s)?.0.tex)?.2;
+        let img = gpu.read_rgb8(&p.picture(&full[full.len().min(17) - 1], None, 0, out, &s)?.0.tex)?.2;
         let sharp = edges(&luma(&img), out.0 as usize).iter().sum::<f32>();
         let (b, bs) = base.get_or_insert_with(|| (img.clone(), sharp));
         let moved = img.iter().zip(b.iter()).map(|(a, b)| a.abs_diff(*b) as u64).sum::<u64>() as f64 / img.len() as f64;

@@ -128,8 +128,17 @@ pub fn insert(list: &mut Vec<SubItem>, items: Vec<SubItem>) {
     }
 }
 
-/// Turns one packet into lines. `styles` is the ASS header of the track, or `None` for formats without styling.
-pub unsafe fn decode(ctx: *mut ff::AVCodecContext, pkt: *mut ff::AVPacket, tb: f64, start: f64, styles: Option<&Styles>) -> Vec<SubItem> {
+/// Size of the picture in which subtitles made of pictures have their places. In the bare files of a DVD (.vob) they do
+/// not say it. Then it is the whole picture of a DVD, or else that of the `film`.
+fn canvas(own: (i32, i32), dvd: bool, film: (i32, i32)) -> (f32, f32) {
+    let usual = if dvd && film.1 <= 576 { (720, if [480, 240].contains(&film.1) { 480 } else { 576 }) } else { film };
+    let (w, h) = [own, usual].into_iter().find(|x| x.0 > 0 && x.1 > 0).unwrap_or((720, 576));
+    (w as f32, h as f32)
+}
+
+/// Turns one packet into lines. `styles` is the ASS header of the track, or `None` for formats without styling. `film`:
+/// size of the pictures of the film.
+pub unsafe fn decode(ctx: *mut ff::AVCodecContext, pkt: *mut ff::AVPacket, tb: f64, start: f64, styles: Option<&Styles>, film: (i32, i32)) -> Vec<SubItem> {
     let header = styles.map(|s| s.header.clone());
     let mut sub: ff::AVSubtitle = std::mem::zeroed();
     let mut got = 0;
@@ -147,7 +156,7 @@ pub unsafe fn decode(ctx: *mut ff::AVCodecContext, pkt: *mut ff::AVPacket, tb: f
     };
     let mut out = vec![];
     let mut images = vec![];
-    let (cw, ch) = ((*ctx).width.max(1) as f32, (*ctx).height.max(1) as f32);
+    let (cw, ch) = canvas(((*ctx).width, (*ctx).height), (*ctx).codec_id == ff::AVCodecID::AV_CODEC_ID_DVD_SUBTITLE, film);
     for i in 0..sub.num_rects as usize {
         let r = *sub.rects.add(i);
         if !(*r).ass.is_null() {
@@ -855,6 +864,7 @@ pub fn extract(path: &Path, stream: i32, stop: &Arc<AtomicBool>) -> Result<Vec<S
         if i < 0 || i as u32 >= (*fmt).nb_streams {
             bail!("no subtitle track");
         }
+        let film = picture_size(fmt, ff::av_find_best_stream(fmt, ff::AVMediaType::AVMEDIA_TYPE_VIDEO, -1, -1, null_mut(), 0));
         for k in 0..(*fmt).nb_streams as i32 {
             if k != i {
                 (**(*fmt).streams.add(k as usize)).discard = ff::AVDiscard::AVDISCARD_ALL;
@@ -878,7 +888,7 @@ pub fn extract(path: &Path, stream: i32, stop: &Arc<AtomicBool>) -> Result<Vec<S
         let mut out = vec![];
         while ff::av_read_frame(fmt, o.2) >= 0 {
             if (*o.2).stream_index == i {
-                insert(&mut out, decode(o.1, o.2, tb, start, styles.as_ref()));
+                insert(&mut out, decode(o.1, o.2, tb, start, styles.as_ref(), film));
             }
             ff::av_packet_unref(o.2);
         }
@@ -888,6 +898,15 @@ pub fn extract(path: &Path, stream: i32, stop: &Arc<AtomicBool>) -> Result<Vec<S
         crate::signs::sort_out(&mut out);
         Ok(mend_punctuation(out))
     }
+}
+
+/// Width and height of the pictures in a stream; nothing when there is none.
+pub unsafe fn picture_size(fmt: *const ff::AVFormatContext, stream: i32) -> (i32, i32) {
+    if stream < 0 {
+        return (0, 0);
+    }
+    let par = (**(*fmt).streams.add(stream as usize)).codecpar;
+    ((*par).width, (*par).height)
 }
 
 /// Styles of an embedded ASS track. Other text formats are given a made-up header by FFmpeg, which is ignored.
@@ -1000,6 +1019,14 @@ pub fn report(files: &[String]) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn picture_subtitles_have_a_place_even_without_a_size() {
+        assert_eq!(canvas((1920, 1080), true, (720, 480)), (1920.0, 1080.0), "what they say");
+        assert_eq!((canvas((0, 0), true, (720, 480)), canvas((0, 0), true, (352, 288))), ((720.0, 480.0), (720.0, 576.0)));
+        assert_eq!((canvas((0, 0), true, (1280, 720)), canvas((0, 0), false, (640, 360))), ((1280.0, 720.0), (640.0, 360.0)));
+        assert_eq!(canvas((0, 0), false, (0, 0)), (720.0, 576.0));
+    }
 
     #[test]
     fn pictures_shrink_and_come_back_the_same() {

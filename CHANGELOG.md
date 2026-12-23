@@ -1,5 +1,25 @@
 # Changes
 
+## 0.2.7, 23 December 2026
+
+**Fixed**
+- A film whose sound is in a format the player does not know no longer stands still after a jump, or when it goes on
+  where it stopped. It plays without sound.
+- The subtitles of a DVD are shown when its files (*.vob*, *.mpg*) are opened by themselves.
+- Playlists saved by VLC find films with spaces or letters other than English in their names.
+- After a jump in a recording that was joined from several, the next part plays from its beginning.
+- Repeating a file, or a part of one, works with files and streams that do not say how long they are. The picture stood
+  still.
+- Where the sound of a film goes on longer than its pictures, a jump there shows the last of them.
+- Damaged sound no longer silences the rest of a film while the equaliser, volume levelling or surround sound for
+  headphones is on.
+- The time bar no longer vanishes in files with hundreds of chapters.
+- When the graphics card has no room for Anime4K, AMD FSR 1 takes over and *Technology* says so.
+
+**Improved**
+- Small windows: nothing lies over anything else in the bar below the film, in the strips for clips and for the timing of
+  subtitles, and in the preferences, whatever the language. What has no room moves to a second row or is left out.
+
 ## 0.2.6, 22 December 2026
 
 **Added**

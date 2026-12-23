@@ -1,6 +1,6 @@
 [package]
 name = "rust-video-player"
-version = "0.2.6"
+version = "0.2.7"
 license = "GPL-3.0-or-later"
 edition = "2021"
 description = "Rust Video Player: a free video player for Windows with GPU upscaling and frame generation"

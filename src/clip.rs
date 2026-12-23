@@ -37,6 +37,8 @@ pub struct Order {
 /// Seconds in one piece, and how far the work runs ahead.
 pub const PIECE: f64 = 4.0;
 const AHEAD: f64 = 90.0;
+/// Seconds by which the sound of a moment may lie behind its pictures in the file.
+const LATE: f64 = 30.0;
 
 /// Work on a clip, on a thread of its own.
 pub struct Job {
@@ -512,6 +514,8 @@ unsafe fn cut(o: &Order, part: &Path, stop: &AtomicBool, done: &AtomicU32) -> Re
             None => ff::av_read_frame(w.input, pkt) < 0,
         };
         let of = if end { -1 } else { (*pkt).stream_index };
+        // Where the sound of a film ends earlier than the clip, there is no need to look for more of it in all the rest.
+        let end = end || v_over && of == vi && seconds((*pkt).dts, (*vs).time_base) > to + LATE;
 
         if !v_over && (end || of == vi) {
             ff::avcodec_send_packet(vdec, if end { null() } else { pkt });

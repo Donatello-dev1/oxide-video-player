@@ -601,6 +601,9 @@ fn now_playing(p: &Player) -> String {
     let left = (p.duration() - p.time()).max(0.0) / p.speed.max(0.1);
     let t = unsafe { windows::Win32::System::SystemInformation::GetLocalTime() };
     let end = (t.wHour as u64 * 3600 + t.wMinute as u64 * 60 + t.wSecond as u64 + left as u64) / 60 % 1440;
+    if p.duration() <= 0.0 {
+        return format!("{title}{episode}\n{}", clock_text(p.time())); // a live stream
+    }
     format!("{title}{episode}\n{} of {}, ends at {:02}:{:02}", clock_text(p.time()), clock_text(p.duration()), end / 60, end % 60)
 }
 

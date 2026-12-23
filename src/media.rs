@@ -206,6 +206,8 @@ pub struct VideoInfo {
 }
 
 pub struct Shared {
+    /// Its number among all films opened since the player began, from 1.
+    pub no: u64,
     pub frames: Mutex<VecDeque<Arc<VideoFrame>>>,
     frames_cv: Condvar,
     pub serial: AtomicU64,
@@ -478,7 +480,7 @@ impl Prepared {
             info.first_audio = (d.audio >= 0).then_some(d.audio);
             d.sub = info.first_sub.unwrap_or(-1);
             d.open_sub();
-            info.title = info.title.trim().to_string();
+            info.title = info.title.trim().chars().take(300).collect(); // some files hold a whole text there
             if info.title.is_empty() {
                 info.title = std::path::Path::new(url).file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or(url.into());
             }
@@ -488,7 +490,9 @@ impl Prepared {
                 info.next_episode = crate::episodes::neighbour(p, true).map(|(p, e)| (text(p), e.label()));
                 info.previous_episode = crate::episodes::neighbour(p, false).map(|(p, _)| text(p));
             }
+            static COUNT: AtomicU64 = AtomicU64::new(0);
             let shared = Arc::new(Shared {
+                no: COUNT.fetch_add(1, SeqCst) + 1,
                 frames: Default::default(),
                 frames_cv: Condvar::new(),
                 serial: AtomicU64::new(1),
@@ -746,7 +750,7 @@ impl Demux {
             s.aq.push(Msg::Packet(p));
         } else if i == self.sub && !self.sub_ctx.is_null() {
             let tb = q2d((*self.stream(i)).time_base);
-            let items = subs::decode(self.sub_ctx, p.0, tb, self.start, self.sub_styles.as_ref());
+            let items = subs::decode(self.sub_ctx, p.0, tb, self.start, self.sub_styles.as_ref(), subs::picture_size(self.fmt, self.video));
             let mut all = s.subs.lock().unwrap();
             subs::insert(&mut all, items);
             // A stream that is never read whole: what is long past goes.
@@ -776,10 +780,10 @@ impl Demux {
                     }
                     Some(Cmd::Audio(i)) => {
                         self.audio = i.unwrap_or(-1);
+                        s.audio_eof.store(i.is_none(), SeqCst); // before the track is opened, which may say otherwise
                         if let Some(i) = i {
                             unsafe { s.aq.push(open_msg(self.stream(i))) };
                         }
-                        s.audio_eof.store(i.is_none(), SeqCst);
                     }
                     Some(Cmd::Subtitle(i)) => {
                         self.sub = i.unwrap_or(-1);
@@ -843,6 +847,9 @@ impl AudioIn {
             let mut ctx: *mut ff::AVCodecContext = null_mut();
             let mut frame = ff::av_frame_alloc();
             let (mut serial, mut target, mut tb) = (1u64, 0.0f64, 0.0);
+            // The place that was asked for has been reached. From there on everything is wanted: in recordings that were
+            // put one behind the other the times begin anew. `last`: when what came before it began.
+            let (mut there, mut last) = (false, f64::MIN);
             while let Some(m) = self.s.aq.pop(&self.s.quit) {
                 let pkt = match m {
                     Msg::Open(p, t) => {
@@ -859,15 +866,16 @@ impl AudioIn {
                             *self.s.error.lock().unwrap() = Some("This audio format is not supported".into());
                             self.s.audio_eof.store(true, SeqCst);
                         }
-                        tb = t;
+                        (tb, there, last) = (t, false, f64::MIN);
                         f(&self, serial, AudioMsg::Reset(target));
                         continue;
                     }
                     Msg::Flush(n, t) => {
-                        serial = n;
-                        target = t;
+                        (serial, target, there, last) = (n, t, false, f64::MIN);
                         if !ctx.is_null() {
                             ff::avcodec_flush_buffers(ctx);
+                        } else if n == self.serial_now() {
+                            self.s.audio_eof.store(true, SeqCst); // nothing will come here either
                         }
                         f(&self, serial, AudioMsg::Reset(t));
                         continue;
@@ -883,7 +891,9 @@ impl AudioIn {
                     let pts = (*frame).best_effort_timestamp;
                     let t = if pts == ff::AV_NOPTS_VALUE { f64::NAN } else { pts as f64 * tb - self.start };
                     let dur = (*frame).nb_samples as f64 / (*frame).sample_rate.max(1) as f64;
-                    if t.is_nan() || t + dur > target {
+                    there |= t + dur > target || t < last - crate::timing::ANEW;
+                    last = if t.is_nan() { last } else { t };
+                    if there || t.is_nan() {
                         f(&self, serial, AudioMsg::Frame(frame, t));
                     }
                     ff::av_frame_unref(frame);
@@ -1015,12 +1025,14 @@ impl VideoDecoder {
         unsafe {
             let mut frame = ff::av_frame_alloc();
             let (mut serial, mut target, mut started) = (1u64, f64::MIN, false);
+            // The last picture before the place that was asked for, its time and length.
+            let (mut before, mut held) = (ff::av_frame_alloc(), None);
             let shared = self.shared.clone();
             while let Some(m) = shared.vq.pop(&shared.quit) {
                 let pkt = match m {
                     Msg::Flush(n, t) => {
-                        serial = n;
-                        target = t;
+                        (serial, target, held) = (n, t, None);
+                        ff::av_frame_unref(before);
                         ff::avcodec_flush_buffers(self.ctx.0);
                         continue;
                     }
@@ -1049,22 +1061,41 @@ impl VideoDecoder {
                     }
                     let pts = if ts == ff::AV_NOPTS_VALUE { self.last_pts + dur } else { ts as f64 * self.tb - self.start };
                     self.last_pts = pts;
-                    if pts + dur > target + 1e-4 && serial == shared.serial.load(SeqCst) {
-                        match self.convert(frame, pts, dur) {
-                            Ok(f) => self.deliver(Arc::new(f), serial),
-                            Err(e) => *shared.error.lock().unwrap() = Some(format!("Video frame: {e}")),
-                        }
+                    if serial != shared.serial.load(SeqCst) {
+                        // Of a place that is no longer wanted.
+                    } else if pts + dur > target + 1e-4 || held.is_some_and(|h: (f64, f64)| pts < h.0 - crate::timing::ANEW) {
+                        // From here on all are wanted: in recordings that were put one behind the other the times begin anew.
+                        (target, held) = (f64::MIN, None);
+                        ff::av_frame_unref(before);
+                        self.hand_over(frame, pts, dur, serial);
+                    } else {
+                        ff::av_frame_unref(before);
+                        ff::av_frame_move_ref(before, frame);
+                        held = Some((pts, dur));
                     }
                     ff::av_frame_unref(frame);
                 }
                 if pkt.is_none() {
                     ff::avcodec_flush_buffers(self.ctx.0);
                     if serial == shared.serial.load(SeqCst) {
+                        // The sound goes on longer than the pictures: the last one of them is what is to be seen there.
+                        if let Some((pts, dur)) = held.take() {
+                            self.hand_over(before, pts, dur, serial);
+                            ff::av_frame_unref(before);
+                        }
                         shared.video_eof.store(true, SeqCst);
                     }
                 }
             }
+            ff::av_frame_free(&mut before);
             ff::av_frame_free(&mut frame);
+        }
+    }
+
+    unsafe fn hand_over(&mut self, f: *mut ff::AVFrame, pts: f64, dur: f64, serial: u64) {
+        match self.convert(f, pts, dur) {
+            Ok(f) => self.deliver(Arc::new(f), serial),
+            Err(e) => *self.shared.error.lock().unwrap() = Some(format!("Video frame: {e}")),
         }
     }
 

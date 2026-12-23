@@ -487,6 +487,28 @@ impl Graph {
     }
 }
 
+/// Samples that are no numbers or beyond all measure, as damaged files have them, become silence. In the memory of the
+/// filters, the equaliser and the room for headphones they would stay for the rest of the film.
+unsafe fn tame(f: *mut ff::AVFrame) {
+    use ff::AVSampleFormat::*;
+    unsafe fn all<T: Copy + Default + PartialOrd>(f: *mut ff::AVFrame, planar: bool, low: T, high: T) {
+        let channels = (*f).ch_layout.nb_channels.max(0) as usize;
+        let (planes, n) = if planar { (channels, 1) } else { (1, channels) };
+        let of = |f: *mut ff::AVFrame, i: usize| std::slice::from_raw_parts_mut(*(*f).extended_data.add(i) as *mut T, (*f).nb_samples.max(0) as usize * n);
+        let wild = |x: &T| !(*x > low && *x < high);
+        if (0..planes).any(|i| of(f, i).iter().any(wild)) && ff::av_frame_make_writable(f) >= 0 {
+            (0..planes).for_each(|i| of(f, i).iter_mut().filter(|x| wild(x)).for_each(|x| *x = T::default()));
+        }
+    }
+    match (*f).format {
+        k if k == AV_SAMPLE_FMT_FLT as i32 => all(f, false, -1e5f32, 1e5),
+        k if k == AV_SAMPLE_FMT_FLTP as i32 => all(f, true, -1e5f32, 1e5),
+        k if k == AV_SAMPLE_FMT_DBL as i32 => all(f, false, -1e5f64, 1e5),
+        k if k == AV_SAMPLE_FMT_DBLP as i32 => all(f, true, -1e5f64, 1e5),
+        _ => {}
+    }
+}
+
 /// Fills the time from one moment of the film to another, bit by bit as it is played.
 fn silence(out: &AudioShared, mut from: f64, to: f64, over: impl Fn() -> bool) {
     let speed = out.speed().max(0.01);
@@ -582,6 +604,7 @@ pub fn decode_thread(input: AudioIn, out: Arc<AudioShared>) {
                 fed = pts + (*f).nb_samples as f64 / (*f).sample_rate.max(1) as f64;
                 let Some(g) = graph.as_mut() else { return };
                 (*f).pts = ff::AV_NOPTS_VALUE;
+                tame(f);
                 ff::av_buffersrc_add_frame_flags(g.src, f, ff::AV_BUFFERSRC_FLAG_KEEP_REF as i32);
             } else if let Some(g) = graph.as_mut() {
                 ff::av_buffersrc_add_frame_flags(g.src, null_mut(), 0);
@@ -749,6 +772,30 @@ mod tests {
         let db = 20.0 * (b[0] / a[0]).log10();
         println!("headphones against two speakers: {db:.1} dB");
         assert!(db.abs() < 2.5, "{db:.1} dB");
+    }
+
+    #[test]
+    fn damaged_samples_do_not_stay() {
+        unsafe {
+            for (format, planar) in [(ff::AVSampleFormat::AV_SAMPLE_FMT_FLTP, true), (ff::AVSampleFormat::AV_SAMPLE_FMT_FLT, false)] {
+                let mut f = ff::av_frame_alloc();
+                ((*f).format, (*f).nb_samples, (*f).sample_rate) = (format as i32, 64, 48000);
+                ff::av_channel_layout_default(&mut (*f).ch_layout, 10); // more than a frame has places of its own for
+                assert!(ff::av_frame_get_buffer(f, 0) >= 0);
+                let mut other = ff::av_frame_clone(f);
+                let (planes, n) = if planar { (10, 64) } else { (1, 640) };
+                let of = |f: *mut ff::AVFrame, i: usize| std::slice::from_raw_parts_mut(*(*f).extended_data.add(i) as *mut f32, n);
+                (0..planes).for_each(|i| of(f, i).fill(0.25));
+                let bad = [f32::NAN, f32::INFINITY, f32::NEG_INFINITY, 3e30];
+                bad.iter().enumerate().for_each(|(k, x)| of(f, planes - 1)[k * 7] = *x);
+                tame(f);
+                let v = of(f, planes - 1);
+                assert!((0..n).all(|k| v[k] == if k < 28 && k % 7 == 0 { 0.0 } else { 0.25 }));
+                assert!(of(other, planes - 1)[0].is_nan(), "what the decoder still needs is not touched");
+                ff::av_frame_free(&mut f);
+                ff::av_frame_free(&mut other);
+            }
+        }
     }
 
     #[test]

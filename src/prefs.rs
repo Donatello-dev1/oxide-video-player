@@ -196,17 +196,23 @@ pub fn window(ctx: &egui::Context, p: &mut Player, s: &mut Settings, u: &mut UiS
     }
     catch(ctx, s, u);
     let screen = ctx.content_rect().size();
-    let size = egui::vec2((screen.x * 0.92).min(1000.0), (screen.y * 0.9).min(740.0));
+    // In a small window the sections are their signs alone, so that the settings have room.
+    let slim = screen.x < 800.0;
+    let size = egui::vec2(if slim { screen.x - 16.0 } else { (screen.x * 0.92).min(1000.0) }, (screen.y * 0.9).min(740.0));
     let (mut save, mut cancel) = (false, false);
     let m = egui::Modal::new(egui::Id::new("preferences")).frame(Frame::new().fill(look::SURFACE).corner_radius(14.0).stroke(Stroke::new(1.0_f32, Color32::from_gray(62)))).show(ctx, |ui| {
         let (full, _) = ui.allocate_exact_size(size, Sense::hover());
-        let left = Rect::from_min_size(full.min, egui::vec2(206.0, full.height()));
+        let left = Rect::from_min_size(full.min, egui::vec2(if slim { 66.0 } else { 206.0 }, full.height()));
         ui.painter().rect_filled(left, egui::CornerRadius { nw: 14, sw: 14, ne: 0, se: 0 }, Color32::from_rgb(13, 13, 14));
         let mut side = ui.new_child(egui::UiBuilder::new().max_rect(left.shrink2(egui::vec2(12.0, 16.0))));
-        sections(&mut side, u);
+        sections(&mut side, u, slim);
         let right = Rect::from_min_max(egui::pos2(left.max.x, full.min.y), full.max).shrink2(egui::vec2(22.0, 16.0));
         let foot = 46.0;
         let mut main = ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_max(right.min, right.max - egui::vec2(0.0, foot))));
+        if slim {
+            crate::arabic::field(&mut main, &mut u.prefs.find, "Search settings", right.width() - 20.0, 14.0);
+            main.add_space(4.0);
+        }
         content(&mut main, p, s, u, pipe, hz);
         let mut bar = ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_max(egui::pos2(right.min.x, right.max.y - 34.0), right.max)).layout(Layout::right_to_left(Align::Center)));
         bar.spacing_mut().button_padding = egui::vec2(16.0, 7.0);
@@ -214,10 +220,16 @@ pub fn window(ctx: &egui::Context, p: &mut Player, s: &mut Settings, u: &mut UiS
         cancel = bar.button(RichText::new("Cancel").size(15.0)).on_hover_text("Undoes everything changed since this window was opened").clicked();
         bar.with_layout(Layout::left_to_right(Align::Center), |ui| {
             let page = u.prefs.page;
-            if u.prefs.find.is_empty() && ui.button(RichText::new(format!("Reset {}", PAGES[page].1.to_lowercase())).size(13.5)).clicked() {
-                reset(page, p, s);
-            }
             let t = if u.prefs.sure { "Really reset everything?" } else { "Reset all" };
+            let this = format!("Reset {}", PAGES[page].1.to_lowercase());
+            let wide = |t: &str| look::width(ui, t, FontId::proportional(13.5)) + 40.0;
+            let named = wide(&this) + wide(t) < ui.available_width();
+            if u.prefs.find.is_empty() {
+                let b = if named { ui.button(RichText::new(&this).size(13.5)) } else { ui.button(look::ic(look::icon::UNDO, 13.5)).on_hover_text(&this) };
+                if b.clicked() {
+                    reset(page, p, s);
+                }
+            }
             let b = ui.button(RichText::new(t).size(13.5).color(if u.prefs.sure { accent() } else { Color32::from_gray(200) })).on_hover_text("Your library, names, pictures and watch history stay.");
             if b.clicked() {
                 if std::mem::replace(&mut u.prefs.sure, true) {
@@ -249,11 +261,13 @@ pub fn window(ctx: &egui::Context, p: &mut Player, s: &mut Settings, u: &mut UiS
     }
 }
 
-fn sections(ui: &mut Ui, u: &mut UiState) {
-    ui.label(RichText::new("Preferences").font(look::title(23.0)).color(look::TEXT));
-    ui.add_space(8.0);
-    crate::arabic::field(ui, &mut u.prefs.find, "Search settings", ui.available_width(), 14.0);
-    ui.add_space(8.0);
+fn sections(ui: &mut Ui, u: &mut UiState, slim: bool) {
+    if !slim {
+        ui.label(RichText::new("Preferences").font(look::title(23.0)).color(look::TEXT));
+        ui.add_space(8.0);
+        crate::arabic::field(ui, &mut u.prefs.find, "Search settings", ui.available_width(), 14.0);
+        ui.add_space(8.0);
+    }
     ui.spacing_mut().item_spacing.y = 4.0;
     for (i, (icon, name, _)) in PAGES.iter().enumerate() {
         let here = i == u.prefs.page && u.prefs.find.is_empty();
@@ -263,8 +277,11 @@ fn sections(ui: &mut Ui, u: &mut UiState) {
             draw.rect_filled(r, 8.0, if here { look::current() } else { look::RAISED });
         }
         let color = if here { accent() } else { Color32::from_gray(205) };
-        draw.text(egui::pos2(r.min.x + 25.0, r.center().y), Align2::CENTER_CENTER, icon, look::icons(17.0), color);
-        draw.text(egui::pos2(r.min.x + 48.0, r.center().y), Align2::LEFT_CENTER, name, FontId::proportional(15.0), if here { Color32::WHITE } else { Color32::from_gray(215) });
+        draw.text(egui::pos2(if slim { r.center().x } else { r.min.x + 25.0 }, r.center().y), Align2::CENTER_CENTER, icon, look::icons(17.0), color);
+        if !slim {
+            draw.text(egui::pos2(r.min.x + 48.0, r.center().y), Align2::LEFT_CENTER, name, FontId::proportional(15.0), if here { Color32::WHITE } else { Color32::from_gray(215) });
+        }
+        let resp = if slim { resp.on_hover_text(*name) } else { resp };
         if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
             u.prefs.page = i;
             (u.prefs.catching, u.prefs.note) = (None, None);

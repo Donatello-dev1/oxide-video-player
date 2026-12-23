@@ -34,15 +34,23 @@ impl SubtitleUi {
 const GRAY: Color32 = look::DIM;
 
 pub fn panel(ui: &mut Ui, p: &mut Player, s: &crate::settings::Settings, u: &mut UiState) {
-    ui.horizontal(|ui| {
+    let right = egui::Layout::right_to_left(egui::Align::Center);
+    let beside = ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 8.0;
         for (i, t) in ["Files", "Appearance", "Lines"].iter().enumerate() {
             if look::tab(ui, u.subs.page == i, t).clicked() {
                 u.subs.page = i;
             }
         }
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| sizes(ui, p));
+        let beside = ui.available_width() > 112.0;
+        if beside {
+            ui.with_layout(right, |ui| sizes(ui, p));
+        }
+        beside
     });
+    if !beside.inner {
+        ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 26.0), right, |ui| sizes(ui, p)); // long names
+    }
     ui.separator();
     match u.subs.page {
         0 => {
@@ -282,6 +290,11 @@ pub fn strip(ui: &mut Ui, p: &mut Player, u: &mut UiState) {
         u.subs.span = 12.0;
     }
     let m = p.subs.timing();
+    let whole = ui.available_width();
+    // What can be done with a click stands behind the steps where there is room, else below them.
+    let long = ["Line starts now", "Match to speech", "Undo", "Zero", "Back 3 s"].map(|t| button_width(ui, t)).iter().sum::<f32>() + 60.0;
+    let steps = ["-1", "-0.1", "-0.02", "+0.02", "+0.1", "+1"].map(|t| button_width(ui, t)).iter().sum::<f32>() + button_width(ui, "Subtitle timing") + 130.0;
+    let one_row = steps + long < whole;
     ui.horizontal(|ui| {
         ui.label(RichText::new("Subtitle timing").strong());
         for d in [-1.0, -0.1, -0.02] {
@@ -298,25 +311,9 @@ pub fn strip(ui: &mut Ui, p: &mut Player, u: &mut UiState) {
                 p.subs.drag(p.time(), d);
             }
         }
-        ui.separator();
-        if ui.button("Line starts now").on_hover_text("Press at the moment you hear the picked line, or the nearest one.").clicked() {
-            starts_now(p, u);
-        }
-        if ui.button("Match to speech").on_hover_text("Finds the timing from the sound that is playing. After that every episode is timed by itself again.").clicked() {
-            p.subs.match_speech();
-        }
-        if p.subs.busy() {
-            ui.spinner();
-        }
-        if ui.add_enabled(p.subs.can_undo(), egui::Button::new("Undo")).clicked() {
-            p.subs.undo();
-        }
-        if ui.button("Zero").clicked() {
-            p.subs.set_timing(Timing::default());
-        }
-        if ui.button("Back 3 s").on_hover_text("Hear the last seconds again").clicked() {
-            let t = p.time();
-            p.seek((t - 3.0).max(0.0));
+        if one_row {
+            ui.separator();
+            actions(ui, p, u);
         }
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             if ui.button(look::ic(look::icon::CLOSE, 12.0)).on_hover_text("Close (Ctrl+D)").clicked() {
@@ -325,7 +322,11 @@ pub fn strip(ui: &mut Ui, p: &mut Player, u: &mut UiState) {
         });
     });
 
-    let (r, resp) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 112.0), Sense::click_and_drag());
+    if !one_row {
+        ui.horizontal_wrapped(|ui| actions(ui, p, u));
+    }
+
+    let (r, resp) = ui.allocate_exact_size(egui::vec2(whole, 112.0), Sense::click_and_drag());
     // Time runs from the left in every language.
     let keep = crate::mirror::Keep::begin(ui.ctx(), ui.layer_id(), r);
     let draw = ui.painter().with_clip_rect(r);
@@ -422,7 +423,7 @@ pub fn strip(ui: &mut Ui, p: &mut Player, u: &mut UiState) {
         }
     }
 
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
         if p.subs.drift.is_some() {
             drift_steps(ui, p, now);
             return;
@@ -431,6 +432,9 @@ pub fn strip(ui: &mut Ui, p: &mut Player, u: &mut UiState) {
             ui.label("Timing:");
             let before = p.subs.keep();
             let mut keep = before;
+            let choices: &[&str] = if p.subs.series { &["Automatic", "Mine, all episodes", "Mine, this episode"] } else { &["Automatic", "Mine"] };
+            let wide = choices.iter().map(|t| button_width(ui, t)).sum();
+            room(ui, wide);
             egui::Frame::new().fill(Color32::from_gray(44)).corner_radius(5).show(ui, |ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
             if p.subs.can_follow() {
@@ -451,22 +455,73 @@ pub fn strip(ui: &mut Ui, p: &mut Player, u: &mut UiState) {
                 Some(false) => ("the speech is unclear here, please check", GRAY),
                 None => ("listening...", GRAY),
             };
-            ui.label(RichText::new(text).color(color).small());
+            if !text.is_empty() {
+                let wide = look::width(ui, text, FontId::proportional(12.0));
+                room(ui, wide);
+                ui.add(egui::Label::new(RichText::new(text).color(color).small()).extend());
+            }
         } else {
             remembered(ui, p);
         }
-        ui.add_space(14.0);
+        let wide = button_width(ui, "Gets worse over time? Fix it...") + 14.0;
+        if room(ui, wide) {
+            ui.add_space(14.0);
+        }
         let tip = "For subtitles that fit at the start but are seconds off by the end. Two steps correct everything in between.";
         if ui.add_enabled(list.is_some(), egui::Button::new("Gets worse over time? Fix it...")).on_hover_text(tip).clicked() {
             p.subs.drift = Some(m);
         }
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        let speed = |ui: &mut Ui| {
             if (m.scale - 1.0).abs() > 1e-6 {
                 ui.label(RichText::new(format!("speed {:.2}%", m.scale * 100.0)).color(GRAY).small()).on_hover_text("The subtitles run at another speed than their file, to correct drift. Zero removes it.");
             }
+        };
+        if ui.available_size_before_wrap().x < look::width(ui, "drag the lines, scroll to zoom", FontId::proportional(12.0)) + 110.0 {
+            return speed(ui);
+        }
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            speed(ui);
             ui.label(RichText::new("drag the lines, scroll to zoom").color(GRAY).small());
         });
     });
+}
+
+/// Goes on in another row where there is no room for what comes next. Texts are not broken for that: in Arabic a line
+/// that begins in the middle of a row would not find its place. Returns whether it stays in this one.
+fn room(ui: &mut Ui, wide: f32) -> bool {
+    let stays = ui.available_size_before_wrap().x >= wide;
+    if !stays {
+        ui.end_row();
+    }
+    stays
+}
+
+/// How much room a button with this text takes in a row.
+fn button_width(ui: &Ui, text: &str) -> f32 {
+    look::width(ui, text, egui::TextStyle::Button.resolve(ui.style())) + 2.0 * ui.spacing().button_padding.x + ui.spacing().item_spacing.x
+}
+
+/// What can be done to the timing with a click.
+fn actions(ui: &mut Ui, p: &mut Player, u: &UiState) {
+    if ui.button("Line starts now").on_hover_text("Press at the moment you hear the picked line, or the nearest one.").clicked() {
+        starts_now(p, u);
+    }
+    if ui.button("Match to speech").on_hover_text("Finds the timing from the sound that is playing. After that every episode is timed by itself again.").clicked() {
+        p.subs.match_speech();
+    }
+    if p.subs.busy() {
+        ui.spinner();
+    }
+    if ui.add_enabled(p.subs.can_undo(), egui::Button::new("Undo")).clicked() {
+        p.subs.undo();
+    }
+    if ui.button("Zero").clicked() {
+        p.subs.set_timing(Timing::default());
+    }
+    if ui.button("Back 3 s").on_hover_text("Hear the last seconds again").clicked() {
+        let t = p.time();
+        p.seek((t - 3.0).max(0.0));
+    }
 }
 
 /// Correcting subtitles that drift: fit the start, then the end.
@@ -476,13 +531,17 @@ fn drift_steps(ui: &mut Ui, p: &mut Player, now: f64) {
         p.seek((t - 1.0).max(0.0));
     };
     let step = |ui: &mut Ui, n: &str, text: &str| {
-        ui.label(RichText::new(n).strong().color(accent()));
-        ui.label(text);
+        ui.add(egui::Label::new(RichText::new(n).strong().color(accent())).extend());
+        let wide = look::width(ui, text, egui::TextStyle::Body.resolve(ui.style()));
+        room(ui, wide);
+        ui.add(egui::Label::new(text).extend());
     };
     let main = |t: &str| egui::Button::new(RichText::new(t).color(Color32::BLACK)).fill(accent());
     match p.subs.anchor {
         None => {
             step(ui, "Step 1 of 2", "Near the start, drag the line until it fits the voice.");
+            let wide = button_width(ui, "Go to the start") + button_width(ui, "It fits here") + button_width(ui, "Cancel");
+            room(ui, wide);
             if ui.button("Go to the start").clicked() {
                 go(p, 0.0);
             }
@@ -492,12 +551,16 @@ fn drift_steps(ui: &mut Ui, p: &mut Player, now: f64) {
         }
         Some(a) if (now - a).abs() < 60.0 => {
             step(ui, "Step 2 of 2", "The start is fixed. Now go to a scene near the end.");
+            let wide = button_width(ui, "Go near the end") + button_width(ui, "Cancel");
+            room(ui, wide);
             if ui.add(main("Go near the end")).clicked() {
                 go(p, p.duration() * 0.85);
             }
         }
         Some(_) => {
             step(ui, "Step 2 of 2", "Drag the line until it fits the voice here too.");
+            let wide = button_width(ui, "Done") + button_width(ui, "Cancel");
+            room(ui, wide);
             if ui.add(main("Done")).clicked() {
                 let changed = p.subs.end_drift(true);
                 p.say(if changed { "Corrected from start to end, and saved" } else { "Nothing was changed" });

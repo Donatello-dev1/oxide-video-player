@@ -9,7 +9,7 @@ use std::ffi::{CStr, CString};
 use std::path::{Path, PathBuf};
 use std::ptr::{null, null_mut};
 use std::sync::mpsc::{channel, Receiver};
-use std::sync::{Arc, Condvar, Mutex};
+use std::sync::{Arc, Condvar, Mutex, Weak};
 use std::time::Duration;
 
 /// One line as the file has it.
@@ -102,7 +102,8 @@ pub struct Signs {
     got: Receiver<Result<Shot>>,
     shots: Vec<Shot>,
     job: u64,
-    items: usize,
+    /// The subtitles at work. Held weakly, so that others cannot come to lie at their place in memory and pass for them.
+    items: Weak<Vec<SubItem>>,
     any: bool,
     /// libass could not be used; the simple way has to do.
     pub failed: bool,
@@ -123,16 +124,15 @@ impl Signs {
         let (tx, got) = channel();
         let w = want.clone();
         std::thread::spawn(move || work(&w, |s| tx.send(s).is_ok()));
-        Self { want, got, shots: vec![], job: 0, items: 0, any: false, failed: false, last: None }
+        Self { want, got, shots: vec![], job: 0, items: Weak::new(), any: false, failed: false, last: None }
     }
 
     /// The signs of these subtitles at film time `t`, for a film shown at `size`. `film` is where their fonts may be.
     pub fn picture(&mut self, items: &Arc<Vec<SubItem>>, film: Option<&str>, t: f64, fps: f64, size: (u32, u32)) -> Option<Arc<Picture>> {
         let step = 1.0 / if (10.0..=70.0).contains(&fps) { fps } else { 30.0 };
         let frame = (t / step).floor() as i64;
-        let id = Arc::as_ptr(items) as usize;
-        if id != self.items {
-            self.items = id;
+        if self.items.as_ptr() != Arc::as_ptr(items) {
+            self.items = Arc::downgrade(items);
             self.job += 1;
             (self.failed, self.last) = (false, None);
             self.shots.clear();

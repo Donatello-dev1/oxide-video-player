@@ -47,6 +47,11 @@ fn wants_planes(color: &ColorInfo, size: (u32, u32), correct: bool) -> bool {
     needs_eight_bits(color, size) || correct && color.ten_bit && !PROVOKE.load(std::sync::atomic::Ordering::Relaxed)
 }
 
+/// Both of them: what a scaler was made for. In one file the kind of video can change without its size.
+fn ways(color: &ColorInfo, size: (u32, u32), correct: bool) -> (bool, bool) {
+    (wants_planes(color, size, correct), needs_eight_bits(color, size))
+}
+
 /// Rewrites a 10-bit picture in 8 bits at the same size, without the vendor's extension. Only for cards whose shaders
 /// cannot do it, see `DriverScaler::fixed`.
 struct Narrow {
@@ -68,7 +73,7 @@ pub struct DriverScaler {
     /// 10-bit video is first written into these planes of 8 bits, as the driver gets the numbers of 10-bit video wrong
     /// (see narrow.hlsl) and is not safe with every kind of it. Films come out closest to the original this way.
     pub fixed: Option<[Tex; 2]>,
-    correct: bool,
+    ways: (bool, bool),
 }
 
 impl DriverScaler {
@@ -87,7 +92,7 @@ impl DriverScaler {
         } else {
             None
         };
-        Ok(Self { vdev, vctx, en, vp, out, out_view, key: (src.0, src.1, dst.0, dst.1), narrow, fixed, correct })
+        Ok(Self { vdev, vctx, en, vp, out, out_view, key: (src.0, src.1, dst.0, dst.1), narrow, fixed, ways: ways(color, src, correct) })
     }
 
     #[allow(clippy::type_complexity)]
@@ -121,7 +126,7 @@ impl DriverScaler {
     }
 
     pub fn matches(&self, src: (u32, u32), dst: (u32, u32), color: &ColorInfo, correct: bool) -> bool {
-        self.key == (src.0, src.1, dst.0, dst.1) && self.correct == correct && if self.fixed.is_some() { wants_planes(color, src, correct) } else { self.narrow.is_some() == needs_eight_bits(color, src) }
+        self.key == (src.0, src.1, dst.0, dst.1) && self.ways == ways(color, src, correct)
     }
 
     /// Scales an NV12 / P010 texture into `self.out`, with the vendor's AI model on or off.

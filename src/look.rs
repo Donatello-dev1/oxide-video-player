@@ -432,6 +432,20 @@ pub fn quiet_for(ui: &mut Ui, icon: &str, text: &str, high: f32, sense: Sense) -
     resp.on_hover_cursor(egui::CursorIcon::PointingHand)
 }
 
+/// How wide a text of the interface is, as it is written in the language in use.
+pub fn width(ui: &Ui, text: &str, font: FontId) -> f32 {
+    ui.painter().layout_no_wrap(text.into(), font, TEXT).size().x
+}
+
+/// How wide [`quiet`] and [`primary`] will be, to leave out in time what has no room.
+pub fn quiet_width(ui: &Ui, icon: &str, text: &str, high: f32) -> f32 {
+    if text.is_empty() { high } else { width(ui, text, FontId::proportional((high * 0.36).clamp(13.5, 16.0))) + high * if icon.is_empty() { 0.8 } else { 1.35 } }
+}
+
+pub fn primary_width(ui: &Ui, text: &str, high: f32) -> f32 {
+    width(ui, text, semi(high * 0.36)) + high * 1.4
+}
+
 /// One of several pages: its name over a line of the strip.
 pub fn tab(ui: &mut Ui, on: bool, text: &str) -> Response {
     let g = ui.painter().layout_no_wrap(text.into(), semi(14.0), if on { Color32::WHITE } else { DIM });
